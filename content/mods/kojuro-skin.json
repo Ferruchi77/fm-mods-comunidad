@@ -21,16 +21,16 @@
     }
   ],
   "screenshots": [
-    "https://storage.ko-fi.com/cdn/useruploads/display/f49aa85f-a0e6-4e91-97c2-4c68af10b70c_1-player-profile.jpg",
-    "https://storage.ko-fi.com/cdn/useruploads/display/7c47811a-21b6-4c98-a2a2-e4b7a2fece9d_2-tactics.jpg",
-    "https://storage.ko-fi.com/cdn/useruploads/display/e45458bb-03a0-4a08-8a19-f27923a4e00c_3-squ-dynamics.jpg",
-    "https://storage.ko-fi.com/cdn/useruploads/display/aa32788d-809f-4cba-a4b9-9aeeab2de2e0_4-social-groups.jpg",
-    "https://storage.ko-fi.com/cdn/useruploads/display/56265974-d0ff-46b5-9ffc-93a498fc169f_5-individual-training.jpg",
-    "https://storage.ko-fi.com/cdn/useruploads/display/ffbaf613-59b9-4b36-ad8f-58a4f4acb49f_v120-scout-card.jpg",
-    "https://storage.ko-fi.com/cdn/useruploads/display/8076290e-58a1-40b7-9220-02035653c094_7-club-stium.jpg",
-    "https://storage.ko-fi.com/cdn/useruploads/display/8099a506-a63c-4df0-8bb2-fbc5c9d7bac8_v130-match-stats-card.png",
-    "https://storage.ko-fi.com/cdn/useruploads/display/74a26957-9ea6-475e-beb2-52903133ea22_v130-staff-tabs.jpg",
-    "https://storage.ko-fi.com/cdn/useruploads/display/e841230e-4815-4bb3-bd90-6dbbfff364f6_v130-staff-numbers.png"
+    "/img/covers/kojuro-skin-s1-666fbdc5.webp",
+    "/img/covers/kojuro-skin-s2-6899ee0d.webp",
+    "/img/covers/kojuro-skin-s3-4cf42e91.webp",
+    "/img/covers/kojuro-skin-s4-d55bcec2.webp",
+    "/img/covers/kojuro-skin-s5-ef9c925d.webp",
+    "/img/covers/kojuro-skin-s6-40ab0247.webp",
+    "/img/covers/kojuro-skin-s7-099457a3.webp",
+    "/img/covers/kojuro-skin-s8-65d3772e.webp",
+    "/img/covers/kojuro-skin-s9-2b6648fe.webp",
+    "/img/covers/kojuro-skin-s10-d93d5479.webp"
   ],
   "featured": false,
   "date": "2026-11-10",
@@ -38,7 +38,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://storage.ko-fi.com/cdn/useruploads/display/3aa0f3c5-1d2f-4bf2-8594-f15bdfaf2e55_cover-v1.3.0.png",
+  "cover": "/img/covers/kojuro-skin-cover-6802ce49.webp",
   "download_url": "https://ko-fi.com/s/2817643952",
   "title": "Kojuro Skin",
   "card_text": "Skin minimalista en blanco y negro para FM27 que rediseña las pantallas principales sin necesidad de instalar BepInEx.",
