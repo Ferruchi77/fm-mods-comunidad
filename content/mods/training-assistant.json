@@ -4,7 +4,7 @@
       "ref": "fm-season-hub"
     }
   ],
-  "modified": "2026-11-10",
+  "modified": "2026-11-29",
   "updates": [
     {
       "note": "- Corrección para identificar el inicio correcto del calendario.",
@@ -15,6 +15,10 @@
       "note": "• Mentoría facilitada, incluyendo a jugadores sub-18 y sub-21.\n• El entrenamiento individual ahora también se integra en el sistema.\n• Entrenamiento «Harvestgreen»: un selector en la parte superior de la ventana permite cambiar el plan de entrenamiento por el basado en las pruebas de FM27 realizadas por harvestgreen22 y squirrel_plays.",
       "date": "2026-11-14",
       "version": "V.0.9.3"
+    },
+    {
+      "version": "V.0.9.4",
+      "date": "2026-11-15"
     }
   ],
   "featured": false,
@@ -27,7 +31,7 @@
     "FM27"
   ],
   "cover": "/img/covers/training-assistant-cover.webp",
-  "download_url": "https://www.patreon.com/fmsh/posts/new-plugin-for-174679774",
+  "download_url": "https://www.patreon.com/fmsh/posts/training-update-175278637",
   "title": "Training Assistant",
   "card_text": "Automatiza y planifica los entrenamientos semanales en FM27 según tu táctica y calendario, adaptando cargas y con tu aprobación previa.",
   "categories": [
