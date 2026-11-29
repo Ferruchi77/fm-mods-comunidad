@@ -6,7 +6,7 @@
     }
   ],
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64",
-  "modified": "2026-11-21",
+  "modified": "2026-11-29",
   "updates": [
     {
       "date": "2026-11-02",
@@ -62,24 +62,36 @@
       "note": "- Updated & fixed issues\n- Delete All old info & priisek stadium pictures within sortitoutsi Stadium Backgrounds 2026.11, then run installer",
       "version": "V.2.1",
       "date": "2026-11-20"
+    },
+    {
+      "note": "- Se han actualizado y corregido problemas relacionados con los trofeos, y se han solucionado fallos en la visualización de colores dentro del perfil del jugador.\n- Elimina toda la información antigua (carpetas de skins) y las imágenes de estadios contenidas en «sortitoutsi Stadium Backgrounds 2026.11», y luego ejecuta el instalador.\n- (Si ya habías realizado una instalación previa: mueve la carpeta «Trophies» fuera de la carpeta «graphics», instala el skin, inicia el juego, ciérralo, vuelve a colocar la carpeta «Trophies» en su lugar y ejecuta el instalador de nuevo).\n- Deberás borrar la caché; para ello, elimina el contenido de la carpeta de caché ubicada en: %LOCALAPPDATA%\\Sports Interactive\\Football Manager 27",
+      "version": "V.2.2",
+      "date": "2026-11-22"
+    },
+    {
+      "version": "V.2.3",
+      "date": "2026-11-24",
+      "note": "- Actualizado tras la versión 27.1.1; se han corregido problemas surgidos en la última actualización.\n- Elimina toda la información antigua (carpetas de «skins») y las imágenes de estadios de «priisek» que se encuentren dentro de «sortitoutsi Stadium Backgrounds 2026.11», y luego ejecuta el instalador.\n- (Si ya habías realizado una instalación previa: mueve la carpeta «Trophies» fuera de la carpeta «graphics», instala el «skin», inicia el juego, ciérralo, vuelve a colocar la carpeta «Trophies» en su sitio y ejecuta el instalador de nuevo).\n- Deberás borrar la caché; elimina el contenido de la carpeta de caché ubicada en: %LOCALAPPDATA%\\Sports Interactive\\Football Manager 27"
     }
   ],
   "screenshots": [
-    "/img/covers/priisek-retro-27-skin-s1.webp",
-    "/img/covers/priisek-retro-27-skin-s2.webp",
-    "/img/covers/priisek-retro-27-skin-s3.webp"
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-232324cf8dd4fc499ceee4.png",
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-2200309532b4fb9f5a59b6.png",
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-234506f922c709dfc6ec35.png",
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-23240961ea0ae9287fc77b.png",
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-232353a11ff9f3d8531995.png"
   ],
   "date": "2026-10-30",
   "status": "🟢 Publicado",
   "fm_versions": [
     "FM27"
   ],
-  "cover": "/img/covers/priisek-retro-27-skin-cover.webp",
+  "cover": "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-232054bead7b3fb7f55022.png",
   "download_url": "https://www.fmscout.com/c-fm27-skins.html?id=14057",
   "title": "Priisek Retro 27 Skin",
   "card_text": "Skin retro para Football Manager 27 centrada en la claridad visual, con fondos oscurecidos y optimización de menús y perfiles.",
   "categories": [
     "skins"
   ],
-  "description": "Quiero darles un enorme agradecimiento a todos ustedes por inspirarme a crear mis skins a lo largo de los años. ¡Estoy de vuelta para FM27! Muchísimas gracias por su apoyo, de verdad, ¡gracias de nuevo!\n\nLa skin «Retro Base» es una excelente opción, y vendrán muchas más... esto es solo el comienzo.\n\nPero, por favor —como siempre y como ha sido en el pasado—, ¡suscríbanse a mi canal de YouTube! Ya casi llegamos a los 20 000 suscriptores; ¡ayúdenme a alcanzar esa cifra, por favor!\nhttps://www.youtube.com/Priisek\n\n¡Que la disfruten!\nPriisek"
+  "description": "Priisek Retro 27 Skin es una alternativa de skin base para Football Manager 27 que elimina los tonos morados por defecto, incorpora un instalador con opciones de diseño y añade mejoras visuales en perfiles, estadios, trofeos y partidos.\n\n**Características principales**\n- Estética y navegación: Elimina el morado del skin base, permite elegir entre diseño superior (Top) o barra lateral (Sidebar) desde el instalador y ofrece un terreno de juego oscurecido para resaltar los elementos blancos.\n- Perfiles, plantillas y trofeos: Incorpora vitrina de trofeos, porcentajes recuperados para FM27, retratos de jugadores en posesión/sin posesión/ambos y ajustes de color en el perfil de jugador.\n- Estadios, ciudades y fondos: Aprovecha packs de fondos de estadios y ciudades (como los de Sortitoutsi) y muestra el terreno de juego cuando no existe imagen de estadio para el club.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (actualizado a 27.1.1; incluye versión para Mac); para fondos de estadios y ciudades se recomienda tener instalados los packs de fondos y ciudades correspondientes y borrar la caché en %LOCALAPPDATA%\\Sports Interactive\\Football Manager 27 si hay problemas con trofeos o tras actualizar.\n\n**Instalación:**\n1. Si ya tenías instalada una versión anterior del skin, elimina primero la información antigua del skin y las imágenes de estadio de Priisek dentro de tu pack de fondos de estadios antes de reinstalar.\n2. Descarga y ejecuta el instalador del skin (eligiendo entre Top o Sidebar y siguiendo las instrucciones del paquete).\n3. Inicia Football Manager 27 y comprueba que el skin y los gráficos se cargan correctamente (si moviste el pack de trofeos para actualizar, vuelve a colocarlo y ejecuta el instalador de nuevo tras limpiar la caché)."
 }
