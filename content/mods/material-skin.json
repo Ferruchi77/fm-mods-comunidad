@@ -1,0 +1,42 @@
+{
+  "authors": [
+    {
+      "name": "Manuel Alterio",
+      "url": "https://x.com/budwaiser4"
+    }
+  ],
+  "modified": "2026-11-29",
+  "updates": [
+    {
+      "note": "Resumen del club\n- El recuadro de la posición en la liga aparece ahora debajo del nombre del club, de modo que los nombres largos ya no quedan comprimidos.\n- Se ha añadido una fila de «Predicción de los medios» debajo de la posición actual en la liga. Esta muestra el puesto en el que, según los medios, terminará el equipo al final de la temporada.",
+      "version": "V.1.0.1",
+      "date": "2026-11-23"
+    },
+    {
+      "note": "General\n- Se ha corregido un problema por el cual no aparecía el texto en ruso y griego.\n- Se ha ajustado el estilo del cursor de texto y el color de selección de texto en los campos de búsqueda.\n- Se ha corregido la barra superior para los casos en los que el color principal de un equipo es el blanco.",
+      "version": "V.1.0.2",
+      "date": "2026-11-25"
+    }
+  ],
+  "screenshots": [
+    "https://fmshots.com/images/2026/11/21/portale066fd9f21d4d9149.png",
+    "https://fmshots.com/images/2026/11/21/giocatore5571c924e7b04b4c.png",
+    "https://fmshots.com/images/2026/11/21/squadra0461b14f37ea31e2.png",
+    "https://fmshots.com/images/2026/11/21/tattiche4dbbd189b45fc6fe.png",
+    "https://fmshots.com/images/2026/11/21/partita2f376dc16661ee3f.png"
+  ],
+  "featured": false,
+  "date": "2026-11-21",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://www.fmscout.com/assets/downloads/fm27/material-fm27-skin.jpg",
+  "download_url": "https://www.fmscout.com/a-material-skin-fm27.html",
+  "title": "Material Skin",
+  "card_text": "Skin para FM27 con tonos azules y verde azulado que rediseña vistas de club, fichajes, tácticas y partidos para Windows y Mac",
+  "categories": [
+    "skins"
+  ],
+  "description": "Material Skin 27 es una skin para Football Manager 27 con estética azul y verde azulado que reorganiza diversas pantallas del juego, como la vista general del club, los perfiles de jugador y empleado, el marcador de partido y la barra superior.\n\n**Características principales**\n- Vista general del club y palmarés: Estructura la pantalla del club en cinco columnas (cabecera y mánager, bloques dinámicos, estadio/historia/trofeos, fichajes y noticias), conserva visibles los bloques de racha, equipo femenino y competición continental aunque no haya datos, y muestra trofeos con logotipo, nombre, número de victorias, años e imagen.\n- Perfiles, ojeo y búsqueda: Rediseña la cabecera del jugador en tres bloques (datos y acciones, club y contrato, valor de mercado), muestra los atributos de empleados en formato numérico en perfiles y filtros de búsqueda, y añade retratos junto a los jugadores en tácticas, alineaciones y banquillos.\n- Partido, marcador y compatibilidad gráfica: Reubica el marcador a la izquierda con nombres completos de equipo y escudos, aplica ajustes visuales para competiciones y pantallas de partido, y requiere su pack específico de estadios y trofeos (eliminando otras carpetas de estadios o trofeos conflictivas) para evitar cuadros blancos.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS y el pack gráfico de estadios y trofeos indicado para evitar cuadros blancos (retirando previamente otras carpetas de estadios o trofeos que puedan generar conflictos).\n\n**Instalación:**\n1. Coloca el pack gráfico de estadios y trofeos en la carpeta graphics de usuario de Football Manager 27 (creándola si no existe):\n   - Windows: Documents\\Sports Interactive\\Football Manager 27\\graphics\n   - Mac: Library/Application Support/Sports Interactive/Football Manager 27/graphics\n2. Copia los archivos bundle correspondientes a tu sistema operativo (carpeta windows o mac) en:\n   - Windows: C:\\Program Files (x86)\\Steam\\steamapps\\common\\Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64\n   - Mac: Library/Application Support/Steam/steamapps/common/Football Manager 27/fm.app/Contents/Resources/Data/StreamingAssets/aa/StandaloneOSX\n3. Copia la carpeta Material Skin 27 en la carpeta skins de usuario de Football Manager 27 (creándola si no existe), abre el juego, ve a Preferencias y selecciona Material Skin 27."
+}
