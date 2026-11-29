@@ -4,7 +4,19 @@
       "name": "GuruOfNauru"
     }
   ],
-  "modified": "2026-11-21",
+  "modified": "2026-11-29",
+  "updates": [
+    {
+      "note": "- Se añadió la opción de ojear una liga\n- Se añadió la CA (capacidad actual) promedio de otros equipos\n- Se corrigió la CA «1-200» para jugadores sobre los que no se tiene información de ojeo, pero de los que se muestran atributos o rangos\n- Se corrigieron errores visuales",
+      "version": "V.1.1",
+      "date": "2026-11-22"
+    },
+    {
+      "date": "2026-11-24",
+      "version": "V.1.2",
+      "note": "- Se corrigió el problema por el cual las habilidades no se actualizaban tras realizar labores de ojeo\n- Se corrigió el ojeo de ligas (y se trasladó a la página Competición → Equipos)\n- Se añadió compatibilidad con Mac (muchas gracias a Berkeedv2)\n- Otras correcciones menores"
+    }
+  ],
   "screenshots": [
     "/img/covers/fm-abilities-s1-0e24a0b4.webp",
     "/img/covers/fm-abilities-s2-044e1b47.webp",
