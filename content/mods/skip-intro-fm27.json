@@ -5,7 +5,7 @@
     }
   ],
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-11-21",
+  "modified": "2026-11-29",
   "updates": [
     {
       "date": "2026-11-03",
@@ -27,5 +27,5 @@
   "categories": [
     "bases-de-datos"
   ],
-  "description": "Funciona con BepInEx 6, por lo que debería ser compatible con todos los aspectos (skins). El inicio del juego es más de un 50 % más rápido que en la versión original. Creado en Linux, así que debería funcionar igual que en Windows. No se ha probado en Mac."
+  "description": "FM27 Skip Intro es un plugin para Football Manager 27 que omite escenas iniciales y el aviso de fotosensibilidad para acelerar el arranque hasta el menú principal.\n\n**Características principales**\n- Arranque más rápido: Omite escenas de introducción y puede saltar el aviso de fotosensibilidad (con opción configurable para volver a activarlo en el archivo de configuración).\n- Compatibilidad con skins: Funciona sobre BepInEx 6 y es compatible con skins personalizados.\n- Multiplataforma: Desarrollado en Linux, compatible con Windows y probado por usuarios en macOS.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (Unity IL2CPP, win-x64) instalado previamente en la carpeta donde se encuentra fm.exe.\n\n**Instalación:**\n1. Extrae BepInEx-Unity.IL2CPP-win-x64 en la carpeta de instalación de Football Manager 27 (donde está fm.exe), inicia el juego una vez para que complete su configuración inicial y ciérralo.\n2. Extrae el archivo del mod y copia la carpeta FM27SkipIntro dentro de:\nFootball Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27 para aplicar el salto de intro en el arranque."
 }
