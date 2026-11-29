@@ -1,11 +1,12 @@
 {
-  "instructions": "Arrastra imágenes directamente sobre los jugadores, los newgens (jugadores generados por el juego) y tu propio mánager dentro del juego, o pégalas usando Ctrl+V",
+  "instructions": "Cierra Football Manager 27 y descarga el archivo comprimido de FaceDrop.\nExtrae el archivo comprimido, ejecuta FaceDrop-Setup.exe y selecciona Instalar (o Actualizar si ya tenías una versión anterior para conservar tus imágenes).\nInicia Football Manager 27 con normalidad y arrastra, pega con Ctrl+V o busca con Ctrl+G las imágenes directamente sobre el elemento que quieras personalizar.",
   "authors": [
     {
       "url": "https://x.com/bifi_93",
       "name": "Steven"
     }
   ],
+  "install_path": "",
   "modified": "2026-11-29",
   "updates": [
     {
@@ -27,6 +28,11 @@
       "version": "V.0.4.1",
       "note": "- Detecta automáticamente tu carpeta de datos de usuario de FM27, incluso cuando no se encuentra en la carpeta «Documentos».\n- Corrección: las caras de los jugadores generados (regens) y de los mánager no se cargaban correctamente si el nombre de la partida guardada terminaba con un espacio.\n- Corrección: en algunas configuraciones con muchos otros mods, no se reconocían los jugadores que no tenían una cara asignada.",
       "date": "2026-11-18"
+    },
+    {
+      "version": "V.0.5",
+      "date": "2026-11-29",
+      "note": "Ctrl+G → buscar imagen de ese jugador → «Copiar imagen»\n\nFaceDrop hace el resto:\n✔ elimina el fondo\n✔ recorta y endereza la cabeza\n✔ ajusta el tamaño al formato de un «facepack»\n✔ la añade a tu partida guardada"
     }
   ],
   "featured": false,
@@ -43,5 +49,5 @@
   "categories": [
     "dia-de-partido"
   ],
-  "description": "FaceDrop para Football Manager 27 (Windows)\n\nArrastra imágenes directamente sobre los jugadores, los *newgens* (jugadores generados por el juego) y tu propio mánager dentro del juego, o pégalas usando Ctrl+V. Sin necesidad de editar archivos `config.xml`, sin tener que buscar identificadores (ID) y sin necesidad de reiniciar el juego.\n\n• Funciona tanto con jugadores que ya tienen una imagen como con aquellos que no la tienen.\n• Instalador de un solo clic que permite instalar, actualizar y desinstalar.\n• Las imágenes de *newgens*, mánagers y jugadores sin foto se almacenan de forma independiente para cada partida guardada.\n• Tus partidas guardadas permanecen intactas.\n• Se desactiva automáticamente tras una actualización del juego para evitar errores en Football Manager.\n\nLas actualizaciones son gratuitas; no tienes que volver a pagar. Cuando hay una actualización, simplemente reemplazo el archivo aquí y tú conservas el acceso. Encontrarás el enlace de descarga en el correo electrónico de confirmación de Ko-fi o, si tienes una cuenta en dicha plataforma, en la sección de tus compras.\n\nEs posible que Windows muestre una advertencia al ejecutarlo por primera vez, ya que el instalador aún no está firmado digitalmente: haz clic en «Más información» → «Ejecutar de todas formas».\n\nIncluye instrucciones en inglés y alemán.\nSoporte: <Support>\nIncluye BepInEx (bajo licencia LGPL) y otros componentes de terceros; consulta el archivo LIZENZEN.txt.\nModificación no oficial; no está afiliada a Sports Interactive ni a SEGA."
+  "description": "FaceDrop es una herramienta y plugin para Football Manager 27 en Windows que permite asignar o actualizar rostros, logotipos y fotos de estadios o ciudades directamente dentro del juego mediante arrastrar y soltar, pegar o búsqueda rápida sin editar archivos config.xml ni reiniciar.\n\n**Características principales**\n- Asignación instantánea sin IDs: Permite arrastrar una imagen sobre un retrato, pegarla con Ctrl+V o abrir una búsqueda de imágenes con Ctrl+G para asignar rostros a jugadores reales (masculinos y femeninos), regens, entrenadores o periodistas, así como logotipos de clubes, competiciones y selecciones y fotos de estadios o ciudades en skins compatibles.\n- Recorte automático local (Cutout): Elimina el fondo, encuadra y endereza la cabeza y redimensiona la imagen en formato facepack de forma totalmente local en tu PC sin subir archivos.\n- Persistencia y gestión automatizada: Aplica los rostros de jugadores reales y logotipos en todas tus partidas (y los de regens, entrenadores o periodistas por carrera), detecta automáticamente la carpeta de datos de usuario de FM27 y ofrece instalador de un clic con opciones de instalación, actualización y desinstalación sin alterar las partidas guardadas.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (incluye BepInEx en el instalador; si Windows muestra aviso de seguridad al no estar firmado, pulsa Más información y Ejecutar de todas formas).\n\n**Instalación:**\n1. Cierra Football Manager 27 y descarga el archivo comprimido de FaceDrop.\n2. Extrae el archivo comprimido, ejecuta FaceDrop-Setup.exe y selecciona Instalar (o Actualizar si ya tenías una versión anterior para conservar tus imágenes).\n3. Inicia Football Manager 27 con normalidad y arrastra, pega con Ctrl+V o busca con Ctrl+G las imágenes directamente sobre el elemento que quieras personalizar."
 }
