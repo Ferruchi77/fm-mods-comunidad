@@ -1,12 +1,13 @@
 {
-  "instructions": "Descargar el archivo\nDescomprime\nInstalar el ejecutable .bat\n",
+  "instructions": "Extrae el archivo .zip descargado y cierra Football Manager 27.\nEn Windows, abre FM27 Comeback Skin.exe desde la carpeta extraída y pulsa Install the skin (dejando marcada la opción de fotos de club si usas packs gráficos de estadios, ciudades o trofeos); en Mac, ejecuta Install.command desde Terminal.\nInicia el juego para comprobar el cambio (y usa la misma app en Windows o Restore.command en Mac para revertirlo o actualizarlo en futuras versiones).\n",
   "authors": [
     {
       "ref": "fm-extra-time",
       "url": "https://x.com/fmextratime"
     }
   ],
-  "modified": "2026-11-20",
+  "install_path": "FM27 Comeback Skin.exe",
+  "modified": "2026-11-29",
   "updates": [
     {
       "date": "2026-11-03",
@@ -66,21 +67,29 @@
       "note": "📅 Encabezados de mes de vuelta en tu calendario de partidos\n⚽ Los goleadores ya no aparecen amontonados\n🟩🟥 Clasificaciones de liga con colores por zonas, igual que en FM24\n🌍 Mejor adaptación para idiomas con palabras más largas",
       "version": "V.1.9.5",
       "date": "2026-11-19"
+    },
+    {
+      "version": "V.1.9.6",
+      "note": "Compatible con la actualización 27.1.1 de FM27, la cual restituyó dos archivos propios de FM y dejó la interfaz (skin) aplicada solo parcialmente. No hay otros cambios. Windows y Mac.",
+      "date": "2026-11-24"
     }
   ],
   "author": " FM Extra Time",
   "screenshots": [
-    "/img/covers/fm27-comeback-skin-s1.webp",
-    "/img/covers/fm27-comeback-skin-s2.webp",
-    "/img/covers/fm27-comeback-skin-s3.webp",
-    "/img/covers/fm27-comeback-skin-s4.webp"
+    "https://fmextratime.com/assets/img/downloads/comeback-player-profile.webp?v=e8549d60",
+    "https://fmextratime.com/assets/img/downloads/comeback-club-profile.webp?v=59200b53",
+    "https://fmextratime.com/assets/img/downloads/comeback-trophy-cabinet.webp?v=ab1fa83b",
+    "https://fmextratime.com/assets/img/downloads/comeback-staff-profile.webp?v=cbae427e",
+    "https://fmextratime.com/assets/img/downloads/comeback-team-instructions.webp?v=453ead45",
+    "https://fmextratime.com/assets/img/downloads/comeback-tactics-lines.webp?v=af20ccab",
+    "https://fmextratime.com/assets/img/downloads/comeback-match.webp?v=0c96d586"
   ],
   "date": "2026-10-31",
   "status": "🟢 Publicado",
   "fm_versions": [
     "FM27"
   ],
-  "cover": "/img/covers/fm27-comeback-skin-cover.webp",
+  "cover": "https://fmextratime.com/assets/img/downloads/comeback-home.webp?v=ef79143b",
   "download_url": "https://fmextratime.com/downloads/comeback-skin/",
   "title": "FM27 Comeback Skin",
   "author_url": "https://x.com/fmextratime",
@@ -88,5 +97,5 @@
   "categories": [
     "skins"
   ],
-  "description": "La barra lateral de FM24 está de vuelta. Acceso a cualquier pantalla con un solo clic, en negro y dorado, y sin que se haya eliminado nada de lo que incluía FM27."
+  "description": "FM27 Comeback Skin es un skin gratuito para Football Manager 27 en Windows y Mac que recupera la barra lateral clásica de FM24 junto con pantallas y elementos visuales inspirados en entregas anteriores, manteniendo las funciones de FM27 y adaptándose a los colores del club.\n\n**Características principales**\n- Barra lateral y navegación clásica: Restaura una barra lateral de acceso rápido basada en los marcadores de FM27 (personalizable, reordenable, con separadores y colapsable a iconos), acompañada de barra superior estilo FM24, pantalla de Inicio clásica y vista de Matchday con mapa de viaje y fotos de ciudad y estadio.\n- Perfiles, plantillas y atributos: Recupera el diseño clásico del perfil de jugador (con alternancia entre rendimiento por 90 minutos y ADN del jugador), perfil de mánager con vitrina de trofeos, insignias de estado, estrellas doradas, caras junto a camisetas en tácticas y vistas de ojeo/empleados (incluyendo atributos numéricos del 1 al 20 para el cuerpo técnico).\n- Instrucciones de equipo y estética: Rediseña las instrucciones de equipo con paneles de posesión, transición y sin balón interactivos sobre el campo, bajo una estética en negro y dorado con acentos según el club y compatibilidad opcional con packs gráficos de fotos de estadios, ciudades y trofeos.\n\n**Requisitos e instalación**\n**Compatibilidad: **\nFunciona con Football Manager 27 en Windows (Steam, Xbox app / PC Game Pass y Epic) y Mac (Steam en Apple Silicon e Intel), sin alterar partidas guardadas ni bases de datos.\n\n**Instalación:**\n- Extrae el archivo .zip descargado y cierra Football Manager 27.\n- En Windows, abre FM27 Comeback Skin.exe desde la carpeta extraída y pulsa Install the skin (dejando marcada la opción de fotos de club si usas packs gráficos de estadios, ciudades o trofeos); en Mac, ejecuta Install.command desde Terminal.\n- Inicia el juego para comprobar el cambio (y usa la misma app en Windows o Restore.command en Mac para revertirlo o actualizarlo en futuras versiones)."
 }
