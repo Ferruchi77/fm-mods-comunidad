@@ -19,11 +19,11 @@
     }
   ],
   "screenshots": [
-    "https://fmshots.com/images/2026/11/21/portale066fd9f21d4d9149.png",
-    "https://fmshots.com/images/2026/11/21/giocatore5571c924e7b04b4c.png",
-    "https://fmshots.com/images/2026/11/21/squadra0461b14f37ea31e2.png",
-    "https://fmshots.com/images/2026/11/21/tattiche4dbbd189b45fc6fe.png",
-    "https://fmshots.com/images/2026/11/21/partita2f376dc16661ee3f.png"
+    "/img/covers/material-skin-s1-9a262871.webp",
+    "/img/covers/material-skin-s2-5eebca7d.webp",
+    "/img/covers/material-skin-s3-b9920c38.webp",
+    "/img/covers/material-skin-s4-da01f742.webp",
+    "/img/covers/material-skin-s5-88903d08.webp"
   ],
   "featured": false,
   "date": "2026-11-21",
@@ -31,7 +31,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://www.fmscout.com/assets/downloads/fm27/material-fm27-skin.jpg",
+  "cover": "/img/covers/material-skin-cover-574ae510.webp",
   "download_url": "https://www.fmscout.com/a-material-skin-fm27.html",
   "title": "Material Skin",
   "card_text": "Skin para FM27 con tonos azules y verde azulado que rediseña vistas de club, fichajes, tácticas y partidos para Windows y Mac",
