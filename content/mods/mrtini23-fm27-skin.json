@@ -6,7 +6,7 @@
     }
   ],
   "install_path": "\\steam\\steamapps\\common\\Football Manager 27\\fm_data\\StandaloneWindows64",
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "version": "V.2.0",
@@ -26,6 +26,16 @@
       "version": "V.2.1.2",
       "date": "2026-11-18",
       "note": "Se corrigió un problema por el cual el historial de carrera aparecía condensado de forma incorrecta en la pestaña de perfil del jugador."
+    },
+    {
+      "note": "Se corrigió un problema por el cual algunas de las páginas de noticias se superponían.",
+      "version": "V.2.2.1",
+      "date": "2026-11-24"
+    },
+    {
+      "note": "- Se agregó soporte para la nueva actualización SI 27.1.1\n- Varias correcciones de errores/correcciones de retrasos\n- Página de inicio de noticias rediseñada",
+      "version": "V.2.2",
+      "date": "2026-11-24"
     }
   ],
   "screenshots": [
