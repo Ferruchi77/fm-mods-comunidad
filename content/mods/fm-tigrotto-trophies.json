@@ -6,10 +6,10 @@
   ],
   "modified": "2026-11-29",
   "screenshots": [
-    "/img/uploads/ingame-04.jpg",
-    "/img/uploads/ingame-02.jpg",
-    "/img/uploads/ingame-05.jpg",
-    "/img/uploads/prancha-51-ligas-2400.png"
+    "/img/uploads/ingame-04.webp",
+    "/img/uploads/ingame-02.webp",
+    "/img/uploads/ingame-05.webp",
+    "/img/uploads/prancha-51-ligas-2400.webp"
   ],
   "featured": true,
   "date": "2026-11-26",
@@ -21,7 +21,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://c10.patreonusercontent.com/4/patreon-media/p/post/176471553/abc7dd70597a4eed924f96cd5587700c/eyJ3Ijo2NDB9/1.png?token-hash=OV13gRpPC0zASzH4fLpY5KQwH9Xk5fW7fVVtWFw7Dro%3D&token-time=1797206400",
+  "cover": "/img/covers/fm-tigrotto-trophies-cover-040290a4.webp",
   "download_url": "https://www.patreon.com/FMTigrotto/posts/fm-tigrotto-1-0-176471553",
   "title": "FM Tigrotto Trophies",
   "card_text": "Mod de FM Tigrotto para Football Manager 27 que añade ceremonias de campeón en 3D con trofeos reales de ligas, copas y torneos mundiales.",
