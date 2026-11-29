@@ -13,11 +13,11 @@
     }
   ],
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/fNHNdFBwbTbGFjapOOr5YJPrUkY6Ws7cvJ0yhBya.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/sTdIF9qI55NHagS7hWKUXErA9W7NM8ZoIBcg4ICJ.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/6P98Z7NyiGhQahKPzys15noMUjjsWjId4LlaUlzi.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/T5OV2LDjMuMeKMIkLPmcc7QWvUaF9tQLXrH8pE3i.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/dcRLF5n7FuNfC3LZOBoUm6ovSwZJ3IdGkZUAUdUV.jpg"
+    "/img/covers/ctrl-27-s1-86eae140.webp",
+    "/img/covers/ctrl-27-s2-cae30c4f.webp",
+    "/img/covers/ctrl-27-s3-0f09a544.webp",
+    "/img/covers/ctrl-27-s4-aafe642b.webp",
+    "/img/covers/ctrl-27-s5-89c8240c.webp"
   ],
   "featured": false,
   "date": "2026-11-24",
@@ -25,7 +25,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/wj7HxEmeIb3oCEgJ3hUh8I25OTi6rxtPCNcdiCiO.png",
+  "cover": "/img/covers/ctrl-27-cover-1f2694ec.webp",
   "download_url": "https://sortitoutsi.net/content/78795/ctrl-27-100",
   "title": " CTRL 27",
   "card_text": "Skin de Matt para FM27 compatible con Windows y macOS que renueva tipografías, perfiles, competición, marcador y vistas de partido.",
