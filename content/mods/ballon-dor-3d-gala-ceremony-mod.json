@@ -6,12 +6,12 @@
   ],
   "modified": "2026-11-29",
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/bu96PDjwgcRATWTr7P1YJ0n63gAYyBUUdkLRTqPq.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/Vkgv2oSiHGpBR9vaEb0HCxxpFoUGLreEvzJGctjC.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/QEMdON2JehsFaH2nRPYx3GYCoKtGPPo1a2vt7AV6.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/thY9fNbP2fWisxM2rLKD34lwkIxEsMu2xdXhA4GH.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/MzycK1OdKnE8oqPXN4jdEiZk3DjZn7vzx3hRoQ5m.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/9tuqDkkZVQ6LxHMCiUNgkLEcaCMSpUxBxBzWGTEN.png"
+    "/img/covers/ballon-dor-3d-gala-ceremony-mod-s1-02c26874.webp",
+    "/img/covers/ballon-dor-3d-gala-ceremony-mod-s2-2daeb098.webp",
+    "/img/covers/ballon-dor-3d-gala-ceremony-mod-s3-6b8c430c.webp",
+    "/img/covers/ballon-dor-3d-gala-ceremony-mod-s4-b0e6825c.webp",
+    "/img/covers/ballon-dor-3d-gala-ceremony-mod-s5-3349c0c3.webp",
+    "/img/covers/ballon-dor-3d-gala-ceremony-mod-s6-8a45eea1.webp"
   ],
   "featured": true,
   "date": "2026-11-25",
@@ -22,7 +22,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/SZbOKPqWj9uUyLq39NMQCJvz1Gd0xulCbflneuO1.png",
+  "cover": "/img/covers/ballon-dor-3d-gala-ceremony-mod-cover-a11dfe0e.webp",
   "download_url": "https://sortitoutsi.net/content/78827/ballon-dor-3d-gala-ceremony-mod-v10",
   "title": " Ballon d'Or 3D Gala Ceremony Mod",
   "card_text": "Plugin BepInEx 6 para FM27 que recrea la gala del Balón de Oro en 3D con alfombra roja, teatro, entrega del trofeo y 13 cámaras",
