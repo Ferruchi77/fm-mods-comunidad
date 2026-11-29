@@ -1,0 +1,32 @@
+{
+  "authors": [
+    {
+      "ref": "fm-season-hub"
+    }
+  ],
+  "modified": "2026-11-29",
+  "screenshots": [
+    "/img/uploads/medaltvfootballmanager2720261127161208721.png",
+    "/img/uploads/medaltvfootballmanager2720261127165801082.png",
+    "/img/uploads/medaltvfootballmanager2720261127170055701.png",
+    "/img/uploads/medaltvfootballmanager2720261127165926733.png",
+    "/img/uploads/medaltvfootballmanager2720261127161245290.png"
+  ],
+  "featured": false,
+  "date": "2026-11-27",
+  "badges": [
+    "De pago"
+  ],
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://image.mux.com/aWEfeRcd8ePmsLlCiww02rTQpuACxFCxLQ00yu93wdHtw/thumbnail.jpg?token=eyJhbGciOiJSUzI1NiIsImtpZCI6Ik5CY3o3Sk5RcUNmdDdWcmo5MWhra2lEY3Vyc2xtRGNmSU1oSFUzallZMDI0IiwidHlwIjoiSldUIn0.eyJzdWIiOiJhV0VmZVJjZDhlUG1zTGxDaXd3MDJyVFFwdUFDeEZDeExRMDB5dTkzd2RIdHciLCJleHAiOjE3OTg1ODg4MDAsImF1ZCI6InQiLCJ3aWR0aCI6NjQwLCJmaXRfbW9kZSI6InByZXNlcnZlIiwidGltZSI6Mi4wfQ.JfRWZbmNm5zvYOON2iPlgS9A-odGR7AKIKKNZ0a-jWQOA-STaGR9X9rXaj1NzVxzW8hL8igKvlhVBn411jjUE69MmC-Wt7A2Bamz0vSkX5JgKrRHyAUJks6UQp2mjmzklhygDg2-xBRQxl61kg-rvSbzP_TrBxrJQc99zlWdgRHhhSCkEhuDyEQv3nO3cAACsbqbKDsM0ox1k5GOAzkSW5fGCKVPAzLwSvF7biROO2K0_042RsUtze8Ymlz4s5YgfY2AZTh74KQ8N7R1MJ71m6NqQTiKfx-CtfQ7GzEghzAiCyeOLM76GwW8txNGy0tjxyT1RD3v75ovaLBO6ZdAyw",
+  "download_url": "https://www.patreon.com/fmsh/posts/new-plugin-fm-176561838",
+  "title": "FM Tweaks",
+  "card_text": "\"Plugin de FM Season Hub para FM27 que reúne mejoras de interfaz: resalta partidos en la tabla, amplía marcadores, muestra enlaces y copia IDs",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "FM Tweaks es un plugin para Football Manager 27 que reúne pequeñas mejoras de interfaz en un solo lugar, con acceso desde la barra superior junto a Buscar, conmutadores individuales en tiempo real y compatibilidad con cualquier skin o sin skin.\n\n**Características principales**\n- Resaltado de partidos en la clasificación y marcadores ampliados: Al pasar el cursor sobre los partidos de \"Otros encuentros\" al final de una jornada (o sobre un equipo en la tabla), ilumina a ambos equipos y muestra sus posiciones junto al nombre; además integra Bookmarks Unlocked para aprovechar el espacio libre de la fila de pestañas en monitores anchos y mostrar favoritos en lugar de \"(+N)\".\n- Asociaciones en Tácticas y copiar ID: Muestra las líneas de asociación entre jugadores también en la pestaña Resumen (Overview) de Tácticas y añade un icono junto al ID en el perfil del jugador para copiarlo con un clic.\n- Control en partida, idiomas y actualizaciones: Permite activar o desactivar cada mejora desde el botón FM Tweaks en la barra superior sin reiniciar el juego, se adapta a 12 idiomas según el juego, se actualiza solo y no escribe datos en la partida guardada.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (Unity IL2CPP) instalado previamente en el directorio del juego (retira el plugin independiente anterior de Bookmarks Unlocked si lo tenías instalado).\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (Unity IL2CPP) en tu carpeta de Football Manager 27 y elimina cualquier instalación previa independiente de Bookmarks Unlocked.\n2. Extrae el archivo del plugin y copia su carpeta dentro del directorio de plugins de BepInEx: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27 y pulsa el botón FM Tweaks en la barra superior (junto a Buscar) para activar o desactivar las mejoras al instante."
+}
