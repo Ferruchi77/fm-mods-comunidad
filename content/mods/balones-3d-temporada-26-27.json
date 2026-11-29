@@ -32,11 +32,11 @@
   ],
   "cover": "/img/covers/skin-darkflow-fm26-cover.webp",
   "download_url": "https://sortitoutsi.net/content/66947/3d-matchballs-megapack-season-20242025",
-  "title": "Balones 3D temporada 26/27",
+  "title": "3D Matchballs Megapack",
   "tags": [],
   "card_text": "Añade más de 130 balones oficiales en 3D para cada competición, torneo internacional y partidos con condiciones de invierno.",
   "categories": [
     "dia-de-partido"
   ],
-  "description": "🔹 ¿Qué incluye?\nMás de 130 balones 3D personalizados\n\nDiseños específicos para cada competición\n\nVersiones de invierno, cuando corresponda\n\nPlantillas exclusivas para las fases de eliminación directa de las principales competiciones\n\nCada balón ha sido elaborado minuciosamente para aumentar el realismo y la variedad visual a lo largo de tu temporada.\n\nTodas las texturas están en alta definición (HD) siempre que ha sido posible.\nSi alguien tiene acceso a referencias de mayor resolución que puedan mejorar algunos de los balones, ¡cualquier aportación será bienvenida!"
+  "description": "3D Matchballs Megapack es un paquete gráfico de balones en 3D que añade más de 130 balones personalizados por competición, con versiones de invierno y diseños especiales para fases eliminatorias.\n\n**Características principales**\n- Amplia variedad de balones: Reúne más de 130 balones en 3D con diseños específicos por competición, ediciones invernales cuando corresponde y plantillas especiales para rondas eliminatorias en grandes torneos.\n- Estructura organizada: Organiza los archivos en carpetas por continentes y naciones con subcarpetas para facilitar el mantenimiento y las actualizaciones.\n- Variantes alternativas: Permite sustituir balones por opciones de carpetas alternativas o marcas renombrando archivos con -OLD o renombrando config_alt.xml a config.xml en balones genéricos.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager compatible (como FM26 o FM24); no requiere BepInEx ni plugins al tratarse de un paquete gráfico en 3D, y se recomienda borrar cualquier carpeta balls anterior antes de instalar para hacer una instalación limpia.\n\n**Instalación:**\n1. Elimina la carpeta balls antigua si tenías una versión previa instalada y extrae el archivo comprimido descargado (así como actualizaciones posteriores si aplican).\n2. Mueve la carpeta balls dentro de la ruta graphics de tu directorio de usuario de Football Manager (creando la carpeta si no existe y sobrescribiendo archivos si corresponde): Documents\\Sports Interactive\\Football Manager 20XX\\graphics\\\n3. Reinicia el juego (o recarga la apariencia en FM24) para aplicar los balones en partida."
 }
