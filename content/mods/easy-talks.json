@@ -6,7 +6,7 @@
     }
   ],
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "date": "2026-11-02",
@@ -28,6 +28,11 @@
     {
       "version": "V.2.4.6",
       "date": "2026-11-18"
+    },
+    {
+      "note": "Tras la actualización de hoy de FM27 (27.1.1), se ha añadido compatibilidad con la nueva versión.",
+      "version": "V.2.5.1",
+      "date": "2026-11-24"
     }
   ],
   "date": "2026-11-01",
@@ -36,7 +41,7 @@
     "FM27"
   ],
   "cover": "/img/covers/easy-talks-cover.webp",
-  "download_url": "https://fmseasonhub.com/plugins/easytalks-fm27",
+  "download_url": "https://fmseasonhub.com/es/plugins/easytalks-fm27",
   "title": "Easy Talks",
   "categories": [
     "bases-de-datos"
