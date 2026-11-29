@@ -24,14 +24,14 @@
     }
   ],
   "screenshots": [
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-22100107.png.7b14be593f092fd4212f32e0bcbdb5de.png",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-12134809.png.4346b12f47a1ea23d39ca63efe45e5df.png",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-12134828.png.7e970c2faf17ee78f7743e6866a69794.png",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08171233.png.e40a1d9fe74d0a88fad379753173722b.png",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08172026.png.7f649133ea686e8c6faef5cfda584b77.png",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08172725.png.ef851a754daa23f27e39d368d1c806d8.png",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08162920.png.b9c1d0878dab48e10f65e160c27a4e79.png",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08170344.png.7c1a34db0cf160079d795baf0bc7892e.png"
+    "/img/covers/mvp-graphics-jgt-s1-b999708b.webp",
+    "/img/covers/mvp-graphics-jgt-s2-f41536f6.webp",
+    "/img/covers/mvp-graphics-jgt-s3-1d2e23ae.webp",
+    "/img/covers/mvp-graphics-jgt-s4-d96b7792.webp",
+    "/img/covers/mvp-graphics-jgt-s5-b2bea5b3.webp",
+    "/img/covers/mvp-graphics-jgt-s6-495aeb94.webp",
+    "/img/covers/mvp-graphics-jgt-s7-4a73a6ab.webp",
+    "/img/covers/mvp-graphics-jgt-s8-e4287724.webp"
   ],
   "featured": true,
   "date": "2026-11-08",
@@ -42,7 +42,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-22100055.png.c02c7919d39d336739d17c451b14b796.png",
+  "cover": "/img/covers/mvp-graphics-jgt-cover-851019f7.webp",
   "download_url": "https://www.fmsite.net/files/file/1949-mvp-graphics-jgt/",
   "title": "MVP Graphics JGT",
   "card_text": "Añade ceremonias interactivas y pantallas de celebración en 3D para el MVP de cada encuentro.",
