@@ -4,7 +4,13 @@
       "ref": "paul-graphics-kit-designer"
     }
   ],
-  "modified": "2026-11-21",
+  "modified": "2026-11-29",
+  "updates": [
+    {
+      "version": "V.0.18.0",
+      "date": "2026-11-18"
+    }
+  ],
   "screenshots": [
     "/img/covers/rua-de-trofeos-s1-4522c2d1.webp"
   ],
