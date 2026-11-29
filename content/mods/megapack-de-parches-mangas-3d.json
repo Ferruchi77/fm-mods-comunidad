@@ -5,10 +5,12 @@
       "url": "https://x.com/wfm18_tweets"
     }
   ],
-  "modified": "2026-11-20",
-  "featured": false,
+  "modified": "2026-11-29",
+  "featured": true,
   "date": "2026-11-06",
-  "badges": [],
+  "badges": [
+    "Imprescindible"
+  ],
   "status": "🟢 Publicado",
   "fm_versions": [
     "FM24",
@@ -22,5 +24,5 @@
   "categories": [
     "dia-de-partido"
   ],
-  "description": "wfm18 — 3D Sleeves Megapack for FM27 es un pack gráfico para Football Manager 27 que añade y mejora los parches oficiales en las mangas de las equipaciones 3D durante los partidos y la pantalla de vestuario [cite:].\n\nQué incluye: Parches y distintivos oficiales actualizados para competiciones y ligas como la Premier League, competiciones UEFA (Champions League, Europa League, etc.), LaLiga y Copa del Rey, Serie A, ligas de Argentina, Brasil, Serbia y más"
+  "description": "wfm18 — 3D Sleeves Megapack for FM27 es un pack gráfico de parches de manga en 3D exclusivo para Football Manager 27 y entregas posteriores que añade y mejora los emblemas oficiales de competición sobre las camisetas durante los partidos y en las escenas de vestuario.\n\n**Características principales**\n- Parches dinámicos por competición: Se superponen automáticamente sobre las equipaciones en 3D (tanto las de serie como kits personalizados que no lleven el parche impreso en la textura), mostrando el emblema correspondiente según el torneo que se esté disputando.\n- Competiciones incluidas: Mejora la calidad de parches oficiales (como Premier League y competiciones UEFA) e incorpora parches para la UEFA Women's Champions League, CONMEBOL Libertadores, Serie A y B italiana, LaLiga 1, LaLiga 2 y Copa del Rey de España, además de ligas de Suiza, Serbia, Argentina, Brasil y distintivos de campeón.\n\n**Requisitos e instalación**\n**Requisitos: **Exclusivo para Football Manager 27 y versiones posteriores; no requiere plugins ni BepInEx.\n**Instalación:** Descarga y extrae el archivo wfm18 3D Kits Sleeves Megapack 2027.00.zip.   Copia la carpeta extraída (3d sleeves) directamente dentro de tu directorio de gráficos del juego:C:\\Users\\XXXX\\Documents\\Sports Interactive\\Football Manager 27\\graphics\\Recarga la apariencia en las preferencias de Football Manager 27 para aplicar los parches en las mangas."
 }
