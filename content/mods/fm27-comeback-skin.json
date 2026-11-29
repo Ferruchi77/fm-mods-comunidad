@@ -76,20 +76,20 @@
   ],
   "author": " FM Extra Time",
   "screenshots": [
-    "https://fmextratime.com/assets/img/downloads/comeback-player-profile.webp?v=e8549d60",
-    "https://fmextratime.com/assets/img/downloads/comeback-club-profile.webp?v=59200b53",
-    "https://fmextratime.com/assets/img/downloads/comeback-trophy-cabinet.webp?v=ab1fa83b",
-    "https://fmextratime.com/assets/img/downloads/comeback-staff-profile.webp?v=cbae427e",
-    "https://fmextratime.com/assets/img/downloads/comeback-team-instructions.webp?v=453ead45",
-    "https://fmextratime.com/assets/img/downloads/comeback-tactics-lines.webp?v=af20ccab",
-    "https://fmextratime.com/assets/img/downloads/comeback-match.webp?v=0c96d586"
+    "/img/covers/fm27-comeback-skin-s1-ebf5abcc.webp",
+    "/img/covers/fm27-comeback-skin-s2-8c9dd1b7.webp",
+    "/img/covers/fm27-comeback-skin-s3-6822623e.webp",
+    "/img/covers/fm27-comeback-skin-s4-36c6d5d8.webp",
+    "/img/covers/fm27-comeback-skin-s5-5914c4f7.webp",
+    "/img/covers/fm27-comeback-skin-s6-0c825b1d.webp",
+    "/img/covers/fm27-comeback-skin-s7-36867c81.webp"
   ],
   "date": "2026-10-31",
   "status": "🟢 Publicado",
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://fmextratime.com/assets/img/downloads/comeback-home.webp?v=ef79143b",
+  "cover": "/img/covers/fm27-comeback-skin-cover-7dc7861f.webp",
   "download_url": "https://fmextratime.com/downloads/comeback-skin/",
   "title": "FM27 Comeback Skin",
   "author_url": "https://x.com/fmextratime",
