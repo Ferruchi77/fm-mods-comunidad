@@ -13,7 +13,7 @@
       "name": "diament1396"
     }
   ],
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "date": "2026-11-18",
@@ -33,5 +33,5 @@
   "categories": [
     "editor-data"
   ],
-  "description": "Poland Lower Leagues (Level 5) for FM27 (dyn. structure) (creado por bartekr, endrieq, kajetanor y diament1396) es un archivo de base de datos para Football Manager 27 disponible en FM Scout que amplía y desbloquea el sistema de ligas inferiores de Polonia.\n\nCaracterísticas principales\n- Niveles desbloqueados: Añade el tercer, cuarto y quinto nivel del sistema de ligas polaco, incorporando un sistema dinámico de ascensos y descensos para el cuarto nivel.\n- Calendarios y licencias: Incluye reglas y fechas de partidos reales ajustadas para la temporada 2026/27, además de una mejor regionalización de los ascensos y descensos.\n- Copas y clubes: Añade 16 copas regionales (una por cada voivodato) para clubes de la 4ª división e inferiores, junto con la creación manual de nuevos clubes, ciudades y estadios.\n\nCómo instalar\n- Descarga el archivo de actualización desde FM Scout.\n- Colócalo en la carpeta de datos del juego dentro de tus documentos de usuario:C:\\Users\\XXXX\\Documents\\Sports Interactive\\Football Manager 27\\editor data\n- Inicia una nueva partida en Football Manager 27 asegurándote de tener activada esta base de datos en las opciones previas al arranque."
+  "description": "Poland Lower Leagues (Level 6) para FM27 añade los niveles 3, 4, 5 y 6 del sistema de ligas de Polonia en Football Manager 27 con ascensos y descensos dinámicos, reglas de la temporada 2026/27 y copas regionales.\n\n**Características principales**\n- Pirámide polaca hasta el Nivel 6: Incorpora los niveles 3, 4, 5 y 6 con un sistema dinámico de ascensos y descensos entre el 4.º, 5.º y 6.º nivel, reglas reales y fechas adaptadas a la temporada 2026/27, además de una regionalización mejorada.\n- Copas y competiciones juveniles: Añade 16 copas regionales por voivodato para clubes desde el 4.º nivel hacia abajo (con ganadores de 2025/26 en el historial), actualiza la Copa principal de Polonia y revisa las ligas juveniles.\n- Clubes, ciudades y estadios: Incluye creaciones manuales de clubes, ciudades y estadios (centradas por ahora en la copa regional).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27; no requiere BepInEx ni plugins al tratarse de un archivo de base de datos (.fmf).\n\n**Instalación:**\n1. Descarga el archivo desde FM Scout y colócalo dentro de la carpeta editor data de Football Manager 27:\nDocuments\\Sports Interactive\\Football Manager 27\\editor data\n2. Inicia una nueva partida en Football Manager 27 y marca el archivo de base de datos en la configuración antes de elegir las ligas."
 }
