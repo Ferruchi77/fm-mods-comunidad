@@ -6,7 +6,7 @@
       "url": "https://x.com/tcmlogos"
     }
   ],
-  "modified": "2026-11-21",
+  "modified": "2026-11-29",
   "updates": [
     {
       "version": "TCM27",
@@ -47,5 +47,5 @@
   "categories": [
     "dia-de-partido"
   ],
-  "description": "Descarga TCM27, el megapaquete de logotipos para Football Manager 27 (FM27): 77 958 logotipos de clubes y competiciones, gratuitos para uso personal.\n\nTCM27 es la 13.ª edición del megapaquete de logotipos TCM para Football Manager. Tras más de 6,5 millones de descargas desde 2014, incluye 71 269 clubes y 6187 competiciones de 232 países —abarcando tanto el fútbol masculino como el femenino— en un paquete fácil de instalar."
+  "description": "TCM Logopack es un paquete gráfico de escudos para Football Manager 27 que incorpora miles de logotipos de clubes, selecciones y competiciones de fútbol masculino y femenino.\n\n**Características principales**\n- Amplia cobertura gráfica: Reúne 77.958 escudos de clubes y competiciones para Football Manager 27, abarcando fútbol masculino y femenino y selecciones nacionales.\n- Complementos compatibles: Se integra con paquetes gráficos complementarios como DF11 (retratos) y FC12 (equipaciones) para unificar el apartado visual del juego.\n- Aplicación inmediata en partida: Se muestra sin necesidad de iniciar una partida nueva una vez cargados los archivos gráficos.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27; no requiere BepInEx ni plugins adicionales al tratarse de un paquete gráfico estándar.\n\n**Instalación:**\n1. Descarga el paquete TCM27 correspondiente a Football Manager 27 desde TCMLogos.\n2. Extrae el archivo comprimido dentro de la carpeta graphics de tu directorio de usuario de Football Manager 27:\n   Documents\\Sports Interactive\\Football Manager 27\\graphics\n3. Inicia Football Manager 27 (o recarga la apariencia en preferencias si el juego está abierto y la opción está disponible) para aplicar los escudos en partida."
 }
