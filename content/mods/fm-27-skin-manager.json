@@ -22,6 +22,16 @@
       "note": "• Interfaz de usuario y perfiles rediseñados: diseño actualizado, perfiles automáticos, agrupación de *skins* y registro de actividad.\n\n• Actualizaciones y descargas de *skins*: se han añadido funciones integradas para comprobar actualizaciones de *skins*, limpieza de archivos y soporte para descargas desde Google Drive y Mega.\n\n• Colour Studio y herramientas de parcheo: se han incluido opciones para Ca/Pa (habilidad actual/potencial), fondos de estadio, eliminación de atributos, edición de barras, tamaño de texto, paneles transparentes y preajustes de equipaciones (*kits*).\n\n• Estado del juego y BepInEx: se han añadido funciones de copia de seguridad, comprobación del estado del juego, seguimiento de la verificación de Steam, así como herramientas de configuración y diagnóstico para BepInEx."
     }
   ],
+  "install_paths": [
+    {
+      "version": "FM27",
+      "path": "Instalar el ejecutable .exe"
+    },
+    {
+      "version": "FM26",
+      "path": "Instalar el ejecutable .exe"
+    }
+  ],
   "screenshots": [
     "/img/covers/fm-27-skin-manager-s1.webp",
     "/img/covers/fm-27-skin-manager-s2.webp"
@@ -42,5 +52,5 @@
     "app-externa",
     "skins"
   ],
-  "description": "FM Skins Manager es una aplicación independiente diseñada para ayudarte a gestionar, instalar y realizar copias de seguridad de los archivos de *skins* (apariencias) originales del juego, así como para instalar archivos de *mods*. Ofrece una interfaz clara y fácil de usar que permite activar o desactivar *skins* rápidamente, aplicarlas de forma segura en el directorio del juego y crear copias de seguridad completas del estado de tu juego.\n\nLa aplicación permite instalar la mayoría de las *skins*, incluyendo aquellas que contienen archivos de catálogo, `.dll` o `.dylib`. Asimismo, gestiona la copia de seguridad y la restauración de estos archivos al instalar o desinstalar una *skin* que los incluya.\n\nPara instalar la *skin* interna de FM27, solo tienes que añadir la ruta de tu carpeta de *skins* en la aplicación, arrastrar y soltar el archivo en ella, reiniciar FM, ir a «Preferencias», seleccionar la *skin* y confirmar.\n\nEn cuanto a los paquetes (*bundles*), estos siguen instalándose de la forma habitual: activándolos o desactivándolos directamente desde la aplicación."
+  "description": "FM 27 Skin Manager es una aplicación de escritorio independiente para gestionar, instalar, personalizar y respaldar skins y modificaciones de interfaz en Football Manager 27.\n\n**Características principales**\n- Gestión y activación segura de skins: Permite importar skins y paquetes de interfaz arrastrando y soltando carpetas o archivos comprimidos (.zip, .rar, .7z) e instaladores (.ps1, .cmd, .exe), instalando automáticamente tanto skins internos (con skin.json en la carpeta skins) como archivos bundle, catalog, .dll o .dylib con copia de seguridad y restauración automática al cambiar o desactivar.\n- Estudio de color y parcheadores integrados: Incluye USS Colour Studio para editar hojas de estilo .uss, colores de CA/PA, fondos de estadio, modo sin atributos, barras, tamaño de texto, paneles transparentes y presets de equipaciones, además de parcheadores de condición/ritmo numérico, atributos de empleados (1-20), retratos de mánager, fuentes (.ttf/.otf) y fondos.\n- Copias de seguridad y diagnóstico: Detección automática de directorios del juego y carpetas de usuario, creación y restauración de copias de seguridad completas antes de aplicar cambios, comprobaciones de estado del juego, seguimiento de verificación de Steam y herramientas de configuración y salud de BepInEx.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (x64), Linux (x64) o macOS (Intel x64 o Apple Silicon arm64); en macOS puede ser necesario autorizar la aplicación en Ajustes del Sistema > Privacidad y seguridad si aparece aviso de aplicación no firmada.\n\n**Instalación:**\n1. Descarga el paquete correspondiente a tu sistema operativo (installer-win-x64.zip, installer-linux-x64.zip, installer-osx-x64.zip o installer-osx-arm64.zip), extráelo y ejecuta la aplicación.\n2. Verifica la integridad de los archivos de Football Manager 27 si has modificado el juego antes, selecciona el directorio de instalación en la aplicación y crea una copia de seguridad desde la pestaña Backups.\n3. Arrastra y suelta tus skins o mods sobre la ventana de la aplicación para importarlos, actívalos desde la pestaña Skins con Apply Selected Skins (o selecciónalos en Preferencias dentro del juego si son skins internos) y reinicia Football Manager 27."
 }
