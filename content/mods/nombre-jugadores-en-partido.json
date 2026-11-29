@@ -5,7 +5,7 @@
       "url": "https://x.com/ItsPaulOrNothin"
     }
   ],
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "featured": false,
   "date": "2026-11-07",
   "status": "🟢 Publicado",
@@ -19,5 +19,5 @@
   "categories": [
     "bases-de-datos"
   ],
-  "description": "Es un mod basado en un plugin de BepInEx que oculta los nombres de los jugadores del equipo rival durante los partidos en 3D, mostrando únicamente los de tu propio equipo.\n\nCómo funciona: Detecta automáticamente qué bando es el tuyo en partidos en directo. En repeticiones, permite alternar entre ver los nombres de los locales, los visitantes o ambos mediante la tecla F10.\n\nControles: Tecla F9 para activar o desactivar el mod, y F10 para cambiar el modo en las repeticiones. Es compatible con la opción nativa del juego de mostrar los nombres todo el tiempo o solo al tener el balón."
+  "description": "Own Team Names es un plugin para Football Manager 27 que muestra únicamente los nombres de los jugadores de tu propio equipo durante el partido en 3D, ocultando los del rival.\n\n**Características principales**\n- Filtrado de nombres en el partido 3D: Detecta automáticamente tu equipo en partidos en directo y muestra solo sus nombres; en repeticiones de partidos pasados permite alternar manualmente entre Home, Away y Everyone.\n- Integración con ajustes del juego: Respeta la opción nativa Show names de las preferencias de partido para mostrar siempre los nombres de tus jugadores (si está activada) o solo al portador del balón (si está desactivada), manteniendo ocultos los nombres rivales en ambos casos.\n- Atajos y configuración: Permite activar o desactivar el mod en partida con F9, ciclar bandos en repeticiones con F10 y reasignar teclas desde Football Manager 27\\BepInEx\\config\\colourblind.fm27.ownteamnames.cfg.\n\n**Requisitos e instalación**\n**Requisitos: **Football Manager 27 con BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en la carpeta de Football Manager 27.\n2. Copia la carpeta OwnTeamNames dentro de Football Manager 27\\BepInEx\\plugins\\.\n3. Inicia el juego para utilizarlo en partida."
 }
