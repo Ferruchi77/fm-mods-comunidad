@@ -6,12 +6,17 @@
     }
   ],
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64",
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "note": "- Creado para la actualización de noviembre de FM27 en Steam (versión 59904984-1794943926). La versión de Game Pass aún no es compatible.\n- Las fichas de informe de ojeador se han rediseñado siguiendo el estilo de la página del jugador: el encabezado con la calificación abre el informe completo; en el centro aparecen los atributos, con las estadísticas de la temporada actual justo debajo; a la derecha se muestran la eficacia táctica y los roles; y los bloques informativos («tiles») de FM, situados bajo la ficha, pueden mostrarse u ocultarse.\n- Nuevas columnas en las tablas: haz clic con el botón derecho en el encabezado de una tabla > Insertar / Reemplazar columna > Personalizado: nacionalidad y segunda nacionalidad (solo mediante banderas), además de estado físico y ritmo de partido (incluyendo el porcentaje).\n- Encabezado de la página del jugador: incluye la «Competición actual», el club de origen de los jugadores cedidos (entre paréntesis), el valor de traspaso (que permite hacer clic), filas de pros y contras con desplazamiento lateral, y un rediseño del número 0 en el dorsal del jugador.\n- Actualización: La actualización de FM ha eliminado el *skin*, por lo que deberás volver a copiar los 11 archivos. No copies versiones antiguas ni copias de seguridad previas a la actualización; utiliza la opción «Verificar» (Verify) en su lugar.",
       "date": "2026-11-17",
       "version": "V.1.2.0"
+    },
+    {
+      "note": "- Diseñado para la actualización del 24 de noviembre de FM27 (versión 27.1.1) en Steam (compilación 59904472-1795563149). La versión de Game Pass aún no es compatible.\n- Durante un partido, al hacer clic en un jugador en la barra de la plantilla, aparecerá una tarjeta de estadísticas junto al menú de FM. Esta incluye su nota en el partido, mapa de calor y estadísticas en tiempo real, adaptadas a su posición (los porteros tienen su propio conjunto de datos).\n- Se han rediseñado las secciones Club > Empleados (pestañas de Cuerpo técnico, Ojeadores y Cuerpo médico): los empleados aparecen agrupados por rol. Cada rol cuenta con su propia tabla (que permite ordenar, añadir o sustituir columnas, y reorganizarlas arrastrándolas), y las vacantes se muestran como filas pequeñas que incluyen el botón «Publicar anuncio» de FM. Cada pestaña conserva su propia configuración de vista; además, las «Vistas personalizadas» ahora permiten copiar, renombrar, eliminar, importar y exportar. La comparativa de empleados se presenta en una franja situada en la parte inferior.\n- En todas las pantallas que utilizan pestañas, estas se alinean ahora con los paneles que se encuentran debajo.\n- Nueva columna en las tablas: «Personalizado > Moral», que muestra únicamente el icono de moral de FM (al pasar el cursor sobre él, aparece el término correspondiente).\n- Tarjetas de informes de ojeadores: la fila de elementos se ajusta a pantallas de mayor tamaño.\n- Opcional: los atributos de los empleados pueden mostrarse como números del 1 al 20, utilizando las mismas etiquetas de colores que FM emplea para los jugadores (disponible en la carpeta «optional-staff-numbers» dentro de la descarga; consulta el archivo README.txt).\n- Actualización: vuelve a copiar los 12 archivos (la actualización de FM sobrescribió algunos de ellos). No restaures copias de seguridad realizadas antes de la actualización del 24 de noviembre; en su lugar, utiliza la función «Verificar integridad de los archivos».",
+      "date": "2026-11-24",
+      "version": "V.1.3.0"
     }
   ],
   "screenshots": [
@@ -26,7 +31,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "/img/covers/kojuro-skin-cover-bc812689.webp",
+  "cover": "https://storage.ko-fi.com/cdn/useruploads/display/3aa0f3c5-1d2f-4bf2-8594-f15bdfaf2e55_cover-v1.3.0.png",
   "download_url": "https://ko-fi.com/s/2817643952",
   "title": "Kojuro Skin",
   "card_text": "Skin minimalista en blanco y negro para FM27 que rediseña las pantallas principales sin necesidad de instalar BepInEx.",
