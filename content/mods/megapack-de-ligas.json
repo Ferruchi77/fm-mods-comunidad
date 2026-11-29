@@ -5,19 +5,25 @@
       "name": "Nacho"
     }
   ],
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
+  "updates": [
+    {
+      "date": "2026-11-29",
+      "version": "Nuevas ligas"
+    }
+  ],
   "featured": false,
   "date": "2026-11-10",
   "status": "🟢 Publicado",
   "fm_versions": [
     "FM27"
   ],
-  "cover": "/img/covers/megapack-de-ligas-cover-bf810dac.webp",
+  "cover": "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Megapack2027Bohemio_MapayTctica.png.c4f6eb030ea165b3cc942a608c0089c5.png",
   "download_url": "https://www.fmsite.net/files/file/1966-megapack-2027-por-falsobohemio/",
   "title": "Megapack de ligas",
   "card_text": "Megapack de bases de datos para FM que añade ligas sudamericanas con formato real, ascensos, descensos, fútbol femenino y estadios.",
   "categories": [
     "editor-data"
   ],
-  "description": "El megapack de modificaciones de Football Manager enfocadas en el fútbol sudamericano, abarcando adiciones de ligas, formatos reales, divisiones inferiores y correcciones de errores:\n\n- Brasil: Incorporación de la Serie D real (con las primeras divisiones estatales jugables) y las tres primeras divisiones femeninas, a la espera del parche complementario de AllanFCL.\n- Colombia: Inclusión de ascensos y descensos a la Primera B desde las ligas regionales, junto con su formato femenino correspondiente.\n- Ecuador: Integración de formatos reales en primera, segunda y hasta la Segunda Categoría, además de la liga femenina.\n- Paraguay y Uruguay: Formato real en sus respectivas cuatro divisiones y ligas femeninas.\n- Perú: Configuración de cuatro divisiones, ascensos desde la Copa Perú a segunda y tercera división (sin equipos B) y liga femenina.\n- Venezuela: Formato real en primera, segunda e inclusión de una tercera división junto al torneo femenino.\n- Requisitos de estadios en torneos internacionales: Se añadió un archivo que impone exigencias de estadios para la Copa Libertadores y la Sudamericana, obligando a los equipos más modestos a cambiar de recinto de manera realista para dichos encuentros.\n- Argentina y ajustes generales: Se corrigieron tres errores estructurales en el historial donde se duplicaban los campeones de la Copa Argentina entre 2024 y 2025, y se añadió la estructura opcional «E6» (idéntica a la E4 pero con formato de liga larga)."
+  "description": "Megapack 2027 por falsobohemio es una recopilación masiva de bases de datos y estructuras de ligas para Football Manager 27 que amplía el número de divisiones y competiciones jugables en categorías masculinas y femeninas a nivel global.\n\n**Características principales**\n- Estructura masculina: Incluye decenas de países y territorios con múltiples niveles (como España con 6 divisiones, Italia con 7, Países Bajos con 8, Escocia y Australia con 10, Argentina con 5 opciones de estructura, Alemania con opciones realista de 5 y ficticia de 11 divisiones, o Estados Unidos y México con ascensos y descensos), además de ligas insulares y competiciones regionales.\n- Estructura femenina: Añade pirámides y divisiones femeninas en numerosos países de América, Europa, Asia y África (con varios niveles en países como España, Brasil, Argentina, Escocia, Portugal, Francia o Alemania).\n- Archivos extra y notas: Incorpora complementos como requisitos de estadios para Libertadores y Sudamericana, y especifica temporalmente una lista de países omitidos en esta versión (entre ellos Inglaterra masculina y femenina, Estados Unidos femenina o Gales masculina y femenina).\n\n**Cómo instalar**\n1. Descarga el archivo del megapack desde FMSite (requiere cuenta en el foro para descargar).\n2. Coloca los archivos de base de datos deseados en la carpeta de datos del editor del juego:C:\\Users\\XXXX\\Documents\\Sports Interactive\\Football Manager 27\\editor data\n3. Inicia una nueva partida en Football Manager 27 y selecciona en la configuración previa las bases de datos y ligas que vayas a utilizar."
 }
