@@ -4,7 +4,7 @@
       "name": "melrose"
     }
   ],
-  "modified": "2026-11-21",
+  "modified": "2026-11-29",
   "updates": [
     {
       "note": "- Soporte para rostros de entrenadores en 3D (Plugin v2.0.0): Se ha añadido soporte completo para entrenadores en 3D en la banda durante los partidos en 3D, lo que incluye el remapeo automático de los huesos del esqueleto del entrenador, la sustitución de texturas faciales 2D mediante SkinPSS y la sustitución de peinados 3D mediante HairLit PES.\n- 159 rostros reales de entrenadores en 3D: Se han incorporado 159 rostros de entrenadores verificados, incluyendo a Pep Guardiola, Jürgen Klopp, Luis Enrique, Mikel Arteta, Vincent Kompany, Diego Simeone, Arne Slot, Zinedine Zidane, Antonio Conte, Carlo Ancelotti, José Mourinho, Hansi Flick, Xabi Alonso, Rúben Amorim, Thomas Tuchel y muchos más.\n- Listas verificadas y actualizadas: Los 159 rostros de entrenadores han superado comprobaciones automatizadas de geometría y texturas. Se ha añadido el archivo «RealFaces-managers.csv» y se ha actualizado «RealFaces-players.csv» (con un total de 11 634 entradas).",
