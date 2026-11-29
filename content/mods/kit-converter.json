@@ -5,16 +5,44 @@
       "url": "https://x.com/fmtigrotto"
     }
   ],
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "version": "V.1.4.0",
-      "date": "2026-11-01"
+      "date": "2026-11-01",
+      "note": "FM27 cuello recto, liso y centrado; dobladillo de manga corta recto"
+    },
+    {
+      "date": "2026-11-07",
+      "version": "V.1.5.0",
+      "note": "NUEVO: EA FC 26 → FM26 y EA FC 26 → FM27: camisetas, pantalones y medias del pack FC\nNUEVO: FM24 → FM26 y FM24 → FM27\nNUEVO: Selecciona la conversión en dos casillas: origen → destino\nNUEVO: Vista previa en 3D sobre el modelo corporal del juego de destino: PES 21, FM24, FM26 y FM27\nMEJORADO: FM26 → FM27: acabado recto en los puños de las mangas largas y en la parte superior de las medias"
+    },
+    {
+      "version": "V.1.5.1",
+      "note": "MEJORADO Los cuellos de EA FC coinciden con los originales: el anillo es uniforme y no presenta imperfecciones en su interior; los cuellos tipo V (plegados o no) siguen el estilo definido en el archivo `settings.json` para cada equipación.",
+      "date": "2026-11-08"
     },
     {
       "version": "V.1.5.2",
-      "date": "2026-11-10"
+      "date": "2026-11-10",
+      "note": "MEJORADO Los cuellos de EA FC toman los colores y el sombreado del modelo 3D de EA FC de cada tipo de cuello, en FM26 y FM27\nMEJORADO Los cuellos polo ya no muestran gris por dentro: cuello, puntas y tapeta salen en los colores del kit"
+    },
+    {
+      "date": "2026-11-21",
+      "version": "V.1.5.3",
+      "note": "MEJORADOEA FC → FM27: mapeo de la textura más suave alrededor del escote; los puños de manga larga tienen el doblez y el forro corregidos\nMEJORADO FM24 → FM26 y FM27: las rayas se alinean en la costura del hombro y la manga, con retoques en el dobladillo de la camiseta y en el pantalón; FM24 → FM27 también usa los colores originales del cuello\nMEJORADO FM26 y PES 2021 → FM27: mejores puños, bordes de las medias y costuras del pantalón"
+    },
+    {
+      "version": "V.1.5.6",
+      "date": "2026-11-25",
+      "note": "Las conversiones de FM26 a FM27 preservan la ubicación de las franjas en las medias y de los escudos, así como el ancho de las franjas en los puños de las mangas cortas."
     }
+  ],
+  "screenshots": [
+    "https://fmtigrotto.com/assets/img/conv15-batch.webp",
+    "https://fmtigrotto.com/assets/img/conv15-main.webp",
+    "https://fmtigrotto.com/assets/img/conv15-fm24.webp",
+    "https://fmtigrotto.com/assets/img/conv15-fm26.webp"
   ],
   "date": "2026-11-01",
   "status": "🟢 Publicado",
@@ -28,5 +56,5 @@
   "categories": [
     "app-externa"
   ],
-  "description": "FM27 cuenta con una nueva plantilla 3D para las equipaciones. Kit Converter All adapta todas tus equipaciones a este formato con un solo clic: tanto miles de equipaciones de PES 2021 como las que ya tengas de FM26. Coloca la camiseta, el pantalón y las medias en su lugar correcto, aplica el cuello adecuado y añade el ID del club de FM al nombre del archivo. Puedes procesar una equipación individual o una carpeta completa de una sola vez."
+  "description": "Kit Converter All es una aplicación gratuita de escritorio para Windows (10/11 de 64 bits) que convierte equipaciones en 3D entre EA SPORTS FC 26, PES 2021, FM24, FM26 y FM27 (incluyendo conversiones inversas), generando kits listos para FM27 a 2048 px de ancho sin modificar ni borrar los archivos originales.\n\n**Características principales**\n- Conversiones multi-juego y por lotes: Permite convertir packs de EA FC 26 (combinando texturas de camiseta, pantalón y medias), texturas .ftex o .png de PES 2021 y kits de FM24 o FM26 hacia FM27 (y viceversa), procesando una equipación o carpetas enteras de clubes, ligas o países manteniendo la estructura de subcarpetas y nombres cuando aplica.\n- Reconocimiento de clubes, cuellos y vista previa 3D: Vincula automáticamente cada kit con su ID de FM mediante una base sin conexión de más de 70.000 clubes (marcando en naranja las coincidencias menos seguras para revisión manual), lee el cuello desde config.txt o permite elegirlo entre 133 opciones, ofrece vista previa 3D interactiva del modelo del juego de destino y admite añadir franja de firma personalizada.\n- Guardado seguro y flujos complementarios: Exporta archivos como id_type_3d.png (respetando tipos como local, visitante, tercera o portero), avisa antes de sobrescribir o duplicar nombres y se integra con herramientas como XML Configurator para generar el config.xml de la carpeta de gráficos.\n\n**Requisitos e instalación**\nRequisitos: Windows 10 u 11 (64 bits), unos 100 MB de espacio libre, sin instalador, sin cuenta ni necesidad de conexión a internet para convertir.\n\n**Cómo usar:**\n1. Descarga y ejecuta KitConverterAll.exe (no requiere instalación ni copiar archivos dentro del directorio del juego).\n2. Selecciona el juego de origen y el de destino en los selectores superiores y arrastra una equipación o carpeta.\n3. Revisa si es necesario el club o el cuello y guarda los archivos resultantes en la carpeta elegida para integrarlos en tu pack de gráficos de Football Manager 27."
 }
