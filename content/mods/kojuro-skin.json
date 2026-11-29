@@ -1,11 +1,12 @@
 {
+  "instructions": "Cierra Football Manager 27 por completo y haz una copia de seguridad externa de los 12 archivos coincidentes ubicados en Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64.\nCopia los 12 archivos de la carpeta steam del paquete en esa misma ruta reemplazando los originales (y, si deseas los atributos numéricos del 1 al 20 del cuerpo técnico, copia también los 3 archivos de optional-staff-numbers).\nInicia el juego manteniendo el skin por defecto en Preferencias > Interfaz (para desinstalar, restaura tu copia de seguridad o verifica los archivos desde Steam; para fotos de estadios, utiliza un pack externo y conviértelo con stadium-pack-converter.exe).",
   "authors": [
     {
       "name": "Kojuro PP",
       "url": "https://x.com/KojuroPP"
     }
   ],
-  "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64",
+  "install_path": "Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64.",
   "modified": "2026-11-29",
   "updates": [
     {
@@ -20,10 +21,16 @@
     }
   ],
   "screenshots": [
-    "/img/covers/kojuro-skin-s1-d86a5125.webp",
-    "/img/covers/kojuro-skin-s2-f105cd19.webp",
-    "/img/covers/kojuro-skin-s3-dd5c52df.webp",
-    "/img/covers/kojuro-skin-s4-80d32b5f.webp"
+    "https://storage.ko-fi.com/cdn/useruploads/display/f49aa85f-a0e6-4e91-97c2-4c68af10b70c_1-player-profile.jpg",
+    "https://storage.ko-fi.com/cdn/useruploads/display/7c47811a-21b6-4c98-a2a2-e4b7a2fece9d_2-tactics.jpg",
+    "https://storage.ko-fi.com/cdn/useruploads/display/e45458bb-03a0-4a08-8a19-f27923a4e00c_3-squ-dynamics.jpg",
+    "https://storage.ko-fi.com/cdn/useruploads/display/aa32788d-809f-4cba-a4b9-9aeeab2de2e0_4-social-groups.jpg",
+    "https://storage.ko-fi.com/cdn/useruploads/display/56265974-d0ff-46b5-9ffc-93a498fc169f_5-individual-training.jpg",
+    "https://storage.ko-fi.com/cdn/useruploads/display/ffbaf613-59b9-4b36-ad8f-58a4f4acb49f_v120-scout-card.jpg",
+    "https://storage.ko-fi.com/cdn/useruploads/display/8076290e-58a1-40b7-9220-02035653c094_7-club-stium.jpg",
+    "https://storage.ko-fi.com/cdn/useruploads/display/8099a506-a63c-4df0-8bb2-fbc5c9d7bac8_v130-match-stats-card.png",
+    "https://storage.ko-fi.com/cdn/useruploads/display/74a26957-9ea6-475e-beb2-52903133ea22_v130-staff-tabs.jpg",
+    "https://storage.ko-fi.com/cdn/useruploads/display/e841230e-4815-4bb3-bd90-6dbbfff364f6_v130-staff-numbers.png"
   ],
   "featured": false,
   "date": "2026-11-10",
@@ -31,12 +38,12 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "/img/covers/kojuro-skin-cover-6802ce49.webp",
+  "cover": "https://storage.ko-fi.com/cdn/useruploads/display/3aa0f3c5-1d2f-4bf2-8594-f15bdfaf2e55_cover-v1.3.0.png",
   "download_url": "https://ko-fi.com/s/2817643952",
   "title": "Kojuro Skin",
   "card_text": "Skin minimalista en blanco y negro para FM27 que rediseña las pantallas principales sin necesidad de instalar BepInEx.",
   "categories": [
     "skins"
   ],
-  "description": "Kojuro Skin es una interfaz visual en blanco, negro y cian que renueva los diseños de las pantallas más utilizadas sin necesidad de plugins externos ni BepInEx, ya que sustituye directamente archivos de interfaz del propio juego.\nCaracterísticas principalesAspecto visual unificado:\n- Ofrece un fondo oscuro fijo en todas las pantallas, eliminando los lavados de color de los clubes y aplicando acentos en cian.\n- Página de jugador rediseñada: Nueva cabecera con tarjeta coloreada del club, número de dorsal grande, fotografía, información en dos columnas, pros y contras como iconos flotantes y identificadores de base de datos copiables.\n- Tablas y plantillas: Las columnas de nación muestran únicamente la bandera; el apartado de Dinámicas presenta la jerarquía en forma de pirámide de rostros con tiempos de juego y un triángulo para ascensos, además de grupos sociales en bandas de fichas de jugadores.\n- Partidos y tácticas: Incluye rostros de jugadores en el terreno de campo y en la banda de alineación, banderas de nacionalidad en cada camiseta y césped cortado en patrón de líneas.\n- Otras pantallas: Las fichas de ojeo ubican los atributos en el centro; la sección de entrenamiento individual añade botones de alabar y criticar en cada fila; y la página del club incorpora una tarjeta del estadio con su nombre, capacidad, año de fundación y ciudad.\nInstalación\n1. Cierra completamente Football Manager 27.\n2. Accede a la carpeta de interfaz del juego según tu plataforma:Steam: Clic derecho en el juego > Gestionar > Explorar archivos locales, luego entra en fm_Data\\StreamingAssets\\aa\\StandaloneWindows64.   Game Pass: Abre C:\\XboxGames\\Football Manager 27\\Content\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64.\n3. Realiza una copia de seguridad de los 11 archivos originales que coinciden con los del mod y guárdalos en una ubicación segura (por ejemplo, en el Escritorio).\n4. Copia los 11 archivos de la carpeta correspondiente del mod dentro de StandaloneWindows64 y selecciona la opción de reemplazar los archivos existentes.\n5.Inicia el juego y asegúrate de mantener el skin predeterminado seleccionado en Preferencias > Interfaz.\n\n(Nota: Para desinstalar, basta con restaurar los archivos respaldados o utilizar la opción de verificar la integridad de los archivos desde tu plataforma)."
+  "description": "Kojuro Skin for Football Manager 27 es una skin oscuro en blanco y negro con detalles en cian para Football Manager 27 en Windows (Steam) que rediseña varias pantallas clave sin depender de plugins ni BepInEx, reemplazando archivos de interfaz del juego.\n\n**Características principales**\n- Estética y navegación: Mantiene un fondo oscuro fijo en blanco y negro sin lavado de color por club, acentos en cian, pestañas alineadas con los paneles inferiores y, de forma opcional, atributos de empleados del 1 al 20 con insignias de color al estilo de los jugadores.\n- Perfiles, plantillas y cuerpo técnico: Renueva el perfil de jugador (cabecera en color de club, dorsal grande, foto, información en dos columnas, pros y contras como iconos al pasar el cursor e ID de base de datos copiable), la vista de Club > Staff (agrupada por rol con tablas independientes, vacantes con botón de oferta, vistas independientes con opciones de copiar, renombrar, eliminar, importar y exportar, y comparativa en la franja inferior), Plantilla > Dinámicas (pirámide de jerarquía y grupos sociales) y Entrenamiento > Individual (botones de elogiar y criticar en cada fila).\n- Táctica, partidos, ojeo y estadios: Añade caras en el campo y en la tira del partido, bandera nacional en las camisetas, césped cortado, tarjeta de estadísticas en el menú de jugador durante el partido (valoración, mapa de calor y estadísticas según posición o portería), tarjetas de ojeo adaptadas a pantallas grandes y tarjeta de estadio en el club (con conversión opcional de packs mediante Stadium Pack Converter).\n\n**Compatibilidad e instalación**\nCompatibilidad: Exclusivo para Football Manager 27 en Windows (Steam), compilación 59904472-1795563149 (FM 27.1.1, actualización del 24 de noviembre), sin compatibilidad con Game Pass en esta versión y sin requerir BepInEx.\n\n**Instalación:**\n\n1. Cierra Football Manager 27 por completo y haz una copia de seguridad externa de los 12 archivos coincidentes ubicados en Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64.\n2. Copia los 12 archivos de la carpeta steam del paquete en esa misma ruta reemplazando los originales (y, si deseas los atributos numéricos del 1 al 20 del cuerpo técnico, copia también los 3 archivos de optional-staff-numbers).\n3. Inicia el juego manteniendo el skin por defecto en Preferencias > Interfaz (para desinstalar, restaura tu copia de seguridad o verifica los archivos desde Steam; para fotos de estadios, utiliza un pack externo y conviértelo con stadium-pack-converter.exe)."
 }
