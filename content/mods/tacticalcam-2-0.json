@@ -5,7 +5,7 @@
     }
   ],
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-11-21",
+  "modified": "2026-11-29",
   "updates": [
     {
       "version": "V.2.0.0",
@@ -15,6 +15,11 @@
       "version": "V.2.0.1",
       "date": "2026-11-17",
       "note": "Listo para la actualización FM27.1.0"
+    },
+    {
+      "version": "V.2.0.2",
+      "date": "2026-11-24",
+      "note": "Listo para la actualización FM27.1.1"
     }
   ],
   "featured": false,
@@ -30,5 +35,5 @@
   "categories": [
     "bases-de-datos"
   ],
-  "description": "Ajusta en directo las cámaras táctica y de retransmisión de FM27 y el tamaño del balón, con ajustes por estadio. Incluye el nuevo modo Tactical Broadcast.\n\n"
+  "description": "TacticalCam es un plugin para Football Manager 27 que permite ajustar en tiempo real las cámaras táctica y de retransmisión, modificar el tamaño visual del balón, guardar ajustes globales o por estadio y utilizar el modo Tactical Broadcast.\n\n**Características principales**\n- Ajuste de cámaras y balón en vivo (F3): Modifica altura (-40 a +40 m), distancia (-40 a +80 m), inclinación (-40 a +25°), giro (-20 a +20°) y zoom/FOV (-25 a +25°) en las cámaras táctica y de retransmisión, además de zoom automático (0 a 100%) y suavidad (0,5 a 3x) en retransmisión y tamaño visual del balón (1,0 a 1,5x), con doble clic para reiniciar cada control.\n- Modo Tactical Broadcast: Disponible al final del selector de cámaras del partido; mantiene la cámara táctica en el juego en curso sin cortar a cámara fija en jugadas a balón parado y cambia a retransmisión en jugadas destacadas (gol, penalti, córner, falta o mano).\n- Guardado global y por estadio: Permite guardar ajustes globales para todos los estadios o excepciones específicas por estadio en JSON dentro de BepInEx\\plugins\\TacticalCam\\presets\\ y presets\\transmissao\\, guardando el tamaño del balón en el archivo .cfg.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 para Unity IL2CPP (win-x64, build 791 o posterior) instalado previamente en la carpeta que contiene fm.exe (iniciado una vez para generar LogOutput.log e interop).\n\n**Instalación:**\n1. Crea la carpeta BepInEx\\plugins\\TacticalCam dentro de la carpeta de Football Manager 27 y extrae allí el contenido del archivo .zip hasta obtener BepInEx\\plugins\\TacticalCam\\TacticalCam.dll.\n2. Inicia Football Manager 27 y verifica en BepInEx\\LogOutput.log que el plugin se ha cargado correctamente.\n3. Durante un partido, pulsa F3 para abrir el panel de ajuste o selecciona Tactical Broadcast en el menú de cámaras del partido."
 }
