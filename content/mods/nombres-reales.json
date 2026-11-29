@@ -7,7 +7,7 @@
     }
   ],
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\shared\\data\\database\\db\\2700",
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "version": "V.1.1",
@@ -37,5 +37,5 @@
   "categories": [
     "bases-de-datos"
   ],
-  "description": "Buenas, como cada salida del juego, tenéis el Real Name Fix para FM27\n\nEl Real Name Fix del Football Manager 27, que resuelve el problema de licencias de las que no dispone el juego. Para nombres de equipos, competiciones y demás nombres. Además resuelve el problema de los Equipos de Brasil, que sus kits salen mal.\n\nEste Real Name Fix para el FM27 también incluye corrección de nombres en el fútbol femenino de aquellos clubes que no tienen licencia."
+  "description": "FM27 Real Name Fix - Corrector de licencias, corrige los nombres sin licencia de clubes, competiciones y fútbol femenino en Football Manager 27, además de solucionar los kits de los equipos de Brasil (requiere partida nueva solo para los kits brasileños).\n\n**Características principales**\n- Corrección de licencias: Restaura nombres reales de equipos, competiciones y clubes del fútbol femenino sin licencia oficial.\n- Equipaciones de Brasil: Corrige el problema de los kits de clubes brasileños al iniciar partida nueva.\n- Sin necesidad de nueva partida para nombres: Los cambios de nombres de equipos y competiciones se aplican sin empezar una partida nueva.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (repetir el proceso tras cada actualización del juego o en nuevas carpetas de base de datos generadas).\n\n**Instalación:**\n1. Ve a la carpeta de base de datos 2700 según tu plataforma:\n- Windows Steam: C:\\Program Files (x86)\\Steam\\steamapps\\common\\Football Manager 27\\shared\\data\\database\\db\\2700\n- Windows Epic Games: C:\\Program Files (x86)\\Epic Games\\FootballManager27\\shared\\data\\database\\db\\2700\n- Windows Game Pass: C:\\XboxGames\\Football Manager 2027\\Content\\shared\\data\\database\\db\\2700\n- Mac Steam: [usuario]/Library/Application Support/Steam/steamapps/common/Football Manager 27/fm.app/Contents/PlugIns/game_plugin.bundle/Contents/Resources/shared/data/database/db/2700 (usando \"Ver contenido\" / \"Mostrar contenido\" y ~/Library si está oculta).\n- Mac Epic Games: /Users/Shared/Epic Games/FootballManager2027/data/database/db/2700\n- Linux Steam: /home/TUUSUARIO/.steam/steam/steamapps/common/Football Manager 27/shared/data/database/db/2700\n(Si quieres los cambios en el editor externo, aplica los mismos pasos dentro de la carpeta Football Manager 27 Editor).\n2. Elimina las carpetas lnc y dbc existentes en esa ruta.\n3. Descomprime el archivo descargado y copia las carpetas lnc y dbc dentro de la ruta indicada en el paso 1."
 }
