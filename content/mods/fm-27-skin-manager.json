@@ -5,7 +5,7 @@
       "name": "lam2"
     }
   ],
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "date": "2026-11-05",
@@ -15,6 +15,11 @@
       "date": "2026-11-18",
       "note": "- «Notas»: Correcciones en Numeric Skin Patcher y Face Patcher\n- Anillos de estado y nivel de forma física (sharpness) codificados por colores: Añade bordes circulares, con colores según el nivel, alrededor de los valores numéricos de estado físico y nivel de forma.\n- Selector de directorio de juego para instalaciones múltiples: Sustituye el campo de texto del directorio del juego por un menú desplegable único que agrupa las instalaciones detectadas; sincroniza automáticamente la carpeta de instalación del juego en BepInEx.",
       "version": "V.1.58.0"
+    },
+    {
+      "date": "2026-11-27",
+      "version": "V.1.61.0",
+      "note": "• Interfaz de usuario y perfiles rediseñados: diseño actualizado, perfiles automáticos, agrupación de *skins* y registro de actividad.\n\n• Actualizaciones y descargas de *skins*: se han añadido funciones integradas para comprobar actualizaciones de *skins*, limpieza de archivos y soporte para descargas desde Google Drive y Mega.\n\n• Colour Studio y herramientas de parcheo: se han incluido opciones para Ca/Pa (habilidad actual/potencial), fondos de estadio, eliminación de atributos, edición de barras, tamaño de texto, paneles transparentes y preajustes de equipaciones (*kits*).\n\n• Estado del juego y BepInEx: se han añadido funciones de copia de seguridad, comprobación del estado del juego, seguimiento de la verificación de Steam, así como herramientas de configuración y diagnóstico para BepInEx."
     }
   ],
   "screenshots": [
