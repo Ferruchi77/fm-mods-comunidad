@@ -5,7 +5,7 @@
       "url": "https://x.com/MetalJimmy_A7X"
     }
   ],
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "version": "V.1.0.1",
@@ -16,13 +16,22 @@
       "version": "V.1.0.2",
       "note": "- Debut de la UEFA Europa League: Se añade la ceremonia 3D de la competición con su trofeo, rótulos, escudo y patrocinadores. Las imágenes de fondo y logos se pueden cambiar en su ruta correspondiente, manteniendo una distribución fija.\n- Duración configurable: La cinemática dura 5,5 segundos por defecto. Se puede ajustar entre 1 y 60 segundos modificando el archivo local.fm27.mvp.preview.cfg (que se genera solo) y reiniciando el juego.\n- Rótulos para competiciones personalizadas: Se configuran duplicando la carpeta de ejemplo y renombrándola con el ID de la competición. Permite personalizar colores con códigos hexadecimales y añadir logos propios para la competición y el club.\n- Fondos y patrocinadores editables: Las principales ligas incluyen imágenes propias que se pueden reemplazar (background.png). Si falta la imagen, se usan colores configurables mediante cloth.txt. Las competiciones personalizadas admiten además una marca de agua (watermark.png).\n- Cantidad y diseño de patrocinadores: Permite elegir entre 5 o 7 patrocinadores y combinarlos con dos tipos de distribución (Standard o Compact). Los archivos deben nombrarse correlativamente (logo1.png al logo7.png).\n- Mejora visual de los logos: El mod incluye un filtro de reescalado que suaviza los bordes dentados de los logos de los patrocinadores para que se vean más nítidos en movimiento.\n- Corrección de poses y trofeos: Se ajustaron los brazos y el agarre en varias competiciones (Europa League, Premier, LaLiga y Ligue 1), se modificó la pose del trofeo Default y se corrigió una deformación de texto en el trofeo de LaLiga.",
       "date": "2026-11-12"
+    },
+    {
+      "version": "V.1.0.3",
+      "date": "2026-11-23",
+      "note": "- UEFA Conference League. Ceremonia propia con trofeo cromado de bandas plateadas, agarre lateral con apoyo bajo la base, rótulo animado con ondas verdes y panel con fondo y siete logos editables.\n- Supercopa de Europa. Trofeo de cristal con el logo grabado, rótulo animado de esquinas redondeadas en azul y cian, y panel con fondo y siete logos editables.\n- SuperLiga, Prva Liga y Kup Srbije. Las tres competiciones serbias estrenan rótulos y paneles propios. Comparten un balón 3D como premio, con agarre a dos manos. (Gracias a GuruOfNaru que me dió el 90% del trabajo hecho)\n- Liga Portugal Betclic. La primera división portuguesa estrena su ceremonia Homem do Jogo, con trofeo propio, siete logos editables y un rótulo animado que toma el color de la equipación del equipo premiado."
     }
   ],
   "screenshots": [
-    "/img/covers/mvp-graphics-jgt-s1-b2bea5b3.webp",
-    "/img/covers/mvp-graphics-jgt-s2-495aeb94.webp",
-    "/img/covers/mvp-graphics-jgt-s3-4a73a6ab.webp",
-    "/img/covers/mvp-graphics-jgt-s4-e4287724.webp"
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-22100107.png.7b14be593f092fd4212f32e0bcbdb5de.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-12134809.png.4346b12f47a1ea23d39ca63efe45e5df.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-12134828.png.7e970c2faf17ee78f7743e6866a69794.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08171233.png.e40a1d9fe74d0a88fad379753173722b.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08172026.png.7f649133ea686e8c6faef5cfda584b77.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08172725.png.ef851a754daa23f27e39d368d1c806d8.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08162920.png.b9c1d0878dab48e10f65e160c27a4e79.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08170344.png.7c1a34db0cf160079d795baf0bc7892e.png"
   ],
   "featured": true,
   "date": "2026-11-08",
@@ -33,12 +42,12 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "/img/covers/mvp-graphics-jgt-cover-d96b7792.webp",
+  "cover": "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-22100055.png.c02c7919d39d336739d17c451b14b796.png",
   "download_url": "https://www.fmsite.net/files/file/1949-mvp-graphics-jgt/",
   "title": "MVP Graphics JGT",
   "card_text": "Añade ceremonias interactivas y pantallas de celebración en 3D para el MVP de cada encuentro.",
   "categories": [
     "bases-de-datos"
   ],
-  "description": "MVP Graphics JGT (por MetalJimmy) es un mod gráfico para Football Manager 27 que introduce una cinemática animada en 3D para la entrega del premio al Jugador del Partido (MVP) justo al finalizar los encuentros [cite:].\n\nQué incluye: Una secuencia de unos cinco segundos sobre el césped con el jugador vistiendo su equipación y posando junto al trofeo correspondiente y rótulos televisivos de la competición [cite:]. Soporta de serie competiciones como la Premier League, LaLiga EA Sports, Bundesliga, Serie A, Ligue 1 y la UEFA Champions League, además de un diseño predeterminado para amistosos u otros torneos [cite:].\n\nFuncionamiento: Al término de un partido, se pulsa el botón «MVP» situado en el resumen (en el mismo espacio donde aparece la dirección de equipo) para reproducir la escena antes de pasar a la charla táctica [cite:]. Incluye soporte y compatibilidad para parches de caras personalizadas como FMHeads"
+  "description": "MVP Graphics JGT es un plugin gratuito para Football Manager 27 que añade una entrega en 3D del premio al jugador del partido en el estadio, mostrando al ganador con su equipación y trofeo junto a un rótulo televisivo y un panel de patrocinadores adaptados a cada competición.\n\n**Características principales**\n- Ceremonia 3D y uso en partida: Al finalizar el encuentro se pulsa MVP en el resumen (donde habitualmente aparece el botón hacia el equipo) para reproducir la escena —de 5,5 segundos por defecto y configurable entre 1 y 60 segundos— antes de pasar a la charla de equipo.\n- Competiciones con diseño propio y genérico: Incluye trofeos, poses, rótulos y paneles de patrocinadores dedicados para Premier League, LaLiga EA Sports, Bundesliga, Serie A, Ligue 1, Liga Portugal Betclic, UEFA Champions League, UEFA Europa League, UEFA Conference League, Supercopa de Europa, SuperLiga serbia, Prva Liga serbia y Kup Srbije (estas tres últimas con un balón 3D compartido), mientras que amistosos y otras competiciones emplean un diseño predeterminado personalizable por ID de competición.\n- Datos dinámicos e integración opcional: Toma automáticamente nombre, dorsal/equipo y escudo del partido (ajustando nombres largos y mostrando la nota final en Ligue 1), y ofrece una variante con MVP-HH2.dll para mostrar las cabezas de FMHeads en la ceremonia.\n\n**Requisitos e instalación**\nRequisitos: Football Manager 27 en Windows y BepInEx 6 para Unity IL2CPP (x64).\n\n**Instalación:**\n\n1. Instala BepInEx 6 IL2CPP (x64) en la carpeta donde está fm.exe, abre Football Manager 27 una vez para generar sus archivos y ciérralo.\n2. Extrae la carpeta MVPGraphicsJGT del .rar en Football Manager 27\\BepInEx\\plugins\\, comprobando que contiene MVPGraphicsJGT.dll, runtime\\MVPScene.runtime y Backdrops (además de MVP-HH2.dll junto a la DLL principal si usas la versión compatible con FMHeads).\n3. Inicia Football Manager 27, completa un partido y pulsa MVP en el resumen (los ajustes de duración y los fondos/patrocinadores pueden editarse en BepInEx\\config\\local.fm27.mvp.preview.cfg y en las carpetas de Backdrops)."
 }
