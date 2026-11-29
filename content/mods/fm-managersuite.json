@@ -4,29 +4,39 @@
       "ref": "fm-tigrotto"
     }
   ],
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "version": "V.0.1",
       "date": "2026-11-18"
+    },
+    {
+      "date": "2026-11-21",
+      "version": "V.1.46"
     }
+  ],
+  "screenshots": [
+    "https://fmtigrotto.com/assets/img/managersuite-logos.webp",
+    "https://fmtigrotto.com/assets/img/managersuite-final.webp",
+    "https://fmtigrotto.com/assets/img/managersuite-haircolour.webp",
+    "https://fmtigrotto.com/assets/img/managersuite-glasses.webp",
+    "https://fmtigrotto.com/assets/img/managersuite-jacket.webp",
+    "https://fmtigrotto.com/assets/img/managersuite-tattoos.webp"
   ],
   "featured": false,
   "date": "2026-11-12",
-  "badges": [
-    "De pago"
-  ],
+  "badges": [],
   "status": "🟢 Publicado",
   "fm_versions": [
     "FM27"
   ],
-  "cover": "/img/covers/fm-managersuite-cover-5baeee64.webp",
-  "download_url": "https://www.patreon.com/FMTigrotto/posts/fm-manager-suite-175342839",
+  "cover": "https://fmtigrotto.com/assets/img/managersuite-cover146.webp",
+  "download_url": "https://fmtigrotto.com/es/tools/manager-suite",
   "title": "FM ManagerSuite",
-  "card_text": "Herramienta de edición estética para Football Manager que amplía drásticamente las opciones de creación y vestimenta del entrenador.",
+  "card_text": "Mod de FM Tigrotto para Football Manager 27 que amplía la personalización del entrenador con rostros, ropa, accesorios y escudos propios.",
   "categories": [
     "bases-de-datos",
     "dia-de-partido"
   ],
-  "description": "FM Manager Suite es un nuevo mod de personalización avanzada para Football Manager 27 que renueva por completo la herramienta de creación y edición del entrenador dentro del juego, ofreciendo un nivel de detalle similar al de sagas como EA SPORTS FC.\nCaracterísticas principales\n- Opciones de personalización masiva: Incluye 517 opciones faciales diferentes, 30 estilos de peinado personalizables con cualquier color, 103 prendas de ropa para la indumentaria (incluyendo la posibilidad de dirigir desde la banda en pantalón corto), además de accesorios como sombreros, gafas y tatuajes.\n- Edición avanzada: Permite modificar con total libertad la forma de la cara, el pelo, la barba, las cejas, los ojos, las orejas y el calzado o complementos del mánager."
+  "description": "FM Manager Suite es un plugin para Football Manager 27 que integra las herramientas y elementos de personalización facial y de vestuario de EA SPORTS FC directamente en la pantalla nativa de creación y edición del entrenador (Manager Creation), sin ventanas externas adicionales y aplicando los cambios exclusivamente a tu mánager.\n\n**Características principales (Versión gratuita – 244 elementos)**\n- Rostro, pelo y piel: Incluye el editor de rostro de FC con 517 opciones faciales (formas y 11 zonas configurables) manteniendo el tono de piel de FM, además de 30 peinados en cualquier color, 15 barbas, 42 cejas, ojos, 63 detalles de piel, 78 marcas (pecas, cicatrices, lunares) y maquillaje.\n- Vestuario, accesorios y tatuajes: Incorpora 44 camisetas, 30 pantalones y shorts, 28 calzados, 43 accesorios (9 gorros, 11 gafas con cristales transparentes, 21 relojes y pulseras, 2 pares de guantes) y 12 tatuajes para brazos, piernas y rostro.\n- Logos personalizados e integración: Añade un menú Logos en Attire para colocar escudos de club, 58 marcas deportivas y unos 100 patrocinadores (o subir tus propios archivos PNG/JPG guardados por partida) visibles también durante los partidos, y es compatible con el plugin MyHead de FM Console.\n\n**Qué lleva de extra la versión de pago (Patreon Pack)**\nEl Patreon Pack (disponible para mecenas de cualquier nivel de pago) se instala encima de la versión gratuita y suma 138 elementos adicionales (alcanzando un total de 382 elementos):\n- Ropa y calzado: +33 camisetas, +25 pantalones y shorts, y +30 zapatos.\n- Pelo y barba: +11 peinados y +15 barbas.\n- Accesorios y tatuajes: +9 gafas, +10 relojes y pulseras, y +5 tatuajes.\n\n**Requisitos e instalación**\nRequisitos:\n- Football Manager 27 con BepInEx 6 instalado (sin actualizaciones automáticas; cada nueva versión requiere descargarla de nuevo).\nInstalación:\n- Extrae el plugin gratuito en Football Manager 27\\BepInEx\\plugins\\ y, si dispones del Patreon Pack, copia su contenido encima de la instalación de la versión gratuita"
 }
