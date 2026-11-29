@@ -16,12 +16,12 @@
     }
   ],
   "screenshots": [
-    "https://fmtigrotto.com/assets/img/managersuite-logos.webp",
-    "https://fmtigrotto.com/assets/img/managersuite-final.webp",
-    "https://fmtigrotto.com/assets/img/managersuite-haircolour.webp",
-    "https://fmtigrotto.com/assets/img/managersuite-glasses.webp",
-    "https://fmtigrotto.com/assets/img/managersuite-jacket.webp",
-    "https://fmtigrotto.com/assets/img/managersuite-tattoos.webp"
+    "/img/covers/fm-managersuite-s1-e8a823a0.webp",
+    "/img/covers/fm-managersuite-s2-34d6e5a9.webp",
+    "/img/covers/fm-managersuite-s3-9ad7ce32.webp",
+    "/img/covers/fm-managersuite-s4-cf8b7b19.webp",
+    "/img/covers/fm-managersuite-s5-642df8e0.webp",
+    "/img/covers/fm-managersuite-s6-c097422d.webp"
   ],
   "featured": false,
   "date": "2026-11-12",
@@ -30,7 +30,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://fmtigrotto.com/assets/img/managersuite-cover146.webp",
+  "cover": "/img/covers/fm-managersuite-cover-354e61b0.webp",
   "download_url": "https://fmtigrotto.com/es/tools/manager-suite",
   "title": "FM ManagerSuite",
   "card_text": "Mod de FM Tigrotto para Football Manager 27 que amplía la personalización del entrenador con rostros, ropa, accesorios y escudos propios.",
