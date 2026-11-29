@@ -5,7 +5,7 @@
       "url": "https://x.com/FMSeasonHub"
     }
   ],
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "version": "V.0.9.1",
@@ -24,6 +24,11 @@
       "version": "V. 0.9.4.3",
       "date": "2026-11-17",
       "note": "Tras la actualización 27.1.0, ¡el FM SeasonHub ya está listo!"
+    },
+    {
+      "version": "V.0.9.4.6",
+      "date": "2026-11-24",
+      "note": "Tras la actualización de hoy de FM27 (27.1.1), se ha añadido compatibilidad con la nueva versión."
     }
   ],
   "screenshots": [
