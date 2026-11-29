@@ -47,10 +47,10 @@
     "/img/covers/panda-individual-s1.webp",
     "/img/covers/panda-individual-s2.webp",
     "/img/covers/panda-individual-s3.webp",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/03_academias_extranjeras.jpg.c4a9dd590c7938401acda33de4c5e34d.jpg",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/02_instalaciones_y_estadio.jpg.6602108b8bdd44af79af398604308ddb.jpg",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/04_merchandising.jpg.1b1e3a980026976be71cc54c5e56ebd0.jpg",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/05_grupo_de_clubes.jpg.f454bafe34dddb1ffe98bf06d1753966.jpg"
+    "/img/covers/fmdestiny-con-modo-propietario-s4-8c3f9baa.webp",
+    "/img/covers/fmdestiny-con-modo-propietario-s5-152075dd.webp",
+    "/img/covers/fmdestiny-con-modo-propietario-s6-f4fe0b88.webp",
+    "/img/covers/fmdestiny-con-modo-propietario-s7-c378b1d6.webp"
   ],
   "featured": false,
   "date": "2026-11-01",
@@ -59,7 +59,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/01_fmdestiny_2_0.jpg.82f51a0325fcfaf45b6691baaec95951.jpg",
+  "cover": "/img/covers/fmdestiny-con-modo-propietario-cover-a7b50b4c.webp",
   "download_url": "https://www.fmsite.net/files/file/1941-panda-individual-la-vida-de-tu-entrenador-fuera-del-campo/",
   "title": "FMDestiny con Modo Propietario",
   "card_text": "Gestiona tu club como un auténtico propietario: finanzas, directiva, instalaciones y decisiones globales con la app externa de Panda.",

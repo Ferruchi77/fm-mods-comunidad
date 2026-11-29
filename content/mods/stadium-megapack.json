@@ -58,9 +58,9 @@
     }
   ],
   "screenshots": [
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2025_12/G8XfEuPW4AM7Z_Z.jpeg.15cb08bb76b60f7cc9b466e312d87d8e.jpeg",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2025_12/G8SaWNRWgAUFGfi.jpeg.2caab40a1c5aeb5643f08868b05af848.jpeg",
-    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2025_12/G8x8P-iWsAAAPWo.jpeg.d4f5ad70d0e8c1d553dfed5c12715655.jpeg"
+    "/img/covers/stadium-megapack-s1-db5bd0c7.webp",
+    "/img/covers/stadium-megapack-s2-cb4faae3.webp",
+    "/img/covers/stadium-megapack-s3-bc37a164.webp"
   ],
   "featured": true,
   "date": "2025-12-24",
@@ -72,7 +72,7 @@
     "FM26",
     "FM27"
   ],
-  "cover": "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2025_12/G8Xfmb5XoAE0-gH.jpeg.ac5b415444cad7d1457c42737635f6b4.jpeg",
+  "cover": "/img/covers/stadium-megapack-cover-2456c17d.webp",
   "download_url": "https://sortitoutsi.net/content/78388/fm27-3d-stadium-and-environment-megapack",
   "title": "Stadium Megapack",
   "card_text": "Mod de estadios realista para Football Manager",
