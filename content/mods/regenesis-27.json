@@ -4,7 +4,7 @@
       "name": "dzinus"
     }
   ],
-  "modified": "2026-11-21",
+  "modified": "2026-11-29",
   "updates": [
     {
       "version": "V.0.3.2",
@@ -35,6 +35,11 @@
       "note": "Actualización automática, nuevas pantallas y temas de color, acciones rápidas que se aplican al instante, edición de la academia en el mod «Heffem Academy» (novedad), elementos desbloqueables para el mánager, sesiones de juego que siguen la estructura de menús de FM, y más novedades de la versión 27.1.0 para Mac (mejoras de atributos, potenciadores, objetos para contratos), gestión de la nacionalidad principal de los personajes, ascenso de equipos filiales (B) en la versión 27.1.0 para Windows, mayor velocidad en los traspasos y cesiones en Windows, correcciones en la academia y numerosas mejoras derivadas de un proceso de pruebas exhaustivo. Nota para Mac: es necesario actualizar el «puente» (bridge) tras instalar la actualización.",
       "version": "V.1.3.0",
       "date": "2026-11-20"
+    },
+    {
+      "version": "V.1.4.0",
+      "date": "2026-11-28",
+      "note": "Agregar y eliminar reglas de plantillas de liga, el límite de la Serie A para jugadores no pertenecientes a la UE y préstamos directos de equipos B (todo en FM 27.1.1); Impulso de desarrollo para plantillas seleccionadas; personal de élite de uno en uno; los equipos B ya no se muestran como cedidos; correcciones para el puente de Mac y el creador de inicio de carrera. Nuevo puente de Mac. La opción Abrir en FM permanece desactivada en Windows 27.1."
     }
   ],
   "screenshots": [
@@ -56,5 +61,5 @@
   "categories": [
     "app-externa"
   ],
-  "description": "Regenesis 27 - Live & Youth Academy Editor para Football Manager 27 (Windows y Mac) es una herramienta gratuita de edición en tiempo real que permite modificar tanto la partida en curso como la cantera de tu club antes de que llegue la promoción de juveniles.   \nFunciones principales:\nEditor en vivo: Modifica atributos (incluyendo ocultos), CA/PA, contratos y condición de jugadores; finanzas, instalaciones y reputación de clubes; y estadísticas del cuerpo técnico o mánager.   \nGestión de la Academia: Edita la hornada de jóvenes antes de su llegada (CA/PA, atributos, nombres, nacionalidades), añade familiares (hijos, hermanos, gemelos) e implementa escenarios como Generación de Oro.   \nBúsqueda y seguridad: Incluye filtros avanzados, exportación a CSV y un sistema de control de cambios con opción de deshacer (Undo) antes de aplicarlos definitivamente en el juego."
+  "description": "Regenesis 27 es un editor en tiempo real gratuito para Football Manager 27 en Windows y macOS que se ejecuta junto al juego y permite modificar partidas cargadas en jugadores, empleados, clubes, ligas y canteras con vista previa y deshacer cambios.\n\n**Características principales**\n- Búsqueda y edición masiva: Filtra jugadores, empleados y clubes por múltiples criterios o condiciones añadidas, exporta a CSV y aplica cambios masivos o acciones desde el menú contextual con vista previa antes de escribir.\n- Operaciones del juego y cantera: Ejecuta fichajes inmediatos o programados, cesiones (incluso desde equipos B en FM 27.1.1), rescisiones, inscripciones, cambios de nacionalidad principal, adquisiciones de club, creación de equipos B, reprogramación de partidos y edición o ejecución anticipada de canteras (incluyendo soporte para Heffem Academy mod).\n- Control de cambios, Freezer y automatizaciones: Agrupa ediciones en cambios pendientes, registra historial para deshacer (salvo operaciones marcadas sin deshacer), mantiene valores fijos con Freezer, impulsa el desarrollo mensual y ofrece herramientas como seguimiento de pantalla o inicio de carrera.\n\n**Requisitos e instalación**\n**Requisitos:** Windows 10 u 11 (x64) o macOS (Apple silicon o Intel) con Football Manager 27 compatible (no compatible con FM27 Touch; haz siempre copia de seguridad de tu partida antes de editar y guarda dentro del juego para conservar los cambios).\n\n**Instalación:**\n1. Haz una copia de seguridad de tu partida guardada y abre Football Manager 27 cargando el archivo que quieras editar.\n2. Descarga y ejecuta Regenesis 27 junto al juego en Windows o macOS y conecta con la partida cargada (si FM se ejecuta como administrador en Windows y no conecta, reinicia Regenesis como administrador).\n3. Aplica los cambios deseados, revisa la vista previa en cambios pendientes, pulsa escribir en el juego y guarda la partida en Football Manager 27 para fijarlos."
 }
