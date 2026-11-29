@@ -1,0 +1,32 @@
+{
+  "authors": [
+    {
+      "name": "Genexix05"
+    }
+  ],
+  "modified": "2026-11-29",
+  "updates": [
+    {
+      "date": "2026-11-14",
+      "version": "V.0.1.3"
+    }
+  ],
+  "screenshots": [
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/aSOa1sAK8FJtRRMFX57EX7c9CjdgE95p77nDjBfX.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/Pq6sfL7Ze8hgJDzO9ijCvblZ9CBQdCoSdnNzXevH.png"
+  ],
+  "featured": false,
+  "date": "2026-11-12",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/NbIM8kQzGpgsflxTUxbSgu7tYoTHPogMT7oGjA45.png?width=880",
+  "download_url": "https://sortitoutsi.net/content/78468/interview-plus-v010",
+  "title": "Interview Plus",
+  "card_text": "Plugin BepInEx 6 para FM27 que convierte las ruedas de prensa en una sala 3D en vivo con tu mánager, periodistas y paneles de competición.",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "Interview Plus es un plugin para Football Manager 27 que transforma las ruedas de prensa en una sala de prensa 3D en directo detrás de la interfaz, mostrando a tu mánager y a los periodistas según los modelos y retratos generados por el juego, con cámara dinámica y paneles de patrocinio por competición.\n\n**Características principales**\n- Sala de prensa 3D y cámara dinámica: Construye el escenario con paredes modulares, techo de listones de madera, sillas, cámaras de televisión en trípode, cámaras fotográficas, focos y botellas de agua, alternando entre plano general y enfoque al periodista que pregunta al ponerse de pie.\n- Apariencia de mánager y periodistas: Captura los modelos usados para los retratos del juego (piel, cabello, barba y vestimenta) y admite ajustes en el archivo de configuración generado al iniciar (BepInEx/config/fm27.interviewplus.cfg), como ocultar las tarjetas de periodistas (HideJournalistCards), seleccionar fondo automático o carpeta fija (BackdropAuto), nivel de luz ambiental (AmbientLevel) y opciones de apariencia.\n- Fondos de patrocinio por competición: Incluye paneles de patrocinio para competiciones como LaLiga, Premier League, Bundesliga, Serie A, Ligue 1, Champions League, Conference League, Europa League, Maltese Premier League y Serbian D1, D2 y Cup.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en tu carpeta de Football Manager 27.\n2. Extrae el archivo del plugin dentro de la carpeta de plugins de BepInEx: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27, entra en una rueda de prensa y, si lo deseas, ajusta las opciones creadas en BepInEx/config/fm27.interviewplus.cfg (para desinstalar, elimina la carpeta del plugin)."
+}
