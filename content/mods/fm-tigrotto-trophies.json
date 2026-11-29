@@ -1,0 +1,32 @@
+{
+  "authors": [
+    {
+      "ref": "fm-tigrotto"
+    }
+  ],
+  "modified": "2026-11-29",
+  "screenshots": [
+    "/img/uploads/ingame-04.jpg",
+    "/img/uploads/ingame-02.jpg",
+    "/img/uploads/ingame-05.jpg",
+    "/img/uploads/prancha-51-ligas-2400.png"
+  ],
+  "featured": true,
+  "date": "2026-11-26",
+  "badges": [
+    "De pago",
+    "Imprescindible"
+  ],
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://c10.patreonusercontent.com/4/patreon-media/p/post/176471553/abc7dd70597a4eed924f96cd5587700c/eyJ3Ijo2NDB9/1.png?token-hash=OV13gRpPC0zASzH4fLpY5KQwH9Xk5fW7fVVtWFw7Dro%3D&token-time=1797206400",
+  "download_url": "https://www.patreon.com/FMTigrotto/posts/fm-tigrotto-1-0-176471553",
+  "title": "FM Tigrotto Trophies",
+  "card_text": "Mod de FM Tigrotto para Football Manager 27 que añade ceremonias de campeón en 3D con trofeos reales de ligas, copas y torneos mundiales.",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "FM Tigrotto Trophies es un plugin para Football Manager 27 en Windows que sustituye la ceremonia de entrega del título por trofeos y escenarios 3D reales en 51 competiciones de clubes y selecciones de todo el mundo.\n\n**Características principales**\n- Trofeos y escenarios 3D en 51 competiciones: Incluye 21 competiciones europeas, 6 sudamericanas, 7 de Norte y Centroamérica, 7 asiáticas, 3 africanas, 3 de Oceanía y 4 mundiales, abarcando ligas nacionales, copas continentales, selecciones y torneos FIFA.\n- Ceremonia de campeón renovada: Reemplaza la celebración por defecto con los modelos 3D de trofeos y escenarios correspondientes a cada competición (con acceso anticipado para mecenas hasta el 4 de diciembre de 2026, fecha en que pasa a ser gratuito).\n- Mantenimiento y desinstalación directa: Se actualiza cerrando el juego, eliminando la carpeta previa del plugin y copiando la nueva, y se desinstala borrando dicha carpeta con el juego cerrado.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows y BepInEx 6 (IL2CPP) instalado previamente en la carpeta del juego.\n\n**Instalación:**\n1. Cierra Football Manager 27 por completo, extrae el archivo .zip descargado y copia la carpeta FMTigrottoTrophies dentro de: Football Manager 27\\BepInEx\\plugins\\\n2. Comprueba que la ruta final quede en Football Manager 27\\BepInEx\\plugins\\FMTigrottoTrophies\\.\n3. Inicia Football Manager 27 y disputa una competición hasta que se decida el título para ver la ceremonia actualizada."
+}
