@@ -6,7 +6,7 @@
     }
   ],
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-11-10",
+  "modified": "2026-11-29",
   "updates": [
     {
       "date": "2025-12-28",
@@ -52,15 +52,36 @@
       "note": "Los estadios agregados en este parche son:\nDe Galgenwaard (Utrecht)\nEstadio Druso (FC Südtirol)\nEl Sardinero (Real Racing Santander)\nCiudad de Lanús-Néstor Díaz Pérez (Lanus)\nEstádio Ciudade de Barcelos (Gil Vicente)"
     },
     {
+      "version": "V.4.0.4",
+      "date": "2026-11-11",
+      "note": "Corrección rápida"
+    },
+    {
       "date": "2026-11-11",
       "version": "V.4.0",
       "note": "- 376 estadios personalizados.\n- Público totalmente desarrollado que reacciona a lo que sucede en el terreno de juego, con coreografías específicas para cada club y equipaciones para la afición, creadas con la colaboración de MB.\n- Iluminación completamente renovada para todas las fases del partido, que incluye cielos detallados, ciclos de sol y luna, nubes dinámicas, lluvia, charcos y atardeceres ajustados a la estación del año según la ubicación de cada estadio.\n- Cada estadio cuenta con una cámara de retransmisión personalizada, cortesía de Guru of Nauru.\n- 91 modelos de botas personalizados, con la posibilidad de asignarlos a cada jugador de forma individual."
+    },
+    {
+      "version": "V.4.11",
+      "date": "2026-11-26",
+      "note": "Correcciones"
     }
   ],
   "screenshots": [
-    "/img/covers/stadium-megapack-s1-db5bd0c7.webp",
-    "/img/covers/stadium-megapack-s2-cb4faae3.webp",
-    "/img/covers/stadium-megapack-s3-bc37a164.webp"
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/XJdYLe4WabdC4wFEdlrwRjv6mn6nep8Qa59NhMgY.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/uF5hxov96wFYwrFb4Yrjl78PYOtziWlnnVCciVvL.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/2LspAA4Np0qeSGsAp4mAzHW24B16Ip1b8i5qbhp8.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/IyhOwrxotoB3C9emozEtIQ3co6A9Ws9DCkZj0Igc.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/tgYbtwgkXl52npXzev7XVLorDAhqki30YI0xWM3g.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/PuTYgpKA8UnDTTTP5s1FsZ7NounlmlNZw565PQuW.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/vcYscc5i5hsrtQOHaLXcYSh3ub3OK8zKDnY1q1H0.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/SFUQpfMP9E5K7SG37y0n9MEC0zrSMgXKmlWcBn5C.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/BIO2jpTJ3l0BjM5AibqSMa97GhNNf5nDZcS9tFxy.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/mjKKPUT2xn1Fdiv4njd8IGYUOCS7eSAgfQbIXVUE.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/T35COKp4Qvi43TR8q0d2fZSeN7cNhRLhSC4vupb7.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/S0UOXHOtISZKvUabamrL4F0BQiQDylrXHz92IEMD.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/PPFhzDjCJjpSfpsuy4GQic5ym9FjajsZxOy1A7kN.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/PxK6JXoki8rXpjwiP2ij6ZSmy9dndcphmqrAzU7c.jpg"
   ],
   "featured": true,
   "date": "2025-12-24",
@@ -72,12 +93,12 @@
     "FM26",
     "FM27"
   ],
-  "cover": "/img/covers/stadium-megapack-cover-2456c17d.webp",
+  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/qwVbmVWPDHHbGQuN0L2HUf0wmUJpy03nCAgX6ZBq.png",
   "download_url": "https://sortitoutsi.net/content/78388/fm27-3d-stadium-and-environment-megapack",
-  "title": "Stadium Megapack",
+  "title": "Stadium and Environment Megapack",
   "card_text": "Mod de estadios realista para Football Manager",
   "categories": [
     "bases-de-datos"
   ],
-  "description": "El paquete incluye 213 estadios de todo el mundo. Contiene un sistema de público personalizado que ha recibido una importante mejora de rendimiento, provocando casi ningún tirón ni retraso, incluso en hardware antiguo.\n\nAhora además cuenta con la posibilidad de que el público lleve equipaciones personalizadas.\n\nIncluye un sistema de público creado a medida, que ha recibido una mejora significativa de rendimiento, provocando casi ningún tirón ni lag, incluso en hardware más antiguo. Las animaciones pueden verse algo toscas, pero se irán mejorando durante el soporte posterior al lanzamiento y las actualizaciones.\n\nEs hora de la 3.0, ¡la grande! Esta versión reúne todo lo que ha pasado desde que la 2.4 se publicó en marzo, y ha cambiado MUCHÍSIMO en estos dos meses. Abajo está organizado según lo que ahora es diferente. Si vienes directamente de la 2.4, cada sección de abajo es nueva para ti. Estas son las notas del parche, así que si te interesan, léelas a tu ritmo. ¡Son bastante largas!\n\nPero antes de entrar en materia, quiero expresar mi gratitud a todos los que han apoyado este proyecto mental. Tanto si llevas aquí desde el primer día como si es tu primera vez, vuestro apoyo permitió que este idiota dedicara tiempo y esfuerzo a esto y, con suerte, mejorara vuestra experiencia.\n\nPero, sobre todo, de verdad, gracias."
+  "description": "FM27 3D Stadium and Environment Megapack reúne estadios personalizados en 3D, público reactivo, motor meteorológico y de iluminación, balones, botas y guantes, y cámaras de retransmisión para Football Manager 27.\n\n**Características principales**\n- Estadios, público y entorno: Incluye 376 estadios personalizados (200 renovados con nueva iluminación, césped y banquillos), público reactivo con coreografías, sombras de focos y gradas, nubes con volumen, lluvia dinámica y ciclos solares según fecha y ubicación.\n- Balones, botas, guantes y cámaras: Integra balones de las temporadas 2025/26 y 2026/27 seleccionables por competición (tecla F), 91 botas de 11 marcas y guantes de portero con selector por jugador (tecla I), además de cámaras personalizadas y FreeCam (teclas F1, O, M, K, P, R, F5, F4, T, N y U, con zoom mediante Ctrl + rueda).\n- Compatibilidad de partidas: Funciona con partidas guardadas existentes y no requiere empezar una partida nueva; en instalaciones con otros mods de BepInEx conviene evitar duplicar winhttp.dll si el paquete incluye version.dll.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam, Epic Games o Game Pass) o Steam Deck (incluye BepInEx 6 integrado en el paquete; no funciona en FM24 ni tiene soporte nativo en Mac salvo mediante CrossOver).\n\n**Instalación:**\n1. Descarga y extrae el paquete principal (FM27 3D Stadium and Environment Megapack V4.0 - Public.zip o vía torrent) y los paquetes de correcciones correspondientes (V4.04 - Hotfixes.zip y V4.11 Fixes.zip).\n2. Abre la carpeta raíz de instalación de Football Manager 27:\n   - Windows Steam: Program Files (x86)\\Steam\\SteamApps\\common\\Football Manager 27\n   - Windows Epic: Program Files (x86)\\Epic Games\\FootballManager27\n   - Windows Game Pass: Xboxgames\\Football Manager 27\\Content\n3. Copia el contenido de las carpetas extraídas (como BepInEx, dotnet, .doorstop_version, changelog.txt, doorstop_config.ini y version.dll en el pack principal, y la carpeta BepInEx en los paquetes de correcciones) directamente dentro de la carpeta raíz del juego, sin copiar la carpeta contenedora del archivo descargado."
 }
