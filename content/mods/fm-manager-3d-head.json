@@ -5,7 +5,7 @@
       "url": "https://x.com/codexx01"
     }
   ],
-  "modified": "2026-11-20",
+  "modified": "2026-11-29",
   "updates": [
     {
       "date": "2026-11-07",
@@ -21,6 +21,11 @@
       "date": "2026-11-19",
       "version": "V.1.0.4",
       "note": "Corregido: en los días de partido, aparecían cabezas en 3D en los miembros del cuerpo técnico y en los oficiales situados alrededor del terreno de juego. Mayor seguridad en Windows: el complemento ya no modifica ningún elemento ajeno al retrato del entrenador (esto podría solucionar los problemas con las presentaciones de las competiciones)."
+    },
+    {
+      "note": "Corregido: el juego podía quedarse bloqueado en la pantalla de carga, justo antes del menú principal (Mac). El complemento ya no supervisa el almacén de datos del juego desde el momento en que este arranca; ahora solo lo hace una vez abierta una partida, durante uno o dos segundos, para identificar al entrenador a cargo.",
+      "version": "V.1.0.5",
+      "date": "2026-11-27"
     }
   ],
   "screenshots": [
