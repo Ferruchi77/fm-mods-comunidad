@@ -12,8 +12,8 @@
     }
   ],
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/aSOa1sAK8FJtRRMFX57EX7c9CjdgE95p77nDjBfX.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/Pq6sfL7Ze8hgJDzO9ijCvblZ9CBQdCoSdnNzXevH.png"
+    "/img/covers/interview-plus-s1-6569afc6.webp",
+    "/img/covers/interview-plus-s2-f84c2f84.webp"
   ],
   "featured": false,
   "date": "2026-11-12",
@@ -21,7 +21,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/NbIM8kQzGpgsflxTUxbSgu7tYoTHPogMT7oGjA45.png?width=880",
+  "cover": "/img/covers/interview-plus-cover-ae9873f8.webp",
   "download_url": "https://sortitoutsi.net/content/78468/interview-plus-v010",
   "title": "Interview Plus",
   "card_text": "Plugin BepInEx 6 para FM27 que convierte las ruedas de prensa en una sala 3D en vivo con tu mánager, periodistas y paneles de competición.",
