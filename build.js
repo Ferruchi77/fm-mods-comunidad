@@ -10,7 +10,7 @@ const C={
   email:'fmmodscomunidad@gmail.com',            // recibe los "enlace caído"
   requests:'',       // formulario de peticiones (otro Google Form). Si lo dejas vacío, se pide por X
   requestsEmbed:'',  // opcional: URL de "incrustar" del formulario para verlo dentro de la página
-  version:'V2.8',   // versión del proyecto, formato V<mayor>.<menor> (V2.3 → V2.4 → … → V2.9 → V3.0). Súbela en cada entrega: sale en el pie de la web y en el panel
+  version:'V2.8',   // versión del proyecto, formato V<mayor>.<menor> (V2.3 → V2.4 → … → V2.8 → V3.0). Súbela en cada entrega: sale en el pie de la web y en el panel
   reload:['FM24'],   // versiones de FM en las que hay que recargar el skin/caché (en el resto el juego lo hace solo)
   slots:{'bajo-titulo':'','junto-descarga':''}, // IDs de bloque de anuncio (data-ad-slot) de AdSense
   submit:'https://forms.gle/MRgz9tF5xXea5EAn8'   // formulario "Envía tu mod"
@@ -35,8 +35,15 @@ ca:{slug:'ca',html:'ca',hl:'ca',loc:'ca-ES',og:'ca_ES',name:'Català',code:'CA'}
 pt:{slug:'pt-br',html:'pt-BR',hl:'pt-BR',loc:'pt-BR',og:'pt_BR',name:'Português (Brasil)',code:'PT-BR'},it:{slug:'it',html:'it',hl:'it',loc:'it-IT',og:'it_IT',name:'Italiano',code:'IT'}};
 let CUR='es',BASE='';   // idioma que se está generando y su prefijo de URL
 const strictW=[],sw=x=>{console.warn(x);strictW.push(x)};   // avisos que con STRICT=1 son errores (los usa la acción de GitHub «Comprobar»)
-LANGS.forEach(l=>{try{DICT[l]=JSON.parse(fs.readFileSync(`locales/${l}.json`,'utf8'))}catch(e){console.warn(`⚠ locales/${l}.json: ${e.message}`);DICT[l]={}}});
-LANGS.slice(1).forEach(l=>{Object.keys(DICT.es).forEach(k=>{if(!(k in DICT[l]))sw(`⚠ locales/${l}.json: falta «${k}» (se mostrará en español)`)});Object.keys(DICT[l]).forEach(k=>{if(!(k in DICT.es))sw(`⚠ locales/${l}.json: «${k}» no existe en es.json`)})});
+LANGS.forEach(l=>{try{const j=JSON.parse(fs.readFileSync(`locales/${l}.json`,'utf8'));if(!j||typeof j!=='object'||Array.isArray(j))throw new Error('formato no válido (se esperaba un objeto)');DICT[l]=j}catch(e){console.warn(`⚠ locales/${l}.json: ${e.message}${l==='es'?'':' (todos sus textos se tratan como pendientes de traducir y se verán en español)'}`);DICT[l]={}}});
+// V2.8 · traducción de la interfaz pendiente (falta, vacía o con marcadores {x} distintos del español): no es un error; se muestra el texto en español y se avisa (con STRICT=1 tampoco falla)
+const dvars=x=>[...String(x).matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort().join(',');
+LANGS.slice(1).forEach(l=>{const pend=[];
+  Object.keys(DICT.es).forEach(k=>{const v=DICT[l][k];let why='';
+    if(!(k in DICT[l]))why='falta';else if(typeof v!=='string'||!v.trim())why='vacío';else if(dvars(v)!==dvars(DICT.es[k]))why='marcadores {x} distintos del español';
+    if(why){DICT[l][k]=DICT.es[k];pend.push(`${k} (${why})`)}});
+  if(pend.length)console.warn(`⚠ locales/${l}.json: ${pend.length} texto(s) de la interfaz pendientes de traducir (se muestran en español): ${pend.slice(0,8).join(', ')}${pend.length>8?', …':''}`);
+  Object.keys(DICT[l]).forEach(k=>{if(!(k in DICT.es))sw(`⚠ locales/${l}.json: «${k}» no existe en es.json`)})});
 const I18N_JS='window.FM_DICT='+JSON.stringify(DICT)+';window.FM_LM='+JSON.stringify(LM)+';\n'+fs.readFileSync('public/js/i18n.js','utf8');
 V.i18n=require('crypto').createHash('md5').update(I18N_JS).digest('hex').slice(0,8);
 const fmtT=(s,v)=>String(s).replace(/\{(\w+)\}/g,(_,k)=>v&&v[k]!=null?v[k]:'');
@@ -47,17 +54,23 @@ const S=(k,v,tag='span',cls='')=>`<${tag}${cls?` class="${cls}"`:''}${I(k,v)}>${
 const SH=(k,v,tag='span',cls='')=>`<${tag}${cls?` class="${cls}"`:''} data-i18n-html="${k}"${pj(v)}>${T(k,v)}</${tag}>`;  // textos propios con <b>/<a>
 const AM=(a,v)=>Object.entries(a).map(([n,k])=>`${n}="${esc(T(k,v))}"`).join(' ')+` data-i18n-attr="${Object.entries(a).map(([n,k])=>n+':'+k).join(';')}"${pj(v)}`;
 // Textos libres de los editores (novedades, texto breve) traducidos por scripts/translate.js → content/traducciones.json
-let TRC={};try{TRC=JSON.parse(fs.readFileSync('content/traducciones.json','utf8'))}catch{}
-const trMissing=new Set();
+const TR_FILE=process.env.TR_FILE||'content/traducciones.json';
+// V2.8 · si traducciones.json falta, está roto o tiene entradas mal formadas NO falla nada: esos textos son «pendientes» (se ven en español) y se avisa
+let TRC={};try{const j=JSON.parse(fs.readFileSync(TR_FILE,'utf8'));if(j&&typeof j==='object'&&!Array.isArray(j))TRC=j;else console.warn(`⚠ ${TR_FILE}: formato no válido (se esperaba un objeto): todos los textos libres quedan pendientes de traducir`)}
+catch(e){console.warn(e.code==='ENOENT'?`⚠ ${TR_FILE} no existe: todos los textos libres quedan pendientes de traducir (se ven en español)`:`⚠ ${TR_FILE} ilegible (${e.message}): todos los textos libres quedan pendientes de traducir (se ven en español)`)}
+const trMissing=new Map();   // hash del texto → idiomas en los que falta su traducción
+const markMissing=(h,l)=>{(trMissing.get(h)||trMissing.set(h,new Set()).get(h)).add(l)};
 // Fichas renombradas (scripts/renombrados.json): {slugAntiguo: slugNuevo}
 let REN={};try{REN=JSON.parse(fs.readFileSync('scripts/renombrados.json','utf8')).slugs||{}}catch{}
-// Devuelve el texto libre del editor en el idioma de la página (si aún no está traducido, el original en español)
 const sha=x=>require('crypto').createHash('sha1').update(x,'utf8').digest('hex').slice(0,12);
-const tx=t=>{if(CUR==='es'){const x=String(t||'').trim(),e=x&&TRC[sha(x)];return e&&e.es?e.es:t}   // en español solo cambia si hay entrada «es» (texto escrito en otro idioma en el panel)
-  const x=String(t||'').trim();if(!x)return t;const h=sha(x),e=TRC[h];
-  if(e&&e[CUR])return e[CUR];trMissing.add(h);return t};
-// Nombre del mod en cada idioma (V1.9): usa las mismas traducciones (content/traducciones.json) y, si falta, el original.
-const trTo=(t,l)=>{const x=String(t||'').trim(),e=x?TRC[sha(x)]:null;return e&&e[l]?e[l]:x};
+// Traducción válida de un texto a un idioma (cadena no vacía) o null: cualquier otra cosa (sin entrada, idioma sin rellenar, valor que no es texto…) cuenta como pendiente
+const trGet=(x,l)=>{const e=x?TRC[sha(x)]:null,v=e&&typeof e==='object'?e[l]:null;return typeof v==='string'&&v.trim()?v:null};
+// Devuelve el texto libre del editor en el idioma de la página (si aún no está traducido, el original en español, y se anota como pendiente)
+const tx=t=>{const x=String(t==null?'':t).trim();if(!x)return t;
+  if(CUR==='es'){const v=trGet(x,'es');return v===null?t:v}   // en español solo cambia si hay entrada «es» (texto escrito en otro idioma en el panel)
+  const v=trGet(x,CUR);if(v!==null)return v;markMissing(sha(x),CUR);return t};
+// Nombre del mod en cada idioma (V1.9): usa las mismas traducciones (content/traducciones.json) y, si falta, el original (anotado como pendiente).
+const trTo=(t,l)=>{const x=String(t==null?'':t).trim();if(!x)return x;const v=trGet(x,l);if(v!==null)return v;if(l!=='es')markMissing(sha(x),l);return x};
 const titles=m=>[...new Set([String(m.title||'').trim(),...LANGS.map(l=>trTo(m.title,l))].filter(Boolean))];   // el nombre en todos los idiomas (para que el buscador lo encuentre en cualquiera)
 const ctx={C,CATS,BADGE,LATEST:'',ad:null,T,tx},R=F.make(ctx);
 const {catOf,badges,authText,vchips,compat,needsReload,installPaths,hist,report,trAttr,mt}=R;
@@ -395,6 +408,7 @@ try{const up='public/img/uploads';fs.readdirSync(up).forEach(f=>{const sz=fs.sta
  const bad=Q.filter(q=>q.missing.length);console.log(`· calidad: ${bad.length} de ${Q.length} fichas con algún campo opcional sin rellenar (detalle en /admin/estadisticas.html)`)}
 {const f=p.join(OUT,'sw.js');if(fs.existsSync(f))fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/__BUILD__/g,C.version+'-'+V.css+V.app+V.i18n))}
 if(C.adsense)W(`${OUT}/ads.txt`,`google.com, ${C.adsense.replace(/^ca-/,'')}, DIRECT, f08c47fec0942fa0\n`);
-if(trMissing.size)console.warn(`⚠ ${trMissing.size} texto(s) de novedades/tarjetas sin traducir (se ven en español en los demás idiomas). Pásaselos a Claude: node scripts/translate.js --check`);
+if(trMissing.size){const per=LANGS.slice(1).map(l=>[l,[...trMissing.values()].filter(x=>x.has(l)).length]).filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join(' · ');
+  console.warn(`⚠ ${trMissing.size} texto(s) de novedades/tarjetas sin traducir (se ven en español en los demás idiomas${per?'; '+per:''}). Pásaselos a Claude: node scripts/translate.js --check`)}
 if(strictW.length&&process.env.STRICT==='1'){console.error(`\n${strictW.length} problema(s) con STRICT=1:`);strictW.forEach(x=>console.error('  '+x));process.exit(1)}
 console.log(`OK: ${mods.length} mods → ${OUT}/`);

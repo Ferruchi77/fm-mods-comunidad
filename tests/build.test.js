@@ -60,7 +60,7 @@ test('srcset: tarjetas con 320/640 y ancho real del original',()=>{
 });
 
 // ===== V1.9 =====
-const FM=require('../public/js/ficha.js'),read=f=>fs.readFileSync(f,'utf8');
+const FM=require('../public/js/ficha.js'),read=f=>fs.readFileSync(f,'utf8'),TR=require('./_trad.js');
 test('V1.9 · «Más como este» usa las mismas tarjetas y parrilla que «Imprescindibles», fuera de la barra lateral',()=>{
   const all=slugs.map(s=>rd(`mod/${s}/index.html`)).join('\n');
   assert.ok(/<section class="rel-sec"><h2[^>]*>[^<]+<\/h2><div class="grid feat-grid"><a class="card"/.test(all));
@@ -80,17 +80,19 @@ test('V1.9 · Novedades: filtros, salto por meses y tarjetas con fecha, tipo y p
     assert.ok(/<li class="nv nv-(new|upd)"[^>]*data-nt="(new|update)"[^>]*data-dt="\d{4}-\d{2}-\d{2}"/.test(h));
     assert.ok(/<time class="ud/.test(h),l)}
   assert.ok(/<ul class="nvl nv-home"><li class="nv/.test(rd('index.html')))});
-test('V1.9 · el nombre del mod se traduce en cada idioma (tarjeta, ficha, SEO y buscador)',()=>{
-  const T=JSON.parse(read('content/traducciones.json')),sha=t=>require('crypto').createHash('sha1').update(t.trim(),'utf8').digest('hex').slice(0,12);
-  const e=T[sha('Megapack de Caras 3D')];assert.ok(e);
-  for(const l of ['en','ca','fr','pt','it']){
-    const h=rd(PREF[l]+'mod/megapack-de-caras-3d/index.html');
-    assert.ok(h.includes(`<h1>${FM.esc(e[l])}</h1>`),`${l}: h1`);assert.ok(h.includes(`<title>${FM.esc(e[l])} (`),`${l}: title`);
-    assert.ok(rd(PREF[l]+'index.html').includes(`<h3>${FM.esc(e[l])}</h3>`),`${l}: tarjeta`)}
-  assert.ok(rd('mod/megapack-de-caras-3d/index.html').includes('<h1>Megapack de Caras 3D</h1>'));
-  const s=JSON.parse(rd('data/search.json')).find(x=>x.s==='megapack-de-caras-3d');
-  assert.equal(s.tt.en,e.en);assert.ok(s.n.includes('3d faces megapack')&&s.n.includes('megapack de caras 3d'));
-  assert.ok(/ttl=m=>\(m\.tt&&m\.tt\[i18n\.lang\]\)/.test(read('public/js/app.js')))});
+test('V1.9 · el nombre del mod se traduce en cada idioma (tarjeta, ficha, SEO y buscador)',(t)=>{
+  // V2.8 · basado en los datos: traducción si existe; si está pendiente, el nombre original (fallback). Lo pendiente solo avisa.
+  const sl=slugs.includes('megapack-de-caras-3d')?'megapack-de-caras-3d':slugs[0],m=JSON.parse(read(`content/mods/${sl}.json`)),base=String(m.title).trim(),pend=new Set();
+  const nm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),sj=JSON.parse(rd('data/search.json')).find(x=>x.s===sl);
+  for(const l of Object.keys(PREF)){const e=TR.expected(base,l),h=rd(PREF[l]+`mod/${sl}/index.html`);
+    assert.ok(h.includes(`<h1>${FM.esc(e.text)}</h1>`),`${l}: h1`);assert.ok(h.includes(`<title>${FM.esc(e.text)} (`),`${l}: title`);
+    assert.ok(rd(PREF[l]+'mods/index.html').includes(`<h3>${FM.esc(e.text)}</h3>`),`${l}: tarjeta`);
+    if(e.pending)pend.add(`${sl} (${l})`);
+    else if(l!=='es')assert.equal(sj.tt[l],e.text,`${l}: buscador`);
+    if(!e.pending||l==='es')assert.ok(sj.n.includes(nm(e.text)),`${l}: el buscador encuentra «${e.text}»`)}
+  assert.ok(sj.n.includes(nm(base)),'el buscador encuentra el nombre original');
+  assert.ok(/ttl=m=>\(m\.tt&&m\.tt\[i18n\.lang\]\)/.test(read('public/js/app.js')));
+  TR.warn(t,pend)});
 test('V1.9 · texto enriquecido: negrita, color y listas con guiones; escapa HTML y se limpia en extractos',()=>{
   assert.equal(FM.rich('Hola **mundo** [color=#ff0000]rojo[/color]\nlinea2\n\n- uno\n- dos <b>x</b>\n\nFin <script>'),
     '<p>Hola <strong>mundo</strong> <span style="color:#ff0000">rojo</span><br>linea2</p><ul><li>uno</li><li>dos &lt;b&gt;x&lt;/b&gt;</li></ul><p>Fin &lt;script&gt;</p>');
@@ -152,17 +154,19 @@ test('V2.3 · fichas renombradas: archivo nuevo, antiguo fuera, redirecciones 30
   const ob=JSON.parse(read('scripts/obsoletos.json')).borrar.map(x=>x.ruta);
   for(const o of Object.keys(R))assert.ok(ob.includes(`content/mods/${o}.json`),'el CI avisa de borrar la ficha antigua');
 });
-test('V2.3 · el nombre del mod sale traducido en cada idioma (también en español si el original está en inglés) y el buscador encuentra el original',()=>{
-  const g=(l,slug)=>rd(p.join(PREF[l],'mod',slug,'index.html')).match(/<title>([^<]*)<\/title>/)[1];
-  assert.ok(g('es','kit-converter').startsWith('Conversor de Kits'),'es');
-  assert.ok(g('en','kit-converter').startsWith('Kit Converter'),'en');
-  assert.ok(g('fr','kit-converter').startsWith('Convertisseur de Kits'),'fr');
-  assert.ok(g('ca','stadium-megapack').startsWith("Megapack d'Estadis")||g('ca','stadium-megapack').includes('Estadis'),'ca');
-  assert.ok(g('pt','referee-kits').startsWith('Uniformes de Árbitros'),'pt');
-  assert.ok(g('it','training-assistant').startsWith('Assistente Allenamenti'),'it');
-  assert.ok(g('es','facedrop').startsWith('FaceDrop'),'los nombres propios se mantienen');
-  const sj=JSON.parse(rd('data/search.json'));const flat=JSON.stringify(sj);
-  assert.ok(flat.includes('Kit Converter')&&flat.includes('Conversor de Kits'),'buscador: original y traducciones');
+test('V2.3 · el nombre del mod sale traducido en cada idioma (también en español si el original está en inglés) y el buscador encuentra el original',(t)=>{
+  // V2.8 · basado en los datos: se espera la traducción si existe y, si está pendiente, el nombre original (fallback); lo pendiente solo avisa
+  const pend=new Set(),titleOf=l=>s=>rd(p.join(PREF[l],'mod',s,'index.html')).match(/<title>([^<]*)<\/title>/)[1];
+  for(const s of slugs){const m=JSON.parse(fs.readFileSync(`content/mods/${s}.json`,'utf8'));if(!String(m.title||'').trim())continue;
+    for(const l of Object.keys(PREF)){const e=TR.expected(m.title,l);
+      assert.ok(TR.decode(titleOf(l)(s)).startsWith(e.text),`${l}/${s}: el título debe empezar por «${e.text}»`);
+      if(e.pending)pend.add(`${s} (${l})`)}}
+  const sj=JSON.parse(rd('data/search.json'));
+  for(const x of sj){const m=JSON.parse(fs.readFileSync(`content/mods/${x.s}.json`,'utf8')),base=String(m.title).trim();
+    assert.equal(x.t,m.title,`buscador: ${x.s} conserva el nombre original`);
+    const want=Object.fromEntries(['es',...TR.LANGS].map(l=>[l,TR.get(base,l)]).filter(([l,v])=>v&&v!==base));
+    assert.deepEqual(x.tt||{},want,`buscador: ${x.s} lleva todos los nombres traducidos que existan`)}
+  TR.warn(t,pend);
 });
 
 test('V2.3 · las páginas llevan window.FM_REN y app.js migra favoritos, me gusta y valoraciones al slug nuevo',()=>{
@@ -171,27 +175,35 @@ test('V2.3 · las páginas llevan window.FM_REN y app.js migra favoritos, me gus
   const a=read('public/js/app.js');assert.ok(/window\.FM_REN/.test(a)&&/'fm_favs','fm_likes'/.test(a)&&/'fm_rate','fm_rate_sync'/.test(a));
 });
 
-test('V2.3 · search.json lleva el nombre en español (si difiere del original) para que las sugerencias salgan en el idioma de la página',()=>{
-  const s=JSON.parse(rd('data/search.json')).find(x=>x.s==='kit-converter');
-  assert.equal(s.t,'Kit Converter');assert.equal(s.tt.es,'Conversor de Kits');assert.equal(s.tt.fr,'Convertisseur de Kits');
-});
+test('V2.3 · search.json lleva el nombre en español (si difiere del original) para que las sugerencias salgan en el idioma de la página',(t)=>{
+  let n=0;for(const x of JSON.parse(rd('data/search.json'))){const es=TR.get(x.t,'es');
+    if(es&&es!==String(x.t).trim()){n++;assert.equal(x.tt.es,es,`${x.s}: nombre en español`)}else assert.ok(!(x.tt&&x.tt.es),`${x.s}: sin entrada «es» no hay nombre en español`)}
+  if(!n)t.diagnostic('AVISO: ninguna ficha tiene nombre en español distinto del original en traducciones.json (nada que comprobar)')});
 
-test('V2.4 · textos corregidos en español mediante la entrada es de traducciones.json',()=>{
-  const h=rd('index.html'),m=rd('mods/index.html');
-  assert.ok(m.includes('Megapack Chándales')&&!m.includes('Megapack Chandales'),'acento');
-  assert.ok(m.includes('Medios de Comunicación Reales')&&!m.includes('Medios Comunicación Reales'),'«de»');
-  assert.ok(m.includes('Megapack de realismo que ajusta')&&!m.includes('>Megapack de realism que'),'realismo (el texto antiguo solo queda en el índice de búsqueda oculto, en minúsculas)');
-  assert.ok(rd('en/mods/index.html').includes('Tracksuit Megapack'),'los demás idiomas no cambian');
-});
-
-test('V2.5 · las descripciones, instrucciones y avisos de compatibilidad se traducen en cada idioma (ficha y SEO)',()=>{
-  const g=(l,s)=>rd(p.join(PREF[l],'mod',s,'index.html')),meta=h=>(h.match(/<meta name="description" content="([^"]*)"/)||[])[1]||'';
-  assert.match(meta(g('es','3d-live-action-cam')),/^3D Live Action Cam \(v5\.0\) transforma la realización/);
-  assert.match(meta(g('en','3d-live-action-cam')),/^3D Live Action Cam \(v5\.0\) transforms the way matches/);
-  assert.match(meta(g('fr','3d-live-action-cam')),/transforme la réalisation des matchs/);
-  assert.ok(g('en','3d-live-action-cam').includes('Cinematic cameras')&&!g('en','3d-live-action-cam').includes('Cámaras cinemáticas'));
-  assert.ok(g('pt','kojuro-skin').includes('Instalação')&&!g('pt','kojuro-skin').includes('Cierra completamente'));
-  for(const l of Object.keys(PREF))assert.ok(!/\[cite/.test(g(l,'dressing-room-kit-fix')),l+': sin marcas [cite:]');
+test('V2.4 · textos corregidos en español mediante la entrada es de traducciones.json',(t)=>{
+  // V2.8 · basado en los datos: cada nombre con entrada «es» sale corregido en español (y el original ya no se ve en las tarjetas); los demás idiomas no cambian
+  const m=rd('mods/index.html');let n=0;
+  for(const s of slugs){const mod=JSON.parse(read(`content/mods/${s}.json`)),base=String(mod.title||'').trim(),es=TR.get(base,'es');
+    if(!es||es===base)continue;n++;
+    assert.ok(m.includes(`<h3>${FM.esc(es)}</h3>`)&&!m.includes(`<h3>${FM.esc(base)}</h3>`),`${s}: «${es}» en vez de «${base}»`);
+    for(const l of TR.LANGS)assert.ok(rd(PREF[l]+'mods/index.html').includes(`<h3>${FM.esc(TR.expected(base,l).text)}</h3>`),`${s}: ${l} no cambia`)}
+  if(!n)t.diagnostic('AVISO: no hay entradas «es» en traducciones.json (nada que comprobar)')});
+test('V2.5 · las descripciones, instrucciones y avisos de compatibilidad se traducen en cada idioma (ficha y SEO)',(t)=>{
+  // V2.8 · basado en los datos: la ficha y su meta description llevan la traducción si existe o, si está pendiente, el texto base (fallback sin error)
+  const g=(l,s)=>rd(p.join(PREF[l],'mod',s,'index.html')),meta=h=>TR.decode((h.match(/<meta name="description" content="([^"]*)"/)||[])[1]||'');
+  const pre=x=>TR.flat(FM.plain(x)).slice(0,30),pend=new Set();
+  for(const s of slugs){const m=JSON.parse(fs.readFileSync(`content/mods/${s}.json`,'utf8'));
+    for(const l of Object.keys(PREF)){const h=g(l,s),txt=TR.flat(h);
+      for(const campo of ['description','instructions','compat_note']){const v=String(m[campo]||'').trim();if(!v)continue;
+        const e=TR.expected(v,l),first=pre(e.text.split('\n').find(x=>x.trim())||e.text);
+        if(first)assert.ok(txt.includes(first),`${l}/${s}: «${campo}» debe mostrar «${first}»`);
+        if(campo==='description'&&pre(e.text))assert.ok(meta(h).startsWith(pre(e.text)),`${l}/${s}: la meta description debe empezar por «${pre(e.text)}»`);
+        if(!e.pending&&l!=='es'){const bl=TR.flat(FM.plain(v.split('\n').find(x=>x.trim())||v)).slice(0,60);   // la frase en español no puede seguir en la página salvo que forme parte de la propia traducción
+          if(bl&&txt.includes(bl))assert.ok(TR.flat(FM.plain(e.text)).includes(bl),`${l}/${s}: «${campo}» traducido no debe seguir en español`)}
+        if(e.pending)pend.add(`${s}.${campo} (${l})`)}}}
+  assert.ok(g('pt',slugs[0]).includes(JSON.parse(read('locales/pt.json')).install_h||'Instalação'),'los textos de la interfaz se traducen');
+  for(const l of Object.keys(PREF))for(const s of slugs)assert.ok(!/\[cite/.test(g(l,s)),`${l}/${s}: sin marcas [cite:]`);
+  TR.warn(t,pend);
 });
 test('V2.5 · translate.js incluye descripción, instrucciones y aviso de compatibilidad (los textos pendientes se avisan, no fallan)',(t)=>{
   assert.match(read('scripts/translate.js'),/add\(m\.description\);add\(m\.instructions\);add\(m\.compat_note\)/);
@@ -225,8 +237,19 @@ test('V2.6 · la ficha muestra las listas numeradas (<ol>) y respeta la numeraci
   assert.equal(FM.rich('Pasos:\n1. a\nnota\n3. c'),'<p>Pasos:</p><ol><li>a</li></ol><p>nota</p><ol start="3"><li>c</li></ol>');
   assert.equal(FM.rich('- a\n- b'),'<ul><li>a</li><li>b</li></ul>');
   assert.ok(!FM.rich('1. <script>x</script>').includes('<script'));
-  const k=rd('mod/kojuro-skin/index.html');assert.ok(/<ol><li>Cierra completamente[\s\S]*<ol start="3"><li>Realiza una copia/.test(k),'Kojuro: pasos numerados con continuidad');
+  // V2.8 · ficha de prueba propia (antes dependía del texto de «Kojuro», que el editor puede cambiar)
+  const T=fs.mkdtempSync(p.join(os.tmpdir(),'fmol-'));
+  for(const d of ['content','locales','public','scripts'])fs.cpSync(d,p.join(T,d),{recursive:true});
+  for(const f of ['build.js','package.json'])fs.copyFileSync(f,p.join(T,f));
+  const fp=p.join(T,'content/mods/tcm-logos.json'),m=JSON.parse(fs.readFileSync(fp,'utf8'));
+  m.description='Pasos de prueba:\n1. Cierra completamente el juego\n2. Copia los archivos\nUna nota intermedia\n3. Realiza una copia de seguridad\n4. Abre el juego';
+  fs.writeFileSync(fp,JSON.stringify(m,null,2));
+  const O=p.join(T,'out'),b=cp.spawnSync(process.execPath,['build.js'],{cwd:T,env:{...process.env,OUT_DIR:O,SYNC_AUTHORS:'0',NO_STATS_FETCH:'1'},encoding:'utf8'});
+  assert.equal(b.status,0,b.stderr);
+  const k=fs.readFileSync(p.join(O,'mod/tcm-logos/index.html'),'utf8');
+  assert.ok(/<ol><li>Cierra completamente[\s\S]*<ol start="3"><li>Realiza una copia/.test(k),'pasos numerados con continuidad');
   assert.ok(/<ol start="3"><li>Realiza una copia/.test(k.replace(/<\/?strong>/g,'')));
+  fs.rmSync(T,{recursive:true,force:true});
 });
 test('V2.6 · el panel trae un autor preparado en los mods nuevos y el botón de lista numerada',()=>{
   const cfg=read('public/admin/config.yml'),i=cfg.indexOf('name: authors'),blk=cfg.slice(i,i+400);
