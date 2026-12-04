@@ -7,7 +7,7 @@
     }
   ],
   "install_path": "",
-  "modified": "2026-11-29",
+  "modified": "2026-12-04",
   "updates": [
     {
       "note": "✅ Real players new face drop across ALL saves\n✅ Women's teams fixed\n✅ Removing a face brings back the standard head",
@@ -32,7 +32,12 @@
     {
       "version": "V.0.5",
       "date": "2026-11-29",
-      "note": "Ctrl+G → buscar imagen de ese jugador → «Copiar imagen»\n\nFaceDrop hace el resto:\n✔ elimina el fondo\n✔ recorta y endereza la cabeza\n✔ ajusta el tamaño al formato de un «facepack»\n✔ la añade a tu partida guardada"
+      "note": "Ctrl+G → buscar imagen de ese jugador → «Copiar imagen»\n\nFaceDrop hace el resto:\n✅ elimina el fondo\n✅ recorta y endereza la cabeza\n✅ ajusta el tamaño al formato de un «facepack»\n✅ la añade a tu partida guardada"
+    },
+    {
+      "date": "2026-12-02",
+      "version": "V.5.1",
+      "note": "✅ El recorte (cutout) ya no inclina los rostros que están en posición recta\n✅ Ctrl+G permite encontrar el nombre en más pantallas y aspectos (skins)\n✅ Se detecta la carpeta de usuario incluso con más de 40 mods"
     }
   ],
   "featured": false,
