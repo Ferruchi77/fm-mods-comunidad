@@ -5,6 +5,13 @@
     }
   ],
   "modified": "2026-11-29",
+  "updates": [
+    {
+      "version": "V.1.01",
+      "date": "2026-12-02",
+      "note": "Se corrigió el error de la «cabeza negra» (Black Head Bug) mediante el uso del mod Real Faces 2.0."
+    }
+  ],
   "screenshots": [
     "/img/covers/ballon-dor-3d-gala-ceremony-mod-s1-02c26874.webp",
     "/img/covers/ballon-dor-3d-gala-ceremony-mod-s2-2daeb098.webp",
