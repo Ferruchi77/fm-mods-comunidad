@@ -32,10 +32,10 @@
     }
   ],
   "screenshots": [
-    "https://fmseasonhub.com/_astro/02.BnlHBRHk_Z1XSisX.webp",
-    "https://fmseasonhub.com/_astro/03.B9gH32Aa_1anYYA.webp",
-    "https://fmseasonhub.com/_astro/04.BsqYCDVT_Z2qgjDM.webp",
-    "https://fmseasonhub.com/_astro/05.rj0WxpW3_Z2766TA.webp"
+    "/img/covers/training-assistant-s1-6fbc00ae.webp",
+    "/img/covers/training-assistant-s2-f9cb7e4c.webp",
+    "/img/covers/training-assistant-s3-059aa25a.webp",
+    "/img/covers/training-assistant-s4-6512ae9a.webp"
   ],
   "featured": false,
   "date": "2026-11-07",
@@ -44,7 +44,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://fmseasonhub.com/_astro/01.gCxKTVVU_FcyNj.webp",
+  "cover": "/img/covers/training-assistant-cover-f5f00d98.webp",
   "download_url": "https://fmseasonhub.com/es/plugins/trainingassistant-fm27",
   "title": "Training Assistant",
   "card_text": "Automatiza y planifica los entrenamientos semanales en FM27 según tu táctica y calendario, adaptando cargas y con tu aprobación previa.",
