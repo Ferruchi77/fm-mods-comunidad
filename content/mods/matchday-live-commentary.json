@@ -6,10 +6,10 @@
   ],
   "modified": "2026-12-04",
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/4aKpHKpKuaH5p25mKNmerdtQLAV9Coab5XL7EAmH.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/xZxBIRaKpczEDYFI1lhCj9TnaR9iK2ASH6gsQ54E.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/NtMmn0axeChk0YsmSBbvdA2RyAvWhoIz1YgiVngP.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/rPEfKk1lOCLxnjvR0XWhcVIIdn1WIajGEkmbvfyW.png"
+    "/img/covers/matchday-live-commentary-s1-1dda2e0d.webp",
+    "/img/covers/matchday-live-commentary-s2-c280719c.webp",
+    "/img/covers/matchday-live-commentary-s3-bdbc3d93.webp",
+    "/img/covers/matchday-live-commentary-s4-147b6345.webp"
   ],
   "featured": false,
   "date": "2026-12-02",
@@ -17,7 +17,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/BiYi95dt8lbvbUJfeTgGDiz1rB9qOByh55SJ8uWP.jpg",
+  "cover": "/img/covers/matchday-live-commentary-cover-159a02da.webp",
   "download_url": "https://sortitoutsi.net/content/75878/fm26-matchday-live-commentary-mod-deutsch-english",
   "title": "MatchDay Live Commentary",
   "card_text": "Plugin BepInEx 6 para FM27 con narración en vivo en 14 idiomas, dúo de comentaristas, marcadores carrusel, estadísticas e integración con IA.",
