@@ -1,0 +1,28 @@
+{
+  "authors": [
+    {
+      "ref": "joni9"
+    }
+  ],
+  "modified": "2026-12-04",
+  "screenshots": [
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/3YVDeQMJK0qsuTgLbOgXFTluL2kMXvKlCfCQcxSp.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/B2peZwMJRA6BFL8uVno8G3YMK2i78cTocz4LDKAn.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/mQll00DzClbPo5uORxkEXjqNhdQ46q3vnwdHVPBS.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/QpMoQwOfALM55OjEYD7qruqgh30tknWYzJzwbMdG.png"
+  ],
+  "featured": false,
+  "date": "2026-12-01",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/nU4Wvpc26CljgBtMniaKZpg4CWdc6aOVikqaVEJV.png",
+  "download_url": "https://sortitoutsi.net/content/80321/fm27-3d-team-photo",
+  "title": "3D Team Photo Studio",
+  "card_text": "Plugin BepInEx 6 para FM27 que renderiza la foto oficial en 3D de plantilla y técnico en el estadio, en ficha o estudio interactivo",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "FM27 3D Team Photo Studio es un plugin para Football Manager 27 mediante BepInEx 6 (Unity IL2CPP) que renderiza la foto de plantilla del primer equipo y del entrenador en 3D dentro del estadio del club, tanto como banner en el perfil del club como en un estudio interactivo a pantalla completa.\n\n**Características principales**\n- Banner en perfil y estudio 3D a pantalla completa: Muestra un banner plegable bajo la cabecera del perfil del club con cambios rápidos de equipación (local, visitante, tercera), ajuste manual de ID de estadio, recarga y acceso al estudio a pantalla completa (F3), que reúne hasta 30 jugadores del primer equipo (configurable) más el entrenador en tres filas.\n- Controles de cámara, escena y ajustes: Permite mover (clic izquierdo y arrastrar), orbitar (clic derecho y arrastrar), hacer zoom (rueda del ratón), restablecer (doble clic o R) y enfocar a un jugador desde la leyenda, además de usar C para preajustes de cámara, T para rotar el fondo del estadio en pasos de 90 grados, W para iluminación (diurna, dorada o focos), K para equipación/chándal de plantilla, M para traje/chándal del entrenador, G para mascota (si se usa FMMascotMod), Q para calidad alta del estadio, N / L / H para etiquetas, leyenda y HUD, y U o el botón de ID para forzar estadio o elegir bundles personalizados.\n- Compatibilidad y configuración: Funciona con packs de cabezas 3D (FMHeads, MyHead, RealFaces 2.0 y cabezas estándar de FM27 como respaldo), estadios 3D (como BassyBoy 3D Stadiums), equipaciones/chándales instalados y FMMascotMod, generando automáticamente BepInEx\\config\\fm27.teamphoto3d.cfg para ajustar atajo, altura del banner, tamaño máximo de plantilla, resolución/carpeta de exportación y otras opciones.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (Unity IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Coloca TeamPhoto3D.dll dentro de la carpeta de plugins de BepInEx de tu instalación de Football Manager 27: Football Manager 27\\BepInEx\\plugins\\\n2. Inicia Football Manager 27 para que se genere automáticamente el archivo de configuración BepInEx\\config\\fm27.teamphoto3d.cfg.\n3. Abre el perfil de un club para ver el banner 3D o pulsa F3 para abrir el estudio interactivo a pantalla completa (y, si lo deseas, edita el archivo .cfg para personalizar parámetros)."
+}
