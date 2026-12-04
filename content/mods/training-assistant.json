@@ -4,7 +4,7 @@
       "ref": "fm-season-hub"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-04",
   "updates": [
     {
       "note": "- Corrección para identificar el inicio correcto del calendario.",
@@ -19,23 +19,37 @@
     {
       "version": "V.0.9.4",
       "date": "2026-11-15"
+    },
+    {
+      "date": "2026-12-02",
+      "version": "V.1.0",
+      "note": "Training Assistant ahora es gratuito para todos 🔥\nLa versión 1.0 incluye Entrenamiento Individual y Mentoría."
+    },
+    {
+      "version": "V.1.0.1",
+      "date": "2026-12-03",
+      "note": "Pequeñas correcciones"
     }
+  ],
+  "screenshots": [
+    "https://fmseasonhub.com/_astro/02.BnlHBRHk_Z1XSisX.webp",
+    "https://fmseasonhub.com/_astro/03.B9gH32Aa_1anYYA.webp",
+    "https://fmseasonhub.com/_astro/04.BsqYCDVT_Z2qgjDM.webp",
+    "https://fmseasonhub.com/_astro/05.rj0WxpW3_Z2766TA.webp"
   ],
   "featured": false,
   "date": "2026-11-07",
-  "badges": [
-    "De pago"
-  ],
+  "badges": [],
   "status": "🟢 Publicado",
   "fm_versions": [
     "FM27"
   ],
-  "cover": "/img/covers/training-assistant-cover.webp",
-  "download_url": "https://www.patreon.com/fmsh/posts/training-update-175278637",
+  "cover": "https://fmseasonhub.com/_astro/01.gCxKTVVU_FcyNj.webp",
+  "download_url": "https://fmseasonhub.com/es/plugins/trainingassistant-fm27",
   "title": "Training Assistant",
   "card_text": "Automatiza y planifica los entrenamientos semanales en FM27 según tu táctica y calendario, adaptando cargas y con tu aprobación previa.",
   "categories": [
     "bases-de-datos"
   ],
-  "description": "Es un plugin diseñado para Football Manager 27 que automatiza y planifica las sesiones de entrenamiento semanales en función de tu táctica y el calendario de partidos, requiriendo tu aprobación previa para aplicarlo al juego.\n\nCaracterísticas principales:\n\nFuncionamiento y Objetivos: Se integra directamente en la pantalla de calendario del juego (Entrenamiento > Vista general) y mediante una tarjeta en la bandeja de entrada. Permite elegir entre distintos enfoques semanales: sugerencia automática del plugin, equilibrado, táctico, físico o de efectividad táctica.\n\nPlanificación del calendario: Analiza las jornadas y clasifica cada semana (pretemporada, inicio de temporada, semana normal, final, doble partido o final de temporada), adaptando las cargas de trabajo para priorizar la condición física del equipo en semanas con múltiples encuentros.\n\nControl y personalización: Ofrece explicaciones de por qué se ha diseñado cada semana, permite intercambiar o arrastrar sesiones libremente, y extiende sus planes específicos de desarrollo a los equipos juveniles y filiales.\n\nSoporte multilingüe: Totalmente adaptado a 21 idiomas utilizando los términos oficiales del propio juego."
+  "description": "Training Assistant es un plugin para Football Manager 27 que planifica los entrenamientos de la temporada a partir de tu táctica principal, guarda cada semana aprobada en el calendario del juego, ajusta el entrenamiento individual y ayuda a crear grupos de aprendizaje.\n\n**Características principales**\n- Planificación táctica y calendario semanal: Permite elegir prioridad en Objetivo o usar Sugerencia semana a semana según el punto más débil de la táctica, ajustar el tipo de semana según partidos en Calendario, reordenar o cambiar sesiones pulsando o arrastrando, y guardar con \"Aprobar semana\" o \"Aprobar temporada\" (además de comparar la semana prevista desde la tarjeta de mensajes de entrenamiento del segundo entrenador).\n- Equipos, entrenamiento individual y grupos de aprendizaje: Permite aplicar planes a la vez al primer equipo, equipo B y juveniles (cada uno con su plan de desarrollo), modificar rol, enfoque e intensidad por jugador o columna en \"Entrenamiento individual\", generar propuestas de hasta seis grupos en \"Aprendizaje\" (con opción de incluir juveniles que pasan al primer equipo al avanzar el día) y activar \"Entrenamiento Harvestgreen\" para priorizar el desarrollo de atributos (niveles A, B o C en primer equipo y nivel A en juveniles).\n- Detección de skin, idiomas y mantenimiento: Detecta automáticamente la skin activa (compatible con predeterminada, Jonukas, RR y MrTini23, advirtiendo que las skins con barra lateral pueden dar problemas), ofrece textos en 21 idiomas según el idioma del juego, guarda planes personalizados bajo el prefijo \"TA ...\" y se desinstala eliminando BepInEx\\plugins\\TrainingAssistant\\ y, si se desea, BepInEx\\config\\TrainingAssistant\\.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (Unity IL2CPP, x64, compilación 791 o posterior) instalado previamente en el directorio del juego, además de tener asignado el entrenamiento a tu mánager en \"Responsabilidades\" (se recomienda guardar una copia de seguridad antes de aprobar una temporada completa o crear grupos de aprendizaje).\n\n**Instalación:**\n1. Verifica que BepInEx 6 (IL2CPP, x64) esté instalado en la carpeta del juego (junto a fm.exe, con las carpetas BepInEx y dotnet y winhttp.dll) y asígnate el entrenamiento en \"Responsabilidades\".\n2. Crea la carpeta BepInEx\\plugins\\TrainingAssistant y extrae dentro el contenido del archivo .zip para obtener: Football Manager 27\\BepInEx\\plugins\\TrainingAssistant\\TrainingAssistant.dll\n3. Inicia Football Manager 27, entra en \"Entrenamiento\" > \"Vista general\" y pulsa \"Training Assistant\" junto al mes en el calendario para abrir el asistente."
 }
