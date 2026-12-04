@@ -1,0 +1,28 @@
+{
+  "authors": [
+    {
+      "ref": "joni9"
+    }
+  ],
+  "modified": "2026-12-04",
+  "screenshots": [
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/hVlSNLHUeMJ0EP9JgwpQUSdd1Y8XrakRCLDFXXUy.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/wFoZ85SQLpQAKCCQ8mEnE1QTi9n5DJV4as0I8MEn.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/Rx7ATuHPyORIiS1I0yMoZZGWGWDjdExG4kM9Fqwf.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/1K05eIyawBzQRy7Gg2cl4pWDBPWFg3ZL2aPvtZ8e.png"
+  ],
+  "featured": false,
+  "date": "2026-12-03",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/459j0HqbviWqeAP6d8KCvyvqvT5y1FJ5yo2ECiCz.png",
+  "download_url": "https://sortitoutsi.net/content/80710/fm27modhelper",
+  "title": "FM27 Mod Helper",
+  "card_text": "Overlay BepInEx 6 para FM27 que gestiona mods, diagnostica errores, mide FPS por mod y ordena botones flotantes en partida.",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "FM27 Mod Helper es una superposición compacta en partida para BepInEx 6 (IL2CPP) en Football Manager 27 que permite supervisar los mods instalados, detectar errores de carga y medir el rendimiento individual de cada plugin, incorporando además Button Helper para alinear botones flotantes en pantalla.\n\n**Características principales**\n- Gestión de plugins y diagnóstico de errores: Lista los archivos de la carpeta plugins por estado (cargado, advertencia, fallo, omitido, conflicto, desactivado o librerías auxiliares), permite activar o desactivar mods con un clic (.dll.disabled) para el siguiente reinicio, abre carpetas, archivos .cfg o registros dedicados y analiza el registro de BepInEx y metadatos DLL para detectar dependencias faltantes, duplicados, conflictos, versión incorrecta de BepInEx (Mono frente a IL2CPP), parches de Harmony rotos o archivos comprimidos sin extraer (.zip, .rar, .7z).\n- Perfilador de FPS, registro en vivo y exportación: Monitoriza FPS actuales, media de sesión, 1 % bajo y tiempo de CPU por mod (Update, LateUpdate, FixedUpdate y OnGUI), muestra picos de fotogramas, recuento de parches de Harmony y línea temporal de 30 minutos, e incluye visor de registros en vivo con filtros y copia o exportación rápida en formato .txt.\n- Organización de botones, controles e idiomas: Incluye una segunda DLL (Button Helper) que alinea automáticamente los botones flotantes de mods para evitar superposiciones, se abre desde su icono flotante (cuyo borde alerta de errores o caídas de FPS) o mediante F10 / Alt+M (personalizables) y se adapta automáticamente a 9 idiomas del juego (inglés, alemán, español, francés, italiano, portugués, neerlandés, turco y polaco).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en tu carpeta de Football Manager 27.\n2. Extrae el archivo descargado y copia la carpeta plugins (con los dos archivos .dll: Mod Helper y Button Helper) dentro de tu directorio BepInEx: Football Manager 27\\BepInEx\\\n3. Inicia Football Manager 27 y abre la superposición en cualquier momento desde el icono flotante o pulsando F10 / Alt+M."
+}
