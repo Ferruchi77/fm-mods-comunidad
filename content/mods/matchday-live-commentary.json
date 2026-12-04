@@ -1,0 +1,28 @@
+{
+  "authors": [
+    {
+      "ref": "joni9"
+    }
+  ],
+  "modified": "2026-12-04",
+  "screenshots": [
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/4aKpHKpKuaH5p25mKNmerdtQLAV9Coab5XL7EAmH.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/xZxBIRaKpczEDYFI1lhCj9TnaR9iK2ASH6gsQ54E.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/NtMmn0axeChk0YsmSBbvdA2RyAvWhoIz1YgiVngP.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/rPEfKk1lOCLxnjvR0XWhcVIIdn1WIajGEkmbvfyW.png"
+  ],
+  "featured": false,
+  "date": "2026-12-02",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/BiYi95dt8lbvbUJfeTgGDiz1rB9qOByh55SJ8uWP.jpg",
+  "download_url": "https://sortitoutsi.net/content/75878/fm26-matchday-live-commentary-mod-deutsch-english",
+  "title": "MatchDay Live Commentary",
+  "card_text": "Plugin BepInEx 6 para FM27 con narración en vivo en 14 idiomas, dúo de comentaristas, marcadores carrusel, estadísticas e integración con IA.",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "FM27 MatchDay Live Commentary Mod es un plugin nativo en .dll para Football Manager 27 mediante BepInEx 6 (IL2CPP) que ofrece narración en directo durante los partidos sin programas externos ni OCR, incorporando estudio en partida, voces HD, inteligencia de partido y soporte para 14 idiomas.\n\n**Características principales**\n- Narración nativa, estudio en partida y voces: Funciona de forma nativa dentro del juego mediante BepInEx sin herramientas externas ni calibración OCR, genera en memoria gritos de gol y nombres de jugadores en partida para reacciones inmediatas, incluye el Broadcast Studio en partida (con Inicio / Pos1 o botón flotante, y Esc para cerrar) y panel web en segunda pantalla, y utiliza voces neuronales y multilingües de Microsoft Edge (con opción de clave API de ElevenLabs).\n- Inteligencia de partido, carrera y retransmisión: Lee estadísticas en directo del motor de FM27, sigue marcadores y clasificación en vivo (\"Blitztabelle\") de partidos simultáneos, registra rachas, historiales y memoria arbitral de la partida, reconoce incidencias como VAR, penaltis, eliminatorias, condiciones climáticas y suplentes, admite Gemini AI opcional con clave de Google AI Studio, conecta con Twitch y salas privadas de amigos, e integra automáticamente con 3D-LiveActionCam si está instalado.\n- 14 idiomas autodetectados: Adapta automáticamente interfaz, narración, datos de contexto y voces nativas al idioma del juego entre alemán, inglés, francés, español, portugués, polaco, turco, danés, italiano, japonés, neerlandés, coreano, ucraniano y chino.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Si aún no tienes BepInEx 6 (IL2CPP), copia el contenido de la carpeta BepInEx en el directorio raíz de Football Manager 27 (Steam, Epic Games o Xbox Game Pass).\n2. Copia la carpeta FM27MatchDayCommentary (con el archivo .dll y las carpetas lang y content) dentro de la carpeta de plugins de BepInEx: Football Manager 27\\BepInEx\\plugins\\FM27MatchDayCommentary\\FM27MatchDayCommentary.dll\n3. Inicia Football Manager 27 y abre el Broadcast Studio en partida pulsando Inicio (Pos1 en teclados alemanes) o el botón flotante del logo (y, si lo deseas, configura Gemini AI desde la pestaña correspondiente)."
+}
