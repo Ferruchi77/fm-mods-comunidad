@@ -14,14 +14,14 @@
     }
   ],
   "screenshots": [
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142836eab78867c661e06c.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1436125a35f3d851a2090f.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-14285893dedba36aea4bae.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142906078804da67f82996.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142918f78129eaaae7e02f.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1428519ecf01d70691f1a3.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142925ec82c951b8ee0e96.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1429339e8011f6027e70a6.png"
+    "/img/covers/heffem-academy-manager-s1-d123df54.webp",
+    "/img/covers/heffem-academy-manager-s2-c39e56ac.webp",
+    "/img/covers/heffem-academy-manager-s3-650f243e.webp",
+    "/img/covers/heffem-academy-manager-s4-71bcf867.webp",
+    "/img/covers/heffem-academy-manager-s5-c1143d71.webp",
+    "/img/covers/heffem-academy-manager-s6-1fb91315.webp",
+    "/img/covers/heffem-academy-manager-s7-1d5b7c31.webp",
+    "/img/covers/heffem-academy-manager-s8-629939bb.webp"
   ],
   "featured": true,
   "date": "2026-11-13",
@@ -32,7 +32,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://www.fmscout.com/assets/downloads/fm27/academy-manager-fm27-mod.png",
+  "cover": "/img/covers/heffem-academy-manager-cover-60de8fe2.webp",
   "download_url": "https://www.fmscout.com/a-academy-manager-fm27-mod.html",
   "title": "Heffem Academy Manager",
   "card_text": "Mod para FM27 que permite ojear niños desde los 9 años y formarlos hasta los 16 para integrarlos en tu hornada juvenil real.",
