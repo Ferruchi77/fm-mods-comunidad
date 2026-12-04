@@ -6,6 +6,13 @@
     }
   ],
   "modified": "2026-11-29",
+  "updates": [
+    {
+      "version": "V.1.1",
+      "date": "2026-12-02",
+      "note": "- Actualizaciones de FMTransferUpdate.com\n- Cambios menores en nacionalidades y en el cuerpo técnico de equipos de EE. UU.\n- Se ha corregido un error por el cual los equipos de la segunda temporada de la G Ethniki griega aparecían en grupos incorrectos.\n- Cambios en la CA/PA (habilidad actual/potencial) en el Aston Villa y el Arsenal."
+    }
+  ],
   "featured": false,
   "date": "2026-11-15",
   "status": "🟢 Publicado",
