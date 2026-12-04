@@ -1,0 +1,28 @@
+{
+  "authors": [
+    {
+      "name": "lparadowski",
+      "url": "https://github.com/lparadowski"
+    }
+  ],
+  "modified": "2026-12-04",
+  "updates": [
+    {
+      "date": "2026-11-20"
+    }
+  ],
+  "featured": false,
+  "date": "2026-11-13",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://pbs.twimg.com/card_img/2128367578905190400/qTsRRfdR?format=jpg&name=small",
+  "download_url": "https://github.com/FootballManagerMCP/FootballManagerMCP",
+  "title": "MCPFM",
+  "card_text": "Herramienta MCP para FM27 que conecta una IA con tu partida para leer datos en vivo, analizar rivales, ajustar tácticas, ojeo y entrenamientos.",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "MCPFM (FootballManagerMCP) es un conjunto de herramientas basadas en el protocolo Model Context Protocol (MCP) junto con un plugin de BepInEx y una API local para Football Manager 27 que permite a un asistente de IA compatible (como Claude Code, Claude Desktop o Codex) leer datos en vivo de la partida y ejecutar acciones en el juego.\n\n**Características principales**\n- Lectura en vivo y análisis de la partida: Permite consultar plantilla, estado físico y moral, tácticas y encaje de roles, historial y estadísticas detalladas de partidos, informes de rivales, ojeo, estadísticas de ligas, entrenamientos, base de datos mundial y bandeja de entrada respetando la niebla de guerra de los ojeadores (ocultando atributos internos salvo petición expresa).\n- Acciones en el juego con simulación previa: Permite configurar tácticas, lanzar búsquedas de jugadores, crear o eliminar focos de contratación, enviar ojeadores a jugadores o equipos completos, gestionar preselecciones, ofrecer o finalizar periodos de prueba y ajustar entrenamientos o descansos, ejecutando siempre una comprobación previa antes de aplicar cambios y bloqueando modificaciones durante los partidos.\n- Arquitectura local y seguridad: Funciona íntegramente en el equipo local conectando un plugin de BepInEx en el juego (puerto 5121 en localhost), una API en .NET (puerto 5120) y el servidor MCP por stdio, sin guardar partidas ni avanzar días de forma automática.\n\n**Requisitos e instalación**\n**Requisitos:** Windows 10 o 11 con Football Manager 27 en Steam, BepInEx 6 (compilación IL2CPP, probado con 6.0.0-be.791), .NET 10 SDK, Git, un cliente compatible con MCP (Claude Code, Claude Desktop, Codex, etc.) y, opcionalmente, Docker Desktop.\n\n**Instalación:**\n1. Instala BepInEx 6 (IL2CPP x64) en la carpeta de Football Manager 27 (junto a fm.exe), inicia el juego una vez hasta la pantalla principal para que genere los ensamblados en BepInEx\\interop y ciérralo.\n2. Clona el repositorio en tu equipo (por ejemplo, en C:\\Code\\MCPFM) y compila el plugin con el juego cerrado ejecutando dotnet build src\\Plugin\\FootballManager.Plugin (añadiendo -p:FM27Dir=\"ruta\" si el juego está fuera de la ruta por defecto de Steam) para generar BepInEx\\plugins\\MCPFM\\FootballManager.Plugin.dll.\n3. Inicia Football Manager 27, carga tu partida, comprueba que el plugin responde en http://localhost:5121/status y conecta la API y el servidor MCP a tu cliente de IA siguiendo la configuración del repositorio."
+}
