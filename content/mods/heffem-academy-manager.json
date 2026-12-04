@@ -1,0 +1,44 @@
+{
+  "authors": [
+    {
+      "name": "Krysler",
+      "url": "https://x.com/Krysler____"
+    }
+  ],
+  "modified": "2026-12-04",
+  "updates": [
+    {
+      "date": "2026-11-22",
+      "version": "V.1.0",
+      "note": "- Renovación completa del diseño. Se han rediseñado todas las pantallas de la academia: una vista cenital de tus instalaciones, el museo del club en la sección de Archivos, un vestuario para la próxima hornada de jugadores, nuevas fichas de ojeador, un panel de conexiones al estilo de los aeropuertos, una página de inicio más clara y breves secuencias animadas.\n- Novedades: nivel 4 para las unidades de tus instalaciones y la figura de los capitanes de equipo.\n- Ahora, la información sobre las lesiones y el progreso de cada joven durante la temporada aparece visible en todas partes.\n- Puedes informar de un problema con un solo clic, ya sea desde el juego o desde el instalador; el reporte me llegará directamente.\n- Tu academia seguirá funcionando aunque abandones el club.\n- Ajustes de equilibrio y numerosas correcciones."
+    }
+  ],
+  "screenshots": [
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142836eab78867c661e06c.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1436125a35f3d851a2090f.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-14285893dedba36aea4bae.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142906078804da67f82996.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142918f78129eaaae7e02f.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1428519ecf01d70691f1a3.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142925ec82c951b8ee0e96.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1429339e8011f6027e70a6.png"
+  ],
+  "featured": true,
+  "date": "2026-11-13",
+  "badges": [
+    "Imprescindible"
+  ],
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://www.fmscout.com/assets/downloads/fm27/academy-manager-fm27-mod.png",
+  "download_url": "https://www.fmscout.com/a-academy-manager-fm27-mod.html",
+  "title": "Heffem Academy Manager",
+  "card_text": "Mod para FM27 que permite ojear niños desde los 9 años y formarlos hasta los 16 para integrarlos en tu hornada juvenil real.",
+  "categories": [
+    "bases-de-datos",
+    "app-externa"
+  ],
+  "description": "Heffem Academy Manager es un mod para Football Manager 27 (Windows, Mac, Game Pass y multijugador) que permite ojear futbolistas desde los 9 años y formarlos durante siete temporadas hasta su incorporación a la hornada juvenil real del club a los 16.\n\n**Características principales**\n- Captación, red internacional y desarrollo hasta los 16 años: Gestiona viajes mensuales de ojeo, avisos del cuerpo técnico, clubes afiliados, jornadas de pruebas abiertas, academias asociadas en el extranjero, valoraciones del personal (de F a S respecto al primer equipo), programas individuales, pruebas de posición y capitanes generacionales, integrando a los jóvenes en la hornada real a los 16 años.\n- Eventos extradeportivos, lazos familiares y prestigio: Incorpora moral, morriña, lesiones, padres, agentes, estudios, intentos de robo de talentos por rivales, historias familiares (hijos propios o de jugadores, o parientes de leyendas del club) y evolución del centro (con unidades hasta nivel 4, prestigio de la academia y posibilidad de elevar la valoración juvenil del país a largo plazo).\n- Interfaz en partida, archivos y persistencia externa: Se abre desde el Portal o con F7 (fn + F7 en Mac), incluye museo y archivo histórico de generaciones, guarda los datos de la academia en su propia carpeta en disco sin depender del archivo de guardado y se pausa automáticamente si detecta incompatibilidades tras una actualización del juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam o Game Pass) o macOS (Apple Silicon) y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego (con excepciones configuradas en antivirus o Smart App Control si bloquean el cargador y la línea de lanzamiento correspondiente si aplica).\n\n**Instalación:**\n1. Instala y ejecuta el mod/cargador compatible con tu plataforma (Windows o macOS) y comprueba que el juego arranca correctamente tras generar los archivos iniciales de BepInEx.\n2. Coloca los archivos del mod en el directorio de plugins de BepInEx correspondiente a tu instalación de Football Manager 27 y configura los parámetros de lanzamiento requeridos si los indica el instalador.\n3. Carga tu partida en Football Manager 27 y abre la academia desde su pestaña en el Portal o pulsando F7 (fn + F7 en macOS)."
+}
