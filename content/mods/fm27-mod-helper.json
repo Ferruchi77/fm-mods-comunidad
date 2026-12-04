@@ -6,10 +6,10 @@
   ],
   "modified": "2026-12-04",
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/hVlSNLHUeMJ0EP9JgwpQUSdd1Y8XrakRCLDFXXUy.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/wFoZ85SQLpQAKCCQ8mEnE1QTi9n5DJV4as0I8MEn.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/Rx7ATuHPyORIiS1I0yMoZZGWGWDjdExG4kM9Fqwf.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/1K05eIyawBzQRy7Gg2cl4pWDBPWFg3ZL2aPvtZ8e.png"
+    "/img/covers/fm27-mod-helper-s1-eac6c461.webp",
+    "/img/covers/fm27-mod-helper-s2-e7ba5161.webp",
+    "/img/covers/fm27-mod-helper-s3-6418eec4.webp",
+    "/img/covers/fm27-mod-helper-s4-61487895.webp"
   ],
   "featured": false,
   "date": "2026-12-03",
@@ -17,7 +17,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/459j0HqbviWqeAP6d8KCvyvqvT5y1FJ5yo2ECiCz.png",
+  "cover": "/img/covers/fm27-mod-helper-cover-16ee547b.webp",
   "download_url": "https://sortitoutsi.net/content/80710/fm27modhelper",
   "title": "FM27 Mod Helper",
   "card_text": "Overlay BepInEx 6 para FM27 que gestiona mods, diagnostica errores, mide FPS por mod y ordena botones flotantes en partida.",
