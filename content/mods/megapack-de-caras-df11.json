@@ -20,9 +20,14 @@
       "date": "2026-11-01"
     },
     {
-      "note": "¡350 rostros para posibles «Wonderkids» en Football Manager 27!",
+      "note": "¡350 caras para posibles «Wonderkids» en Football Manager 27!",
       "version": "Wonderkids",
       "date": "2026-11-07"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "Update 3",
+      "note": "7448 caras actualizadas"
     }
   ],
   "install_paths": [
@@ -38,6 +43,11 @@
       "version": "FM27",
       "path": "Documents\\Sports Interactive\\Football Manager 27\\graphics"
     }
+  ],
+  "screenshots": [
+    "https://static.wixstatic.com/media/fd10e8_68cf794648744872ab62520a1b1bcf43~mv2.webp/v1/fill/w_231,h_173,fp_0.50_0.50,q_90,enc_avif,quality_auto/fd10e8_68cf794648744872ab62520a1b1bcf43~mv2.webp",
+    "https://static.wixstatic.com/media/fd10e8_fb02bc169a794bb0993750246ab33f51~mv2.webp/v1/fill/w_738,h_554,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/fd10e8_fb02bc169a794bb0993750246ab33f51~mv2.webp",
+    "https://static.wixstatic.com/media/fd10e8_1ba7df3d8a13425e93838a54d16482f4~mv2.webp/v1/fill/w_738,h_554,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/fd10e8_1ba7df3d8a13425e93838a54d16482f4~mv2.webp"
   ],
   "featured": true,
   "date": "2026-10-29",
