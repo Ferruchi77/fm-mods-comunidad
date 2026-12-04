@@ -39,7 +39,7 @@
     }
   ],
   "screenshots": [
-    "https://fm-mods-comunidad.netlify.app/img/covers/atmosfera-360-cover.webp",
+    "/img/covers/atmosfera-360-s1-47c7e76d.webp",
     "/img/covers/atmosfera-360-s1-b9785317.webp"
   ],
   "featured": true,
@@ -51,7 +51,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://pbs.twimg.com/media/HYsXn3vW4AAEQJr?format=jpg&name=large",
+  "cover": "/img/covers/atmosfera-360-cover-3916ef25.webp",
   "download_url": "https://www.patreon.com/MiguelFMAdboards/posts/atmosfera-1-8-8-177191741?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link",
   "title": "Atmósfera 360",
   "card_text": "Recrea una retransmisión de TV real con marcadores, gráficos, vallas LED dinámicas y pancartas personalizadas en decenas de ligas.",
