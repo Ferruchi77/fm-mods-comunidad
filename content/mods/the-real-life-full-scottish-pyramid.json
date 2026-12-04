@@ -1,0 +1,23 @@
+{
+  "authors": [
+    {
+      "name": "Mozza | Derek",
+      "url": "https://x.com/MozzaRobertson"
+    }
+  ],
+  "modified": "2026-12-04",
+  "featured": false,
+  "date": "2026-11-30",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://images.steamusercontent.com/ugc/16345220421143332204/F3B49079110F5DD5F3DF484D8611ED6E316A10A9/?imw=637&imh=358&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
+  "download_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3848349833",
+  "title": "The (Real Life) Full Scottish Pyramid",
+  "card_text": "Parche de ligas para Football Manager 27 que abre el fútbol base escocés hasta el SPFL con playoffs, copas ajustadas y mayor profundidad.",
+  "categories": [
+    "editor-data"
+  ],
+  "description": "The (Real Life) Full Scottish Pyramid es una base de datos para Football Manager 27 que desbloquea toda la pirámide futbolística real de Escocia en el sistema de la SFA, permitiendo llevar a un equipo no profesional hasta la SPFL y más allá, junto con copas, ascensos/descensos, playoffs y mayor profundidad de datos.\n\n**Características principales**\n- Pirámide escocesa completa y competiciones: Añade todas las divisiones de la pirámide de la SFA y las copas correspondientes, ajustando el funcionamiento de copas (incluidos cambios en la Scottish Cup) y los playoffs, ascensos y descensos en cada nivel.\n- Plantillas, cuerpo técnico y detalles de entorno: Incorpora entrenadores en los seis primeros niveles y amplía la profundidad en medios, personal, premios y demás elementos de la base de datos.\n- Recomendación de configuración al iniciar: Sugiere marcar \"Añadir jugadores a equipos jugables\" en las Opciones avanzadas al seleccionar las ligas para completar plantillas en categorías inferiores.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (con suscripción activa en Steam Workshop o archivo de base de datos compatible) e iniciar una partida nueva seleccionando el archivo.\n\n**Instalación:**\n1. Suscríbete al elemento en Steam Workshop para Football Manager 27 y espera a que se descargue (reiniciando el juego o el cliente si es necesario), o coloca el archivo de base de datos en la carpeta editor data de tu directorio de Football Manager 27: \\Documents\\Sports Interactive\\Football Manager 27\\editor data\n2. Inicia Football Manager 27, comienza una nueva partida y marca el archivo del Sistema Piramidal Escocés en la selección de base de datos.\n3. En las Opciones avanzadas al elegir ligas, se recomienda activar \"Añadir jugadores a equipos jugables\" antes de continuar y empezar la partida."
+}
