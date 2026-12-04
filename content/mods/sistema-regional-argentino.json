@@ -1,0 +1,22 @@
+{
+  "authors": [
+    {
+      "ref": "nacho"
+    }
+  ],
+  "modified": "2026-12-04",
+  "featured": false,
+  "date": "2026-12-01",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "/img/uploads/gemini_generated_image_b8z1wqb8z1wqb8z1.jpg",
+  "download_url": "https://www.mediafire.com/file/tl32ceoimte2ttl/Estructura_argentina_de_5000_clubes_y_272_ligas_por_falsobohemio.rar/file",
+  "title": "Sistema regional argentino",
+  "card_text": "Parche de ligas para Football Manager 27 que estructura el ascenso del interior y metropolitano, reservas, ligas locales y Copa Argentina.",
+  "categories": [
+    "editor-data"
+  ],
+  "description": "Parche de estructura de ligas y copas de Argentina para Football Manager 27 es una base de datos que amplía la pirámide del fútbol argentino en el interior y el ámbito metropolitano, incorporando categorías de ascenso, ligas regionales, Torneo Argentino del Interior (TAI), TRFA, Promocional y Copa Argentina.\n\n**Características principales**\n- Federal A, Torneo Argentino del Interior (TAI) y TRFA: Configura el Federal A con tres formatos según cantidad de equipos (entre 36 y 38 con 6 descensos al TAI; menos de 36 con 4 descensos; más de 38 con 8 descensos) e introduce el Torneo Argentino del Interior a partir de 2027 nutrido desde el TRFA con grupos de ida y vuelta, 6 ascensos al Federal A y descensos escalonados según tamaño (8 con menos de 80 equipos, 16 entre 80 y 96, y 24 con más de 96), mientras el TRFA reparte cupos regionales con 16 ascensos habituales (2 finalistas por región) y 64 ascensos en su primera temporada para el nuevo TAI.\n- Categorías metropolitanas, reservas y clubes salteados: Estructura la Primera C con formato similar a la Primera B Metropolitana y mayor número de descensos si supera los 20 equipos, divide la Primera D en dos grupos, disputa cupos en el Promocional desde las 17 ligas metropolitanas hacia Primera D y gestiona reservas o clubes excluidos/salteados de ligas locales según su categoría superior.\n- Copa Argentina ampliada: Incluye a todos los clubes de Primera, Primera Nacional, Primera B Metropolitana, Primera C, Primera D y Torneo Argentino del Interior, además de todos los campeones de ligas locales.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 e iniciar una partida nueva seleccionando el archivo de base de datos.\n\n**Instalación:**\n1. Coloca el archivo de base de datos descargado dentro de la carpeta editor data de tu directorio de usuario de Football Manager 27: \\Documents\\Sports Interactive\\Football Manager 27\\editor data\n2. Inicia Football Manager 27, selecciona \"Nueva partida\" y activa el archivo del parche de ligas de Argentina en la configuración de base de datos.\n3. Configura las divisiones y opciones de partida deseadas y comienza la carrera."
+}
