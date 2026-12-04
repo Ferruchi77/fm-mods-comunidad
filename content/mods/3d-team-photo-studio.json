@@ -6,10 +6,10 @@
   ],
   "modified": "2026-12-04",
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/3YVDeQMJK0qsuTgLbOgXFTluL2kMXvKlCfCQcxSp.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/B2peZwMJRA6BFL8uVno8G3YMK2i78cTocz4LDKAn.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/mQll00DzClbPo5uORxkEXjqNhdQ46q3vnwdHVPBS.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/QpMoQwOfALM55OjEYD7qruqgh30tknWYzJzwbMdG.png"
+    "/img/covers/3d-team-photo-studio-s1-c5206048.webp",
+    "/img/covers/3d-team-photo-studio-s2-b29d7adf.webp",
+    "/img/covers/3d-team-photo-studio-s3-a1171d03.webp",
+    "/img/covers/3d-team-photo-studio-s4-e09153ee.webp"
   ],
   "featured": false,
   "date": "2026-12-01",
@@ -17,7 +17,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/nU4Wvpc26CljgBtMniaKZpg4CWdc6aOVikqaVEJV.png",
+  "cover": "/img/covers/3d-team-photo-studio-cover-602ba363.webp",
   "download_url": "https://sortitoutsi.net/content/80321/fm27-3d-team-photo",
   "title": "3D Team Photo Studio",
   "card_text": "Plugin BepInEx 6 para FM27 que renderiza la foto oficial en 3D de plantilla y técnico en el estadio, en ficha o estudio interactivo",
