@@ -1,0 +1,54 @@
+{
+  "authors": [
+    {
+      "name": "pabgg10"
+    }
+  ],
+  "modified": "2026-12-04",
+  "updates": [
+    {
+      "date": "2026-11-18",
+      "note": "- Habilitados todos los grupos de Primera Regional (nivel 7)\n- Modificadas cantidades a percibir por derechos de TV en Primera RFEF subiéndolo a 225.000 por equipo.\n- Modificadas cantidades a percibir por derechos de TV en Segunda REFE subiéndolo a 175.000 por equipo.",
+      "version": "V.0.5"
+    },
+    {
+      "date": "2026-11-22",
+      "note": "- Habilitada la Segunda Regional (nivel 8). Están incluidos casi todos los grupos. Algunos grupos están configurados como inactivos/solo ver, al objeto de que haya ascensos/descensos.\n- Habilitada la Tercera Regional (nivel 9).\n- Habilitada la Cuarta Regional (Nivel 10).\n- Corregidos varios errores comentados",
+      "version": "V.1.0"
+    },
+    {
+      "date": "2026-11-25",
+      "note": "- Habilitada la Juvenil Nacional: Equipos B sustituidos por otros equipos la azar\n- Creada la primera juvenil (18 grupos, 1 por Comunidad Autónoma) de manera inactiva, al objeto de que haya ascensos/descensos a nacional. El que quiera que el equipo juvenil del equipo que elija aparezca en competición, tiene que asegurarse de que está incluido cómo mínimo en primera juvenil, si no, no aparecerá nunca en competición.\n- Nuevos ajustes realizados",
+      "version": "V.2.0"
+    },
+    {
+      "date": "2026-11-29",
+      "note": "- Creadas Copas Provinciales Andaluzas, así como Copas Autonómicas, al objeto de determinar los equipos que se clasifican a la ronda preliminar de la Copa del Rey.\n- Modificados los equipos que se clasifican a la Copa Federación.\n- Modificados los equipos que se clasifican a la Copa del Rey.",
+      "version": "V.3.0"
+    },
+    {
+      "date": "2026-12-02",
+      "note": "- Añadido Sistema de Arrastre en Tercera RFEF.  Con este sistema se consigue que cada equipo vaya a su grupo correspondiente. Los ascensos y descensos variarán en cada grupo en función de los descensos/ascensos que haya en segunda RFEF/Tercera RFEF, provocando que haya más descensos; o por el contrario mas ascensos desde la Regional preferente. Gracias a @artveal que fue el que diseñó el sistema.",
+      "version": "V.4.0"
+    },
+    {
+      "date": "2026-12-03",
+      "note": "- corrigiendo el descuadre de un equipo de Salamanca y otro de Navarra.",
+      "version": "V.4.1"
+    }
+  ],
+  "featured": false,
+  "date": "2026-11-15",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Portada..png.c5b0242192c2579792d7ef2af5364bd1.png",
+  "download_url": "https://www.fmsite.net/files/file/1977-sistema-regional-espa%C3%B1a-fm27/",
+  "title": "Sistema Regional España",
+  "card_text": "Base de datos para FM27 que habilita divisiones regionales españolas hasta nivel 10, copas autonómicas, Copa del Rey y ligas juveniles.",
+  "categories": [
+    "editor-data"
+  ],
+  "description": "Sistema Regional España FM27 es una base de datos para Football Manager 27 que habilita las divisiones regionales masculinas de España (desde Tercera Federación hasta categorías regionales y juveniles), junto con ajustes económicos, normativos y copas autonómicas, provinciales, Copa del Rey y Copa Federación.\n\n**Características principales**\n- Estructura de categorías regionales y juveniles: Habilita Tercera Federación (nivel 5, con playoffs reales y sistema de arrastre para equilibrar ascensos y descensos según Segunda RFEF), Regional Preferente (nivel 6 con 18 grupos autonómicos), Primera Regional (nivel 7), Segunda Regional (nivel 8), Tercera Regional (nivel 9) y Cuarta Regional (nivel 10), incluyendo grupos inactivos de soporte donde aplica, además de Liga Juvenil Nacional y Primera Juvenil inactiva para ascensos y descensos.\n- Mejoras normativas, económicas y de inicio: Ajusta las reglas de sustituciones a 5 de 9 en categorías indicadas, añade periodo de fichajes y premios en Tercera Federación, asigna ayudas económicas por categoría, limita a un máximo de 6 los jugadores mayores de 23 años inscritos en filiales y habilita el inicio de partida en fecha 31/05/26.\n- Copas y clasificación a Copa del Rey: Crea Copas Provinciales Andaluzas (clasificatorias para la Copa Autonómica de Andalucía Oriental/Occidental) y 18 Copas Autonómicas cuyos campeones acceden a la ronda preliminar de la Copa del Rey (junto con los 18 campeones de grupo de Tercera Federación y otros clasificados), además de modificar la Copa Federación.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (fútbol masculino) e iniciar una partida nueva seleccionando el archivo de base de datos.\n\n**Instalación:**\n1. Descarga el archivo de la base de datos y colócalo en la carpeta editor data correspondiente a tu sistema:\n   - Windows: \\Documentos\\Sports Interactive\\Football Manager 27\\editor data\n   - macOS X: /Users/TU_USUARIO/Documents/Sports Interactive/Football Manager 27/editor data\n   - macOS X Catalina: /Users/TU_USUARIO/Library\\Application Support/Sports Interactive/Football Manager 27/editor data\n2. Abre Football Manager 27, inicia una partida nueva y asegúrate de activar el archivo del Sistema Regional España en la selección de base de datos antes de avanzar.\n3. Si lo deseas, selecciona la fecha de inicio disponible (incluida la opción 31/05/26) y configura tus ligas para comenzar la partida."
+}
