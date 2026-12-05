@@ -1,3 +1,4 @@
+@font-face{font-family:"Twemoji Country Flags";font-display:swap;unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;src:url(/fonts/TwemojiCountryFlags.woff2) format("woff2")}   /* V3.0: banderas en Windows (ver ACTUALIZAR.md) */
 /* Pestañas del formulario de mods */
 .fm-tabs{display:flex;gap:6px;margin:0 0 20px;padding:6px;background:#e9ecf2;border:1px solid #d5d9e2;border-radius:12px;position:sticky;top:0;z-index:20}
 .fm-tabs button{flex:1;padding:11px 10px;border:0;border-radius:9px;background:transparent;font:700 14px system-ui,sans-serif;color:#475066;cursor:pointer}
@@ -38,3 +39,10 @@ a[data-fm-st]:after{content:attr(data-fm-lbl);position:absolute;top:10px;right:1
 .fmr-ta{border:0;resize:vertical;font:13px/1.5 ui-monospace,Consolas,monospace;text-align:left;white-space:pre-wrap}
 .fmr-help{margin:0;padding:6px 12px;background:#f8f9fb;border-top:1px solid #e5e7eb;color:#6b7280;font:12px system-ui,sans-serif}
 
+
+/* V3.0 · emojis y banderas en todo el panel (Windows no dibuja las banderas sin la fuente de arriba) */
+html body *:not(#fm-x):not(code):not(pre):not(.fmr-ta):not(.fmr-em){font-family:"Twemoji Country Flags",Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.fmr-ed{font-family:"Twemoji Country Flags",system-ui,sans-serif}
+.fmr-ed a{color:#2563eb;text-decoration:underline;cursor:text}
+.fmr-emo{display:flex;flex-wrap:wrap;gap:2px;padding:8px 10px;background:#fafbfd;border-bottom:1px solid #dfdfe3;max-height:140px;overflow:auto}
+.fmr-em{width:34px;height:34px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;font:20px/1 "Twemoji Country Flags","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;cursor:pointer}.fmr-em:hover{background:#e8edff;border-color:#2563eb}
