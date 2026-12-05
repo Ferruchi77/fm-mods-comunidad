@@ -19,7 +19,11 @@ const ACCT=/(^|\.)(patreon\.com|ko-fi\.com|buymeacoffee\.com|discord\.com|gumroa
 //   **negrita**   ·   [color=#rrggbb]texto con color[/color]   ·   líneas que empiezan por «- » = lista con guiones
 // rich() lo convierte en HTML (escapando SIEMPRE primero, así que nada del texto puede inyectar código); plain() lo deja en texto limpio
 // para extractos, SEO y RSS. Un texto antiguo sin marcado se ve igual que antes (párrafos y saltos de línea).
-const inline=s=>esc(s).replace(/\[color=(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/color\]/g,(_,c,t)=>`<span style="color:${c}">${t}</span>`).replace(/\*\*([^*\n]+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`\n]+?)`/g,'<code>$1</code>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\*)/g,'$1<em>$2</em>');
+// V3.0 · Enlaces: [texto](https://…) → <a>. Solo http(s); la URL se aparta antes de aplicar el resto del formato (para que un «_» o «*» de la URL no lo rompa).
+const LINK=/\[([^\[\]\n]+?)\]\((https?:\/\/[^\s()]+)\)/g;
+const inline=s=>{const U=[];let r=esc(String(s).replace(/[\u0001-\u0003]/g,'')).replace(LINK,(_,t,u)=>{U.push(u);return '\u0001'+(U.length-1)+'\u0002'+t+'\u0003'});
+  r=r.replace(/\[color=(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/color\]/g,(_,c,t)=>`<span style="color:${c}">${t}</span>`).replace(/\*\*([^*\n]+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`\n]+?)`/g,'<code>$1</code>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\*)/g,'$1<em>$2</em>');
+  return r.replace(/\u0001(\d+)\u0002/g,(_,i)=>`<a href="${U[i]}" target="_blank" rel="noopener nofollow ugc">`).replace(/\u0003/g,'</a>')};
 const rich=t=>{
   const out=[];let p=[],ul=null,ol=null;
   const fp=()=>{if(p.length){out.push('<p>'+p.map(inline).join('<br>')+'</p>');p=[]}},fu=()=>{if(ul){out.push('<ul>'+ul.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ul>');ul=null}},
@@ -32,7 +36,7 @@ const rich=t=>{
     if(!raw.trim()){fp();fu();fo();continue}
     fu();fo();p.push(raw.trim())}
   fp();fu();fo();return out.join('')};
-const plain=t=>String(t==null?'':t).replace(/\[\/?color(=#[0-9a-fA-F]{6})?\]/g,'').replace(/\*\*([^*\n]+?)\*\*/g,'$1').replace(/`([^`\n]+?)`/g,'$1').replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\*)/g,'$1$2').replace(/^\s*[-•]\s+/gm,'').replace(/\s+/g,' ').trim();
+const plain=t=>String(t==null?'':t).replace(/\[([^\[\]\n]+?)\]\(https?:\/\/[^\s()]+\)/g,'$1').replace(/\[\/?color(=#[0-9a-fA-F]{6})?\]/g,'').replace(/\*\*([^*\n]+?)\*\*/g,'$1').replace(/`([^`\n]+?)`/g,'$1').replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\*)/g,'$1$2').replace(/^\s*[-•]\s+/gm,'').replace(/\s+/g,' ').trim();
 
 // Datos crudos de la ficha (JSON del CMS) -> estructura lista para pintar. Acepta fichas antiguas (author/category/fm_version).
 const normalize=(raw,slug,warn,db)=>{
