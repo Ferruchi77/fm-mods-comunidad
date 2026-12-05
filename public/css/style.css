@@ -1,3 +1,4 @@
+@font-face{font-family:"Twemoji Country Flags";font-display:swap;unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;src:url(/fonts/TwemojiCountryFlags.woff2) format("woff2")}   /* V3.0: banderas en Windows (ver ACTUALIZAR.md) */
 /* ==========================================================================
    FM Mods Comunidad · hoja de estilos (V2.8)
    --------------------------------------------------------------------------
@@ -51,8 +52,8 @@
   --sh-card:0 1px 2px rgba(0,0,0,.25);
   --sh-hover:0 18px 34px -16px rgba(0,0,0,.65),0 0 0 1px var(--ac);
   --t:.2s ease;
-  --font:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-h:ArchivoW,Archivo,system-ui,sans-serif;
+  --font:"Twemoji Country Flags",Archivo,system-ui,-apple-system,"Segoe UI",Roboto,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  --font-h:"Twemoji Country Flags",ArchivoW,Archivo,system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
   --wrap:clamp(1180px,88vw,2400px);   /* ancho del contenedor: 1180 px hasta ~1340 px de pantalla y fluido (88 %) hasta 2400 px en 2K / ultrawide */
   --card-min:260px;                    /* ancho mínimo de tarjeta en las parrillas (crece en pantallas grandes, sección 17) */
   --ic-cal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v3M17 2v3M3 9.5h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -536,3 +537,5 @@ time.ud-new,.tl time.ud-new{background:var(--ac-soft);border-color:var(--ac);col
 @media(max-width:400px){.grid,body[data-home] .grid,.grid:not(.list){grid-template-columns:minmax(0,1fr)}.ex{-webkit-line-clamp:5}}
 @media(max-width:520px){.grid.list .ph{flex-basis:110px;min-height:84px}}
 @media print{.hd,.ft,.ad,.donate,.xcta,.skip,.share,.works,.rel-sec,.nv-tools,.nv-jump,.dlbox .fb,.rate{display:none!important}}
+
+.rt a{color:var(--act);text-decoration:underline;text-underline-offset:2px}.rt a:hover{text-decoration-thickness:2px}
