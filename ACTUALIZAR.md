@@ -19,3 +19,10 @@ El zip de cada versión trae **solo los archivos que cambian**, con su ruta real
 - **Traducciones pendientes: avisar, nunca fallar.** Que falten traducciones (novedades, textos breves, descripciones) **no puede poner el CI en rojo ni romper una prueba**: se avisa con la advertencia amarilla del CI («Traducciones pendientes») y con el issue del mismo nombre, y se traducen después (`node scripts/translate.js --import`). Al preparar una versión nueva **no añadas pruebas que exijan «0 pendientes»**: la prueba de `tests/auditoria.test.js` lo comprueba y fallaría. Esto incluye traducciones vacías, mal formadas o con un `traducciones.json` ilegible: el build cae al español, avisa y termina bien.
 - La versión actual es **V2.8**: se ve en el pie de la web (`V2.8`, desde `build.js`) y en `package.json` (`2.8.0`), y debe coincidir con la primera entrada de `CHANGELOG.md`.
 - **V2.8 sube estos archivos:** `build.js`, `package.json`, `CHANGELOG.md`, `README.md`, `ACTUALIZAR.md`, `public/css/style.css`, `public/js/ficha.js`, `public/admin/config.yml` y `tests/build.test.js`. No hay archivos que borrar.
+
+
+## Banderas en Windows (V3.0, una sola vez)
+Windows no incluye dibujos de banderas: sin ayuda se ven como dos letras (🇪🇸 → «ES»). Para verlas en la web y en el panel:
+1. Descarga la fuente **Twemoji Country Flags** (proyecto «country-flag-emoji-polyfill», licencia libre): `TwemojiCountryFlags.woff2`.
+2. Cópiala a `public/fonts/TwemojiCountryFlags.woff2` y haz commit.
+No hace falta tocar nada más: el CSS ya está preparado y solo la descarga el navegador cuando una página tiene banderas. En Mac, Android, iOS y Linux las banderas ya se ven sin este paso.

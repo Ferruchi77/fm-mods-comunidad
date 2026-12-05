@@ -2,6 +2,12 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.0 (enlaces en las descripciones, emojis y banderas en todo el panel)
+- **Enlaces en la descripción y en las notas de versión:** el editor tiene el botón **🔗 Enlace** (selecciona el texto, pulsa el botón y pega la dirección `https://…`) y **Quitar enlace**. Se guarda como `[texto](https://…)` y en la web se abre en pestaña nueva con `rel="noopener nofollow ugc"`. Solo se aceptan `http://` y `https://`; cualquier otra cosa se queda como texto. En extractos, SEO y RSS solo cuenta el texto del enlace.
+- **Emojis y banderas:** el panel acepta emojis en cualquier campo (título, texto de tarjeta, descripción, notas, instrucciones…). El editor trae el botón **😀 Emoji** con banderas (España, Reino Unido, Inglaterra, Escocia, Gales, Francia, Italia, Alemania, Portugal, Brasil, Argentina, México…) y símbolos habituales. Los extractos (`exc()`) y el RSS ya no cortan un emoji por la mitad.
+- **Banderas en Windows:** Windows no dibuja las banderas (salen como letras «ES», «GB»). Se ha añadido la fuente `Twemoji Country Flags` en la web y en el panel: ver ACTUALIZAR.md para copiar el archivo `TwemojiCountryFlags.woff2` a `public/fonts/`. Sin ese archivo todo funciona igual (solo se ven letras en Windows).
+- Pruebas nuevas en `tests/enlaces.test.js`.
+
 ## V2.8 (tarjetas con más texto y diseño fluido en pantallas grandes)
 - **Tarjetas de mods más altas:** la descripción breve (`card_text` o extracto de la descripción) pasa de 3 a **5 líneas visibles** (`-webkit-line-clamp:5`; 4 en móvil de 2 columnas, 5 en una columna y 3 en la vista en lista). Las tarjetas de una misma fila siguen teniendo la misma altura y el autor, la categoría y la fecha se quedan alineados abajo. Portada, `/mods/`, categorías, versiones, autores y «Más como este» usan la misma tarjeta.
 - **Extracto automático más largo:** cuando una ficha no tiene `card_text`, `build.js` (`exc()`) corta ahora a ~**160 caracteres** (antes 140) en el último espacio. El campo «Texto breve» del panel admite hasta 160 caracteres (antes 140).
