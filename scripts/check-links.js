@@ -2,6 +2,13 @@
 // Comprueba los enlaces de descarga de content/mods/*.json y escribe link-report.md (+ link-report.json).
 //   rotos   → 404/410, dominio que no existe o conexión rechazada: casi seguro caídos.
 //   dudosos → 403/429/5xx o tiempo agotado: muchos hosts bloquean a los robots; conviene mirarlos a mano.
+// Falsos positivos conocidos (ver `classify`):
+//   · steamcommunity.com devuelve 403/404 a los runners de GitHub Actions aunque la página exista → se da por válido
+//     (un objeto del Workshop borrado responde 200 con una página de error, así que ese 404 nunca es una señal real).
+//   · sortitoutsi, patreon, fmsite, fmscout, fminside y mediafire protegen con anti-bot (Cloudflare…): un 403 es «dominio
+//     protegido», no un aviso. Siguen contando como roto un 404/410 o un fallo real de conexión.
+//   · errores de socket/TLS puntuales (UND_ERR_SOCKET, ECONNRESET…): se reintenta una vez con otro User-Agent de navegador.
+// Se usa siempre GET (nunca HEAD: varios hosts responden 404 a HEAD) con cabeceras de navegador; el cuerpo se descarta sin leerlo.
 // Limitación: MEGA, Discord y Drive devuelven «200» aunque el archivo/invitación ya no exista; esos casos no se detectan.
 // Además:
 //   · comprueba las portadas y capturas que son enlaces externos (si caen, la tarjeta se queda sin imagen; scripts/imagenes.js las descarga al repo);
@@ -9,25 +16,50 @@
 //     «🔴 Pendiente de actualización» al llegar a MARK_AFTER semanas (3 por defecto). Un enlace dudoso nunca cuenta como roto.
 // Uso: node scripts/check-links.js   (MODS_DIR=ruta para otra carpeta; STATE_FILE=ruta del estado)
 const fs=require('fs'),p=require('path');
-const DIR=process.env.MODS_DIR||'content/mods',UA='Mozilla/5.0 (compatible; FMModsLinkCheck/1.0; +https://github.com)',TO=15000;
+const TO=15000;
+// User-Agents de navegador real: el 1.º va en la petición inicial, el 2.º en el reintento por error de socket/TLS
+const UAS=['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0'];
+const headersFor=ua=>({'user-agent':ua,accept:'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8','accept-language':'es-ES,es;q=0.9,en;q=0.8'});
+// GET con cabeceras de navegador; solo interesa el código, así que se cancela el cuerpo en cuanto llegan las cabeceras
+const req=async(url,ua,fetchImpl)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),TO);
+  try{const r=await fetchImpl(url,{method:'GET',redirect:'follow',signal:c.signal,headers:headersFor(ua)});
+    try{if(r.body)await r.body.cancel()}catch{}
+    return r.status}finally{clearTimeout(t)}};
+const inDomains=(host,list)=>list.some(d=>host===d||host.endsWith('.'+d));
+// Webs que bloquean a los robots aunque el enlace sea correcto (X/Twitter): se dan por buenas para no abrir falsos avisos
+const SKIP=['x.com','twitter.com','t.co'];
+// Steam bloquea a los runners de GitHub Actions con 403/404 aunque el enlace funcione en el navegador
+const STEAM=['steamcommunity.com'];
+// Dominios habituales de mods de FM con protección anti-bot: un 403 es normal y no indica que el enlace esté caído
+const PROTECTED_403=['sortitoutsi.net','patreon.com','fmsite.net','fmscout.com','fminside.net','mediafire.com'];
+// Errores de red puntuales (socket cerrado, reset, fallo de TLS) que merecen un reintento con otro User-Agent
+const RETRYABLE=/^(UND_ERR_SOCKET|ECONNRESET|EPIPE|EPROTO|ERR_SSL_\w+)$/;
+const classify=(status,host)=>{
+  if(status<400)return{s:'ok',d:'HTTP '+status};
+  if(inDomains(host,STEAM)&&(status===403||status===404))return{s:'ok',d:`HTTP ${status} (Steam bloquea robots; se da por válido)`};
+  if(status===404||status===410)return{s:'broken',d:'HTTP '+status};
+  if(status===403&&inDomains(host,PROTECTED_403))return{s:'ok',d:'HTTP 403 (dominio con protección anti-bot; se da por válido)'};
+  return{s:'unsure',d:'HTTP '+status}};
+const failure=(e,retried)=>{const c=(e.cause&&e.cause.code)||e.code||'';
+  if(['ENOTFOUND','ECONNREFUSED','ERR_INVALID_URL'].includes(c))return{s:'broken',d:c};
+  return{s:'unsure',d:e.name==='AbortError'?'tiempo agotado':(c||e.message)+(retried?' (tras reintento)':'')}};
+// opts.fetchImpl / opts.retryDelay existen para las pruebas
+const check=async(url,{fetchImpl=fetch,retryDelay=800}={})=>{
+  let host;try{host=new URL(url).hostname.toLowerCase()}catch(e){return failure(e)}
+  if(inDomains(host,SKIP))return{s:'ok',d:'omitido (X bloquea robots)'};
+  for(let n=0;;n++){
+    try{return classify(await req(url,UAS[n],fetchImpl),host)}
+    catch(e){const c=(e.cause&&e.cause.code)||e.code||'';
+      if(n<UAS.length-1&&RETRYABLE.test(c)){await new Promise(r=>setTimeout(r,retryDelay));continue}
+      return failure(e,n>0)}}};
+const main=async()=>{
+  const DIR=process.env.MODS_DIR||'content/mods';
 const mods=fs.readdirSync(DIR).filter(f=>f.endsWith('.json')).map(f=>{try{return{slug:f.slice(0,-5),...JSON.parse(fs.readFileSync(p.join(DIR,f),'utf8'))}}catch{return null}})
   .filter(m=>m&&!m.draft&&!m.borrador&&/^https?:\/\//i.test(m.download_url||''));
 const all=fs.readdirSync(DIR).filter(f=>f.endsWith('.json')).map(f=>{try{return{slug:f.slice(0,-5),file:p.join(DIR,f),...JSON.parse(fs.readFileSync(p.join(DIR,f),'utf8'))}}catch{return null}}).filter(m=>m&&!m.draft&&!m.borrador);
 const imgUrls=new Map();for(const m of all)for(const u of [m.cover,...(Array.isArray(m.screenshots)?m.screenshots:[])])if(/^https?:\/\//i.test(u||''))(imgUrls.get(u)||imgUrls.set(u,[]).get(u)).push(m.slug);
 const byUrl=new Map();for(const m of mods){const u=m.download_url.trim();(byUrl.get(u)||byUrl.set(u,[]).get(u)).push(m)}
-const req=async(url,method)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),TO);
-  try{return await fetch(url,{method,redirect:'follow',signal:c.signal,headers:{'user-agent':UA,accept:'text/html,*/*','accept-language':'es,en;q=0.8',...(method==='GET'?{range:'bytes=0-0'}:{})}})}finally{clearTimeout(t)}};
-// Webs que bloquean a los robots aunque el enlace sea correcto (X/Twitter): se dan por buenas para no abrir falsos avisos
-const SKIP=/(^|\.)(x\.com|twitter\.com|t\.co)$/i;
-const check=async url=>{
-  try{if(SKIP.test(new URL(url).hostname))return{s:'ok',d:'omitido (X bloquea robots)'};let r=await req(url,'HEAD');if(r.status>=400&&r.status!==404&&r.status!==410)r=await req(url,'GET');
-    if(r.status===404||r.status===410)return{s:'broken',d:'HTTP '+r.status};
-    if(r.status<400)return{s:'ok',d:'HTTP '+r.status};
-    return{s:'unsure',d:'HTTP '+r.status}}
-  catch(e){const c=(e.cause&&e.cause.code)||e.code||'';
-    if(['ENOTFOUND','ECONNREFUSED','ERR_INVALID_URL'].includes(c))return{s:'broken',d:c};
-    return{s:'unsure',d:e.name==='AbortError'?'tiempo agotado':(c||e.message)}}};
-(async()=>{
   const urls=[...byUrl.keys(),...[...imgUrls.keys()].filter(u=>!byUrl.has(u))],res=new Map();let i=0;
   await Promise.all(Array.from({length:6},async()=>{while(i<urls.length){const u=urls[i++];res.set(u,await check(u))}}));
   const imgRows=[...imgUrls.keys()].map(u=>({url:u,...res.get(u),mods:[...new Set(imgUrls.get(u))]})).filter(r=>r.s==='broken');
@@ -49,4 +81,6 @@ const check=async url=>{
     +(imgRows.length?`### Imágenes externas caídas (ejecuta scripts/imagenes.js o sube otra imagen)\n${imgRows.map(line).join('\n')}\n\n`:'')+(U.length?`### Dudosos (revisar a mano)\n${U.map(line).join('\n')}\n`:''):'';
   fs.writeFileSync('link-report.md',md);fs.writeFileSync('link-report.json',JSON.stringify({total:rows.length,broken:B.length,unsure:U.length,imgBroken:imgRows.length,marked,rows},null,1));
   console.log(`${rows.length} enlaces: ${rows.length-B.length-U.length} bien, ${B.length} rotos, ${U.length} dudosos · ${imgRows.length} imagen(es) externa(s) caída(s)${marked.length?` · marcados: ${marked.join(', ')}`:''}`);B.concat(U,imgRows).forEach(r=>console.log(line(r)));
-})();
+};
+module.exports={check,classify,req,UAS,STEAM,PROTECTED_403};
+if(require.main===module)main();
