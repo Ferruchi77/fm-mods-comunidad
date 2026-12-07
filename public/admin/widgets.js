@@ -2,8 +2,8 @@
    · fmdate  → fecha con el selector nativo del navegador. Sustituye al «datetime» de Decap, que al escribir un «0» reiniciaba el campo y no dejaba teclear años como 2026.
               Guarda el mismo formato de siempre: YYYY-MM-DD.
    · fmpaths → una ruta de instalación por cada «Versión de FM» elegida en el mod. Guarda una lista [{version, path}].
-   · fmrich  → (V1.9) editor de texto enriquecido para la descripción y los cambios de cada versión: negrita, lista con guiones, lista numerada (V2.6) y color de texto.
-               Guarda texto con un marcado sencillo (**negrita**, [color=#rrggbb]…[/color], líneas «- »); la conversión vive en /admin/richtext.js. */
+   · fmrich  → (V1.9) editor de texto enriquecido para la descripción y los cambios de cada versión: negrita, lista con guiones, lista numerada (V2.6), color de texto, enlaces y emojis/banderas (V3.0).
+               Guarda texto con un marcado sencillo ([texto](https://…), **negrita**, [color=#rrggbb]…[/color], líneas «- »); la conversión vive en /admin/richtext.js. */
 (function(){
   const CMSx=window.CMS,h=window.h||(CMSx&&CMSx.h),mk=window.createClass||(CMSx&&CMSx.createClass);
   if(!CMSx||!h||!mk){console.warn('widgets.js: panel no disponible');return}
@@ -85,9 +85,15 @@
   // ───── fmrich · editor de texto enriquecido (justificado) ─────
   const RT=window.FMRich;
   if(RT){
+    const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    // Banderas por código de país (se construyen con los indicadores regionales, así no dependen de cómo se teclee)
+    const flag=cc=>String.fromCodePoint(...cc.toLowerCase().split('').map(c=>0x1F1E6+c.charCodeAt(0)-97));
+    const sub=code=>String.fromCodePoint(0x1F3F4,...code.split('').map(c=>0xE0000+c.charCodeAt(0)),0xE007F);   // Inglaterra, Escocia, Gales
+    const EMOJIS=[...['es','gb','fr','it','de','pt','br','ar','mx','co','cl','uy','us','nl','be','tr','pl','ru','se','no','dk','at','ch','gr','jp','cn','kr','au','ca','eu','un'].map(flag),
+      sub('gbeng'),sub('gbsct'),sub('gbwls'),'🏁','⚽','🏆','🥇','⭐','✅','❌','⚠️','🔥','🆕','🔧','📥','🎮','📺','👕','🏟️','🧤','🥅','📸','🔗','👍','❤️','🎉'];
     const COLORS=['#dc2626','#ea580c','#ca8a04','#16a34a','#2563eb','#7c3aed','#db2777','#475569'];
     const RichControl=mk({
-      getInitialState(){return{src:false,color:'#2563eb'}},
+      getInitialState(){return{src:false,color:'#2563eb',emo:false}},
       value(){const v=this.props.value;return v==null?'':String(v)},
       paint(){const ed=this.ed;if(ed)ed.innerHTML=RT.toHtml(this._last)},
       componentDidMount(){this._last=this.value();this.paint();
@@ -104,6 +110,17 @@
       color(c){this.focusEd();
         try{document.execCommand('styleWithCSS',false,true);document.execCommand('foreColor',false,c);document.execCommand('styleWithCSS',false,false)}catch(e){}
         this.fromEditor()},
+      // V3.0 · enlace: convierte el texto seleccionado en [texto](https://…) (o inserta la propia URL si no hay selección)
+      link(){
+        this.focusEd();const s=window.getSelection(),txt=s?String(s.toString()):'';
+        let u=window.prompt('Dirección del enlace (debe empezar por https://):','https://');
+        if(!u)return;u=u.trim();
+        if(!/^https?:\/\/[^\s()]+$/i.test(u)){window.alert('El enlace debe empezar por http:// o https://, sin espacios ni paréntesis.');return}
+        this.focusEd();
+        try{if(txt)document.execCommand('createLink',false,u);else document.execCommand('insertHTML',false,'<a href="'+escH(u)+'">'+escH(u)+'</a>')}catch(e){}
+        this.fromEditor()},
+      // V3.0 · emoji / bandera: se inserta como texto normal en el punto del cursor
+      emoji(ch){this.focusEd();try{document.execCommand('insertText',false,ch)}catch(e){}this.fromEditor()},
       toggleSrc(){
         if(this.state.src){this.setState({src:false},()=>this.paint())}   // del marcado al editor
         else{this.fromEditor();this.setState({src:true})}},
@@ -115,6 +132,9 @@
             btn(h('b',null,'N'),'Negrita',()=>T.cmd('bold'),{disabled:st.src}),
             btn('• Lista','Lista con guiones (cada línea empieza por «- »)',()=>T.cmd('insertUnorderedList'),{disabled:st.src}),
             btn('1. Lista','Lista numerada (cada línea empieza por «1. », «2. »…)',()=>T.cmd('insertOrderedList'),{disabled:st.src}),
+            btn('🔗 Enlace','Convierte el texto seleccionado en un enlace (https://…)',()=>T.link(),{disabled:st.src}),
+            btn('Quitar enlace','Quita el enlace del texto seleccionado',()=>T.cmd('unlink'),{disabled:st.src}),
+            btn('😀 Emoji','Insertar emoji o bandera (también puedes pegarlos o escribirlos directamente)',()=>T.setState({emo:!st.emo}),{disabled:st.src}),
             h('span',{className:'fmr-sep'}),
             h('span',{className:'fmr-lbl'},'Color:'),
             COLORS.map(c=>h('button',{key:c,type:'button',className:'fmr-sw',title:'Color '+c,'aria-label':'Color '+c,disabled:st.src,style:{background:c},onMouseDown:e=>e.preventDefault(),onClick:()=>T.color(c)})),
@@ -124,6 +144,7 @@
             btn('Quitar formato','Quita negrita y color del texto seleccionado',()=>T.cmd('removeFormat'),{disabled:st.src}),
             h('span',{className:'fmr-grow'}),
             btn(st.src?'✎ Editor':'</> Código',st.src?'Volver al editor visual':'Ver y editar el marcado en bruto',()=>T.toggleSrc(),{className:'fmr-b fmr-code'})),
+          st.emo&&!st.src?h('div',{className:'fmr-emo',role:'group','aria-label':'Emojis y banderas'},EMOJIS.map(e=>h('button',{key:e,type:'button',className:'fmr-em',title:e,onMouseDown:ev=>ev.preventDefault(),onClick:()=>T.emoji(e)},e))):null,
           st.src
             ?h('textarea',{className:'fmr-ed fmr-ta',style:{minHeight:mh+'px'},value:this.value(),spellCheck:true,onChange:e=>T.push(e.target.value)})
             :h('div',{className:'fmr-ed',contentEditable:true,suppressContentEditableWarning:true,spellCheck:true,style:{minHeight:mh+'px'},
@@ -131,7 +152,7 @@
                 onInput:()=>T.fromEditor(),
                 onBlur:()=>T.fromEditor(),
                 onPaste:e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)}}),
-          h('p',{className:'fmr-help'},'Selecciona un texto y usa los botones. Se ve justificado, como en la ficha. Elige colores que se lean bien tanto en el tema claro como en el oscuro.'));
+          h('p',{className:'fmr-help'},'Selecciona un texto y usa los botones (también enlaces, emojis y banderas). Se ve justificado, como en la ficha. Elige colores que se lean bien tanto en el tema claro como en el oscuro.'));
       }
     });
     const RichPreview=mk({render(){return h('div',{dangerouslySetInnerHTML:{__html:window.FMFicha?FMFicha.rich(this.props.value):''}})}});
