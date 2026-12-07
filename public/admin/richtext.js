@@ -1,6 +1,6 @@
 /* Conversión entre el marcado de texto enriquecido de las fichas y el HTML del editor del panel (V1.9).
    Marcado (lo que se guarda en el JSON; lo pinta rich() de /js/ficha.js escapando siempre antes):
-     **negrita**   ·   [color=#rrggbb]texto con color[/color]   ·   líneas que empiezan por «- » = lista con guiones   ·   «1. », «2. »… = lista numerada (V2.6)
+     [texto](https://enlace)  ·  **negrita**   ·   [color=#rrggbb]texto con color[/color]   ·   líneas que empiezan por «- » = lista con guiones   ·   «1. », «2. »… = lista numerada (V2.6)
    · toHtml(marcado)  → HTML para el editor (una línea de marcado = un <div>; las listas son <ul><li> y <ol><li>; una lista numerada que no empieza en 1 lleva start="n")
    · toMarkup(raíz)   → marcado a partir del DOM del editor (admite <b>/<strong>, <font color>, <span style="color">, <div>, <p>, <br>, <ul>/<ol>)
    Se usa en el navegador (widgets.js) y en las pruebas (con jsdom). */
@@ -8,9 +8,14 @@
 'use strict';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const inlineHtml=s=>esc(s)
-  .replace(/\[color=(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/color\]/g,(_,c,t)=>`<span style="color:${c.toLowerCase()}">${t}</span>`)
-  .replace(/\*\*([^*\n]+?)\*\*/g,'<b>$1</b>');
+const LINK=/\[([^\[\]\n]+?)\]\((https?:\/\/[^\s()]+)\)/g;   // [texto](https://…) · V3.0
+const inlineHtml=s=>{
+  const U=[];
+  const r=esc(String(s).replace(/[\u0001-\u0003]/g,'')).replace(LINK,(_,t,u)=>{U.push(u);return '\u0001'+(U.length-1)+'\u0002'+t+'\u0003'})
+    .replace(/\[color=(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/color\]/g,(_,c,t)=>`<span style="color:${c.toLowerCase()}">${t}</span>`)
+    .replace(/\*\*([^*\n]+?)\*\*/g,'<b>$1</b>');
+  return r.replace(/\u0001(\d+)\u0002/g,(_,i)=>`<a href="${U[i]}">`).replace(/\u0003/g,'</a>');
+};
 
 const toHtml=text=>{
   const out=[];let list=null;   // lista abierta: {tag:'ul'|'ol', n: primer número, items}
@@ -71,6 +76,13 @@ const toMarkup=rootEl=>{
       if(tag==='li'){block(n,li||'ul');continue}
       if(BLOCK.test(tag)){block(n,li);continue}
       if(tag==='script'||tag==='style')continue;
+      if(tag==='a'){   // V3.0: enlace → [texto](url); solo http(s), lo demás se queda como texto normal
+        const hr=String((n.getAttribute&&n.getAttribute('href'))||'').trim();
+        if(/^https?:\/\/\S+$/i.test(hr)&&(n.textContent||'').trim()){
+          emit('[');walk(n,li);sync();
+          cur+='](' +hr.replace(/\(/g,'%28').replace(/\)/g,'%29')+')';
+          continue}
+        walk(n,li);continue}
       // línea: aplica negrita/color de este elemento a sus hijos y luego los restaura
       const pb=boldD,pc=colorD;
       if(tag==='b'||tag==='strong')boldD=true;
