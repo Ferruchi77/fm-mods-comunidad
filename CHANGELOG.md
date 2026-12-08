@@ -2,6 +2,16 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.6 (build.js dividido en módulos)
+- **`build.js` ya no es un archivo de 74 KB.** Se queda con los **ajustes** (`C`: nombre, URL, dominio, analítica, AdSense, Ko-fi, versión…) y con el orden de ejecución (≈40 líneas); el resto vive en **`lib/`** (18 módulos, uno por tema): `analitica`, `catalogo`, `idiomas`, `traducciones`, `autores`, `fichas`, `componentes`, `datos`, `tarjeta`, `layout`, las páginas `pag-inicio`, `pag-ficha`, `pag-autores`, `pag-categorias`, `pag-comunidad`, `pag-novedades`, `pag-estaticas` y `salida` (sitemap, RSS, robots, redirecciones, informe de calidad, `sw.js`). Cada módulo lleva en su primera línea qué hace.
+- **Sin cambios funcionales, comprobado:** se compiló el sitio con el `build.js` de V3.5 y con el nuevo y se compararon las dos carpetas `dist/` archivo por archivo (**1.480 archivos, idénticos byte a byte**, en los 6 idiomas). Las 165 pruebas y la compilación estricta siguen en verde.
+- **Cómo funciona:** cada módulo recibe un contexto compartido (`BX`; las páginas reciben además `RX` con el idioma y la carpeta de salida) y devuelve lo que necesitan los siguientes. El orden de carga es el mismo que tenía el código. Los dos valores que cambian por idioma (`CUR` y `BASE`) viven ahora en `BX.CUR` y `BX.BASE`.
+- **Regla de subida nueva:** la carpeta **`lib/` viaja entera** con `build.js` (si falta un módulo, el build falla y el CI sale en rojo antes de fusionar). `netlify.toml` incluye `lib/` en la lista de cambios que provocan despliegue (si no, un cambio solo en `lib/` no se desplegaría).
+- **Pruebas:** las que copian `build.js` a una carpeta temporal (`tests/build.test.js`, `tests/traducciones.test.js`) copian también `lib/`; la comprobación del extracto de 160 caracteres lee ahora `lib/datos.js`. Nada más cambia en las pruebas.
+- **Ajustes y dominio:** siguen en `build.js` (las pruebas de dominio, analítica y versión leen ahí). `public/admin/config.yml` no cambia.
+- No toca `content/`, `public/` ni `locales/`. No hay archivos que borrar.
+- Versión **V3.6** en el pie de la web (`build.js`) y en `package.json` (3.6.0).
+
 ## V3.5 (mantenimiento y proceso)
 - **Flujo de trabajo nuevo en `ACTUALIZAR.md`:** el **código** (todo lo que viaja en el zip de una versión) pasa por una **rama y una pull request** en lugar de subirse directo a `main`; el **contenido** (fichas, capturas) sigue yendo directo a `main` desde el panel. Dos caminos: *A* (recomendado, sin instalar nada) subir el zip desde la web de GitHub marcando «Create a new branch… and start a pull request», y *B* con `git` o GitHub Desktop. En los dos: esperar a que *Comprobar* salga en verde en la pull request, borrar lo obsoleto en la misma rama, fusionar y, si algo falla, usar el botón *Revert* de la pull request.
 - **`main` NO se protege** (ni reglas de rama ni *rulesets*): el panel guarda las fichas directo en `main` (`publish_mode: simple`) y también escriben ahí `netlify/functions/envio.mjs` (borradores de envío) y las acciones *Comprobar enlaces*, *Sincronizar autores y optimizar imágenes*, *Marcar pendientes* y *Traducciones pendientes*. Protegerla los rompería a todos. Queda explicado en `ACTUALIZAR.md` y en el README.
