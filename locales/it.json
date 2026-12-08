@@ -1,5 +1,5 @@
 {
-  "search_ph": "Cerca una mod per nome…",
+  "search_ph": "Cerca mod…",
   "search_aria": "Cerca mod",
   "sg_aria": "Suggerimenti di mod",
   "cats_aria": "Categorie",
@@ -57,7 +57,7 @@
   "b_new": "Nuova",
   "b_upd": "Aggiornata",
   "donate_h2": "Ti piace il nostro lavoro di raccolta delle mod?",
-  "donate_p": "Offrici un caffè ☕ e aiutaci a mantenere il sito e i link aggiornati.",
+  "donate_p": "Ogni settimana controlliamo i link di {n} mod perché continuino a funzionare. Il tuo caffè mantiene il sito; non va agli autori.",
   "xcta_h2": "Seguici su X",
   "xcta_p": "Novità, nuove mod e segnalazioni di link non funzionanti su @{x}.",
   "xcta_btn": "Segui @{x}",
@@ -317,5 +317,11 @@
   "seo_mods_d": "Catalogo completo di mod per Football Manager. Filtra per categoria, versione (FM24, FM26, FM27), creatore e prezzo, e ordina per voto, download o data.",
   "cats_h2": "Esplora per categoria",
   "mods_all": "Vedi tutte le mod",
-  "dl_btn_ver": "Scarica per {v}"
+  "dl_btn_ver": "Scarica per {v}",
+  "donate_dl": "Già {d} download da qui.",
+  "donate_auth": "Vuoi sostenere un autore? Usa i link Patreon o Ko-fi nelle schede delle sue mod.",
+  "thx_msg": "Download aperto. Se ti ha fatto risparmiare tempo, offrici un caffè.",
+  "thx_close": "Chiudi",
+  "dlbar_aria": "Download rapido",
+  "nav_support": "Sostieni il sito"
 }

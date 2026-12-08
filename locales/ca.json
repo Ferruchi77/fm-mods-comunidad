@@ -1,5 +1,5 @@
 {
-  "search_ph": "Cerca un mod pel nom…",
+  "search_ph": "Cerca un mod…",
   "search_aria": "Cerca mods",
   "sg_aria": "Suggeriments de mods",
   "cats_aria": "Categories",
@@ -57,7 +57,7 @@
   "b_new": "Nou",
   "b_upd": "Actualitzat",
   "donate_h2": "T'agrada la nostra feina centralitzant mods?",
-  "donate_p": "Convida'ns a un cafè ☕ i ajuda'ns a mantenir el web i els enllaços al dia.",
+  "donate_p": "Revisem els enllaços de {n} mods cada setmana perquè continuïn funcionant. El teu cafè manté el web; no va als autors.",
   "xcta_h2": "Segueix-nos a X",
   "xcta_p": "Novetats, mods nous i avisos d'enllaços caiguts a @{x}.",
   "xcta_btn": "Segueix @{x}",
@@ -317,5 +317,11 @@
   "seo_mods_d": "Catàleg complet de mods de Football Manager. Filtra per categoria, versió (FM24, FM26, FM27), creador i preu, i ordena per valoració, descàrregues o data.",
   "cats_h2": "Explora per categoria",
   "mods_all": "Veure tots els mods",
-  "dl_btn_ver": "Descarrega per a {v}"
+  "dl_btn_ver": "Descarrega per a {v}",
+  "donate_dl": "Ja s'han fet {d} descàrregues des d'aquí.",
+  "donate_auth": "Vols donar suport a un autor? Fes servir els enllaços de Patreon o Ko-fi de les seves fitxes.",
+  "thx_msg": "Descàrrega oberta. Si t'ha estalviat temps, convida'ns a un cafè.",
+  "thx_close": "Tanca",
+  "dlbar_aria": "Descàrrega ràpida",
+  "nav_support": "Dona suport al web"
 }

@@ -1,5 +1,5 @@
 {
-  "search_ph": "Search mods by name…",
+  "search_ph": "Search mods…",
   "search_aria": "Search mods",
   "sg_aria": "Mod suggestions",
   "cats_aria": "Categories",
@@ -57,7 +57,7 @@
   "b_new": "New",
   "b_upd": "Updated",
   "donate_h2": "Like what we do gathering mods in one place?",
-  "donate_p": "Buy us a coffee ☕ and help us keep the site and its links up to date.",
+  "donate_p": "We check the download links of {n} mods every week so they keep working. Your coffee keeps the site running; it does not go to the authors.",
   "xcta_h2": "Follow us on X",
   "xcta_p": "News, new mods and broken-link alerts at @{x}.",
   "xcta_btn": "Follow @{x}",
@@ -317,5 +317,11 @@
   "seo_mods_d": "Full catalog of Football Manager mods. Filter by category, version (FM24, FM26, FM27), creator and price, and sort by rating, downloads or date.",
   "cats_h2": "Browse by category",
   "mods_all": "Browse all mods",
-  "dl_btn_ver": "Download for {v}"
+  "dl_btn_ver": "Download for {v}",
+  "donate_dl": "{d} downloads so far.",
+  "donate_auth": "Want to support an author? Use the Patreon or Ko-fi links on their mod pages.",
+  "thx_msg": "Download opened. If it saved you time, buy us a coffee.",
+  "thx_close": "Close",
+  "dlbar_aria": "Quick download",
+  "nav_support": "Support the site"
 }

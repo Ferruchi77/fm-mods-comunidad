@@ -222,7 +222,7 @@ test('V2.5 · enlaces de descarga por versión: un botón por versión (la más 
   const h=fs.readFileSync(p.join(O,'mod/tcm-logos/index.html'),'utf8'),btn=[...h.matchAll(/data-dlc="[^"]*" href="([^"]*)"[^>]*>([^<]*)</g)].map(x=>[x[1],x[2]]);
   assert.deepEqual(btn,[['https://www.mediafire.com/file/aaa/fm27.zip','Descargar para FM27'],['https://mega.nz/file/bbb','Descargar para FM26'],[m.download_url,'Descargar para FM24']]);
   assert.ok(/Download for FM27/.test(fs.readFileSync(p.join(O,'en/mod/tcm-logos/index.html'),'utf8')));
-  const solo=[...fs.readFileSync(p.join(O,'mod/facedrop/index.html'),'utf8').matchAll(/data-dlc=/g)].length;assert.equal(solo,1,'sin enlaces por versión: un solo botón');
+  const fd=fs.readFileSync(p.join(O,'mod/facedrop/index.html'),'utf8'),solo=[...fd.slice(fd.indexOf('class="box dlbox"'),fd.indexOf('class="fst"')).matchAll(/data-dlc=/g)].length;assert.equal(solo,1,'sin enlaces por versión: un solo botón en la caja de descarga (la barra móvil de V3.1 es aparte)');
   fs.rmSync(T,{recursive:true,force:true});
 });
 test('V2.5 · el panel ofrece el campo de enlaces por versión y el número de descargas va en verde de acento',()=>{
@@ -279,3 +279,84 @@ test('V2.8 · descripción de la ficha con tamaño fluido y justificada; extract
   assert.match(css,/\.ex\{[^}]*text-align:justify/,'extracto de las tarjetas justificado');
   assert.ok(!/\.tl \.rt[^{]*\{[^}]*text-align:justify/.test(css),'las notas de versiones no cambian');
 });
+
+// ===== V3.1 · descarga en móvil y donaciones =====
+const V31=['search_ph','donate_p','donate_dl','donate_auth','thx_msg','thx_close','dlbar_aria','nav_support'];
+test('V3.1 · las claves nuevas existen en los 6 idiomas con los mismos marcadores {x}',()=>{
+  const L=Object.fromEntries(['es','en','ca','fr','pt','it'].map(l=>[l,JSON.parse(read(`locales/${l}.json`))])),ph=s=>(String(s).match(/\{\w+\}/g)||[]).sort().join();
+  for(const [l,d] of Object.entries(L))for(const k of V31){assert.ok(typeof d[k]==='string'&&d[k].trim(),`${l}: falta ${k}`);assert.equal(ph(d[k]),ph(L.es[k]),`${l}: marcadores de ${k}`)}
+  for(const l of Object.keys(L))assert.ok(L[l].search_ph.length<=18,`${l}: search_ph corto para que no se corte en móvil`)});
+test('V3.1 · la ficha lleva barra de descarga móvil, caja con ancla y donación compacta justo debajo de la descarga',()=>{
+  for(const [l,pre] of Object.entries(PREF)){
+    const h=rd(`${pre}mod/atmosfera-360/index.html`),a=h.slice(h.indexOf('<aside>'),h.indexOf('</aside>'));
+    assert.ok(h.includes('<body data-dlbar>'),`${l}: body con data-dlbar`);
+    assert.equal((h.match(/class="dlbar"/g)||[]).length,1,`${l}: una barra`);
+    assert.match(h,/<div class="dlbar" data-dlbar role="region" aria-label="[^"]+">/,`${l}: barra accesible`);
+    assert.match(h,/class="btn primary big" data-dlc="atmosfera-360"/,`${l}: el clic de la barra cuenta la descarga`);
+    assert.ok(a.includes('id="descargar"'),`${l}: caja de descarga con ancla`);
+    assert.ok(a.indexOf('box donate donate-c')>a.indexOf('dlbox'),`${l}: donación tras la descarga`);
+    assert.ok(a.indexOf('box donate donate-c')<a.indexOf('class="box works"'),`${l}: donación antes de «¿te funciona?»`);
+    assert.ok(!/class="box donate"/.test(h),`${l}: ya no hay caja grande al final de la ficha`)}});
+test('V3.1 · la barra avisa del pago solo cuando procede y con enlaces por versión lleva a la caja',()=>{
+  const paid=rd('mod/atmosfera-360/index.html'),bar=h=>h.slice(h.indexOf('class="dlbar"'),h.indexOf('</div></div>',h.indexOf('class="dlbar"')));
+  assert.ok(bar(paid).includes('dlbar-n'),'enlace de Patreon: aviso de cuenta o pago');
+  const R=FM.make({C:{},CATS:{},BADGE:{},LATEST:'',ad:null,T:(k)=>k,tx:x=>x}),m={slug:'x',vers:['FM26','FM27'],download_url:'https://a.example/c',download_urls:[{version:'FM27',url:'https://d.example/f'}]};
+  const multi=R.dlBar(m);assert.ok(multi.includes('href="#descargar"')&&!multi.includes('data-dlc'),'varias versiones: va a la caja de descarga');
+  const one=R.dlBar({...m,download_urls:[]});assert.ok(one.includes('data-dlc="x"')&&one.includes('href="https://a.example/c"')&&!one.includes('dlbar-n'),'un enlace: descarga directa y sin aviso de pago');
+  assert.ok(R.dlBar({...m,download_urls:[]},{paid:true}).includes('dlbar-n'),'ficha de pago: aviso');
+  assert.ok(R.dlBar({...m,download_urls:[],download_url:'https://ko-fi.com/s/abc'}).includes('dlbar-n'),'Ko-fi: aviso de cuenta o pago');
+  const free=slugs.map(s=>rd(`mod/${s}/index.html`)).find(h=>!/class="dlbar-n"/.test(h)&&/class="dlbar"/.test(h));
+  assert.ok(free,'alguna ficha sin aviso de pago')});
+test('V3.1 · portada con donación grande y pie con «Apoya la web» en todos los idiomas; sin marcadores sueltos',()=>{
+  const D=JSON.parse(read('locales/es.json'));
+  for(const [l,pre] of Object.entries(PREF)){
+    const d=JSON.parse(read(`locales/${l}.json`)),h=rd(`${pre}index.html`),f=h.slice(h.indexOf('<footer'));
+    assert.ok(/class="box donate"/.test(h),`${l}: portada con la caja de donación`);
+    assert.ok(f.includes(`>${d.nav_support}</a>`)&&f.includes('ko-fi.com'),`${l}: pie con enlace de apoyo`);
+    assert.ok(!/\{[nd]\}/.test(h),`${l}: marcador sin sustituir`);
+    assert.ok(h.includes(d.donate_p.replace('{n}',String(slugs.length)))||h.includes(d.donate_p.split('{n}')[0]),`${l}: mensaje con datos reales`)}
+  assert.ok(D.donate_p.includes('{n}'))});
+test('V3.1 · sin /api/stats no se muestra ninguna cifra de descargas (nunca un 0)',()=>{
+  for(const [l,pre] of Object.entries(PREF)){const d=JSON.parse(read(`locales/${l}.json`)),h=rd(`${pre}index.html`);
+    const [hd,tl]=d.donate_dl.split('{d}'),rx=new RegExp(hd.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\d[\\d.,\\s\\u202f\\u00a0]*'+tl.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+    assert.ok(!rx.test(h),`${l}: sin frase de descargas`)}});
+test('V3.1 · con /api/stats al compilar, el mensaje suma las descargas con el formato del idioma',async()=>{
+  const http=require('http'),srv=http.createServer((q,s)=>{s.setHeader('content-type','application/json');s.end(JSON.stringify({a:{downloads:12000},b:{downloads:345},c:{downloads:0},d:{likes:3},e:null}))});
+  await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));
+  const out=fs.mkdtempSync(p.join(os.tmpdir(),'fm31-')),code=await new Promise(ok=>cp.spawn(process.execPath,['build.js'],{env:{...process.env,OUT_DIR:out,SYNC_AUTHORS:'0',URL:`http://127.0.0.1:${srv.address().port}`},stdio:'ignore'}).on('close',ok));
+  srv.close();assert.equal(code,0);
+  const es=fs.readFileSync(p.join(out,'mod/atmosfera-360/index.html'),'utf8'),en=fs.readFileSync(p.join(out,'en/index.html'),'utf8');
+  assert.ok(es.includes('Ya se han hecho 12.345 descargas'),'es: 12.345');
+  assert.ok(en.includes('12,345 downloads so far'),'en: 12,345')});
+test('V3.1 · aviso tras la descarga: una vez por sesión, no vuelve en 30 días tras cerrarlo y no roba el foco',()=>{
+  const src=read('public/js/app.js'),a=src.indexOf('// V3.1·thx:start'),b=src.indexOf('// V3.1·thx:end');
+  assert.ok(a>0&&b>a,'bloque del aviso localizado');
+  const DAY=864e5,mkEl=()=>{const e={children:[],cls:new Set(),attrs:{},ls:{}};e.classList={add:c=>e.cls.add(c),remove:c=>e.cls.delete(c)};e.setAttribute=(k,v)=>{e.attrs[k]=v};e.addEventListener=(t,f)=>{e.ls[t]=f};e.appendChild=c=>{e.children.push(c);return c};e.append=(...c)=>e.children.push(...c);e.focus=()=>{throw new Error('el aviso no debe robar el foco')};let t='';Object.defineProperty(e,'textContent',{get:()=>t,set:v=>{t=v;e.children=[]}});return e};
+  const make=(store,sess,links=[1])=>{const box={},ss={getItem:k=>sess[k]??null,setItem:(k,v)=>{sess[k]=v}},
+    ls={get:(k,d)=>store[k]==null?d:JSON.parse(store[k]),set:(k,v)=>{store[k]=JSON.stringify(v)}},
+    doc={createElement:mkEl,body:{appendChild:e=>{box.el=e}},querySelector:()=>({href:'https://ko-fi.com/x'})};
+    const thx=new Function('dlLinks','document','ls','tr','DAY','sessionStorage',src.slice(a,b)+';return thx')(links,doc,ls,k=>k,DAY,ss);return{thx,box}};
+  assert.equal(make({},{},[]).thx,null,'sin enlaces de descarga no hay aviso');
+  const store={},sess={},A=make(store,sess);
+  assert.equal(A.thx.show(),true,'primera descarga: se muestra');
+  assert.equal(A.box.el.attrs.role,'status');assert.ok(A.box.el.cls.has('on'));
+  assert.equal(A.box.el.children[0].textContent,'thx_msg');
+  assert.equal(A.thx.show(),false,'segunda descarga de la misma sesión: no se repite');
+  assert.equal(make(store,sess).thx.show(),false,'misma sesión, otra página: no se repite');
+  const close=A.box.el.children[1].children.at(-1);close.ls.click();
+  assert.ok(!A.box.el.cls.has('on')&&!A.box.el.children.length,'cerrar lo quita');
+  assert.ok(+JSON.parse(store.fm_thx_off)>0,'se guarda cuándo se cerró');
+  assert.equal(make(store,{}).thx.show(),false,'sesión nueva pero cerrado hace menos de 30 días');
+  store.fm_thx_off=JSON.stringify(Date.now()-29*DAY);assert.equal(make(store,{}).thx.show(),false,'29 días: aún no');
+  store.fm_thx_off=JSON.stringify(Date.now()-31*DAY);assert.equal(make(store,{}).thx.show(),true,'31 días: vuelve a poder salir')});
+test('V3.1 · el CSS define la barra móvil (solo <920 px, sin imprimir, con zona segura) y el JS la oculta junto a la caja',()=>{
+  const css=read('public/css/style.css'),js=read('public/js/app.js');
+  assert.match(css,/\.dlbar\{display:none\}/,'oculta en escritorio por defecto');
+  assert.match(css,/@media\(max-width:919px\)\{[^@]*body\[data-dlbar\]\{padding-bottom:calc\([^)]*env\(safe-area-inset-bottom/,'hueco para no tapar el pie');
+  assert.match(css,/@media print\{\.dlbar,\.thx,/,'no se imprime');
+  assert.match(css,/\.dlbar\{[^}]*background:var\(--hdbg\)/,'usa variables de tema (claro y oscuro)');
+  assert.match(js,/IntersectionObserver\(es=>es\.forEach\(e=>bar\.classList\.toggle\('off'/,'JS que oculta la barra');
+  assert.ok(js.includes("'fm_thx_off'")&&js.includes('30*DAY'))});
+test('V3.1 · el botón de la taza del encabezado tiene etiqueta accesible en cada idioma',()=>{
+  for(const [l,pre] of Object.entries(PREF)){const d=JSON.parse(read(`locales/${l}.json`)),h=rd(`${pre}mod/atmosfera-360/index.html`);
+    assert.ok(h.includes(`class="x kofi"`)&&h.includes(`aria-label="${d.kofi_label.replace(/'/g,'&#39;')}"`),`${l}: etiqueta de la taza`)}});

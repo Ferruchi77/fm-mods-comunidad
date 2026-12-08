@@ -191,7 +191,25 @@ if(rb){
       S[slug]=prev?{...s,ratingSum:s.ratingSum+v-prev}:{...s,ratingSum:s.ratingSum+v,ratingCount:s.ratingCount+1};renderDetail();
       post(slug,'rate',{value:v,prev:SY[slug]?prev:0}).then(r=>{if(r){S[slug]=r;SY[slug]=1;ls.set('fm_rate_sync',SY);renderDetail()}})})});
   rb.addEventListener('mouseleave',()=>{hov=0;renderDetail()})}
-dlLinks.forEach(a=>a.addEventListener('click',()=>{const slug=a.dataset.dlc,D=ls.get('fm_dl',[]);if(!D.includes(slug)){ls.set('fm_dl',[...D,slug]);post(slug,'download')}}));
+// V3.1 · barra de descarga (móvil): se oculta mientras se ve el botón de la caja de descarga
+(()=>{const bar=$('[data-dlbar]'),btn=$('.dlbox .btn.big');if(!bar||!btn||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle('off',e.isIntersecting)),{threshold:.5}).observe(btn)})();
+// V3.1 · aviso tras abrir una descarga: discreto, no roba el foco (role=status), se puede cerrar, una vez por sesión y, tras cerrarlo, no vuelve en 30 días
+// V3.1·thx:start
+const thx=(()=>{if(!dlLinks.length)return null;
+  const box=document.createElement('div');box.className='thx';box.setAttribute('role','status');document.body.appendChild(box);
+  let seen=false;try{seen=sessionStorage.getItem('fm_thx_s')==='1'}catch{}
+  const off=()=>{const t=+ls.get('fm_thx_off',0);return t>0&&Date.now()-t<30*DAY};
+  const done=()=>{ls.set('fm_thx_off',Date.now());box.textContent='';box.classList.remove('on')};
+  return{show(){if(seen||off())return false;seen=true;try{sessionStorage.setItem('fm_thx_s','1')}catch{}
+    box.textContent='';const p=document.createElement('p');p.textContent=tr('thx_msg');
+    const row=document.createElement('div');row.className='thx-b';
+    const k=document.querySelector('.x.kofi');
+    if(k){const a=document.createElement('a');a.className='btn small primary';a.href=k.href;a.target='_blank';a.rel='noopener';a.textContent=tr('kofi_label');a.addEventListener('click',done);row.appendChild(a)}
+    const c=document.createElement('button');c.type='button';c.className='btn small';c.textContent=tr('thx_close');c.addEventListener('click',done);row.appendChild(c);
+    box.append(p,row);box.classList.add('on');return true}}})();
+// V3.1·thx:end
+dlLinks.forEach(a=>a.addEventListener('click',()=>{const slug=a.dataset.dlc,D=ls.get('fm_dl',[]);if(!D.includes(slug)){ls.set('fm_dl',[...D,slug]);post(slug,'download')}if(thx)thx.show()}));
 // Favorito (botón de la ficha)
 const favBtn=$('[data-fav]');
 const paintFav=()=>{if(!favBtn)return;const on=favs().includes(favBtn.dataset.fav);favBtn.classList.toggle('on',on);favBtn.setAttribute('aria-pressed',on);$('.fav-ic',favBtn).textContent=on?'♥':'♡';favBtn.title=tr(on?'fav_remove':'fav_add')};
