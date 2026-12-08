@@ -197,7 +197,8 @@ test('V2.5 · las descripciones, instrucciones y avisos de compatibilidad se tra
       for(const campo of ['description','instructions','compat_note']){const v=String(m[campo]||'').trim();if(!v)continue;
         const e=TR.expected(v,l),first=pre(e.text.split('\n').find(x=>x.trim())||e.text);
         if(first)assert.ok(txt.includes(first),`${l}/${s}: «${campo}» debe mostrar «${first}»`);
-        if(campo==='description'&&pre(e.text))assert.ok(meta(h).startsWith(pre(e.text)),`${l}/${s}: la meta description debe empezar por «${pre(e.text)}»`);
+        if(campo==='description'){const ct=String(m.card_text||'').trim(),ec=ct?TR.expected(ct,l):e;   // V3.2: la meta descripción es el card_text (o, si falta, el extracto de la descripción)
+          if(pre(ec.text))assert.ok(meta(h).startsWith(pre(ec.text)),`${l}/${s}: la meta description debe empezar por «${pre(ec.text)}»`)}
         if(!e.pending&&l!=='es'){const bl=TR.flat(FM.plain(v.split('\n').find(x=>x.trim())||v)).slice(0,60);   // la frase en español no puede seguir en la página salvo que forme parte de la propia traducción
           if(bl&&txt.includes(bl))assert.ok(TR.flat(FM.plain(e.text)).includes(bl),`${l}/${s}: «${campo}» traducido no debe seguir en español`)}
         if(e.pending)pend.add(`${s}.${campo} (${l})`)}}}
@@ -281,7 +282,7 @@ test('V2.8 · descripción de la ficha con tamaño fluido y justificada; extract
 });
 
 // ===== V3.1 · descarga en móvil y donaciones =====
-const V31=['search_ph','donate_p','donate_dl','donate_auth','thx_msg','thx_close','dlbar_aria','nav_support'];
+const esc1=x=>x.replace(/&/g,'&amp;').replace(/'/g,'&#39;'),V31=['search_ph','donate_p','donate_dl','donate_auth','thx_msg','thx_close','dlbar_aria','nav_support'];
 test('V3.1 · las claves nuevas existen en los 6 idiomas con los mismos marcadores {x}',()=>{
   const L=Object.fromEntries(['es','en','ca','fr','pt','it'].map(l=>[l,JSON.parse(read(`locales/${l}.json`))])),ph=s=>(String(s).match(/\{\w+\}/g)||[]).sort().join();
   for(const [l,d] of Object.entries(L))for(const k of V31){assert.ok(typeof d[k]==='string'&&d[k].trim(),`${l}: falta ${k}`);assert.equal(ph(d[k]),ph(L.es[k]),`${l}: marcadores de ${k}`)}
@@ -314,8 +315,8 @@ test('V3.1 · portada con donación grande y pie con «Apoya la web» en todos l
     assert.ok(/class="box donate"/.test(h),`${l}: portada con la caja de donación`);
     assert.ok(f.includes(`>${d.nav_support}</a>`)&&f.includes('ko-fi.com'),`${l}: pie con enlace de apoyo`);
     assert.ok(!/\{[nd]\}/.test(h),`${l}: marcador sin sustituir`);
-    assert.ok(h.includes(d.donate_p.replace('{n}',String(slugs.length)))||h.includes(d.donate_p.split('{n}')[0]),`${l}: mensaje con datos reales`)}
-  assert.ok(D.donate_p.includes('{n}'))});
+    assert.ok(h.includes(esc1(d.donate_p)),`${l}: mensaje genérico en la portada`)}
+  assert.ok(!D.donate_p.includes('{n}'),'el mensaje ya no cita cuántos mods hay')});
 test('V3.1 · sin /api/stats no se muestra ninguna cifra de descargas (nunca un 0)',()=>{
   for(const [l,pre] of Object.entries(PREF)){const d=JSON.parse(read(`locales/${l}.json`)),h=rd(`${pre}index.html`);
     const [hd,tl]=d.donate_dl.split('{d}'),rx=new RegExp(hd.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\d[\\d.,\\s\\u202f\\u00a0]*'+tl.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
@@ -328,10 +329,10 @@ test('V3.1 · con /api/stats al compilar, el mensaje suma las descargas con el f
   const es=fs.readFileSync(p.join(out,'mod/atmosfera-360/index.html'),'utf8'),en=fs.readFileSync(p.join(out,'en/index.html'),'utf8');
   assert.ok(es.includes('Ya se han hecho 12.345 descargas'),'es: 12.345');
   assert.ok(en.includes('12,345 downloads through this site so far'),'en: 12,345')});
-test('V3.1 · aviso tras la descarga: una vez por sesión, no vuelve en 10 días tras cerrarlo y no roba el foco',()=>{
+test('V3.1 · aviso tras la descarga: una vez por sesión, no vuelve en 24 h tras cerrarlo y no roba el foco',()=>{
   const src=read('public/js/app.js'),a=src.indexOf('// V3.1·thx:start'),b=src.indexOf('// V3.1·thx:end');
   assert.ok(a>0&&b>a,'bloque del aviso localizado');
-  const DAY=864e5,mkEl=()=>{const e={children:[],cls:new Set(),attrs:{},ls:{}};e.classList={add:c=>e.cls.add(c),remove:c=>e.cls.delete(c)};e.setAttribute=(k,v)=>{e.attrs[k]=v};e.addEventListener=(t,f)=>{e.ls[t]=f};e.appendChild=c=>{e.children.push(c);return c};e.append=(...c)=>e.children.push(...c);e.focus=()=>{throw new Error('el aviso no debe robar el foco')};let t='';Object.defineProperty(e,'textContent',{get:()=>t,set:v=>{t=v;e.children=[]}});return e};
+  const DAY=864e5,mkEl=()=>{const e={children:[],cls:new Set(),attrs:{},ls:{},dataset:{}};e.classList={add:c=>e.cls.add(c),remove:c=>e.cls.delete(c)};e.setAttribute=(k,v)=>{e.attrs[k]=v};e.addEventListener=(t,f)=>{e.ls[t]=f};e.appendChild=c=>{e.children.push(c);return c};e.append=(...c)=>e.children.push(...c);e.focus=()=>{throw new Error('el aviso no debe robar el foco')};let t='';Object.defineProperty(e,'textContent',{get:()=>t,set:v=>{t=v;e.children=[]}});return e};
   const make=(store,sess,links=[1])=>{const box={},ss={getItem:k=>sess[k]??null,setItem:(k,v)=>{sess[k]=v}},
     ls={get:(k,d)=>store[k]==null?d:JSON.parse(store[k]),set:(k,v)=>{store[k]=JSON.stringify(v)}},
     doc={createElement:mkEl,body:{appendChild:e=>{box.el=e}},querySelector:()=>({href:'https://ko-fi.com/x'})};
@@ -346,9 +347,9 @@ test('V3.1 · aviso tras la descarga: una vez por sesión, no vuelve en 10 días
   const close=A.box.el.children[1].children.at(-1);close.ls.click();
   assert.ok(!A.box.el.cls.has('on')&&!A.box.el.children.length,'cerrar lo quita');
   assert.ok(+JSON.parse(store.fm_thx_off)>0,'se guarda cuándo se cerró');
-  assert.equal(make(store,{}).thx.show(),false,'sesión nueva pero cerrado hace menos de 10 días');
-  store.fm_thx_off=JSON.stringify(Date.now()-9*DAY);assert.equal(make(store,{}).thx.show(),false,'9 días: aún no');
-  store.fm_thx_off=JSON.stringify(Date.now()-11*DAY);assert.equal(make(store,{}).thx.show(),true,'11 días: vuelve a poder salir')});
+  assert.equal(make(store,{}).thx.show(),false,'sesión nueva pero cerrado hace menos de 24 h');
+  store.fm_thx_off=JSON.stringify(Date.now()-.5*DAY);assert.equal(make(store,{}).thx.show(),false,'12 h: aún no');
+  store.fm_thx_off=JSON.stringify(Date.now()-1.1*DAY);assert.equal(make(store,{}).thx.show(),true,'26 h: vuelve a poder salir')});
 test('V3.1 · el CSS define la barra móvil (solo <920 px, sin imprimir, con zona segura) y el JS la oculta junto a la caja',()=>{
   const css=read('public/css/style.css'),js=read('public/js/app.js');
   assert.match(css,/\.dlbar\{display:none\}/,'oculta en escritorio por defecto');
@@ -356,7 +357,60 @@ test('V3.1 · el CSS define la barra móvil (solo <920 px, sin imprimir, con zon
   assert.match(css,/@media print\{\.dlbar,\.thx,/,'no se imprime');
   assert.match(css,/\.dlbar\{[^}]*background:var\(--hdbg\)/,'usa variables de tema (claro y oscuro)');
   assert.match(js,/IntersectionObserver\(es=>es\.forEach\(e=>bar\.classList\.toggle\('off'/,'JS que oculta la barra');
-  assert.ok(js.includes("'fm_thx_off'")&&js.includes('10*DAY'))});
+  assert.ok(js.includes("'fm_thx_off'")&&js.includes('1*DAY'))});
 test('V3.1 · el botón de la taza del encabezado tiene etiqueta accesible en cada idioma',()=>{
   for(const [l,pre] of Object.entries(PREF)){const d=JSON.parse(read(`locales/${l}.json`)),h=rd(`${pre}mod/atmosfera-360/index.html`);
     assert.ok(h.includes(`class="x kofi"`)&&h.includes(`aria-label="${d.kofi_label.replace(/'/g,'&#39;')}"`),`${l}: etiqueta de la taza`)}});
+
+// ===== V3.2 · visibilidad: dominio, analítica sin cookies y meta descripciones =====
+const unesc=x=>x.replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+const metaOf=(h,k)=>unesc((h.match(new RegExp(`${k}" content="([^"]*)"`))||[])[1]||'');
+test('V3.2 · la meta descripción de cada ficha usa card_text (o el extracto), ≤160 caracteres, y og/twitter coinciden',()=>{
+  const AM=JSON.parse(read('locales/es.json'));assert.ok(AM);let conTexto=0;
+  for(const [l,pre] of Object.entries(PREF))for(const s of slugs){
+    const h=rd(`${pre}mod/${s}/index.html`),d=metaOf(h,'name="description'),m=JSON.parse(read(`content/mods/${s}.json`));
+    assert.ok(d.length>20&&d.length<=160,`${l}/${s}: descripción de ${d.length} caracteres`);
+    assert.equal(metaOf(h,'og:description'),d,`${l}/${s}: og:description`);assert.equal(metaOf(h,'twitter:description'),d,`${l}/${s}: twitter:description`);
+    if(l==='es'&&String(m.card_text||'').trim()){conTexto++;const ct=String(m.card_text).trim().replace(/\s+/g,' ');
+      assert.ok(d.startsWith(ct.slice(0,15)),`${s}: la descripción es su card_text`)}
+    if(l==='es')assert.ok(!/^Qué está incluido/i.test(d),`${s}: sin el texto de la cabecera de la ficha`)}
+  assert.ok(conTexto>=50,'la mayoría de fichas usa card_text')});
+test('V3.2 · el idioma de la meta descripción es el de la página (misma que el texto de la tarjeta)',()=>{
+  for(const [l,pre] of Object.entries(PREF)){const h=rd(`${pre}mod/atmosfera-360/index.html`),d=metaOf(h,'name="description'),card=unesc((rd(`${pre}mods/index.html`).match(/data-slug="atmosfera-360"[\s\S]*?<p class="ex hook">([^<]*)<\/p>/)||[])[1]||'');
+    if(card)assert.ok(d===card||card.startsWith(d.replace(/…$/,'')),`${l}: descripción = texto de la tarjeta`)}});
+test('V3.2 · sin analytics no hay ningún script de estadísticas y la CSP no se toca',()=>{
+  const src=read('build.js');assert.match(src,/analytics:process\.env\.ANALYTICS\|\|''/,'vacío por defecto');
+  for(const [l,pre] of Object.entries(PREF)){const h=rd(`${pre}index.html`);
+    assert.ok(!/goatcounter|plausible|umami|cloudflareinsights|data-cf-beacon/i.test(h),`${l}: sin script de analítica`);
+    assert.ok(h.includes(`script-src 'self' 'unsafe-inline'; style-src`)&&h.includes(`connect-src 'self'; frame-src`),`${l}: CSP intacta`)}
+  assert.ok(!/Estadísticas de visitas/.test(rd('privacidad/index.html')),'Privacidad sin sección de estadísticas')});
+const buildAna=(v)=>{const out=fs.mkdtempSync(p.join(os.tmpdir(),'fm32-')),r2=cp.spawnSync(process.execPath,['build.js'],{env:{...process.env,OUT_DIR:out,SYNC_AUTHORS:'0',NO_STATS_FETCH:'1',ANALYTICS:v},encoding:'utf8'});return{out,r2,h:f=>fs.readFileSync(p.join(out,f),'utf8')}};
+test('V3.2 · con analytics se añade solo ese script, la CSP admite solo ese host y Privacidad lo explica',()=>{
+  const CASOS=[['goatcounter:fmmods','GoatCounter','gc.zgo.at','fmmods.goatcounter.com'],['plausible:fmmods.com','Plausible','plausible.io','plausible.io'],['umami:123e4567-e89b-12d3-a456-426614174000@cloud.umami.is','Umami','cloud.umami.is','cloud.umami.is'],['cloudflare:0123456789abcdef0123456789abcdef','Cloudflare Web Analytics','static.cloudflareinsights.com','cloudflareinsights.com']];
+  for(const [v,name,sh,ch] of CASOS){const {r2,h}=buildAna(v);assert.equal(r2.status,0,v+r2.stderr);
+    for(const f of ['index.html','en/index.html','mod/atmosfera-360/index.html']){const x=h(f),csp=x.match(/Content-Security-Policy" content="([^"]*)"/)[1];
+      assert.equal((x.match(/<script[^>]*(goatcounter|plausible|umami|cloudflareinsights)[^>]*><\/script>/g)||[]).length,1,`${v} ${f}: un solo script`);
+      assert.ok(csp.includes(`script-src 'self' 'unsafe-inline' https://${sh};`),`${v}: script-src`);assert.ok(csp.includes(`connect-src 'self' https://${ch};`),`${v}: connect-src`);
+      assert.ok(/default-src 'self'/.test(csp)&&/object-src 'none'/.test(csp)&&/form-action 'self'/.test(csp),`${v}: resto de la CSP igual`)}
+    const pv=h('privacidad/index.html');assert.ok(pv.includes('Estadísticas de visitas')&&pv.includes(name)&&/no usa cookies/.test(pv),`${v}: Privacidad`)}});
+test('V3.2 · un valor de analytics mal escrito se ignora con aviso y no inyecta nada',()=>{
+  for(const v of ['basura','goatcounter:','goatcounter:a"><script>x</script>','plausible:no es un dominio','umami:123@x.com','cloudflare:zzz']){const {r2,h}=buildAna(v);
+    assert.equal(r2.status,0,v);assert.ok(/analytics «.*» no es válido/.test(r2.stderr+r2.stdout),`${v}: aviso`);
+    const x=h('index.html');assert.ok(!/goatcounter|plausible|umami|cloudflareinsights/i.test(x)&&!/<script>x<\/script>/.test(x),`${v}: sin script`);assert.ok(x.includes(`connect-src 'self'; frame-src`),`${v}: CSP intacta`)}});
+test('V3.2 · los clics de Ko-fi (cabecera, ficha, aviso, pie) y «Descargar» llevan evento',()=>{
+  for(const [l,pre] of Object.entries(PREF)){const h=rd(`${pre}mod/atmosfera-360/index.html`);
+    for(const lugar of ['cabecera','ficha','pie'])assert.equal((h.match(new RegExp(`data-ev="kofi/${lugar}"`,'g'))||[]).length,1,`${l}: kofi/${lugar}`);
+    assert.ok(rd(`${pre}index.html`).includes('data-ev="kofi/portada"'),`${l}: kofi/portada`)}
+  const js=read('public/js/app.js');assert.ok(js.includes("a.dataset.ev='kofi/aviso'"),'aviso tras la descarga');assert.ok(js.includes("track('descarga',slug)"),'descarga')});
+test('V3.2 · track() habla con GoatCounter, Plausible o Umami, no hace nada sin ellos y nunca lanza error',()=>{
+  const src=read('public/js/app.js'),a=src.indexOf('// V3.2·track:start'),b=src.indexOf('// V3.2·track:end');assert.ok(a>0&&b>a);
+  const run=win=>new Function('window',src.slice(a,b)+';return track')(win);
+  const gc=[];run({goatcounter:{count:o=>gc.push(o)}})('kofi','ficha');assert.deepEqual(gc,[{path:'ev/kofi/ficha',title:'kofi · ficha',event:true}]);
+  const pl=[];run({plausible:(...x)=>pl.push(x)})('descarga','mod-x');assert.deepEqual(pl,[['descarga',{props:{lugar:'mod-x'}}]]);
+  const um=[];run({umami:{track:(...x)=>um.push(x)}})('kofi');assert.deepEqual(um,[['kofi',undefined]]);
+  assert.doesNotThrow(()=>run({})('kofi','pie'));assert.doesNotThrow(()=>run({goatcounter:{count(){throw new Error('x')}}})('kofi'))});
+test('V3.2 · el dominio está en un solo sitio por archivo y coincide entre build.js y el panel (config.yml)',()=>{
+  const cfg=read('public/admin/config.yml'),base=cfg.match(/^\s+base_url:\s*(\S+)/m)[1],site=cfg.match(/^site_url:\s*(\S+)/m)[1],bj=read('build.js').match(/\|\|'(https:\/\/[^']+)',\s*\n\s*x:/)[1];
+  assert.equal(base,site,'base_url y site_url iguales');assert.equal(bj,site,'el dominio por defecto de build.js es el mismo que el del panel: se cambian juntos');
+  assert.match(read('build.js'),/domain:''/,'ajuste domain vacío por defecto');
+  const src=read('build.js');assert.ok(src.includes("if(C.domain&&!process.env.URL)C.url="),'domain solo se usa si Netlify no pone URL')});

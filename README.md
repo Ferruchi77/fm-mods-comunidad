@@ -44,9 +44,23 @@ Variables útiles: `OUT_DIR` (carpeta de salida), `SYNC_AUTHORS=0`, `VALIDATE=wa
 - **Enlaces caídos:** *Comprobar enlaces* (lunes) abre un issue y, tras 3 semanas rotos, marca la ficha como pendiente.
 - **Estadísticas y calidad:** `/admin/estadisticas.html`.
 
+## Dominio propio (V3.2)
+1. Compra el dominio y ponlo como **dominio principal** en Netlify (Domain management). Netlify rellena la variable `URL` y el build la usa sola (canónicas, `hreflang`, `sitemap.xml`, `og:url`).
+2. Cambia a mano, **a la vez**, los tres sitios donde está escrito el dominio antiguo: el valor por defecto de `url` en `build.js` (o rellena el ajuste `domain:'tudominio.com'`), y `base_url` y `site_url` de `public/admin/config.yml`. Una prueba falla si `build.js` y `config.yml` no coinciden.
+3. Fuera del repositorio: actualiza la dirección de retorno de la OAuth App de GitHub (`https://TU-DOMINIO/api/callback`) o el panel dejará de entrar; cambia el enlace en Ko-fi y en la biografía de X; da de alta el sitio y `sitemap.xml` en Google Search Console; comprueba que la dirección antigua `*.netlify.app` redirige con 301.
+
+## Estadísticas sin cookies (V3.2)
+Por defecto **no hay ningún script de estadísticas**. Para activarlas rellena el ajuste `analytics` de `build.js` (o la variable de entorno `ANALYTICS` en Netlify, que manda sobre el ajuste) con **uno** de estos formatos:
+- `goatcounter:CODIGO` (tu subdominio `CODIGO.goatcounter.com`)
+- `plausible:tudominio.com`
+- `umami:ID_DEL_SITIO@cloud.umami.is` (o el host de tu Umami)
+- `cloudflare:TOKEN` (solo cuenta visitas; no admite eventos)
+
+El build añade el script en cada página, amplía la CSP **solo con el host de ese proveedor** y añade una sección «Estadísticas de visitas» a la página de Privacidad. Un valor mal escrito se ignora con un aviso. Eventos: `kofi` (con el lugar: `cabecera`, `portada`, `ficha`, `aviso` o `pie`) y `descarga` (con el mod). Antes de activarlo, confirma con el proveedor que no usa cookies ni identificadores persistentes; si cambias de proveedor, revisa el texto de Privacidad.
+
 ## Limitaciones conocidas
 - Los contadores de `/api/stats` usan «última escritura gana»: con votos simultáneos puede perderse alguno (se corrige al reconstruir el índice). Los registros de «ya votó» no caducan.
 - `/api/stats` rechaza votos de otros sitios (`Origin`/`Sec-Fetch-Site`), sin IP o sin `STATS_SALT`; las IPv6 cuentan por /64.
 - Las capturas externas (fmsite.net…) pasan a `public/img/covers/` cuando corre la acción *Sincronizar autores y optimizar imágenes*; hasta entonces se enlazan.
 - Una IP compartida (campus, datos móviles) cuenta como una sola persona.
-- La CSP va en `<meta>` (no admite `frame-ancestors`; eso lo cubre `X-Frame-Options` en `_headers`). Con AdSense activo la CSP se omite.
+- La CSP va en `<meta>` (no admite `frame-ancestors`; eso lo cubre `X-Frame-Options` en `_headers`). Con AdSense activo la CSP se omite (con `analytics` y sin AdSense, la CSP solo admite el host de la analítica).
