@@ -327,8 +327,8 @@ test('V3.1 · con /api/stats al compilar, el mensaje suma las descargas con el f
   srv.close();assert.equal(code,0);
   const es=fs.readFileSync(p.join(out,'mod/atmosfera-360/index.html'),'utf8'),en=fs.readFileSync(p.join(out,'en/index.html'),'utf8');
   assert.ok(es.includes('Ya se han hecho 12.345 descargas'),'es: 12.345');
-  assert.ok(en.includes('12,345 downloads so far'),'en: 12,345')});
-test('V3.1 · aviso tras la descarga: una vez por sesión, no vuelve en 30 días tras cerrarlo y no roba el foco',()=>{
+  assert.ok(en.includes('12,345 downloads through this site so far'),'en: 12,345')});
+test('V3.1 · aviso tras la descarga: una vez por sesión, no vuelve en 10 días tras cerrarlo y no roba el foco',()=>{
   const src=read('public/js/app.js'),a=src.indexOf('// V3.1·thx:start'),b=src.indexOf('// V3.1·thx:end');
   assert.ok(a>0&&b>a,'bloque del aviso localizado');
   const DAY=864e5,mkEl=()=>{const e={children:[],cls:new Set(),attrs:{},ls:{}};e.classList={add:c=>e.cls.add(c),remove:c=>e.cls.delete(c)};e.setAttribute=(k,v)=>{e.attrs[k]=v};e.addEventListener=(t,f)=>{e.ls[t]=f};e.appendChild=c=>{e.children.push(c);return c};e.append=(...c)=>e.children.push(...c);e.focus=()=>{throw new Error('el aviso no debe robar el foco')};let t='';Object.defineProperty(e,'textContent',{get:()=>t,set:v=>{t=v;e.children=[]}});return e};
@@ -346,9 +346,9 @@ test('V3.1 · aviso tras la descarga: una vez por sesión, no vuelve en 30 días
   const close=A.box.el.children[1].children.at(-1);close.ls.click();
   assert.ok(!A.box.el.cls.has('on')&&!A.box.el.children.length,'cerrar lo quita');
   assert.ok(+JSON.parse(store.fm_thx_off)>0,'se guarda cuándo se cerró');
-  assert.equal(make(store,{}).thx.show(),false,'sesión nueva pero cerrado hace menos de 30 días');
-  store.fm_thx_off=JSON.stringify(Date.now()-29*DAY);assert.equal(make(store,{}).thx.show(),false,'29 días: aún no');
-  store.fm_thx_off=JSON.stringify(Date.now()-31*DAY);assert.equal(make(store,{}).thx.show(),true,'31 días: vuelve a poder salir')});
+  assert.equal(make(store,{}).thx.show(),false,'sesión nueva pero cerrado hace menos de 10 días');
+  store.fm_thx_off=JSON.stringify(Date.now()-9*DAY);assert.equal(make(store,{}).thx.show(),false,'9 días: aún no');
+  store.fm_thx_off=JSON.stringify(Date.now()-11*DAY);assert.equal(make(store,{}).thx.show(),true,'11 días: vuelve a poder salir')});
 test('V3.1 · el CSS define la barra móvil (solo <920 px, sin imprimir, con zona segura) y el JS la oculta junto a la caja',()=>{
   const css=read('public/css/style.css'),js=read('public/js/app.js');
   assert.match(css,/\.dlbar\{display:none\}/,'oculta en escritorio por defecto');
@@ -356,7 +356,7 @@ test('V3.1 · el CSS define la barra móvil (solo <920 px, sin imprimir, con zon
   assert.match(css,/@media print\{\.dlbar,\.thx,/,'no se imprime');
   assert.match(css,/\.dlbar\{[^}]*background:var\(--hdbg\)/,'usa variables de tema (claro y oscuro)');
   assert.match(js,/IntersectionObserver\(es=>es\.forEach\(e=>bar\.classList\.toggle\('off'/,'JS que oculta la barra');
-  assert.ok(js.includes("'fm_thx_off'")&&js.includes('30*DAY'))});
+  assert.ok(js.includes("'fm_thx_off'")&&js.includes('10*DAY'))});
 test('V3.1 · el botón de la taza del encabezado tiene etiqueta accesible en cada idioma',()=>{
   for(const [l,pre] of Object.entries(PREF)){const d=JSON.parse(read(`locales/${l}.json`)),h=rd(`${pre}mod/atmosfera-360/index.html`);
     assert.ok(h.includes(`class="x kofi"`)&&h.includes(`aria-label="${d.kofi_label.replace(/'/g,'&#39;')}"`),`${l}: etiqueta de la taza`)}});

@@ -194,12 +194,12 @@ if(rb){
 // V3.1 · barra de descarga (móvil): se oculta mientras se ve el botón de la caja de descarga
 (()=>{const bar=$('[data-dlbar]'),btn=$('.dlbox .btn.big');if(!bar||!btn||!('IntersectionObserver' in window))return;
   new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle('off',e.isIntersecting)),{threshold:.5}).observe(btn)})();
-// V3.1 · aviso tras abrir una descarga: discreto, no roba el foco (role=status), se puede cerrar, una vez por sesión y, tras cerrarlo, no vuelve en 30 días
+// V3.1 · aviso tras abrir una descarga: discreto, no roba el foco (role=status), se puede cerrar, una vez por sesión y, tras cerrarlo, no vuelve en 10 días
 // V3.1·thx:start
 const thx=(()=>{if(!dlLinks.length)return null;
   const box=document.createElement('div');box.className='thx';box.setAttribute('role','status');document.body.appendChild(box);
   let seen=false;try{seen=sessionStorage.getItem('fm_thx_s')==='1'}catch{}
-  const off=()=>{const t=+ls.get('fm_thx_off',0);return t>0&&Date.now()-t<30*DAY};
+  const off=()=>{const t=+ls.get('fm_thx_off',0);return t>0&&Date.now()-t<10*DAY};
   const done=()=>{ls.set('fm_thx_off',Date.now());box.textContent='';box.classList.remove('on')};
   return{show(){if(seen||off())return false;seen=true;try{sessionStorage.setItem('fm_thx_s','1')}catch{}
     box.textContent='';const p=document.createElement('p');p.textContent=tr('thx_msg');
