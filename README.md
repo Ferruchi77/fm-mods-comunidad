@@ -10,7 +10,7 @@ Directorio no oficial de mods de Football Manager. Web estática generada con `n
 | `content/traducciones.json` | Traducciones de novedades, textos breves y nombres de los mods |
 | `locales/*.json` | Textos de la interfaz (es, en, ca, fr, pt, it; deben tener las mismas claves) |
 | `public/` | Estáticos (css, js, imágenes, `sw.js`, `manifest.webmanifest`, panel `admin/`) |
-| `ACTUALIZAR.md` | Guía para subir una versión a GitHub sin errores |
+| `ACTUALIZAR.md` | Guía para subir una versión a GitHub sin errores (rama + pull request; V3.5) |
 | `netlify/functions/stats.mjs` | API de estadísticas (Netlify Blobs) |
 | `netlify/functions/envio.mjs` | «Envía tu mod» (V3.4): recibe el formulario y crea un borrador en `content/mods/` (GitHub API) |
 | `netlify/functions/auth.mjs`, `callback.mjs` | Login del panel con GitHub OAuth (alternativa a Identity) |
@@ -35,7 +35,7 @@ Variables útiles: `OUT_DIR` (carpeta de salida), `SYNC_AUTHORS=0`, `VALIDATE=wa
 3. Panel: o bien Identity + Git Gateway, o (recomendado) login con GitHub: crea una OAuth App (callback `https://TU-SITIO/api/callback`), define `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` y `GITHUB_ALLOWED_USERS` en Netlify y ejecuta `node scripts/migrar-cms.js USUARIO/REPO` (con `--atras` para volver). *Nota:* Netlify marcó Identity/Git Gateway como obsoletos; si deja de funcionar, cambia el `backend` de `public/admin/config.yml` a `github` con un proxy OAuth (hay un comentario con el ejemplo).
 3b. **Envíos de mods (V3.4):** variable de entorno `ENVIOS_GITHUB_TOKEN` = token «fine-grained» de GitHub (Settings → Developer settings → Personal access tokens → Fine-grained) **solo de este repositorio** y con el único permiso *Contents: Read and write*; ponle caducidad de un año y apúntate renovarlo. Sin él, `/api/envio` responde 503 y el formulario avisa de que falla (queda el formulario externo de respaldo, si lo dejas en `submit`). Opcionales: `ENVIOS_REPO` (`usuario/repositorio`) y `ENVIOS_BRANCH` (por defecto `main`). También necesita `STATS_SALT`.
 4. GitHub → Settings → Actions → General → Workflow permissions → **Read and write**.
-5. El panel guarda directo en `main` (`publish_mode: simple`): con el estado «Publicado», **Guardar** publica la ficha; los «Borrador / En revisión» se guardan pero no salen en la web.
+5. El panel guarda directo en `main` (`publish_mode: simple`): con el estado «Publicado», **Guardar** publica la ficha; los «Borrador / En revisión» se guardan pero no salen en la web. **Por eso `main` no se puede proteger** (ver «Flujo de trabajo (V3.5)»).
 
 ## Flujos habituales
 - **Traducir novedades nuevas:** la acción *Traducciones pendientes* abre un issue con el JSON. Pásalo a Claude (en, ca, fr, pt-BR, it) y ejecuta `node scripts/translate.js --import nuevas.json`.
@@ -46,6 +46,17 @@ Variables útiles: `OUT_DIR` (carpeta de salida), `SYNC_AUTHORS=0`, `VALIDATE=wa
 - **Enlaces caídos:** *Comprobar enlaces* (lunes) abre un issue y, tras 3 semanas rotos, marca la ficha como pendiente.
 - **Estadísticas y calidad:** `/admin/estadisticas.html` (pestaña *Fichas incompletas*: las Imprescindible van primero; solo avisa, nunca hace fallar el CI).
 - **Alta rápida de un mod (V3.3):** `npm run nuevo -- <url-del-mod>` (o `node scripts/nuevo-mod.js <url>`; con `--dry` solo simula). Lee título, descripción e imagen de la página y crea un **borrador** en `content/mods/` con la portada en `public/img/covers/`. Nunca pisa una ficha existente (si el nombre ya existe añade `-2`) y no crea nada si otra ficha ya usa ese enlace. Sortitoutsi, Patreon o MediaFire pueden bloquear a los robots: entonces avisa y crea la ficha solo con la URL. Después abre la ficha en el panel, elige categoría, versiones de FM y autor, y pásala a «🟢 Publicado». Sube a GitHub el `.json` y la imagen (es contenido: no viaja en los zips de versión).
+
+## Flujo de trabajo (V3.5)
+- **Contenido** (fichas, capturas, autores): directo a `main`. Lo hacen el panel, `/api/envio` y las acciones de GitHub.
+- **Código** (el zip de cada versión): rama + pull request. El CI *Comprobar* (`.github/workflows/ci.yml`, también en `pull_request`) corre las pruebas y la compilación estricta; se fusiona solo en verde. Pasos exactos en `ACTUALIZAR.md` (camino A: web de GitHub; camino B: git).
+- **No protejas `main`** (ni reglas de rama ni *rulesets*): rompería el panel (`publish_mode: simple`), los borradores de envío y los workflows que hacen push (*Comprobar enlaces*, *Sincronizar autores y optimizar imágenes*, *Marcar pendientes*, *Traducciones pendientes*). Si algún día se quiere proteger, habría que mover todo eso a ramas con pull request automática: es otra versión.
+- **Sin vista previa:** `netlify.toml` desactiva los despliegues de ramas y pull requests para ahorrar créditos. Si hace falta una, quita `ignore = "exit 0"` en `[context.deploy-preview]` de forma temporal.
+- **Deshacer:** botón *Revert* de la pull request fusionada.
+- `build.js` (≈74 KB) sigue siendo un solo archivo. Dividirlo en módulos es opcional, no cambia nada visible y se haría en una versión aparte; hoy no está aprobado.
+
+## Publicidad (AdSense)
+**No activar por ahora** (`adsense:''` en `build.js`). Motivos: con `adsense` informado el build **elimina toda la CSP** (la `<meta>` no se escribe) y añade `ads.txt`, el script de Google y la sección «Publicidad» de Privacidad. Antes de plantearlo: (1) dominio propio ya funcionando (V3.2), (2) unos meses de datos de GoatCounter para saber visitas y qué fichas funcionan, (3) escribir primero una CSP que admita los dominios de Google (`pagead2.googlesyndication.com` y los que pida AdSense) y probarla, (4) revisar Privacidad y el mensaje de consentimiento. Mientras tanto, la web se financia con Ko-fi.
 
 ## Dominio propio (V3.2)
 1. Compra el dominio y ponlo como **dominio principal** en Netlify (Domain management). Netlify rellena la variable `URL` y el build la usa sola (canónicas, `hreflang`, `sitemap.xml`, `og:url`).

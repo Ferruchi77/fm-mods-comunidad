@@ -2,25 +2,48 @@
 
 El zip de cada versión trae **solo los archivos que cambian**, con su ruta real (`public/css/style.css`, `locales/es.json`…).
 
-## Pasos
+## Dos tipos de cambio, dos caminos (V3.5)
+- **Contenido** (fichas, capturas, autores): lo guarda el panel directo en `main`. No cambia nada para ti.
+- **Código** (todo lo que trae el zip de una versión): va por una **rama y una pull request**. Así el CI (*Comprobar*) lo revisa **antes** de que llegue a `main` y Netlify no despliega nada roto.
+
+**No protejas `main`** (ni «Branch protection» ni «Rulesets»). El panel, el formulario «Envía tu mod» y las acciones automáticas (*Comprobar enlaces*, *Sincronizar autores y optimizar imágenes*, *Marcar pendientes*, *Traducciones pendientes*) escriben directo en `main`; si la proteges, dejan de funcionar. La seguridad del código la da la pull request, no el bloqueo de la rama.
+
+## Camino A (recomendado, sin instalar nada): desde la web de GitHub
 1. Descomprime el zip en tu ordenador. Verás carpetas como `public/`, `locales/`, `tests/`, `scripts/` y archivos sueltos (`build.js`, `package.json`, `CHANGELOG.md`…).
-2. En GitHub: **Add file → Upload files**.
-3. Arrastra **las carpetas y archivos tal cual** (no sus contenidos por separado). Así `public/css/style.css` se queda en `public/css/` y no se crea un `css/` suelto en la raíz.
-4. Mensaje de commit, por ejemplo `V2.3`, y **Commit changes**.
-5. **Borra lo obsoleto** (GitHub no borra lo que ya no está en el zip). La lista actual está en `scripts/obsoletos.json` y, además, el CI la imprime como aviso amarillo (`BORRA …`) en la pestaña *Actions*. Para borrar: abre el archivo → `⋯` → *Delete file*; una carpeta se borra archivo a archivo, o desde el botón `⋯` de la carpeta en GitHub Desktop.
-6. Espera a que *Actions → Comprobar* salga en verde. Netlify despliega solo después.
+2. En GitHub: **Add file → Upload files**. Arrastra **las carpetas y archivos tal cual** (no sus contenidos por separado). Así `public/css/style.css` se queda en `public/css/` y no se crea un `css/` suelto en la raíz.
+3. Abajo, en *Commit changes*, escribe el mensaje (por ejemplo `V3.5`) y marca **«Create a new branch for this commit and start a pull request»**. Ponle un nombre a la rama (por ejemplo `v3-5`). Pulsa **Propose changes** y luego **Create pull request**.
+4. **Borra lo obsoleto en esa misma rama** (GitHub no borra lo que ya no está en el zip). La lista está en `scripts/obsoletos.json` y el CI la imprime como aviso amarillo (`BORRA …`). En la pull request, pestaña *Files changed*, o en *Code*: cambia a la rama `v3-5` (desplegable de ramas), abre el archivo → `⋯` → *Delete file* → deja marcado *Commit directly to the v3-5 branch*. Una carpeta se borra archivo a archivo.
+5. Espera a que la comprobación **Comprobar** salga **en verde** en la pull request. Si sale en **rojo, no fusiones**: abre el detalle, copia el error y pásalo a Claude.
+6. Pulsa **Merge pull request** (y luego *Delete branch*). Netlify despliega solo al llegar a `main`.
+7. Mira la web real y la pestaña *Actions*: *Comprobar* vuelve a correr sobre `main`.
+
+**Si algo sale mal después:** abre la pull request ya fusionada y pulsa **Revert**. GitHub crea otra pull request que deshace el cambio; fusiónala.
+
+## Camino B: con git o GitHub Desktop
+```
+git switch main && git pull           # trae lo que haya guardado el panel y las acciones
+git switch -c v3-5                    # rama nueva
+# copia aquí los archivos del zip (con sus rutas) y borra lo obsoleto con: git rm RUTA
+git add -A
+git commit -m "V3.5"
+git push -u origin v3-5               # luego abre la pull request en GitHub
+```
+Antes de subir puedes probar en tu ordenador: `npm i --no-save --no-package-lock sharp jsdom`, `npm test` y `STRICT=1 NO_STATS_FETCH=1 SYNC_AUTHORS=0 node build.js`. Después de fusionar: `git switch main && git pull`. Haz siempre `git pull` en `main` antes de crear una rama: el panel y los bots escriben ahí a diario.
+
+## Sin vista previa
+`netlify.toml` tiene desactivados los despliegues de ramas y pull requests (ahorran créditos de Netlify). La comprobación de una pull request es el CI (pruebas + compilación estricta), no una web de prueba. Comprueba el resultado en la web real tras fusionar.
 
 ## Reglas de oro
-- **No subas nunca** `content/` ni `public/img/` desde un zip salvo que te lo indique expresamente (por ejemplo, para traducciones o para renombrar fichas): ahí está lo que el panel y las acciones van guardando (fichas, capturas…) y lo pisarías. Si vas a subir fichas, hazlo **justo después de descargar el zip** y antes de editar nada en el panel, para no pisar cambios.
+- **No subas nunca** `content/` ni `public/img/` desde un zip salvo que se te indique expresamente (por ejemplo, para traducciones o para renombrar fichas): ahí está lo que el panel y las acciones van guardando (fichas, capturas…) y lo pisarías. Si hay que subir fichas, hazlo **justo después de descargar el zip**, antes de editar nada en el panel, y **directo a `main`** (*Commit directly to the main branch*), no por pull request: el contenido no pasa por ramas.
 - **Renombrar una ficha:** se sube el archivo nuevo, se borra el antiguo y se añade el par a `scripts/renombrados.json` (así se conservan enlaces, estadísticas y favoritos).
-- Sube **todos** los archivos del zip, aunque algunos parezcan no tener que ver: los tests comprueban que van juntos (por ejemplo `build.js` + `public/js/ficha.js` + `tests/`).
+- Sube **todos** los archivos del zip, aunque algunos parezcan no tener que ver: los tests comprueban que van juntos (por ejemplo `build.js` + `public/js/ficha.js` + `tests/`). Todos van en la misma pull request.
 - Si solo cambian los textos (`locales/*.json`), sube solo esa carpeta.
 - Los avisos amarillos del CI (`::warning`) no bloquean nada; los rojos sí.
 - **Traducciones pendientes: avisar, nunca fallar.** Que falten traducciones (novedades, textos breves, descripciones) **no puede poner el CI en rojo ni romper una prueba**: se avisa con la advertencia amarilla del CI («Traducciones pendientes») y con el issue del mismo nombre, y se traducen después (`node scripts/translate.js --import`). Al preparar una versión nueva **no añadas pruebas que exijan «0 pendientes»**: la prueba de `tests/auditoria.test.js` lo comprueba y fallaría. Esto incluye traducciones vacías, mal formadas o con un `traducciones.json` ilegible: el build cae al español, avisa y termina bien.
-- La versión actual es **V3.4**: se ve en el pie de la web (`V3.4`, desde `build.js`) y en `package.json` (`3.4.0`), y debe coincidir con la primera entrada de `CHANGELOG.md`.
-- **V3.4 sube estos archivos:** `build.js`, `package.json`, `CHANGELOG.md`, `ACTUALIZAR.md`, `README.md`, `netlify.toml`, `netlify/functions/envio.mjs` (nuevo), `public/js/envio.js` (nuevo), `public/css/style.css`, `locales/es.json`, `locales/en.json`, `locales/ca.json`, `locales/fr.json`, `locales/pt.json`, `locales/it.json`, `tests/envio.test.mjs` (nuevo) y `tests/envio-form.test.js` (nuevo). No hay archivos que borrar. **No toca `content/` ni `public/img/`.**
-- **Antes de que funcione el formulario (V3.4, una sola vez):** crea el token de GitHub (README, punto 3b) y guárdalo en Netlify como `ENVIOS_GITHUB_TOKEN`; sin él el formulario avisa de que falla. Luego prueba un envío tú mismo y borra el borrador desde el panel.
-- **Usar el importador (V3.3):** en tu ordenador, `npm run nuevo -- https://…` crea el borrador en `content/mods/` y la portada en `public/img/covers/`; sube ambos a GitHub y termina la ficha en el panel.
+- La versión actual es **V3.5**: se ve en el pie de la web (`V3.5`, desde `build.js`) y en `package.json` (`3.5.0`), y debe coincidir con la primera entrada de `CHANGELOG.md`.
+- **V3.5 sube estos archivos:** `build.js` (solo cambia la cifra de versión), `package.json`, `CHANGELOG.md`, `ACTUALIZAR.md` y `README.md`. No hay archivos que borrar. **No toca `content/` ni `public/img/`.**
+- **Antes de que funcione el formulario «Envía tu mod» (V3.4, una sola vez):** crea el token de GitHub (README, punto 3b) y guárdalo en Netlify como `ENVIOS_GITHUB_TOKEN`; sin él el formulario avisa de que falla. Luego prueba un envío tú mismo y borra el borrador desde el panel.
+- **Usar el importador (V3.3):** en tu ordenador, `npm run nuevo -- https://…` crea el borrador en `content/mods/` y la portada en `public/img/covers/`; sube ambos **directo a `main`** (es contenido) y termina la ficha en el panel.
 
 ## Banderas en Windows (V3.0, una sola vez)
 Windows no incluye dibujos de banderas: sin ayuda se ven como dos letras (🇪🇸 → «ES»). Para verlas en la web y en el panel:

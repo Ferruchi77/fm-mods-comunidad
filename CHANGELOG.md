@@ -2,6 +2,16 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.5 (mantenimiento y proceso)
+- **Flujo de trabajo nuevo en `ACTUALIZAR.md`:** el **código** (todo lo que viaja en el zip de una versión) pasa por una **rama y una pull request** en lugar de subirse directo a `main`; el **contenido** (fichas, capturas) sigue yendo directo a `main` desde el panel. Dos caminos: *A* (recomendado, sin instalar nada) subir el zip desde la web de GitHub marcando «Create a new branch… and start a pull request», y *B* con `git` o GitHub Desktop. En los dos: esperar a que *Comprobar* salga en verde en la pull request, borrar lo obsoleto en la misma rama, fusionar y, si algo falla, usar el botón *Revert* de la pull request.
+- **`main` NO se protege** (ni reglas de rama ni *rulesets*): el panel guarda las fichas directo en `main` (`publish_mode: simple`) y también escriben ahí `netlify/functions/envio.mjs` (borradores de envío) y las acciones *Comprobar enlaces*, *Sincronizar autores y optimizar imágenes*, *Marcar pendientes* y *Traducciones pendientes*. Protegerla los rompería a todos. Queda explicado en `ACTUALIZAR.md` y en el README.
+- **Sin vistas previas:** `netlify.toml` ya desactiva los despliegues de ramas y pull requests (ahorro de créditos), así que la red de seguridad de una pull request es el CI (*Comprobar*: pruebas + compilación estricta). Se anota en la guía.
+- **`build.js` NO se divide en módulos en esta versión.** Es opcional, cambia la regla «sube todos los archivos juntos» y el plan pide que vaya en una versión aparte y solo si se aprueba. `build.js` solo cambia en la cifra de versión.
+- **Publicidad: AdSense sigue sin activarse** (`adsense:''`). README, nueva sección «Publicidad (AdSense)»: con `adsense` informado el build elimina toda la CSP; antes de activarlo hay que tener dominio propio y datos de GoatCounter, y escribir una CSP que admita los dominios de Google. Sin cambios de código.
+- **README:** tabla de estructura (`ACTUALIZAR.md`), nota de que `main` no se protege y secciones «Flujo de trabajo (V3.5)» y «Publicidad (AdSense)».
+- No toca `content/`, `public/img/`, textos de interfaz ni pruebas: no hay claves nuevas en `locales/`. No hay archivos que borrar.
+- Versión **V3.5** en el pie de la web (`build.js`) y en `package.json` (3.5.0).
+
 ## V3.4 (comunidad: envíos de mods)
 - **Formulario propio en `/envia-tu-mod/`** (6 idiomas) en lugar del enlace al Google Form: nombre del mod, enlace de descarga, nombre y perfil del creador (opcional), descripción, versiones de FM y casilla de consentimiento. Validación en el navegador (`public/js/envio.js`, con mensajes por campo, `role="alert"` y foco en el primer error) y de nuevo en el servidor. Sin JavaScript el formulario no se muestra y sale un aviso con el correo.
 - **`netlify/functions/envio.mjs` (`/api/envio`):** crea `content/mods/<slug>.json` con el estado «🟡 Borrador / En revisión» mediante la API de contenidos de GitHub. **Nunca publica:** build.js no muestra los borradores. Nunca pisa una ficha (si el nombre existe prueba `-2`… hasta `-5`). Mensaje de commit «Borrador de envío: …».
