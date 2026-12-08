@@ -12,6 +12,7 @@ Directorio no oficial de mods de Football Manager. Web estática generada con `n
 | `public/` | Estáticos (css, js, imágenes, `sw.js`, `manifest.webmanifest`, panel `admin/`) |
 | `ACTUALIZAR.md` | Guía para subir una versión a GitHub sin errores |
 | `netlify/functions/stats.mjs` | API de estadísticas (Netlify Blobs) |
+| `netlify/functions/envio.mjs` | «Envía tu mod» (V3.4): recibe el formulario y crea un borrador en `content/mods/` (GitHub API) |
 | `netlify/functions/auth.mjs`, `callback.mjs` | Login del panel con GitHub OAuth (alternativa a Identity) |
 | `scripts/` | Utilidades (traducciones, imágenes, enlaces, pendientes) |
 | `tests/` | Pruebas (`npm test`) |
@@ -32,6 +33,7 @@ Variables útiles: `OUT_DIR` (carpeta de salida), `SYNC_AUTHORS=0`, `VALIDATE=wa
 1. Conecta el repositorio (`netlify.toml` ya define build y funciones).
 2. Variable de entorno `STATS_SALT`: **obligatoria**, texto largo y aleatorio (clave del HMAC que anonimiza los votos). Sin ella `/api/stats` responde 503 a los votos.
 3. Panel: o bien Identity + Git Gateway, o (recomendado) login con GitHub: crea una OAuth App (callback `https://TU-SITIO/api/callback`), define `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` y `GITHUB_ALLOWED_USERS` en Netlify y ejecuta `node scripts/migrar-cms.js USUARIO/REPO` (con `--atras` para volver). *Nota:* Netlify marcó Identity/Git Gateway como obsoletos; si deja de funcionar, cambia el `backend` de `public/admin/config.yml` a `github` con un proxy OAuth (hay un comentario con el ejemplo).
+3b. **Envíos de mods (V3.4):** variable de entorno `ENVIOS_GITHUB_TOKEN` = token «fine-grained» de GitHub (Settings → Developer settings → Personal access tokens → Fine-grained) **solo de este repositorio** y con el único permiso *Contents: Read and write*; ponle caducidad de un año y apúntate renovarlo. Sin él, `/api/envio` responde 503 y el formulario avisa de que falla (queda el formulario externo de respaldo, si lo dejas en `submit`). Opcionales: `ENVIOS_REPO` (`usuario/repositorio`) y `ENVIOS_BRANCH` (por defecto `main`). También necesita `STATS_SALT`.
 4. GitHub → Settings → Actions → General → Workflow permissions → **Read and write**.
 5. El panel guarda directo en `main` (`publish_mode: simple`): con el estado «Publicado», **Guardar** publica la ficha; los «Borrador / En revisión» se guardan pero no salen en la web.
 
@@ -59,7 +61,11 @@ Desde V3.3 viene activado **GoatCounter** (`goatcounter:fmmods` → `fmmods.goat
 
 El build añade el script en cada página, amplía la CSP **solo con el host de ese proveedor** y añade una sección «Estadísticas de visitas» a la página de Privacidad. Un valor mal escrito se ignora con un aviso. Eventos: `kofi` (con el lugar: `cabecera`, `portada`, `ficha`, `aviso` o `pie`) y `descarga` (con el mod). Antes de activarlo, confirma con el proveedor que no usa cookies ni identificadores persistentes; si cambias de proveedor, revisa el texto de Privacidad.
 
+## Envíos de mods (V3.4)
+El formulario de `/envia-tu-mod/` (`public/js/envio.js`) manda los datos a `/api/envio` (`netlify/functions/envio.mjs`), que crea `content/mods/<slug>.json` con el estado «🟡 Borrador / En revisión» y el mensaje de commit «Borrador de envío: …». **Nunca publica:** build.js no muestra los borradores; revísalo en el panel (filtro «Borradores / en revisión»), completa categoría, capturas y portada, y pasa el estado a «🟢 Publicado». Si no lo quieres, bórralo desde el panel. Defensas: solo desde esta web, cuerpo máximo 20 KB, campo trampa y tiempo mínimo, solo enlaces https, 3 envíos por persona y hora y 40 al día en total, y el token mínimo en una variable de entorno. **No se pide ni se guarda ningún correo** (el repositorio puede ser público): si hay que contactar con el autor, se hace por el perfil que dejó. Los commits «Borrador de envío: …» no lanzan despliegue en Netlify (`netlify.toml`), porque no cambian la web.
+
 ## Limitaciones conocidas
+- Si no aparece el borrador de un envío, mira *Netlify → Functions → envio → Logs* y comprueba que `ENVIOS_GITHUB_TOKEN` no ha caducado.
 - Los contadores de `/api/stats` usan «última escritura gana»: con votos simultáneos puede perderse alguno (se corrige al reconstruir el índice). Los registros de «ya votó» no caducan.
 - `/api/stats` rechaza votos de otros sitios (`Origin`/`Sec-Fetch-Site`), sin IP o sin `STATS_SALT`; las IPv6 cuentan por /64.
 - Las capturas externas (fmsite.net…) pasan a `public/img/covers/` cuando corre la acción *Sincronizar autores y optimizar imágenes*; hasta entonces se enlazan.

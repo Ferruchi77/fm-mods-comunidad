@@ -12,10 +12,10 @@ const C={
   email:'fmmodscomunidad@gmail.com',            // recibe los "enlace caído"
   requests:'',       // formulario de peticiones (otro Google Form). Si lo dejas vacío, se pide por X
   requestsEmbed:'',  // opcional: URL de "incrustar" del formulario para verlo dentro de la página
-  version:'V3.3',   // versión del proyecto, formato V<mayor>.<menor> (V2.3 → V2.4 → … → V3.2 → V3.3). Súbela en cada entrega: sale en el pie de la web y en el panel
+  version:'V3.4',   // versión del proyecto, formato V<mayor>.<menor> (V2.3 → V2.4 → … → V3.3 → V3.4). Súbela en cada entrega: sale en el pie de la web y en el panel
   reload:['FM24'],   // versiones de FM en las que hay que recargar el skin/caché (en el resto el juego lo hace solo)
   slots:{'bajo-titulo':'','junto-descarga':''}, // IDs de bloque de anuncio (data-ad-slot) de AdSense
-  submit:'https://forms.gle/MRgz9tF5xXea5EAn8'   // formulario "Envía tu mod"
+  submit:'https://forms.gle/MRgz9tF5xXea5EAn8'   // V3.4 · respaldo: formulario externo de Google que se ofrece DEBAJO del formulario propio de /envia-tu-mod/. Vacío ('') = sin respaldo
 };
 if(C.domain&&!process.env.URL)C.url='https://'+String(C.domain).trim().replace(/^https?:\/\//i,'').replace(/\/+$/,'');   // V3.2: dominio propio (la variable URL de Netlify manda sobre esto)
 // V3.2 · analítica sin cookies. Cada proveedor: script, hosts que la CSP debe admitir y nombre para la página de Privacidad. Valor mal escrito = se ignora con aviso (la web nunca se rompe).
@@ -36,7 +36,7 @@ if(!Object.keys(BADGE).length)Object.assign(BADGE,{Imprescindible:{color:'violet
 const FEAT=Object.keys(BADGE).filter(k=>BADGE[k].featured);if(BADGE.Imprescindible&&!FEAT.includes('Imprescindible'))FEAT.push('Imprescindible'); // distintivos que llevan al carrusel de la portada
 // La lógica de la ficha vive en public/js/ficha.js (la comparte la vista previa del panel)
 const hv=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);
-const V={css:hv('public/css/style.css'),app:hv('public/js/app.js'),ficha:hv('public/js/ficha.js')};
+const V={css:hv('public/css/style.css'),app:hv('public/js/app.js'),ficha:hv('public/js/ficha.js'),envio:hv('public/js/envio.js')};
 const F=require('./public/js/ficha.js'),{esc,vk,verYear,dt,UI,normalize,rich,plain}=F;
 // ===== i18n =====
 // Diccionarios en locales/*.json (es = texto base del HTML). Se incrustan en dist/js/i18n.js; el navegador traduce lo marcado con data-i18n.
@@ -320,11 +320,31 @@ for(const v of VPAGES){const ms=mods.filter(m=>m.vers.includes(v));
 const XU2=`https://x.com/${C.x}`;
 const ctaK=(hk,pk,href,bk,{ext=1,pp=null}={})=>`<div class="cta">${S(hk,null,'h2')}${S(pk,pp,'p')}<a class="btn primary" href="${href}"${ext?' target="_blank" rel="noopener"':''}${I(bk)}>${esc(T(bk))}</a></div>`;
 const nl=(p,n)=>Array.from({length:n},(_,k)=>p+(k+1));
+// V3.4 · formulario propio «Envía tu mod»: public/js/envio.js lo valida y lo manda a /api/envio (netlify/functions/envio.mjs), que crea un BORRADOR (nunca publica).
+// Sin JavaScript el formulario no se muestra (hidden) y sale el aviso <noscript>. Los mensajes van en data-m-* ya traducidos: cada idioma tiene su propia URL.
+const envioForm=()=>{
+  const fld=(id,k,inner,hk)=>`<div class="fld"><label for="${id}"${I(k)}>${esc(T(k))}</label>${inner}${hk?`<small class="hint"${I(hk)}>${esc(T(hk))}</small>`:''}<small class="err" id="${id}-e" role="alert" hidden></small></div>`;
+  const msgs=['req','https','short','vers','consent','invalid','rate','down'].map(k=>`data-m-${k}="${esc(T('env_e_'+k))}"`).join(' ')+` data-m-sending="${esc(T('env_sending'))}" data-m-ok="${esc(T('env_ok'))}"`;
+  return `<div class="box envio-box" id="enviar">${S('sub_cta_h',null,'h2')}${S('sub_cta_p',null,'p')}
+<form class="envio" id="envio" method="post" action="/api/envio" novalidate hidden ${msgs}><div class="envio-fields">
+${fld('f-title','env_title','<input id="f-title" name="title" type="text" maxlength="100" required autocomplete="off">')}
+${fld('f-url','env_url','<input id="f-url" name="url" type="url" maxlength="500" required inputmode="url" placeholder="https://" autocomplete="off">','env_url_h')}
+${fld('f-author','env_author','<input id="f-author" name="author" type="text" maxlength="80" required autocomplete="nickname">')}
+${fld('f-author_url','env_author_url','<input id="f-author_url" name="author_url" type="url" maxlength="300" inputmode="url" placeholder="https://" autocomplete="off">')}
+${fld('f-desc','env_desc','<textarea id="f-desc" name="desc" rows="6" maxlength="2000" required></textarea>','env_desc_h')}
+<div class="fld"><fieldset class="vers" id="f-versions"><legend${I('env_vers')}>${esc(T('env_vers'))}</legend>${ALLV.map(v=>`<label class="vchk"><input type="checkbox" name="versions" value="${esc(vk(v).toUpperCase())}"><span>${esc(v)}</span></label>`).join('')}</fieldset><small class="err" id="f-versions-e" role="alert" hidden></small></div>
+<div class="hp" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+<div class="fld"><label class="cons"><input type="checkbox" id="f-consent" name="consent" required><span data-i18n-html="env_consent">${T('env_consent')}</span></label><small class="err" id="f-consent-e" role="alert" hidden></small></div>
+<button class="btn primary" type="submit"${I('env_send')}>${esc(T('env_send'))}</button></div>
+<p class="envio-st" id="envio-st" role="status" aria-live="polite" tabindex="-1"></p></form>
+<noscript>${SH('env_noscript',{email:C.email},'p')}</noscript>
+${C.submit?`<p class="envio-fb" data-i18n-html="env_fallback" data-p="${esc(JSON.stringify({url:C.submit}))}">${T('env_fallback',{url:esc(C.submit)})}</p>`:''}
+<script src="/js/envio.js?v=${V.envio}" defer></script></div>`};
 W(`${OL}/envia-tu-mod/index.html`,page({path:'/envia-tu-mod/',title:T('seo_sub_t',{name:C.name}),
  desc:T('seo_sub_d'),
  body:`<div class="wrap prose">${S('sub_h1',null,'h1')}
 ${S('sub_lead',{name:C.name},'p','lead')}
-${ctaK('sub_cta_h','sub_cta_p',C.submit,'sub_cta_btn')}
+${envioForm()}
 ${S('sub_seek_h',null,'h2')}
 <div class="cards3">${[1,2,3,4].map(n=>`<div class="box">${S('sub_c'+n+'_h',null,'h3')}${S('sub_c'+n+'_p',null,'p')}</div>`).join('')}</div>
 ${S('sub_req_h',null,'h2')}
@@ -376,9 +396,10 @@ ${SH('news_foot',null,'p','meta')}</div>`}));
 // LEGALES (plantillas: revísalas y completa tus datos)
 const legal=(s,t,h)=>CUR==='es'&&W(`${OL}/${s}/index.html`,page({alt:false,path:`/${s}/`,title:`${t} | ${C.name}`,desc:t,body:`<div class="wrap prose"><h1>${t}</h1>${h}</div>`}));
 legal('aviso-legal','Aviso Legal',`<p>Titular: Ferran — Contacto: ${C.email}.</p><p>${C.name} es un directorio no oficial de mods para Football Manager. No está afiliado a SEGA ni a Sports Interactive; todas las marcas pertenecen a sus propietarios. No alojamos archivos: enlazamos a servicios externos y no somos responsables de su contenido. Si eres autor y quieres retirar o corregir una ficha, escríbenos.</p>`);
-legal('privacidad','Política de Privacidad',`<p><b>Responsable:</b> Ferran — ${C.email}.</p><p>Esta web no tiene registro de usuarios ni formularios propios y no recoge datos que te identifiquen directamente. Los enlaces de «Reportar enlace caído» abren tu cliente de correo.</p><p>La web instala un <i>service worker</i> que guarda en tu navegador copias de las páginas y recursos ya visitados para abrir más rápido y funcionar sin conexión; puedes borrarlas desde los ajustes del navegador.</p>
+legal('privacidad','Política de Privacidad',`<p><b>Responsable:</b> Ferran — ${C.email}.</p><p>Esta web no tiene registro de usuarios y no recoge datos que te identifiquen directamente, salvo lo que escribes en el formulario «Envía tu mod» (ver más abajo). Los enlaces de «Reportar enlace caído» abren tu cliente de correo.</p><p>La web instala un <i>service worker</i> que guarda en tu navegador copias de las páginas y recursos ya visitados para abrir más rápido y funcionar sin conexión; puedes borrarlas desde los ajustes del navegador.</p>
 <h2>Datos que se guardan en tu navegador</h2><p>Guardamos en el almacenamiento local de tu navegador (localStorage) las preferencias que eliges y lo que has votado: tema claro/oscuro (<code>fm_theme</code>), idioma (<code>fm_lang</code>) y tus «me gusta», valoraciones, votos de «¿te funciona?» y descargas ya contadas (<code>fm_likes</code>, <code>fm_rate</code>, <code>fm_rate_sync</code>, <code>fm_works</code>, <code>fm_dl</code>), tus favoritos (<code>fm_favs</code>) y la vista y el orden que prefieres (<code>fm_view</code>, <code>fm_sort</code>). No se usan para publicidad ni para seguirte, y puedes borrarlas cuando quieras desde los ajustes del navegador.</p>
 <h2>Valoraciones, «me gusta» y descargas</h2><p>Para que cada persona cuente una sola vez y evitar abusos, cuando valoras, das «me gusta» o pulsas «Descargar mod» nuestro servidor guarda un identificador anónimo calculado a partir de tu dirección IP con un hash con clave (no guardamos tu IP en claro), junto con la ficha y el voto. Solo se usa para contar votos y limitar abusos. Estos identificadores se conservan mientras la ficha siga publicada (hace falta para no contar dos veces al mismo visitante); si quieres que se eliminen, escríbenos.</p>
+<h2>Envío de mods</h2><p>Si usas el formulario de «Envía tu mod», guardamos lo que escribes en él: el nombre del mod, el enlace de descarga, tu nombre de creador, el enlace a tu perfil (opcional), la descripción y las versiones de Football Manager. <b>No pedimos correo ni ningún otro dato de contacto.</b> Con eso se crea un borrador de ficha en el repositorio del proyecto en GitHub (que puede ser público): no se publica en la web hasta que lo revisamos y lo aprobamos, y si no lo publicamos lo borramos. Lo que figura en una ficha publicada (tu nombre y tu enlace) se mantiene mientras la ficha siga publicada; puedes pedir que se corrija o se retire escribiendo a <a href=\"mailto:${C.email}\">${C.email}</a>. Para evitar el spam y los abusos guardamos un identificador anónimo calculado a partir de tu dirección IP con un hash con clave (no guardamos tu IP en claro), solo para contar los envíos de esa hora y del día; no se usa para nada más y, si quieres que se elimine, escríbenos.</p>
 <h2>Alojamiento</h2><p>La web se aloja en Netlify, que como cualquier servidor puede registrar tu dirección IP en sus registros técnicos. Más información en la <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">política de privacidad de Netlify</a>.</p>
 ${C.adsense?`<h2>Publicidad</h2><p>Mostramos publicidad de Google AdSense. Google y sus socios publicitarios pueden usar cookies e identificadores para mostrar y medir anuncios. Si visitas la web desde el Espacio Económico Europeo, el Reino Unido o Suiza, te mostramos un mensaje de consentimiento (Google CMP) y solo usamos esas cookies si lo aceptas; puedes cambiar tu decisión cuando quieras. Más información en <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">cómo usa Google los datos de los sitios que usan sus servicios</a>.</p>`:''}
 ${ANA?`<h2>Estadísticas de visitas</h2><p>Para saber qué páginas se usan y mejorar la web medimos las visitas con ${ANA.name}, un servicio de estadísticas que no usa cookies ni guarda identificadores persistentes en tu dispositivo. Registra de forma agregada las páginas vistas, la web desde la que llegas, el país, el tipo de dispositivo y de navegador, y cuántas veces se pulsa «Descargar mod» y los enlaces de apoyo en Ko-fi. No se usa para publicidad ni se cruza con otros datos.</p>`:''}

@@ -450,6 +450,24 @@ time.ud-new,.tl time.ud-new{background:var(--ac-soft);border-color:var(--ac);col
 .prose code{background:var(--pane);border:1px solid var(--bd);border-radius:4px;padding:1px 6px;font-size:.88em}
 .cta{text-align:center;background:var(--s1);border:1px solid var(--bd2);border-radius:var(--r-l);padding:28px 20px;margin:1.8rem 0}
 .cta h2{margin:0 0 .5rem}.prose .cta p{color:var(--mu);margin:0 auto 16px;max-width:52ch}.cta .btn{font-size:1.1rem;padding:13px 28px}
+/* 12b. FORMULARIO «ENVÍA TU MOD» (V3.4) ----------------------------------- */
+.envio-box{margin:1.8rem 0;padding:24px 20px}.envio-box h2{margin:0 0 .4rem}.prose .envio-box>p{color:var(--mu);margin:0 0 1rem}
+.envio .fld{margin:0 0 16px}.envio label,.envio legend{display:block;margin-bottom:6px;font-weight:700}
+.envio input[type=text],.envio input[type=url],.envio textarea{width:100%;padding:11px 14px;border:1px solid var(--bd2);border-radius:var(--r-s);background:var(--bg);color:var(--tx);font:inherit;transition:border-color var(--t),box-shadow var(--t)}
+.envio textarea{resize:vertical;min-height:130px}
+.envio input:hover,.envio textarea:hover{border-color:var(--mu)}
+.envio input:focus,.envio textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px var(--ring)}
+.envio [aria-invalid=true]{border-color:var(--danger)}
+.envio .hint{display:block;margin-top:5px;color:var(--mu);font-size:.88rem}
+.envio .err{display:block;margin-top:5px;color:var(--danger);font-size:.9rem;font-weight:700}
+.envio fieldset.vers{margin:0;padding:0;border:0;min-width:0}.envio fieldset.vers[aria-invalid=true] legend{color:var(--danger)}
+.envio .vchk{display:inline-flex;align-items:center;gap:8px;margin:0 8px 8px 0;padding:8px 14px;border:1px solid var(--bd2);border-radius:var(--r-pill);font-weight:600;cursor:pointer}
+.envio .vchk:hover{border-color:var(--ac)}.envio .vchk input{accent-color:var(--ac);width:16px;height:16px;margin:0}
+.envio .cons{display:flex;align-items:flex-start;gap:10px;font-weight:400}.envio .cons input{accent-color:var(--ac);width:18px;height:18px;margin:2px 0 0;flex:none}
+.envio .btn.primary{font-size:1.05rem;padding:12px 26px}.envio .btn:disabled{opacity:.6;cursor:wait}
+.envio .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}   /* campo trampa para bots: no se ve ni se puede tabular */
+.envio-st{margin:14px 0 0;font-weight:700}.envio-st:empty{display:none}.envio-st.ok{padding:14px 16px;border:1px solid var(--ac);border-radius:var(--r-s);background:var(--ac-soft)}.envio-st.bad{color:var(--danger)}
+.envio-fb{margin:16px 0 0;color:var(--mu);font-size:.92rem}
 .checks{list-style:none;margin:.6rem 0!important;padding:0}
 .checks li{position:relative;padding:9px 0 9px 32px;border-bottom:1px solid var(--bd);margin:0}
 .checks li:before{content:"✓";position:absolute;left:6px;color:var(--tx);font-weight:800}.checks.no li:before{content:"✕";color:var(--danger)}
