@@ -10,6 +10,8 @@ Directorio no oficial de mods de Football Manager. Web estática generada con `n
 | `content/traducciones.json` | Traducciones de novedades, textos breves y nombres de los mods |
 | `locales/*.json` | Textos de la interfaz (es, en, ca, fr, pt, it; deben tener las mismas claves) |
 | `public/` | Estáticos (css, js, imágenes, `sw.js`, `manifest.webmanifest`, panel `admin/`) |
+| `build.js` | Ajustes del sitio (`C`) y orden de carga del generador (V3.6) |
+| `lib/*.js` | El generador dividido por temas: idiomas, fichas, layout, una página por módulo `pag-*.js`, `salida.js` (sitemap, RSS…) |
 | `ACTUALIZAR.md` | Guía para subir una versión a GitHub sin errores (rama + pull request; V3.5) |
 | `netlify/functions/stats.mjs` | API de estadísticas (Netlify Blobs) |
 | `netlify/functions/envio.mjs` | «Envía tu mod» (V3.4): recibe el formulario y crea un borrador en `content/mods/` (GitHub API) |
@@ -40,7 +42,7 @@ Variables útiles: `OUT_DIR` (carpeta de salida), `SYNC_AUTHORS=0`, `VALIDATE=wa
 ## Flujos habituales
 - **Traducir novedades nuevas:** la acción *Traducciones pendientes* abre un issue con el JSON. Pásalo a Claude (en, ca, fr, pt-BR, it) y ejecuta `node scripts/translate.js --import nuevas.json`.
 - **Traducciones pendientes (regla fija):** nunca hacen fallar `npm test` ni el CI. Se avisan con una advertencia amarilla en *Actions* y con el issue «Traducciones pendientes». Quien prepare una versión (persona o Claude) no debe añadir comprobaciones que exijan «0 pendientes»; está protegido por una prueba en `tests/auditoria.test.js`. Lo mismo vale si una traducción está vacía, rota o no coincide (también en `locales/*.json`): se ve el español y se avisa, sin error; `node scripts/translate.js` siempre termina con código 0.
-- **Añadir un idioma:** crea `locales/xx.json` con todas las claves de `es.json` y registra el idioma en `build.js`.
+- **Añadir un idioma:** crea `locales/xx.json` con todas las claves de `es.json` y registra el idioma en `lib/idiomas.js` (lista `LANGS` y tabla `LM`).
 - **Imágenes:** la acción *Optimizar imágenes* (o `npm run imagenes`) descarga las portadas externas a `public/img/covers/` y convierte a WebP. Las tarjetas usan la miniatura `-640.webp` si existe.
 - **Salió un parche del juego:** Actions → *Marcar pendientes* → versión (p. ej. FM27). Para liberar los ya revisados, acción «liberar».
 - **Enlaces caídos:** *Comprobar enlaces* (lunes) abre un issue y, tras 3 semanas rotos, marca la ficha como pendiente.
@@ -53,7 +55,7 @@ Variables útiles: `OUT_DIR` (carpeta de salida), `SYNC_AUTHORS=0`, `VALIDATE=wa
 - **No protejas `main`** (ni reglas de rama ni *rulesets*): rompería el panel (`publish_mode: simple`), los borradores de envío y los workflows que hacen push (*Comprobar enlaces*, *Sincronizar autores y optimizar imágenes*, *Marcar pendientes*, *Traducciones pendientes*). Si algún día se quiere proteger, habría que mover todo eso a ramas con pull request automática: es otra versión.
 - **Sin vista previa:** `netlify.toml` desactiva los despliegues de ramas y pull requests para ahorrar créditos. Si hace falta una, quita `ignore = "exit 0"` en `[context.deploy-preview]` de forma temporal.
 - **Deshacer:** botón *Revert* de la pull request fusionada.
-- `build.js` (≈74 KB) sigue siendo un solo archivo. Dividirlo en módulos es opcional, no cambia nada visible y se haría en una versión aparte; hoy no está aprobado.
+- **`build.js` dividido (V3.6):** los ajustes siguen en `build.js`; el generador vive en `lib/`. Cada módulo recibe el contexto compartido `BX` (las páginas, además `RX`) y devuelve lo que usan los siguientes; el orden de carga está al final de `build.js`. Para añadir una página nueva: crea `lib/pag-xxx.js` (copia uno parecido) y añádelo a la lista `PAGINAS` de `build.js`. `lib/` viaja siempre entera con `build.js`.
 
 ## Publicidad (AdSense)
 **No activar por ahora** (`adsense:''` en `build.js`). Motivos: con `adsense` informado el build **elimina toda la CSP** (la `<meta>` no se escribe) y añade `ads.txt`, el script de Google y la sección «Publicidad» de Privacidad. Antes de plantearlo: (1) dominio propio ya funcionando (V3.2), (2) unos meses de datos de GoatCounter para saber visitas y qué fichas funcionan, (3) escribir primero una CSP que admita los dominios de Google (`pagead2.googlesyndication.com` y los que pida AdSense) y probarla, (4) revisar Privacidad y el mensaje de consentimiento. Mientras tanto, la web se financia con Ko-fi.

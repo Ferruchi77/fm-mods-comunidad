@@ -213,7 +213,7 @@ test('V2.5 · translate.js incluye descripción, instrucciones y aviso de compat
 test('V2.5 · enlaces de descarga por versión: un botón por versión (la más reciente primero), el general como respaldo y avisos sin fallar',()=>{
   const T=fs.mkdtempSync(p.join(os.tmpdir(),'fmdl-'));
   for(const d of ['content','locales','public','scripts'])fs.cpSync(d,p.join(T,d),{recursive:true});
-  for(const f of ['build.js','package.json'])fs.copyFileSync(f,p.join(T,f));
+  for(const f of ['build.js','package.json'])fs.copyFileSync(f,p.join(T,f));fs.cpSync('lib',p.join(T,'lib'),{recursive:true});   // V3.6: build.js usa lib/
   const fp=p.join(T,'content/mods/tcm-logos.json'),m=JSON.parse(fs.readFileSync(fp,'utf8'));
   m.download_urls=[{version:'FM27',url:'https://www.mediafire.com/file/aaa/fm27.zip'},{version:'FM26',url:'https://mega.nz/file/bbb'},{version:'FM99',url:'https://x.example/zz'},{version:'FM24',url:'ftp://malo'}];
   fs.writeFileSync(fp,JSON.stringify(m,null,2));
@@ -241,7 +241,7 @@ test('V2.6 · la ficha muestra las listas numeradas (<ol>) y respeta la numeraci
   // V2.8 · ficha de prueba propia (antes dependía del texto de «Kojuro», que el editor puede cambiar)
   const T=fs.mkdtempSync(p.join(os.tmpdir(),'fmol-'));
   for(const d of ['content','locales','public','scripts'])fs.cpSync(d,p.join(T,d),{recursive:true});
-  for(const f of ['build.js','package.json'])fs.copyFileSync(f,p.join(T,f));
+  for(const f of ['build.js','package.json'])fs.copyFileSync(f,p.join(T,f));fs.cpSync('lib',p.join(T,'lib'),{recursive:true});   // V3.6: build.js usa lib/
   const fp=p.join(T,'content/mods/tcm-logos.json'),m=JSON.parse(fs.readFileSync(fp,'utf8'));
   m.description='Pasos de prueba:\n1. Cierra completamente el juego\n2. Copia los archivos\nUna nota intermedia\n3. Realiza una copia de seguridad\n4. Abre el juego';
   fs.writeFileSync(fp,JSON.stringify(m,null,2));
@@ -267,7 +267,7 @@ test('V2.8 · contenedor fluido en pantallas 2K/ultrawide, ficha con columnas pr
   assert.match(css,/@media\(min-width:2560px\)\{[^}]*\.det\{grid-template-columns/,'ficha: columnas en 2560px');
   assert.ok(!/\.path\{[^}]*word-break:break-all/.test(css),'la ruta de instalación ya no se parte en cualquier letra');
   assert.match(css,/\.grid\{[^}]*minmax\(min\(100%,var\(--card-min\)\),1fr\)/);
-  assert.match(b,/const exc=t=>\{t=plain\(t\);if\(t\.length<=160\)/,'extracto automático de ~160 caracteres');
+  assert.match(read('lib/datos.js'),/const exc=t=>\{t=plain\(t\);if\(t\.length<=160\)/,'extracto automático de ~160 caracteres');
   // el extracto largo se corta cerca de 160 y termina en «…»
   const h=rd('index.html'),ex=[...h.matchAll(/<p class="ex">([^<]*)<\/p>/g)].map(x=>x[1].replace(/&[a-z#0-9]+;/g,'x'));
   assert.ok(ex.every(x=>x.length<=162),'ningún extracto automático pasa de ~160');

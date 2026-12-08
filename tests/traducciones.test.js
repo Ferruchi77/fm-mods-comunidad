@@ -41,7 +41,7 @@ test('un idioma sin rellenar solo afecta a ese idioma (fallback por idioma)',()=
 
 test('textos de la interfaz (locales/*.json) con claves que faltan, vacías, con marcadores distintos o archivo roto: pendientes, no fallo (STRICT=1)',()=>{
   const T=mk('fmloc-');for(const d of ['content','locales','public','scripts'])fs.cpSync(d,p.join(T,d),{recursive:true});
-  for(const f of ['build.js','package.json'])fs.copyFileSync(f,p.join(T,f));
+  for(const f of ['build.js','package.json'])fs.copyFileSync(f,p.join(T,f));fs.cpSync('lib',p.join(T,'lib'),{recursive:true});   // V3.6: build.js usa lib/
   const es=JSON.parse(fs.readFileSync(p.join(T,'locales/es.json'),'utf8')),k=Object.keys(es).find(x=>/^desc_h$/.test(x))||Object.keys(es)[0];
   const k2=Object.keys(es).find(x=>x!==k&&/\{\w+\}/.test(es[x])),k3=Object.keys(es).find(x=>x!==k&&x!==k2&&!/\{/.test(es[x]));
   const en=JSON.parse(fs.readFileSync(p.join(T,'locales/en.json'),'utf8'));delete en[k];if(k2)en[k2]=en[k2].replace(/\{\w+\}/g,'');en[k3]='';
@@ -56,7 +56,7 @@ test('textos de la interfaz (locales/*.json) con claves que faltan, vacías, con
 
 test('lo estricto sigue siendo estricto: una clave que sobra en un idioma SÍ falla con STRICT=1',()=>{
   const T=mk('fmextra-');for(const d of ['content','locales','public','scripts'])fs.cpSync(d,p.join(T,d),{recursive:true});
-  for(const f of ['build.js','package.json'])fs.copyFileSync(f,p.join(T,f));
+  for(const f of ['build.js','package.json'])fs.copyFileSync(f,p.join(T,f));fs.cpSync('lib',p.join(T,'lib'),{recursive:true});   // V3.6: build.js usa lib/
   const en=JSON.parse(fs.readFileSync(p.join(T,'locales/en.json'),'utf8'));en.clave_que_no_existe_en_es='x';fs.writeFileSync(p.join(T,'locales/en.json'),JSON.stringify(en));
   const r=cp.spawnSync(process.execPath,['build.js'],{cwd:T,env:{...process.env,OUT_DIR:p.join(T,'out'),SYNC_AUTHORS:'0',NO_STATS_FETCH:'1',STRICT:'1'},encoding:'utf8'});
   assert.equal(r.status,1);assert.match(out(r),/clave_que_no_existe_en_es/);fs.rmSync(T,{recursive:true,force:true})});
