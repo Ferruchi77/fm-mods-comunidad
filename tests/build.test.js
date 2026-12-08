@@ -1,7 +1,7 @@
 // Compila la web en una carpeta temporal y comprueba lo esencial de cada idioma y de las páginas nuevas.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),os=require('os'),p=require('path'),cp=require('child_process');
 const OUT=fs.mkdtempSync(p.join(os.tmpdir(),'fm-'));
-const r=cp.spawnSync(process.execPath,['build.js'],{env:{...process.env,OUT_DIR:OUT,SYNC_AUTHORS:'0',NO_STATS_FETCH:'1',STRICT:'1'},encoding:'utf8'});
+const r=cp.spawnSync(process.execPath,['build.js'],{env:{...process.env,OUT_DIR:OUT,SYNC_AUTHORS:'0',NO_STATS_FETCH:'1',STRICT:'1',ANALYTICS:''},encoding:'utf8'});   // V3.3: la compilación base va sin analítica (el valor por defecto se prueba aparte)
 const rd=f=>fs.readFileSync(p.join(OUT,f),'utf8');
 const slugs=fs.readdirSync('content/mods').filter(f=>f.endsWith('.json')).map(f=>f.slice(0,-5));
 const PREF={es:'',en:'en/',ca:'ca/',fr:'fr/',pt:'pt-br/',it:'it/'};
@@ -379,7 +379,7 @@ test('V3.2 · el idioma de la meta descripción es el de la página (misma que e
   for(const [l,pre] of Object.entries(PREF)){const h=rd(`${pre}mod/atmosfera-360/index.html`),d=metaOf(h,'name="description'),card=unesc((rd(`${pre}mods/index.html`).match(/data-slug="atmosfera-360"[\s\S]*?<p class="ex hook">([^<]*)<\/p>/)||[])[1]||'');
     if(card)assert.ok(d===card||card.startsWith(d.replace(/…$/,'')),`${l}: descripción = texto de la tarjeta`)}});
 test('V3.2 · sin analytics no hay ningún script de estadísticas y la CSP no se toca',()=>{
-  const src=read('build.js');assert.match(src,/analytics:process\.env\.ANALYTICS\|\|''/,'vacío por defecto');
+  const src=read('build.js');assert.match(src,/analytics:process\.env\.ANALYTICS!==undefined\?process\.env\.ANALYTICS:'goatcounter:fmmods'/,'V3.3: por defecto GoatCounter «fmmods»; la variable ANALYTICS (también vacía) manda');
   for(const [l,pre] of Object.entries(PREF)){const h=rd(`${pre}index.html`);
     assert.ok(!/goatcounter|plausible|umami|cloudflareinsights|data-cf-beacon/i.test(h),`${l}: sin script de analítica`);
     assert.ok(h.includes(`script-src 'self' 'unsafe-inline'; style-src`)&&h.includes(`connect-src 'self'; frame-src`),`${l}: CSP intacta`)}
@@ -414,3 +414,19 @@ test('V3.2 · el dominio está en un solo sitio por archivo y coincide entre bui
   assert.equal(base,site,'base_url y site_url iguales');assert.equal(bj,site,'el dominio por defecto de build.js es el mismo que el del panel: se cambian juntos');
   assert.match(read('build.js'),/domain:''/,'ajuste domain vacío por defecto');
   const src=read('build.js');assert.ok(src.includes("if(C.domain&&!process.env.URL)C.url="),'domain solo se usa si Netlify no pone URL')});
+
+// ===== V3.3 · analítica por defecto e informe de fichas incompletas =====
+test('V3.3 · por defecto la web usa GoatCounter (fmmods) con la CSP mínima, y ANALYTICS vacía la desactiva',()=>{
+  const out=fs.mkdtempSync(p.join(os.tmpdir(),'fm33-')),env={...process.env,OUT_DIR:out,SYNC_AUTHORS:'0',NO_STATS_FETCH:'1',STRICT:'1'};delete env.ANALYTICS;
+  const r3=cp.spawnSync(process.execPath,['build.js'],{env,encoding:'utf8'});assert.equal(r3.status,0,r3.stderr+r3.stdout);
+  for(const f of ['index.html','en/index.html','mod/atmosfera-360/index.html']){const x=fs.readFileSync(p.join(out,f),'utf8'),csp=x.match(/Content-Security-Policy" content="([^"]*)"/)[1];
+    assert.equal((x.match(/<script data-goatcounter="https:\/\/fmmods\.goatcounter\.com\/count" async src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/g)||[]).length,1,`${f}: un solo script de GoatCounter`);
+    assert.ok(csp.includes("script-src 'self' 'unsafe-inline' https://gc.zgo.at;")&&csp.includes("connect-src 'self' https://fmmods.goatcounter.com;"),`${f}: la CSP admite solo GoatCounter`)}
+  const pv=fs.readFileSync(p.join(out,'privacidad/index.html'),'utf8');assert.ok(pv.includes('Estadísticas de visitas')&&pv.includes('GoatCounter')&&/no usa cookies/.test(pv),'Privacidad lo explica');
+  assert.ok(!/goatcounter/i.test(rd('index.html')),'con ANALYTICS vacía (compilación base) no hay script')});
+test('V3.3 · calidad.json marca las fichas Imprescindible (feat) y el informe solo avisa',()=>{
+  const q=JSON.parse(rd('admin/calidad.json')).mods;assert.equal(q.length,slugs.length);
+  for(const m of q){assert.equal(typeof m.feat,'boolean',m.slug);assert.ok(Array.isArray(m.missing),m.slug)}
+  const imp=slugs.filter(s=>{const m=JSON.parse(read(`content/mods/${s}.json`));return m.featured===true||(m.badges||[]).includes('Imprescindible')});
+  assert.ok(imp.every(s=>q.find(m=>m.slug===s).feat),'las Imprescindible salen con feat:true');
+  assert.equal(r.status,0,'fichas incompletas no hacen fallar la compilación estricta');assert.ok(/imprescindibles; detalle/.test(r.stdout),'el build resume cuántas imprescindibles están incompletas')});

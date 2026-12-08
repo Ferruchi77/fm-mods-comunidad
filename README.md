@@ -42,7 +42,8 @@ Variables útiles: `OUT_DIR` (carpeta de salida), `SYNC_AUTHORS=0`, `VALIDATE=wa
 - **Imágenes:** la acción *Optimizar imágenes* (o `npm run imagenes`) descarga las portadas externas a `public/img/covers/` y convierte a WebP. Las tarjetas usan la miniatura `-640.webp` si existe.
 - **Salió un parche del juego:** Actions → *Marcar pendientes* → versión (p. ej. FM27). Para liberar los ya revisados, acción «liberar».
 - **Enlaces caídos:** *Comprobar enlaces* (lunes) abre un issue y, tras 3 semanas rotos, marca la ficha como pendiente.
-- **Estadísticas y calidad:** `/admin/estadisticas.html`.
+- **Estadísticas y calidad:** `/admin/estadisticas.html` (pestaña *Fichas incompletas*: las Imprescindible van primero; solo avisa, nunca hace fallar el CI).
+- **Alta rápida de un mod (V3.3):** `npm run nuevo -- <url-del-mod>` (o `node scripts/nuevo-mod.js <url>`; con `--dry` solo simula). Lee título, descripción e imagen de la página y crea un **borrador** en `content/mods/` con la portada en `public/img/covers/`. Nunca pisa una ficha existente (si el nombre ya existe añade `-2`) y no crea nada si otra ficha ya usa ese enlace. Sortitoutsi, Patreon o MediaFire pueden bloquear a los robots: entonces avisa y crea la ficha solo con la URL. Después abre la ficha en el panel, elige categoría, versiones de FM y autor, y pásala a «🟢 Publicado». Sube a GitHub el `.json` y la imagen (es contenido: no viaja en los zips de versión).
 
 ## Dominio propio (V3.2)
 1. Compra el dominio y ponlo como **dominio principal** en Netlify (Domain management). Netlify rellena la variable `URL` y el build la usa sola (canónicas, `hreflang`, `sitemap.xml`, `og:url`).
@@ -50,7 +51,7 @@ Variables útiles: `OUT_DIR` (carpeta de salida), `SYNC_AUTHORS=0`, `VALIDATE=wa
 3. Fuera del repositorio: actualiza la dirección de retorno de la OAuth App de GitHub (`https://TU-DOMINIO/api/callback`) o el panel dejará de entrar; cambia el enlace en Ko-fi y en la biografía de X; da de alta el sitio y `sitemap.xml` en Google Search Console; comprueba que la dirección antigua `*.netlify.app` redirige con 301.
 
 ## Estadísticas sin cookies (V3.2)
-Por defecto **no hay ningún script de estadísticas**. Para activarlas rellena el ajuste `analytics` de `build.js` (o la variable de entorno `ANALYTICS` en Netlify, que manda sobre el ajuste) con **uno** de estos formatos:
+Desde V3.3 viene activado **GoatCounter** (`goatcounter:fmmods` → `fmmods.goatcounter.com`). Para cambiarlo rellena el ajuste `analytics` de `build.js` (o la variable de entorno `ANALYTICS` en Netlify, que manda sobre el ajuste; **`ANALYTICS` vacía = ningún script**) con **uno** de estos formatos:
 - `goatcounter:CODIGO` (tu subdominio `CODIGO.goatcounter.com`)
 - `plausible:tudominio.com`
 - `umami:ID_DEL_SITIO@cloud.umami.is` (o el host de tu Umami)

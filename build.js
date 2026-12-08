@@ -7,12 +7,12 @@ const C={
   x:'FMModsComunidad',
   kofi:'https://ko-fi.com/fmmodscomunidad',      // Ko-fi / Buy Me a Coffee / PayPal.me
   domain:'',                                // V3.2 · dominio propio sin https:// (p. ej. 'fmmodscomunidad.com'). Si Netlify ya lo tiene como principal, la variable URL manda y esto no hace falta
-  analytics:process.env.ANALYTICS||'',      // V3.2 · estadísticas SIN cookies; vacío = ningún script. Formatos: 'goatcounter:CODIGO' · 'plausible:tudominio.com' · 'umami:ID_DEL_SITIO@cloud.umami.is' · 'cloudflare:TOKEN'
+  analytics:process.env.ANALYTICS!==undefined?process.env.ANALYTICS:'goatcounter:fmmods',      // V3.2/V3.3 · estadísticas SIN cookies (GoatCounter: fmmods.goatcounter.com). La variable de entorno ANALYTICS manda; ANALYTICS vacía = sin script. Formatos: 'goatcounter:CODIGO' · 'plausible:tudominio.com' · 'umami:ID_DEL_SITIO@cloud.umami.is' · 'cloudflare:TOKEN'
   adsense:'',                                // 'ca-pub-XXXXXXXXXXXXXXXX' cuando te aprueben AdSense
   email:'fmmodscomunidad@gmail.com',            // recibe los "enlace caído"
   requests:'',       // formulario de peticiones (otro Google Form). Si lo dejas vacío, se pide por X
   requestsEmbed:'',  // opcional: URL de "incrustar" del formulario para verlo dentro de la página
-  version:'V3.2',   // versión del proyecto, formato V<mayor>.<menor> (V2.3 → V2.4 → … → V3.1 → V3.2). Súbela en cada entrega: sale en el pie de la web y en el panel
+  version:'V3.3',   // versión del proyecto, formato V<mayor>.<menor> (V2.3 → V2.4 → … → V3.2 → V3.3). Súbela en cada entrega: sale en el pie de la web y en el panel
   reload:['FM24'],   // versiones de FM en las que hay que recargar el skin/caché (en el resto el juego lo hace solo)
   slots:{'bajo-titulo':'','junto-descarga':''}, // IDs de bloque de anuncio (data-ad-slot) de AdSense
   submit:'https://forms.gle/MRgz9tF5xXea5EAn8'   // formulario "Envía tu mod"
@@ -426,9 +426,10 @@ W(`${OUT}/js/i18n.js`,I18N_JS); // el núcleo + los 5 diccionarios en un solo ar
 try{const up='public/img/uploads';fs.readdirSync(up).forEach(f=>{const sz=fs.statSync(p.join(up,f)).size;if(sz>400*1024)console.warn(`⚠ ${f} pesa ${(sz/1048576).toFixed(1)} MB: súbela más ligera (JPG o WebP, ~1200 px de ancho) para que cargue rápido`)})}catch{}
 // Informe de calidad de las fichas (lo muestra /admin/estadisticas.html) y service worker con versión
 {const miss=m=>[!m.screenshots.length&&'capturas',!String(m.card_text||'').trim()&&'texto breve',!String(m.compat_patch||'').trim()&&'parche probado',!m.modified&&'fecha de modificación',!/^\/img\//.test(String(m.cover||''))&&'portada externa'].filter(Boolean);
- const Q=mods.map(m=>({slug:m.slug,title:m.title,status:m.status||'',missing:miss(m)}));
+ // V3.3 · «feat» = ficha Imprescindible (distintivo destacado o campo featured): el informe las pone primero. Solo informa; nunca hace fallar el build ni el CI.
+ const Q=mods.map(m=>({slug:m.slug,title:m.title,status:m.status||'',feat:!!(m.featured||(m.badges||[]).some(b=>FEAT.includes(b))),missing:miss(m)}));
  W(`${OUT}/admin/calidad.json`,JSON.stringify({generated:new Date().toISOString().slice(0,10),mods:Q}));
- const bad=Q.filter(q=>q.missing.length);console.log(`· calidad: ${bad.length} de ${Q.length} fichas con algún campo opcional sin rellenar (detalle en /admin/estadisticas.html)`)}
+ const bad=Q.filter(q=>q.missing.length),badF=bad.filter(q=>q.feat);console.log(`· calidad: ${bad.length} de ${Q.length} fichas con algún campo opcional sin rellenar (${badF.length} de ${Q.filter(q=>q.feat).length} imprescindibles; detalle en /admin/estadisticas.html)`)}
 {const f=p.join(OUT,'sw.js');if(fs.existsSync(f))fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/__BUILD__/g,C.version+'-'+V.css+V.app+V.i18n))}
 if(C.adsense)W(`${OUT}/ads.txt`,`google.com, ${C.adsense.replace(/^ca-/,'')}, DIRECT, f08c47fec0942fa0\n`);
 if(trMissing.size){const per=LANGS.slice(1).map(l=>[l,[...trMissing.values()].filter(x=>x.has(l)).length]).filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join(' · ');

@@ -17,8 +17,9 @@ El zip de cada versión trae **solo los archivos que cambian**, con su ruta real
 - Si solo cambian los textos (`locales/*.json`), sube solo esa carpeta.
 - Los avisos amarillos del CI (`::warning`) no bloquean nada; los rojos sí.
 - **Traducciones pendientes: avisar, nunca fallar.** Que falten traducciones (novedades, textos breves, descripciones) **no puede poner el CI en rojo ni romper una prueba**: se avisa con la advertencia amarilla del CI («Traducciones pendientes») y con el issue del mismo nombre, y se traducen después (`node scripts/translate.js --import`). Al preparar una versión nueva **no añadas pruebas que exijan «0 pendientes»**: la prueba de `tests/auditoria.test.js` lo comprueba y fallaría. Esto incluye traducciones vacías, mal formadas o con un `traducciones.json` ilegible: el build cae al español, avisa y termina bien.
-- La versión actual es **V3.2**: se ve en el pie de la web (`V3.2`, desde `build.js`) y en `package.json` (`3.2.0`), y debe coincidir con la primera entrada de `CHANGELOG.md`.
-- **V3.2 sube estos archivos:** `build.js`, `package.json`, `CHANGELOG.md`, `ACTUALIZAR.md`, `README.md`, `public/js/app.js`, `locales/es.json`, `locales/en.json`, `locales/ca.json`, `locales/fr.json`, `locales/pt.json`, `locales/it.json` (cambian por el texto de la donación de V3.1) y `tests/build.test.js`. No hay archivos que borrar.
+- La versión actual es **V3.3**: se ve en el pie de la web (`V3.3`, desde `build.js`) y en `package.json` (`3.3.0`), y debe coincidir con la primera entrada de `CHANGELOG.md`.
+- **V3.3 sube estos archivos:** `build.js`, `package.json`, `CHANGELOG.md`, `ACTUALIZAR.md`, `README.md`, `scripts/nuevo-mod.js` (nuevo), `public/admin/estadisticas.html`, `tests/nuevo-mod.test.js` (nuevo) y `tests/build.test.js`. No hay archivos que borrar. **No toca `content/` ni `public/img/`.**
+- **Usar el importador (V3.3):** en tu ordenador, `npm run nuevo -- https://…` crea el borrador en `content/mods/` y la portada en `public/img/covers/`; sube ambos a GitHub y termina la ficha en el panel.
 
 ## Banderas en Windows (V3.0, una sola vez)
 Windows no incluye dibujos de banderas: sin ayuda se ven como dos letras (🇪🇸 → «ES»). Para verlas en la web y en el panel:
