@@ -6,7 +6,7 @@
     }
   ],
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-11-29",
+  "modified": "2026-12-12",
   "updates": [
     {
       "version": "V.0.2",
@@ -22,6 +22,21 @@
       "version": "V.0.4.10",
       "date": "2026-11-10",
       "note": "- MEJORADO: Actualizado para el parche más reciente de Football Manager 27\n- MEJORADO: La ventana de equipaciones ya no se cierra nada más abrirse\n- MEJORADO: Las equipaciones de los árbitros vuelven a cambiar, y los dos porteros ya no llevan la misma equipación\n- MEJORADO: Las pantallas de los partidos muestran la equipación que has elegido"
+    },
+    {
+      "version": "V.0.5.0",
+      "note": "- MEJORADO: El botón de equipaciones aparece al momento en los días de partido de selecciones\n- CORRECCIÓN: Los iconos de camiseta en la alineación y la táctica muestran la equipación elegida\n- CORRECCIÓN: La capa interior bajo la equipación sigue los colores de tu equipación\n- CORRECCIÓN: Las selecciones llevan las equipaciones de tu carpeta graphics",
+      "date": "2026-11-11"
+    },
+    {
+      "note": "- NUEVO: Casilla \"Solo equipaciones de Kits Suite\" para usuarios de FM Kits Suite\n- CORRECCIÓN:El visitante muestra la segunda o tercera equipación que lleva de verdad\n- CORRECCIÓN: La misma equipación guardada en varias carpetas aparece una sola vez",
+      "version": "V.0.5.1",
+      "date": "2026-11-21"
+    },
+    {
+      "version": "V.0.6.0",
+      "date": "2026-12-05",
+      "note": "- NUEVO: Tu elección de equipación, balón y árbitro vuelve en las repeticiones del partido\n- NUEVO: Los puntos del campo 2D usan los colores de la equipación elegida\n- MEJORADO: Plugin más ligero durante los partidos\n- MEJORADO: Mejores colores para las equipaciones de rayas en la pantalla del partido\n- MEJORADO: Sin diagnósticos ejecutándose en segundo plano\n- CORRECCIÓN: Los iconos de camiseta de la barra de plantilla y la táctica siguen tu equipación"
     }
   ],
   "install_paths": [
@@ -48,7 +63,7 @@
     "FM26"
   ],
   "cover": "/img/covers/fm-switcher-kit-ball-referee-cover.webp",
-  "download_url": "https://fmtigrotto.com/tools/kit-switcher",
+  "download_url": "https://fmtigrotto.com/es/tools/kit-switcher",
   "title": "FM Switcher (Kit / Ball / Referee)",
   "card_text": "Plugin para elegir y previsualizar en 3D las equipaciones de ambos equipos, el balón oficial y los árbitros antes de cada partido en FM.",
   "categories": [
