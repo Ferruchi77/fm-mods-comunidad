@@ -4,7 +4,14 @@
       "ref": "fm-tigrotto"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
+  "updates": [
+    {
+      "version": "V.0.2.1",
+      "note": "Añade nuevos estadios, ya son 33",
+      "date": "2026-12-11"
+    }
+  ],
   "featured": false,
   "date": "2026-11-16",
   "status": "🟢 Publicado",
