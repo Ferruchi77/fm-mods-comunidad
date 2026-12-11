@@ -6,7 +6,7 @@
     }
   ],
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 26\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64",
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
   "updates": [
     {
       "version": "V.1.0.1",
@@ -47,6 +47,16 @@
       "note": "• Creado para la versión 27.1.1 de Football Manager 27. La actualización de FM reemplazó 2 de los 10 archivos del juego, por lo que gran parte de la interfaz volvió a tener el aspecto del juego original. La versión 1.0.8 restaura el diseño anterior y, al mismo tiempo, conserva los cambios que SI introdujo en la ventana adicional que aparece al guardar o cargar una partida.",
       "version": "V.1.0.8",
       "date": "2026-11-24"
+    },
+    {
+      "note": "• La versión Club Colors ahora es gratuita para todos\n• Tablero de exploración con tarjetas de jugadores seleccionables\n• Conocimiento de exploración en la ventana emergente del jugador.\n• Marcos alrededor de todos los mosaicos y bloques.\n• Nueva apariencia para la pantalla de tácticas",
+      "date": "2026-12-05",
+      "version": "V.1.0.9"
+    },
+    {
+      "note": "• Creado para FM 27.2.0 (los 10 archivos del juego han sido reconstruidos)\n• Corregido: la pantalla anterior se veía a través del fondo\n• Tarjetas con efecto de cristal para los jugadores en la pizarra táctica\n• Nueva tabla de estadísticas de carrera y cuadros de atributos del personal técnico, adaptados a los colores de la interfaz (skin)",
+      "date": "2026-12-11",
+      "version": "V.1.0.10"
     }
   ],
   "screenshots": [
