@@ -1,0 +1,52 @@
+{
+  "authors": [
+    {
+      "ref": "fm-tigrotto"
+    }
+  ],
+  "modified": "2026-12-12",
+  "updates": [
+    {
+      "note": "- CORRECCIÓN: Tatuajes del brazo revisados: más nítidos y en su sitio\n- CORRECCIÓN: Se acabaron los picos en las caras al inicio del partido",
+      "version": "V.1.0.2",
+      "date": "2026-12-03"
+    },
+    {
+      "note": "- CORRECCIÓN: Los tatuajes de tinta clara mantienen un contorno nítido",
+      "version": "V.1.0.1",
+      "date": "2026-12-03"
+    },
+    {
+      "note": "- NUEVO: Face packs all-in-one de EA FC con muchos jugadores\n- NUEVO: Nombres de los jugadores en la lista del pack, cuando el pack los incluye\n- NUEVO: Tatuajes de brazo de mods de EA FC que incluyen la textura del cuerpo\n- CORRECCIÓN: Compatibilidad con modelos de pelo de EA muy detallados\n- CORRECCIÓN: La columna de pasos ahora se puede desplazar",
+      "date": "2026-12-04",
+      "version": "V.1.0.3"
+    },
+    {
+      "note": "- NUEVO: Detecta FM27 de Xbox / Game Pass\n- NUEVO: Botón \"Carpeta del juego\" para elegir o cambiar la ubicación del juego",
+      "version": "V.1.0.4",
+      "date": "2026-12-05"
+    }
+  ],
+  "screenshots": [
+    "https://fmtigrotto.com/assets/img/faces-app-player.webp",
+    "https://fmtigrotto.com/assets/img/faces-app-library.webp",
+    "https://fmtigrotto.com/assets/img/faces-wall.webp",
+    "https://fmtigrotto.com/assets/img/faces-mosaic-b.webp",
+    "https://fmtigrotto.com/assets/img/faces-mosaic-a.webp"
+  ],
+  "featured": false,
+  "date": "2026-12-03",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://pbs.twimg.com/media/HYseYLIXUAAbwZT?format=jpg&name=large",
+  "download_url": "https://fmtigrotto.com/es/tools/faces-converter",
+  "title": "FM Tigrotto Faces Converter",
+  "card_text": "Conversor y plugin BepInEx 6 para FM27 que adapta caras 3D, pelo, ojos y tatuajes de PES y EA FC con vista previa y búsqueda por ID.",
+  "categories": [
+    "app-externa",
+    "bases-de-datos"
+  ],
+  "description": "FM Tigrotto Faces Converter es una aplicación de escritorio para Windows junto con el plugin en partida TigrottoFaces para Football Manager 27 que convierte mods de caras de PES 2021, PES 6 y de FIFA 23 a EA SPORTS FC 26 (no compatible con EA SPORTS FC 27) en caras 3D visibles en el partido y vinculadas por el Unique ID del jugador.\n\n**Características principales**\n- Conversión desde múltiples fuentes y vinculación por Unique ID: Admite arrastrar y soltar sin descomprimir ni renombrar mods de PES 2021 (.rar, .zip, .7z, carpeta o face.fpk), PES 6 (.bin) y FIFA 23 a EA SPORTS FC 26 (.fifamod), localizando cara, pelo, barba y ojos, buscando al jugador en la base de datos de FM27 por nombre o Unique ID para que la cara persista entre partidas guardadas y permitiendo editar nombre o ID más adelante sin reconvertir.\n- Vista previa 3D, ajustes y tatuajes de PES 2021: Ofrece vista previa interactiva en 3D sobre la cabeza de FM (girar arrastrando, acercar con la rueda) con ajustes de color de ojos, brillo, tamaño del iris, profundidad de ojos ajustada automáticamente, tono de piel y color de pelo, además de transferir tatuajes de brazos y muslos desde mods de PES 2021 sobre el tono de piel del jugador (visibles en la vista Arms y marcados con la etiqueta TATTOO en la pestaña Faces in game; los mods de EA FC no incluyen brazos).\n- Plugin en partida, gestión, idiomas y actualizaciones: Instala y actualiza automáticamente el plugin TigrottoFaces en BepInEx sin requerir otros plugins de caras ni instalar Python por separado, incluye la pestaña Faces in game con retratos de las caras instaladas para renombrar o eliminar, se actualiza desde la propia app e incorpora interfaz en inglés, portugués, español, francés, italiano y turco.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows y BepInEx 6 (Unity IL2CPP x64) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (Unity IL2CPP x64) en tu carpeta de Football Manager 27, descarga FMTigrottoFacesConverter.exe y guárdalo en cualquier ubicación (por ejemplo, en el Escritorio).\n2. Cierra Football Manager 27 por completo y abre FMTigrottoFacesConverter.exe para que detecte el juego e instale automáticamente el plugin en: Football Manager 27\\BepInEx\\plugins\\TigrottoFaces\\\n3. Suelta el archivo o carpeta del mod de caras en la aplicación, asígnalo al jugador por nombre o Unique ID, ajusta los parámetros en la vista previa 3D si lo deseas, instala las caras con el juego cerrado y abre Football Manager 27 para verlas en partida (para desinstalar todo, borra la carpeta TigrottoFaces con el juego cerrado, y para quitar el programa, elimina el .exe y la carpeta %LOCALAPPDATA%\\FM Tigrotto Faces Converter)."
+}
