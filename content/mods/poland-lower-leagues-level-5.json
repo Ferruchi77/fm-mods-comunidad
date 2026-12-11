@@ -13,11 +13,16 @@
       "name": "diament1396"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
   "updates": [
     {
       "date": "2026-11-18",
       "note": "Listo para la actualización FM27.1.0"
+    },
+    {
+      "date": "2026-11-29",
+      "note": "Actualizado para la version de FM27.1.1",
+      "version": "V.1.2"
     }
   ],
   "featured": false,
