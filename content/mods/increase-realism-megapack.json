@@ -31,8 +31,8 @@
     }
   ],
   "screenshots": [
-    "https://pbs.twimg.com/media/HYtTXuZWIAAYrZB?format=jpg&name=large",
-    "https://pbs.twimg.com/media/HZRRDXKW0AAHCnA?format=jpg&name=large"
+    "/img/covers/increase-realism-megapack-s1-f793c72b.webp",
+    "/img/covers/increase-realism-megapack-s2-8bee5cf6.webp"
   ],
   "featured": true,
   "date": "2026-10-30",
@@ -44,7 +44,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://pbs.twimg.com/media/HYI7-yKXQAAExYL?format=jpg&name=large",
+  "cover": "/img/covers/increase-realism-megapack-cover-802dbda0.webp",
   "download_url": "https://www.patreon.com/daveincid/posts/fm27-increase-11-177945228",
   "title": "Increase Realism Megapack",
   "card_text": "Megapack de realism que ajusta finanzas, mercado, salarios, lesiones y dificultad global para una experiencia de simulación ultra real.",
