@@ -14,15 +14,13 @@
   ],
   "featured": false,
   "date": "2026-11-27",
-  "badges": [
-    "De pago"
-  ],
+  "badges": [],
   "status": "🟢 Publicado",
   "fm_versions": [
     "FM27"
   ],
   "cover": "/img/covers/fm-tweaks-cover-80713bac.webp",
-  "download_url": "https://www.patreon.com/fmsh/posts/new-plugin-fm-176561838",
+  "download_url": "https://fmseasonhub.com/es/plugins/fmtweaks-fm27",
   "title": "FM Tweaks",
   "card_text": "\"Plugin de FM Season Hub para FM27 que reúne mejoras de interfaz: resalta partidos en la tabla, amplía marcadores, muestra enlaces y copia IDs",
   "categories": [
