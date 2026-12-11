@@ -5,7 +5,7 @@
       "url": "https://x.com/FMSeasonHub"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
   "updates": [
     {
       "version": "V.0.9.1",
@@ -29,6 +29,11 @@
       "version": "V.0.9.4.6",
       "date": "2026-11-24",
       "note": "Tras la actualización de hoy de FM27 (27.1.1), se ha añadido compatibilidad con la nueva versión."
+    },
+    {
+      "note": "Actualizado para la version de FM27.2.0",
+      "date": "2026-12-09",
+      "version": "V.0.9.4.7"
     }
   ],
   "screenshots": [
@@ -43,7 +48,7 @@
     "FM24"
   ],
   "cover": "/img/covers/fm-season-hub-cover.webp",
-  "download_url": "https://fmseasonhub.com/en/download",
+  "download_url": "https://fmseasonhub.com/es/download",
   "title": "FM Season Hub ",
   "card_text": "Aplicación de escritorio para Windows que registra el historial completo de tus temporadas en Football Manager para analizarlas al detalle.",
   "categories": [
