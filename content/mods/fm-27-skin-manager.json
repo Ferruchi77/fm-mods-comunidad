@@ -33,10 +33,10 @@
     }
   ],
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/MHVlyHqb1XN64mLenITgSOF3iuTuNJrwteOHrtl3.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/jn8b8PHrPaeVOd6mbF79LKZkLltUgclfu7ovshmz.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/IX8mpkrtUPhE6Q8vqVCPf77y7O1qxQvPBTjqm44D.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/fJrPkgf2IntysTHRoJmqgVivMFgT0z6n7E0knlqb.png"
+    "/img/covers/fm-27-skin-manager-s1-6ae7ea21.webp",
+    "/img/covers/fm-27-skin-manager-s2-0f0aaf05.webp",
+    "/img/covers/fm-27-skin-manager-s3-3e2a7a2c.webp",
+    "/img/covers/fm-27-skin-manager-s4-fa808da8.webp"
   ],
   "featured": false,
   "date": "2026-10-31",
@@ -46,7 +46,7 @@
     "FM27",
     "FM26"
   ],
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/qpdGE5FFpdIqkxizkPSTorVoCBubMm8gcPu5ffTL.png",
+  "cover": "/img/covers/fm-27-skin-manager-cover-24a646db.webp",
   "download_url": "https://sortitoutsi.net/content/78065/fm-27-skin-manager",
   "title": "FM 27 Skin Manager",
   "card_text": "Aplicación externa para instalar, activar y hacer copias de seguridad de las skins y archivos de interfaz de usuario en FM.",
