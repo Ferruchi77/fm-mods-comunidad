@@ -4,7 +4,14 @@
       "ref": "joni9"
     }
   ],
-  "modified": "2026-12-04",
+  "modified": "2026-12-11",
+  "updates": [
+    {
+      "date": "2026-12-09",
+      "version": "V.2.1",
+      "note": "Actualizado para la version de FM27.2.0"
+    }
+  ],
   "screenshots": [
     "/img/covers/matchday-live-commentary-s1-1dda2e0d.webp",
     "/img/covers/matchday-live-commentary-s2-c280719c.webp",
