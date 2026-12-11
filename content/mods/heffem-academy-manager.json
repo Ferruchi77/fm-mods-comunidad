@@ -5,12 +5,17 @@
       "url": "https://x.com/Krysler____"
     }
   ],
-  "modified": "2026-12-04",
+  "modified": "2026-12-11",
   "updates": [
     {
       "date": "2026-11-22",
       "version": "V.1.0",
       "note": "- Renovación completa del diseño. Se han rediseñado todas las pantallas de la academia: una vista cenital de tus instalaciones, el museo del club en la sección de Archivos, un vestuario para la próxima hornada de jugadores, nuevas fichas de ojeador, un panel de conexiones al estilo de los aeropuertos, una página de inicio más clara y breves secuencias animadas.\n- Novedades: nivel 4 para las unidades de tus instalaciones y la figura de los capitanes de equipo.\n- Ahora, la información sobre las lesiones y el progreso de cada joven durante la temporada aparece visible en todas partes.\n- Puedes informar de un problema con un solo clic, ya sea desde el juego o desde el instalador; el reporte me llegará directamente.\n- Tu academia seguirá funcionando aunque abandones el club.\n- Ajustes de equilibrio y numerosas correcciones."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "- Mi centro, rediseñado: tu academia se muestra ahora en vista isométrica, y cada edificio crece a medida que mejoras tus unidades. Haz clic en uno para ver su función.\n- Filtro de plazas disponibles: encuentra a los jóvenes ojeados que puedes fichar ahora mismo.\n- Más acorde a lo anunciado por tu personal: los jóvenes que se incorporan tienen un potencial cercano al que se te había indicado.\n- Reequilibrio del ojeo de jóvenes, con una mayor presencia de jugadores sub-15 durante las primeras temporadas.\n- Correcciones en las páginas de antiguos alumnos y en las dobles nacionalidades.\n- Mac: solución a un problema de inicio; además, el muro de antiguos alumnos ahora se completa correctamente.\n- Varias correcciones y una mayor fluidez en las páginas.",
+      "version": "V.1.2"
     }
   ],
   "screenshots": [
