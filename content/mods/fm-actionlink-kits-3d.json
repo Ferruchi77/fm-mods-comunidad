@@ -6,7 +6,7 @@
     }
   ],
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
   "updates": [
     {
       "date": "2026-11-02",
@@ -20,9 +20,16 @@
       "version": "V.2.0.3",
       "date": "2026-11-24",
       "note": "Tras la actualización de hoy de FM27 (27.1.1), se ha añadido compatibilidad con la nueva versión."
+    },
+    {
+      "version": "V.2.1.0",
+      "note": "Actualizado para la version de FM27.2.0",
+      "date": "2026-12-09"
     }
   ],
-  "screenshots": [],
+  "screenshots": [
+    "https://fmseasonhub.com/_astro/01.Cy41CgUP_1Hwm07.webp"
+  ],
   "date": "2026-10-31",
   "badges": [],
   "status": "🟢 Publicado",
