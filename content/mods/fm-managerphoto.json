@@ -6,12 +6,25 @@
     }
   ],
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-11-29",
+  "modified": "2026-12-12",
   "updates": [
     {
       "version": "V.1.0.1",
       "date": "2026-10-29"
+    },
+    {
+      "version": "V.1.0.2",
+      "date": "2026-11-12"
+    },
+    {
+      "version": "V.1.0.3",
+      "date": "2026-12-04"
     }
+  ],
+  "screenshots": [
+    "https://fmtigrotto.com/assets/img/photo-before.webp",
+    "https://fmtigrotto.com/assets/img/photo-after.webp",
+    "https://fmtigrotto.com/assets/img/photo-menu.webp"
   ],
   "date": "2026-10-29",
   "badges": [],
