@@ -4,7 +4,7 @@
       "name": "dzinus"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-12",
   "updates": [
     {
       "version": "V.0.3.2",
@@ -40,14 +40,27 @@
       "version": "V.1.4.0",
       "date": "2026-11-28",
       "note": "Agregar y eliminar reglas de plantillas de liga, el límite de la Serie A para jugadores no pertenecientes a la UE y préstamos directos de equipos B (todo en FM 27.1.1); Impulso de desarrollo para plantillas seleccionadas; personal de élite de uno en uno; los equipos B ya no se muestran como cedidos; correcciones para el puente de Mac y el creador de inicio de carrera. Nuevo puente de Mac. La opción Abrir en FM permanece desactivada en Windows 27.1."
+    },
+    {
+      "note": "Compatibilidad total con FM 27.2.0 en Steam, Epic, Game Pass y Mac (Apple Silicon e Intel); 18 idiomas de interfaz, incluyendo la terminología del juego y las abreviaturas de posiciones tal como aparecen en tus archivos de FM; acción rápida para maximizar la satisfacción en el entrenamiento con un solo clic (para jugadores individuales o para todo el equipo, con opción de deshacer); plugin Heffem Academy 1.1.9 para FM 27.2.0; previsión de la llegada de nuevos jugadores (cantera) mediante IA en Mac; correcciones para el código compartido entre Mónaco y Mongolia en la versión 27.2.0, ofertas de clubes para equipos B/C, mejoras en la fiabilidad de la función de recuperación, reinicio tras la autoactualización en Rosetta y herramienta de creación de inicios de partida. Nuevo puente (bridge) para Mac compatible con FM 27.2.0. La función «Abrir en FM» permanece desactivada en las versiones 27.1.1 y 27.2.0 para Windows.",
+      "version": "V.1.5.0",
+      "date": "2026-12-10"
     }
   ],
   "screenshots": [
-    "/img/covers/regenesis-27-s1.webp",
-    "/img/covers/regenesis-27-s2.webp",
-    "/img/covers/regenesis-27-s3.webp",
-    "/img/covers/regenesis-27-s4.webp",
-    "/img/covers/regenesis-27-s5.webp"
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/h4HcuD4wDii2bCdkUKSLqri7aitZAZNw9flRKAFF.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/18aawIAY7vrYgIba1grlnetEPBm7NTCAOmwmJOaI.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/dAfctMMUYyKiCPuzLeEvvj8IsmFzts7eiyRjvF4r.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/LWmZkTyMsMZtgZvlNDM7kMCNDuBoEagKrkBjseMY.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/RBYvW9ozE7fCbAUj59wZxYDFn4Z96VRWvzdP0HmI.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/6jgucKxyH1s8W0tUL8lM5NAQ8S5mkNSagXNLIaHY.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/lNIHNeFLK2g7iNWU3divkMAYVqU5cnhX7czbOgMd.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/awsDdwbL1nCBNrK7RY2vn34zZApDzn0a9TvwVYQk.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/LYRt6q02O7OP1o9MSuZeYuSGdxEyIw9gvM1ngZTb.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/pKMbxUzc6cex808cMgwa1zMJDC2JwpTKGrkCFBpm.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/gVJufCiToCTHsbQEpT471G7mzeHzCay1yrpwmhse.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/a4YJ72OAUPv3J8vX4cpNUNYqdRM111VjdPVbFCtb.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/b0XFT1sStqbVHKveJyY63722KYskOPp9AAYw6xDA.png"
   ],
   "date": "2026-10-30",
   "status": "🟢 Publicado",
