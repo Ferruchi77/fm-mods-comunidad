@@ -6,7 +6,7 @@
     }
   ],
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-11-29",
+  "modified": "2026-12-12",
   "updates": [
     {
       "date": "2026-11-03",
@@ -22,6 +22,16 @@
       "version": "V.6.0",
       "note": "- 🎬 Resumen automático de los momentos destacados al final del partido (Director de repeticiones estilo retransmisión): El mod registra los momentos más importantes del encuentro (goles, tarjetas rojas, penaltis, situaciones polémicas con el VAR, balones a la madera, paradas decisivas y grandes ocasiones) utilizando la línea temporal de repeticiones nativa de FM. Al finalizar el partido, se reproduce automáticamente una selección de hasta 5 clips —¡incluyendo goles decisivos en el tiempo de descuento, prórrogas y tandas de penaltis!—. Incluye transiciones fluidas con fundido a negro, una interfaz (HUD) al estilo de las retransmisiones televisivas, rótulos personalizados de «RESUMEN DEL PARTIDO (1/5)» y una sincronización perfecta entre clips. ¡Pulsa la tecla «8» (o F9) en cualquier momento para saltar al siguiente clip o ver manualmente los momentos destacados!\n- 🟥 Secuencia cinematográfica ante una tarjeta roja: Cuando un jugador es expulsado durante el partido, el mod retrocede automáticamente hasta la falta, mostrándola en una cámara lenta cinematográfica con un rótulo de «TARJETA ROJA». A continuación, presenta una secuencia disciplinaria multicámara (árbitro → primer plano del jugador sancionado → reacción del entrenador en la banda) antes de volver, de forma fluida, al desarrollo del juego. (¡También se puede activar manualmente pulsando «7» o F7!)\n- 🎥 42 ángulos de retransmisión y 12 estilos de narrativa televisiva (¡una mejora respecto a los 20 anteriores!): El sistema de repeticiones creativas ha sido rediseñado por completo, incorporando 42 ángulos de cámara únicos organizados en 12 estilos narrativos (incluyendo opciones como «Clásico Champions League», «Cine desde el estadio», «Cámara aérea tipo Spidercam», «Steadicam a pie de campo», «Enfoque de fotógrafo», «Duelo de porteros» y «Atmósfera desde la grada»). Un algoritmo inteligente evita la repetición de ángulos, mientras que una coreografía en tres actos permite una transición fluida desde la jugada previa → el clímax en el área (con cámara lenta opcional en el momento del impacto) → ¡hasta 7 reacciones dinámicas tras el gol!\n- 📏 Cámara específica para repeticiones de fuera de juego (VAR): El sistema detecta automáticamente los fueras de juego y los goles anulados, cambiando a una cámara específica que muestra la línea de fuera de juego —al estilo de las retransmisiones televisivas— en lugar de utilizar los ángulos habituales. Todo ello, manteniendo intactos los rótulos originales de FM sobre goles y fueras de juego. ⚽ 12 nuevos ángulos de celebración de goles al estilo televisivo: Un motor dedicado exclusivamente a las celebraciones de goles ofrece 12 ángulos al estilo de una retransmisión televisiva (incluyendo *dolly zooms*, barridos heroicos desde ángulos bajos, tomas con teleobjetivo desde la banda y planos de la grada), logrando un encuadre auténtico y profesional.\n- ✨ Más de 1750 cámaras personalizadas en 168 estadios (¡un aumento considerable respecto a las más de 150 anteriores!): ¡Una gran expansión de cámaras personalizadas! Ahora se incluyen más de 1760 perspectivas de cámara creadas a medida para 168 estadios, optimizadas específicamente para los estadios personalizados de Bassyboy; ¡disponibles desde el momento en que se muestran las alineaciones!\n- ⚡ Retraso inteligente en la toma, bandas cinematográficas y un motor ultrafluido: La función de «retraso inteligente en la toma» (*Smart Shot Delay*) espera brevemente durante el juego en directo para asegurar que los disparos rápidos y los goles lleguen a la red antes de cambiar a las cámaras de evento. Todo ello impulsado por un motor totalmente renovado que ofrece una fluidez extrema, con estabilización de cámara independiente de la tasa de fotogramas, físicas sincronizadas a cámara lenta, elegantes bandas cinematográficas configurables y un sistema de caché optimizado para garantizar una tasa de fotogramas (FPS) sumamente fluida.",
       "date": "2026-11-21"
+    },
+    {
+      "note": "- Se ha corregido el botón para omitir momentos destacados\n- Se ha corregido un error que ocurría tras una tarjeta roja\n- Se ha corregido un error relacionado con los espectadores en los estadios estándar de FM\n- Se ha corregido un problema con el clic izquierdo en la función «Enfoque en el héroe»",
+      "version": "V.6.1",
+      "date": "2026-12-01"
+    },
+    {
+      "note": "Actualizado para la version de FM27.2.0",
+      "date": "2026-12-09",
+      "version": "V.6.2"
     }
   ],
   "install_paths": [
@@ -31,9 +41,12 @@
     }
   ],
   "screenshots": [
-    "/img/covers/3d-live-action-cam-s1.webp",
-    "/img/covers/3d-live-action-cam-s2.webp",
-    "/img/covers/3d-live-action-cam-s3.webp"
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/xtxwa9lTxyQr48fUf4v5p04Psu1jMDBHI3JgzQqn.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/eynyagdEYEe9sIvhTYOJvraMov7ZArp90iC81LVZ.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/Xx1c0kmHz1ZbftSWh2udX3VSdMtOpOCvHeKAHO5D.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/xnXK2kuDz6zIdUPafcoJvYPI9r1xtN3KBZqju3Jr.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/ZQVxq89sjzFeGW9GCVu9PmX9fZY4T8673v5rXXKn.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/K9AWKhSBvKErO1HYkpOlukI6VFbHk2ok6RiYeb2T.png"
   ],
   "date": "2026-10-29",
   "badges": [],
@@ -42,7 +55,7 @@
     "FM27",
     "FM26"
   ],
-  "cover": "/img/covers/3d-live-action-cam-cover.webp",
+  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/GHzCKxK4NoRx2dgIr65HNuurC62IRscsKUEfef61.png",
   "download_url": "https://sortitoutsi.net/content/77170/mod-title-fm26-goal-celebration-cam-v10",
   "title": "3D Live Action Cam",
   "card_text": "Cámara cinematográfica y dinámica para las celebraciones de gol en los partidos, emulando retransmisiones de televisión reales.",
