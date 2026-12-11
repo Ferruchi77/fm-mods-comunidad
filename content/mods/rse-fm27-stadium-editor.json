@@ -5,7 +5,7 @@
       "url": "https://x.com/iamcagataysahin"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
   "updates": [
     {
       "version": "V.1.1.1",
@@ -21,6 +21,21 @@
       "date": "2026-11-20",
       "version": "V.1.3.1",
       "note": "Corrección rápida"
+    },
+    {
+      "date": "2026-12-02",
+      "note": "🎨 Interfaz completamente nueva\nArriba, los modos Diseñar / Día de partido / Gestionar; a la izquierda, el menú; a la derecha, el panel de ajustes.\nHaz clic y edita en 3D.\nPaleta de comandos rápidos con Ctrl+K.\nDeshacer / rehacer e historial de acciones.\nPantalla de inicio, guía de 10 pasos y menú de idioma.\nTodos los ajustes se reunieron en 12 tarjetas; las páginas que antes no se abrían ahora funcionan.\n\n🛠️ Editor de detalles v2\nCasi en cada página hay un editor 3D.\nArrastrar y soltar, copiar con Ctrl+C / V / D, reflejar con M, «alinear a lo largo de la grada».\nLista de objetos: haz clic y la cámara vuela hasta el objeto; ocultar y bloquear.\nSelección múltiple con Shift.\nNuevos objetos: fotógrafo, camarógrafo, personal, tótem, banderín de esquina, bandera gigante, antorcha y humo.\n\n🏟️ 100 estadios preparados\nDesde un campo de pueblo para 200 personas hasta gigantes de 70.000.\nCada uno tiene su imagen de portada.\nCon sugerencias de techo, carcasa y paneles, se aplican con un solo clic.\n\n🧱 Gradas › Capacidad y disposición\nCapacidad objetivo.\nDisposición de 4 / 3 / 2 / 1 gradas.\nEsquinas.\nSelección de época antigua / nueva.\nCon techo / sin techo.\nDistancia al campo.\nTodo se ve al instante en 3D.\n\n🏗️ Modo realista (Beta)\nSe reserva una parte del presupuesto del club para el estadio; hay construcción, mantenimiento y desgaste.\nIngresos por entradas y derechos de nombre.\nLas obras avanzan según el calendario del juego.\nObra en vivo con grúa, andamios, barreras y trabajadores.\nRenovación de gradas: mírala en el partido, desde la demolición hasta el final.\n\n🎉 Día de partido\nRecorrido de entrada al estadio antes del partido.\nEspectáculo del descanso: mascota, portabanderas.\nOla mexicana, luces de los teléfonos.\nCordón policial en el derbi.\nEn la final, podio, trofeo y confeti; incluidas las finales a penaltis.\nGrada de visitantes en los colores del rival.\nEspectáculo de láser.\nTarjeta del partido guardada al final del encuentro.\n\n📣 Cánticos\nPuedes añadir tus propios cánticos en .ogg.\n\n🚪 Salida del túnel\nPantalla del escudo, bloques de asientos, pasillo de alfombra.\nLos jugadores salen de verdad por el túnel.\n\n📸 Bordes del campo\nModerno / con foso / con pista / estilo pueblo.\nFotógrafos, personal, plataformas de cámara, muro con esponja.\nSe añadió un nuevo modo de cámara. (Con un número de cámaras de hasta 11, ahora hay distintos ángulos de cámara integrados en el juego.)\n\n🎌 Visual\nBanderas de cinta colgantes.\nAlfombras junto a las porterías.\nPaneles de vinilo estáticos (LED / vinilo / mixtos).\nNuevas ubicaciones para los textos de las gradas y de la carcasa.\n\n🌱 RSE Grass 0.8\nCésped más vivo y detallado.\nHojas de césped en 3D en primer plano.\nDesgaste con el partido y la lluvia.\nAjustes con Ctrl+G.\n\n🌧️ Clima\nPátina de hormigón en los estadios antiguos.\nHormigón mojado bajo la lluvia.\n\n🧩 Sistema\nLista de complementos activos.\nArchivo de soporte con un solo clic.\nNueva pantalla de instalación.\nSe añadieron atajos. (Activar/desactivar el locutor, etc.)\n\nErrores corregidos\n✅ Se corrigió que el logotipo de la Copa de Turquía apareciera en el panel central de la 1. Lig.\n✅ Se eliminó la capa blanca que aparecía en las cámaras F11.\n✅ Se corrigió que las gradas se cargaran tarde o vacías en nuestras propias cámaras.\n✅ Se corrigió que el texto del túnel apareciera al revés.\n✅ Se impidió que aparecieran barreras, vallas o paneles delante del túnel.\n✅ Se eliminaron los asientos que quedaban flotando en los estadios vacíos detrás de las porterías.\n✅ Se corrigió que el color del techo volviera solo.\n✅ Se corrigió que el locutor se volviera a activar al desactivarlo.\n✅ Se solucionó el fallo de RSE Grass al iniciar.\n✅ Ctrl+G y los demás atajos vuelven a funcionar.\n✅ Se corrigió que apareciera una grúa detrás de las gradas sin obras y los textos al revés en los paneles de la obra.",
+      "version": "V.1.4.0"
+    },
+    {
+      "date": "2026-12-06",
+      "version": "V.1.4.1",
+      "note": "Corrige los errores de césped reportados"
+    },
+    {
+      "note": "- ✅Se corrigió el error que hacía que los asientos aparecieran en gris y blanco. (La imagen de abajo muestra el error anterior.)\n- ✅Se corrigió el problema por el que se seleccionaban materiales incorrectos, como desgaste y nieve, y Unity Studio rellenaba aleatoriamente los huecos cuando no encontraba el material.\n- ✅Se corrigieron los errores presentes en Grass Studio 1.0 que no afectaban al juego.",
+      "date": "2026-12-08",
+      "version": "V.1.4.2"
     }
   ],
   "featured": false,
