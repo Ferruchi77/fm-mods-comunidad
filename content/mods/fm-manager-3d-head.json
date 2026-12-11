@@ -5,7 +5,7 @@
       "url": "https://x.com/codexx01"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
   "updates": [
     {
       "date": "2026-11-07",
@@ -26,6 +26,11 @@
       "note": "Corregido: el juego podía quedarse bloqueado en la pantalla de carga, justo antes del menú principal (Mac). El complemento ya no supervisa el almacén de datos del juego desde el momento en que este arranca; ahora solo lo hace una vez abierta una partida, durante uno o dos segundos, para identificar al entrenador a cargo.",
       "version": "V.1.0.5",
       "date": "2026-11-27"
+    },
+    {
+      "version": "V.1.0.6",
+      "date": "2026-12-09",
+      "note": "Corregido para FM27 27.2: la cabeza en 3D ya no aparecía en el juego. La actualización divide el rostro del mánager en varias partes; el plugin ahora las gestiona todas."
     }
   ],
   "screenshots": [
