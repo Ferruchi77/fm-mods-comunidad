@@ -5,10 +5,14 @@
       "url": "https://github.com/lparadowski"
     }
   ],
-  "modified": "2026-12-04",
+  "modified": "2026-12-11",
   "updates": [
     {
       "date": "2026-11-20"
+    },
+    {
+      "date": "2026-12-09",
+      "note": ""
     }
   ],
   "featured": false,
@@ -17,7 +21,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "/img/covers/mcpfm-cover-effef88c.webp",
+  "cover": "/img/uploads/mcpfm.jpeg",
   "download_url": "https://github.com/FootballManagerMCP/FootballManagerMCP",
   "title": "MCPFM",
   "card_text": "Herramienta MCP para FM27 que conecta una IA con tu partida para leer datos en vivo, analizar rivales, ajustar tácticas, ojeo y entrenamientos.",
