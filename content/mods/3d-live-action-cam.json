@@ -41,12 +41,12 @@
     }
   ],
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/xtxwa9lTxyQr48fUf4v5p04Psu1jMDBHI3JgzQqn.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/eynyagdEYEe9sIvhTYOJvraMov7ZArp90iC81LVZ.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/Xx1c0kmHz1ZbftSWh2udX3VSdMtOpOCvHeKAHO5D.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/xnXK2kuDz6zIdUPafcoJvYPI9r1xtN3KBZqju3Jr.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/ZQVxq89sjzFeGW9GCVu9PmX9fZY4T8673v5rXXKn.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/K9AWKhSBvKErO1HYkpOlukI6VFbHk2ok6RiYeb2T.png"
+    "/img/covers/3d-live-action-cam-s1-54c5f284.webp",
+    "/img/covers/3d-live-action-cam-s2-71d025b4.webp",
+    "/img/covers/3d-live-action-cam-s3-d0913225.webp",
+    "/img/covers/3d-live-action-cam-s4-7bc67a48.webp",
+    "/img/covers/3d-live-action-cam-s5-bc61299b.webp",
+    "/img/covers/3d-live-action-cam-s6-08270cf6.webp"
   ],
   "date": "2026-10-29",
   "badges": [],
@@ -55,7 +55,7 @@
     "FM27",
     "FM26"
   ],
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/GHzCKxK4NoRx2dgIr65HNuurC62IRscsKUEfef61.png",
+  "cover": "/img/covers/3d-live-action-cam-cover-12d3c254.webp",
   "download_url": "https://sortitoutsi.net/content/77170/mod-title-fm26-goal-celebration-cam-v10",
   "title": "3D Live Action Cam",
   "card_text": "Cámara cinematográfica y dinámica para las celebraciones de gol en los partidos, emulando retransmisiones de televisión reales.",
