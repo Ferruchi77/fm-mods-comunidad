@@ -115,19 +115,19 @@
     }
   ],
   "screenshots": [
-    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-232324cf8dd4fc499ceee4.png",
-    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-232054bead7b3fb7f55022.png",
-    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-2200309532b4fb9f5a59b6.png",
-    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-234506f922c709dfc6ec35.png",
-    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-23240961ea0ae9287fc77b.png",
-    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-232353a11ff9f3d8531995.png"
+    "/img/covers/priisek-retro-27-skin-s1-5e366931.webp",
+    "/img/covers/priisek-retro-27-skin-s2-d64d0e77.webp",
+    "/img/covers/priisek-retro-27-skin-s3-0a783a2b.webp",
+    "/img/covers/priisek-retro-27-skin-s4-92c6bb49.webp",
+    "/img/covers/priisek-retro-27-skin-s5-be936a10.webp",
+    "/img/covers/priisek-retro-27-skin-s6-9d87a44a.webp"
   ],
   "date": "2026-10-30",
   "status": "🟢 Publicado",
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://www.fmscout.com/assets/downloads/fm27/priisek-retro-fm27-skin-v2.jpg",
+  "cover": "/img/covers/priisek-retro-27-skin-cover-f3b7f97b.webp",
   "download_url": "https://www.fmscout.com/c-fm27-skins.html?id=14057",
   "title": "Priisek Retro 27 Skin",
   "card_text": "Skin retro para Football Manager 27 centrada en la claridad visual, con fondos oscurecidos y optimización de menús y perfiles.",
