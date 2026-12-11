@@ -6,11 +6,16 @@
     }
   ],
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-11-29",
+  "modified": "2026-12-12",
   "updates": [
     {
       "date": "2026-11-10",
       "version": "V.1.1.0"
+    },
+    {
+      "version": "V.1.1.3",
+      "date": "2026-12-08",
+      "note": "- 📦 8.672 kits en total\n- 🆕 1.785 kits nuevos\n- ⚽ 506 nuevos clubes\n- 🌍 52 países\n\n🆕NUEVOS PAÍSES\n- 🇦🇱 Albania\n- 🇦🇲 Armenia\n- 🇦🇿 Azerbaiyán\n- 🇧🇪 Bélgica\n- 🇨🇻 Cabo Verde\n- 🇪🇪 Estonia\n- 🇮🇱Israel\n- 🇱🇹 Lituania\n- 🇲🇹 Malta\n- 🇲🇦 Marruecos\n- 🇵🇱 Polonia\n- 🇷🇺 Rusia\n- 🇹🇭 Tailandia\n\n🏆NUEVAS LIGAS\n- 🏴Liga Nacional\n- 🇮🇹 Serie C (los 3 grupos) y Serie D Grupo H\n- 🇪🇸 Segunda Federación (5 grupos)\n- 🇫🇷 Liga 3\n- 🇵🇹 Liga Portugal 2 y Liga 3\n- 🇲🇽 Liga de Expansión\n- 🇨🇳 Liga China Uno\n- 🇷🇴 Liga II y Liga III\n- 🇦🇲 Premier League armenia\n- 🇲🇹 Divisiones inferiores de Malta\n\n🔄 PAÍSES ACTUALIZADOS\n- 🏴Inglaterra · 🇫🇷 Francia · 🇮🇹 Italia · 🇪🇸 España · 🇵🇹 Portugal · 🇲🇽 México · 🇨🇳 China · 🇷🇴 Rumania · 🇮🇩 Indonesia · 🇳🇴 Noruega · 🇸🇪 Suecia · 🇨🇭 Suiza"
     }
   ],
   "install_paths": [
@@ -34,7 +39,7 @@
     "FM26"
   ],
   "cover": "/img/covers/fm-kitshub-in-game-cover.webp",
-  "download_url": "https://fmtigrotto.com/tools/in-game-plugin",
+  "download_url": "https://fmtigrotto.com/es/tools/in-game-plugin",
   "title": "FM KitsHub in-game",
   "card_text": "Plugin para descargar equipaciones 2D y 3D directamente dentro de FM sin salir del juego.",
   "categories": [
