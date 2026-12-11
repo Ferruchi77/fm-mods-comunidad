@@ -4,7 +4,13 @@
       "ref": "fm-tigrotto"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
+  "updates": [
+    {
+      "date": "2026-12-04",
+      "note": "- NUEVO: Gratis para todos, se descarga desde esta página\n- CORRECCIÓN: Una competición sin escenario ya no muestra el escenario del partido anterior"
+    }
+  ],
   "screenshots": [
     "/img/uploads/ingame-04.webp",
     "/img/uploads/ingame-02.webp",
@@ -14,7 +20,6 @@
   "featured": true,
   "date": "2026-11-26",
   "badges": [
-    "De pago",
     "Imprescindible"
   ],
   "status": "🟢 Publicado",
@@ -22,7 +27,7 @@
     "FM27"
   ],
   "cover": "/img/covers/fm-tigrotto-trophies-cover-040290a4.webp",
-  "download_url": "https://www.patreon.com/FMTigrotto/posts/fm-tigrotto-1-0-176471553",
+  "download_url": "https://fmtigrotto.com/es/tools/trophies",
   "title": "FM Tigrotto Trophies",
   "card_text": "Mod de FM Tigrotto para Football Manager 27 que añade ceremonias de campeón en 3D con trofeos reales de ligas, copas y torneos mundiales.",
   "categories": [
