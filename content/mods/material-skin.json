@@ -5,7 +5,7 @@
       "url": "https://x.com/budwaiser4"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
   "updates": [
     {
       "note": "Resumen del club\n- El recuadro de la posición en la liga aparece ahora debajo del nombre del club, de modo que los nombres largos ya no quedan comprimidos.\n- Se ha añadido una fila de «Predicción de los medios» debajo de la posición actual en la liga. Esta muestra el puesto en el que, según los medios, terminará el equipo al final de la temporada.",
@@ -16,6 +16,11 @@
       "note": "General\n- Se ha corregido un problema por el cual no aparecía el texto en ruso y griego.\n- Se ha ajustado el estilo del cursor de texto y el color de selección de texto en los campos de búsqueda.\n- Se ha corregido la barra superior para los casos en los que el color principal de un equipo es el blanco.",
       "version": "V.1.0.2",
       "date": "2026-11-25"
+    },
+    {
+      "date": "2026-12-09",
+      "note": "**General**\n- Se cambiaron los colores del texto de las reacciones negativas de los periodistas durante las ruedas de prensa.\n- Se añadieron barras de desplazamiento visibles a los menús desplegables, por ejemplo, a la selección de edad del jugador en la búsqueda de la base de datos.\n- Se cambió el color del texto de las lesiones según su gravedad en el informe del portal.\n**Jugadores**\n- Se corrigieron los colores de los polígonos en la pantalla del jugador para que ahora reflejen los valores de los atributos.\n- Se corrigió el tamaño del rostro predeterminado del jugador y de algunos rostros de jugadores en la información emergente.\n**Partido**\n- Se corrigieron los botones que se superponían al marcador durante la primera mitad.\n- Se corrigieron los botones al acceder a la pantalla de tácticas durante un partido.",
+      "version": "V.1.0.3"
     }
   ],
   "screenshots": [
