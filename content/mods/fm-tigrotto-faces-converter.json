@@ -28,11 +28,11 @@
     }
   ],
   "screenshots": [
-    "https://fmtigrotto.com/assets/img/faces-app-player.webp",
-    "https://fmtigrotto.com/assets/img/faces-app-library.webp",
-    "https://fmtigrotto.com/assets/img/faces-wall.webp",
-    "https://fmtigrotto.com/assets/img/faces-mosaic-b.webp",
-    "https://fmtigrotto.com/assets/img/faces-mosaic-a.webp"
+    "/img/covers/fm-tigrotto-faces-converter-s1-70724f68.webp",
+    "/img/covers/fm-tigrotto-faces-converter-s2-a9016282.webp",
+    "/img/covers/fm-tigrotto-faces-converter-s3-7aff91fb.webp",
+    "/img/covers/fm-tigrotto-faces-converter-s4-ea057ed7.webp",
+    "/img/covers/fm-tigrotto-faces-converter-s5-1c525f21.webp"
   ],
   "featured": false,
   "date": "2026-12-03",
@@ -40,7 +40,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://pbs.twimg.com/media/HYseYLIXUAAbwZT?format=jpg&name=large",
+  "cover": "/img/covers/fm-tigrotto-faces-converter-cover-d2dca851.webp",
   "download_url": "https://fmtigrotto.com/es/tools/faces-converter",
   "title": "FM Tigrotto Faces Converter",
   "card_text": "Conversor y plugin BepInEx 6 para FM27 que adapta caras 3D, pelo, ojos y tatuajes de PES y EA FC con vista previa y búsqueda por ID.",
