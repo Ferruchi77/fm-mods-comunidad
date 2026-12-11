@@ -4,7 +4,7 @@
       "name": "pabgg10"
     }
   ],
-  "modified": "2026-12-04",
+  "modified": "2026-12-11",
   "updates": [
     {
       "date": "2026-11-18",
@@ -35,6 +35,11 @@
       "date": "2026-12-03",
       "note": "- corrigiendo el descuadre de un equipo de Salamanca y otro de Navarra.",
       "version": "V.4.1"
+    },
+    {
+      "note": "- Añadida la tercera y cuarta catalana, grupos de Lleida. Gracias a @Amporoamo por la ayuda. Ya se puede empezar partida con el historico Lleida 😉\n- Corrección de varios kits.\n- Añadido de manera independiente a este mod, para el que la quiera usar, un archivo con la base de datos real (jugadores y cuerpo tecnico), de todos los equipos incluidos en este mod. Archivo creado por @Migue_poli .Concretamente incluye lo siguiente:\n1. 106.000 jugadores y Cuerpo técnico creado de todos los equipos senior añadidos en este parche, desde tercera rfef hasta la ultima división incluida. También se incluyen todos los jugadores juveniles de división de honor y juvenil nacional.\n2. 4582 jugadores que ya estaban en el juego movidos a sus clubes reales.",
+      "date": "2026-12-10",
+      "version": "V.4.2"
     }
   ],
   "featured": false,
