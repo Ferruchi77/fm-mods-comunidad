@@ -5,7 +5,14 @@
       "url": "https://x.com/wfm18_tweets"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
+  "updates": [
+    {
+      "note": "Incluye (casi) todos los nuevos parches para las mangas mencionados anteriormente, así como diversas actualizaciones adicionales.",
+      "version": "V.2027.01",
+      "date": "2026-12-07"
+    }
+  ],
   "featured": true,
   "date": "2026-11-06",
   "badges": [
