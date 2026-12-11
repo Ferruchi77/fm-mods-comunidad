@@ -6,7 +6,7 @@
     }
   ],
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64",
-  "modified": "2026-11-29",
+  "modified": "2026-12-12",
   "updates": [
     {
       "date": "2026-11-02",
@@ -72,21 +72,62 @@
       "version": "V.2.3",
       "date": "2026-11-24",
       "note": "- Actualizado tras la versión 27.1.1; se han corregido problemas surgidos en la última actualización.\n- Elimina toda la información antigua (carpetas de «skins») y las imágenes de estadios de «priisek» que se encuentren dentro de «sortitoutsi Stadium Backgrounds 2026.11», y luego ejecuta el instalador.\n- (Si ya habías realizado una instalación previa: mueve la carpeta «Trophies» fuera de la carpeta «graphics», instala el «skin», inicia el juego, ciérralo, vuelve a colocar la carpeta «Trophies» en su sitio y ejecuta el instalador de nuevo).\n- Deberás borrar la caché; elimina el contenido de la carpeta de caché ubicada en: %LOCALAPPDATA%\\Sports Interactive\\Football Manager 27"
+    },
+    {
+      "note": "Instalador actualizado y mejorado; se han añadido fondos para los jugadores (opcional), CA/PA (opcional) y rostros durante los partidos (opcional); pantallas optimizadas.",
+      "version": "V.2.4",
+      "date": "2026-11-26"
+    },
+    {
+      "note": "Corrección urgente para problemas reportados por los usuarios",
+      "version": "V.2.5",
+      "date": "2026-11-30"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "Debes usar Gráficos actualizados, enlaces en video, INSTALADOR para RETRO o SS",
+      "version": "V.2.6"
+    },
+    {
+      "note": "Se corrigió un problema con el paquete de rostros de Alemania.",
+      "date": "2026-12-03",
+      "version": "V.2.7"
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Se ha corregido un problema con el paquete de rostros.",
+      "version": "V.2.8"
+    },
+    {
+      "version": "V.2.9",
+      "date": "2026-12-09",
+      "note": "Actualizado para la version de FM27.2.0"
+    },
+    {
+      "version": "V3.1",
+      "note": "Mac: se añadió y ejecutó una corrección basada en los informes.",
+      "date": "2026-12-10"
+    },
+    {
+      "note": "Corrección del encabezado",
+      "version": "V.3.0",
+      "date": "2026-12-10"
     }
   ],
   "screenshots": [
-    "/img/covers/priisek-retro-27-skin-s1-5e366931.webp",
-    "/img/covers/priisek-retro-27-skin-s2-0a783a2b.webp",
-    "/img/covers/priisek-retro-27-skin-s3-92c6bb49.webp",
-    "/img/covers/priisek-retro-27-skin-s4-be936a10.webp",
-    "/img/covers/priisek-retro-27-skin-s5-9d87a44a.webp"
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-232324cf8dd4fc499ceee4.png",
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-232054bead7b3fb7f55022.png",
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-2200309532b4fb9f5a59b6.png",
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-234506f922c709dfc6ec35.png",
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-23240961ea0ae9287fc77b.png",
+    "https://fmshots.com/images/2026/11/13/Screenshot-2026-11-13-232353a11ff9f3d8531995.png"
   ],
   "date": "2026-10-30",
   "status": "🟢 Publicado",
   "fm_versions": [
     "FM27"
   ],
-  "cover": "/img/covers/priisek-retro-27-skin-cover-d64d0e77.webp",
+  "cover": "https://www.fmscout.com/assets/downloads/fm27/priisek-retro-fm27-skin-v2.jpg",
   "download_url": "https://www.fmscout.com/c-fm27-skins.html?id=14057",
   "title": "Priisek Retro 27 Skin",
   "card_text": "Skin retro para Football Manager 27 centrada en la claridad visual, con fondos oscurecidos y optimización de menús y perfiles.",
