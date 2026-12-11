@@ -7,7 +7,7 @@
     }
   ],
   "install_path": "",
-  "modified": "2026-12-04",
+  "modified": "2026-12-11",
   "updates": [
     {
       "note": "✅ Real players new face drop across ALL saves\n✅ Women's teams fixed\n✅ Removing a face brings back the standard head",
@@ -38,6 +38,21 @@
       "date": "2026-12-02",
       "version": "V.5.1",
       "note": "✅ El recorte (cutout) ya no inclina los rostros que están en posición recta\n✅ Ctrl+G permite encontrar el nombre en más pantallas y aspectos (skins)\n✅ Se detecta la carpeta de usuario incluso con más de 40 mods"
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Ctrl+G corregido:\n✅ Busca el nombre real del jugador (se acabaron las búsquedas por «Habilidad actual» 😅)\n✅ Funciona en la ficha del jugador\n✅ Atajos más fiables al usar varios mods",
+      "version": "V.0.5.2"
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Paquetes de rostros en acción: tu herramienta asigna un rostro generado automáticamente (newgen) y este aparece en pantalla al instante. Sin necesidad de reiniciar.\n🔍 Ctrl+G siempre encuentra al jugador correcto\n🎮 Compatible con la versión de Epic\n🍎 ¡La versión para Mac (beta) llega mañana!",
+      "version": "V.0.6"
+    },
+    {
+      "date": "2026-12-07",
+      "version": "V.0.6.1",
+      "note": "🍎 NUEVO: FaceDrop para Mac (beta) – Intel y Apple silicon\n🔧Skins como las de @Jonukas94 y @FMRocknrolla: ahora también es posible intercambiar los escudos que aparecen en las propias pantallas de la skin\n✅Actualizado para la version de FM27.2.0"
     }
   ],
   "featured": false,
