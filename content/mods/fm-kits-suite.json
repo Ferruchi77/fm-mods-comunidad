@@ -6,7 +6,7 @@
     }
   ],
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-11-29",
+  "modified": "2026-12-11",
   "updates": [
     {
       "date": "2026-11-01",
@@ -22,7 +22,30 @@
       "version": "V.0.3",
       "date": "2026-11-20",
       "note": "- 🆕 Equipaciones FC'12 y SS 2D\n- 📂 Carga tu propia plantilla personalizada\n- 📸 Nuevas imágenes de presentación\n- 🌍 Equipaciones de selecciones nacionales\n- 🎨 Compatible con el skin de @Jonukas94 y otros\n- ⚡ Corrección de errores y optimización"
+    },
+    {
+      "note": "MEJORADO: Mejor rendimiento al cambiar de pantalla",
+      "version": "V.0.3.1",
+      "date": "2026-11-22"
+    },
+    {
+      "date": "2026-11-23",
+      "version": "V.0.3.2",
+      "note": "CORRECCIÓN: Lentitud en algunas pantallas de club, como la de plantilla, o con skins"
+    },
+    {
+      "date": "2026-12-04",
+      "note": "- NUEVO: Mueve el botón: pasa el ratón por encima, haz clic en el candado y arrastra\n- NUEVO: Haz clic derecho en el candado para restablecer la posición\n- MEJORADO: El botón ahora flota por su cuenta y funciona con skins\n- CORRECCIÓN: Solo aparece en las páginas de club, selección y competición",
+      "version": "V.0.3.3"
     }
+  ],
+  "screenshots": [
+    "https://fmtigrotto.com/assets/img/suite27-editor-game.webp",
+    "https://fmtigrotto.com/assets/img/suite27-2d-styles.webp",
+    "https://fmtigrotto.com/assets/img/suite27-brands.webp",
+    "https://fmtigrotto.com/assets/img/suite27-league.webp",
+    "https://fmtigrotto.com/assets/img/suite27-photos.webp",
+    "https://fmtigrotto.com/assets/img/suite27-ingame.webp"
   ],
   "date": "2026-10-31",
   "badges": [
@@ -33,7 +56,7 @@
     "FM27"
   ],
   "cover": "/img/covers/fm-kits-suite-cover.webp",
-  "download_url": "https://www.patreon.com/FMTigrotto/posts/fm-kits-suite-is-173991362",
+  "download_url": "https://fmtigrotto.com/es/tools/kits-suite",
   "title": "FM Kits Suite",
   "card_text": "Creador de equipaciones 3D integrado en FM27: diseña kits personalizados, marcas, patrocinadores y genera ligas enteras en un clic.",
   "categories": [
