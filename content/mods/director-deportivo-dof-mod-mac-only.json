@@ -1,0 +1,42 @@
+{
+  "authors": [
+    {
+      "name": "DoF_mod",
+      "url": "https://www.fmscout.com/users/DoF_mod.html"
+    }
+  ],
+  "modified": "2026-12-12",
+  "updates": [
+    {
+      "date": "2026-12-04",
+      "version": "V.2.1.1",
+      "note": "Varias correcciones y mejoras."
+    },
+    {
+      "version": "V.2.2.0",
+      "date": "2026-12-06",
+      "note": "Varias correcciones y una interfaz gráfica renovada."
+    }
+  ],
+  "screenshots": [
+    "https://www.fmscout.com/datas/users/screenshot_2026-12-07_at_01.01.24_399779.png",
+    "https://www.fmscout.com/datas/users/screenshot_2026-12-07_at_01.01.34_399779.png",
+    "https://www.fmscout.com/datas/users/screenshot_2026-12-07_at_01.01.34_399779.png",
+    "https://www.fmscout.com/datas/users/screenshot_2026-12-07_at_01.01.46_399779.png",
+    "https://www.fmscout.com/datas/users/screenshot_2026-12-07_at_01.01.52_399779.png"
+  ],
+  "featured": false,
+  "date": "2026-12-01",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://www.fmscout.com/datas/users/article-image-700x366_399779.png",
+  "download_url": "https://www.fmscout.com/a-director-mode-fm27-mod.html",
+  "title": "Director deportivo DoF Mod [MAC ONLY]",
+  "card_text": "Plugin BepInEx 6 para FM27 en macOS que te pone como director deportivo, delega el banquillo en la IA y abre el despacho de fichajes (F9).",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "DoF Mod FM27 (Director Mode) es un mod para Football Manager 27 exclusivo para Mac con Apple Silicon que permite jugar como Director Deportivo contratando un entrenador gestionado por la IA para tácticas, entrenamientos, alineaciones y partidos, mientras tú controlas fichajes, contratos y cuerpo técnico.\n\n**Características principales**\n- Rol de Director Deportivo y control de operaciones: Permite contratar a un entrenador mediante las pantallas habituales de personal para que dirija táctica, entrenamiento, convocatorias y partidos (incluido el equipo B y juveniles), mientras tú gestionas traspasos, contratos y cuerpo técnico, abriendo el panel de operaciones con F9 y bloqueando compras, ventas, contrataciones de la IA o rechazos de ofertas mientras está cerrado (y cerrándose automáticamente los días de partido).\n- Protección del entrenador y activación reversible: Impide que la directiva despida a tu entrenador (aunque este puede marcharse a otro club), no recurre al editor en partida ni al modo vacaciones y permite desactivarse desde el panel con F8 para volver al comportamiento estándar de FM.\n- Exclusividad de plataforma y actualizaciones: Está pensado para Mac con Apple Silicon (M1 o superior) en Football Manager 27 de Steam y ha recibido mejoras de estabilidad y nueva interfaz en sus versiones v2.1.1 y v2.2.0.\n\n**Requisitos e instalación**\n**Requisitos:** Mac con Apple Silicon (M1 o posterior), Football Manager 27 en Steam y BepInEx 6 para FM27 en macOS (paquete FM27-BepInEx de codexx01), realizando una copia de seguridad de la partida antes de usarlo.\n\n**Instalación:**\n1. Instala BepInEx 6 para FM27 en macOS siguiendo las instrucciones del paquete correspondiente.\n2. Copia la carpeta FM27DirectorMode dentro de la ruta de plugins de BepInEx en tu instalación de Football Manager 27: Football Manager 27/FM27-BepInEx/BepInEx/plugins/\n3. Inicia Football Manager 27, carga tu partida (previa copia de seguridad), pulsa F8, marca \"Director Mode active\", haz clic en \"Become Director of Football\", contrata un entrenador (puesto: Manager) y guarda la partida."
+}
