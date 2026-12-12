@@ -1,0 +1,473 @@
+From 5048c661444419c234de625541b0d15a216a85b5 Mon Sep 17 00:00:00 2001
+From: x <a@b.c>
+Date: Sat, 12 Dec 2026 16:44:11 +0100
+Subject: [PATCH 1/2] refactor(funciones): extraer _lib/guard.mjs (json, norm,
+ hid, checkOrigin)
+
+COD-03. Sin cambio de comportamiento: envio.mjs y stats.mjs usan las
+mismas utilidades que antes copiaban. Pruebas: 187 ok, 1 fallo previo
+(portadas ausentes del rar subido).
+---
+ netlify/functions/_lib/guard.mjs | 13 +++++++++++++
+ netlify/functions/envio.mjs      |  9 ++-------
+ netlify/functions/stats.mjs      | 10 ++--------
+ 3 files changed, 17 insertions(+), 15 deletions(-)
+ create mode 100644 netlify/functions/_lib/guard.mjs
+
+diff --git a/netlify/functions/_lib/guard.mjs b/netlify/functions/_lib/guard.mjs
+new file mode 100644
+index 0000000..c2c3ac7
+--- /dev/null
++++ b/netlify/functions/_lib/guard.mjs
+@@ -0,0 +1,13 @@
++import {createHmac} from 'node:crypto';
++// V3.9 · COD-03: utilidades comunes de /api/envio y /api/stats (antes copiadas en cada función).
++// Respuesta JSON sin caché; «h» añade o cambia cabeceras.
++export const json=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store',...h}});
++// HMAC con clave secreta (STATS_SALT): sin la clave no se puede revertir el identificador a una IP. IPv6 se agrupa por /64 para que rotar dentro de su rango no evite el límite.
++export const norm=ip=>{const s=String(ip||'').trim();if(!s.includes(':'))return s;const m=s.match(/^((?:[0-9a-f]{1,4}:){4})/i);return m?m[1].toLowerCase()+'/64':s.toLowerCase()};
++export const hid=(salt,s)=>createHmac('sha256',salt).update(norm(s)).digest('hex').slice(0,24);
++// Rechaza peticiones entre sitios (Origin / Sec-Fetch-Site). Devuelve la respuesta 403 o null si pasa.
++export const checkOrigin=req=>{
++  const org=req.headers.get('origin'),sfs=req.headers.get('sec-fetch-site');
++  if(sfs&&!['same-origin','same-site','none'].includes(sfs))return json({error:'origin'},403);
++  if(org){let ok=false;try{ok=new URL(org).host===new URL(req.url).host}catch{}if(!ok)return json({error:'origin'},403)}
++  return null};
+diff --git a/netlify/functions/envio.mjs b/netlify/functions/envio.mjs
+index 03d5a61..bbfda27 100644
+--- a/netlify/functions/envio.mjs
++++ b/netlify/functions/envio.mjs
+@@ -1,4 +1,4 @@
+-import {createHmac} from 'node:crypto';
++import {json,hid,checkOrigin} from './_lib/guard.mjs';   // V3.9 · COD-03
+ import estados from '../../lib/estado.js';   // V3.8 · COD-05: valor estable del estado (antes: texto con emoji)
+ // V3.4 · «Envía tu mod»: recibe el formulario de /envia-tu-mod/ y crea un BORRADOR en content/mods/ (estado «borrador»).
+ // Un envío NUNCA publica nada: build.js no muestra los borradores; tú los revisas en el panel y los pasas a «🟢 Publicado».
+@@ -12,9 +12,6 @@ import estados from '../../lib/estado.js';   // V3.8 · COD-05: valor estable de
+ //   ENVIOS_REPO          (opcional) «usuario/repositorio»; por defecto Ferruchi77/fm-mods-comunidad
+ //   ENVIOS_BRANCH        (opcional) rama; por defecto main
+ export const STATUS=estados.BORRADOR,MAXBODY=20000,MIN_MS=2500,HOUR=3600e3,PER_HOUR=3,PER_DAY=40;
+-const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store'}});
+-const norm=ip=>{const s=String(ip||'').trim();if(!s.includes(':'))return s;const m=s.match(/^((?:[0-9a-f]{1,4}:){4})/i);return m?m[1].toLowerCase()+'/64':s.toLowerCase()};
+-const hid=(salt,s)=>createHmac('sha256',salt).update(norm(s)).digest('hex').slice(0,24);
+ export const slugify=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' y ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'')||'mod-enviado';
+ const line=(v,max)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim().slice(0,max+1):null;
+ const text=(v,max)=>typeof v==='string'?v.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u2028\u2029]/g,'').replace(/\n{3,}/g,'\n\n').trim().slice(0,max+1):null;
+@@ -48,9 +45,7 @@ const create=async(fetchFn,{token,repo,branch},ficha,now)=>{
+ 
+ export const handle=async(req,ip,{store,salt,token,repo='Ferruchi77/fm-mods-comunidad',branch='main',fetchFn=globalThis.fetch,now=Date.now()}={})=>{
+   if(req.method!=='POST')return json({error:'method'},405);
+-  const org=req.headers.get('origin'),sfs=req.headers.get('sec-fetch-site');
+-  if(sfs&&!['same-origin','same-site','none'].includes(sfs))return json({error:'origin'},403);
+-  if(org){let ok=false;try{ok=new URL(org).host===new URL(req.url).host}catch{}if(!ok)return json({error:'origin'},403)}
++  const bad=checkOrigin(req);if(bad)return bad;
+   if(!/application\/json/i.test(req.headers.get('content-type')||''))return json({error:'type'},415);
+   if(Number(req.headers.get('content-length')||0)>MAXBODY)return json({error:'size'},413);
+   let raw;try{raw=await req.text()}catch{return json({error:'body'},400)}
+diff --git a/netlify/functions/stats.mjs b/netlify/functions/stats.mjs
+index 04b001a..7e18552 100644
+--- a/netlify/functions/stats.mjs
++++ b/netlify/functions/stats.mjs
+@@ -1,4 +1,4 @@
+-import {createHmac} from 'node:crypto';
++import {json,hid,checkOrigin} from './_lib/guard.mjs';   // V3.9 · COD-03
+ // Contadores públicos (descargas, me gusta, valoraciones, «funciona / no funciona») con protección contra abuso:
+ //  · cada persona (IP + clave secreta, en hash; nunca se guarda la IP) cuenta UNA vez por ficha: un «me gusta», una valoración (puede cambiarla),
+ //    un voto «funciona / no funciona» por versión de FM (puede cambiarlo) y una descarga cada 24 h;
+@@ -10,10 +10,6 @@ import {createHmac} from 'node:crypto';
+ // STATS_SALT es OBLIGATORIA (sin ella los votos devuelven 503). Defínela en Netlify (Site settings → Environment variables) con un texto largo y aleatorio.
+ const SLUG=/^[a-z0-9][a-z0-9-]{0,119}$/,VER=/^FM\d{2}$/,HOUR=3600e3,DAY=24*HOUR,LIMIT=40,INDEX_TTL=5*60e3,IDX='_index';
+ const ACTIONS=['download','like','unlike','rate','works'];
+-const json=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store',...h}});
+-// HMAC con clave secreta (STATS_SALT): sin la clave no se puede revertir el identificador a una IP. IPv6 se agrupa por /64 para que rotar dentro de su rango no evite el límite.
+-const norm=ip=>{const s=String(ip||'').trim();if(!s.includes(':'))return s;const m=s.match(/^((?:[0-9a-f]{1,4}:){4})/i);return m?m[1].toLowerCase()+'/64':s.toLowerCase()};
+-const hid=(salt,s)=>createHmac('sha256',salt).update(norm(s)).digest('hex').slice(0,24);
+ const half=x=>Number.isFinite(x)&&Number.isInteger(x*2);
+ const blank=()=>({likes:0,downloads:0,ratingSum:0,ratingCount:0});
+ 
+@@ -38,9 +34,7 @@ export const handle=async(req,ip,{stats,votes,exists,salt,alias={},now=Date.now(
+   if(req.method!=='POST')return json({error:'method'},405);
+   if(!salt)return json({error:'config'},503);   // sin STATS_SALT no se aceptan votos: nunca se usa una clave pública por defecto
+   // Solo desde esta misma web: se rechazan peticiones entre sitios (Origin / Sec-Fetch-Site)
+-  const org=req.headers.get('origin'),sfs=req.headers.get('sec-fetch-site');
+-  if(sfs&&!['same-origin','same-site','none'].includes(sfs))return json({error:'origin'},403);
+-  if(org){let ok=false;try{ok=new URL(org).host===new URL(req.url).host}catch{}if(!ok)return json({error:'origin'},403)}
++  const bad=checkOrigin(req);if(bad)return bad;
+   if(!ip)return json({error:'ip'},400);   // sin IP no hay forma de contar a cada persona una sola vez
+   let b;try{b=await req.json()}catch{return json({error:'json'},400)}
+   const {slug,action}=b||{};
+-- 
+2.43.0
+
+
+From fd64a2ff166ca34909e54ef9faf0669d4d7ea897 Mon Sep 17 00:00:00 2001
+From: x <a@b.c>
+Date: Sat, 12 Dec 2026 16:50:21 +0100
+Subject: [PATCH 2/2] =?UTF-8?q?fix(funciones):=20cupos=20de=20env=C3=ADo?=
+ =?UTF-8?q?=20at=C3=B3micos=20y=20stats=20barato?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+SEG-04/09: /api/envio reserva el cupo con una clave por intento y lista
+con lectura fuerte; @netlify/blobs 8.2.0 ignora onlyIfNew/onlyIfMatch.
+Almacén caído → 503. El cupo se devuelve si no hay 201. Cupo por IP y
+global separados.
+SEG-11: value de valoración solo numérico.
+SEG-12: rl:AAAA-MM:hash y limpieza diaria de «ya votó» a 12 meses.
+SEG-13/14: netlify-cdn-cache-control en GET, índice caducado servido
+mientras otro reconstruye, 503 {error:'down'} si Blobs cae.
+SEG-20: README y comentarios: Origin no es control antiabuso.
+TST-04: tests de concurrencia, almacén caído y SEG-11.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01P74cvXahmPXjTgYLmpvBTH
+---
+ README.md                   |  7 ++---
+ lib/pag-estaticas.js        |  2 +-
+ netlify/functions/envio.mjs | 34 ++++++++++++++++-------
+ netlify/functions/stats.mjs | 54 ++++++++++++++++++++++++++++---------
+ tests/envio-form.test.js    |  2 +-
+ tests/envio.test.mjs        | 37 ++++++++++++++++++++++++-
+ tests/stats.test.mjs        | 48 ++++++++++++++++++++++++++++++++-
+ 7 files changed, 156 insertions(+), 28 deletions(-)
+
+diff --git a/README.md b/README.md
+index 7a67ee8..5fdd826 100644
+--- a/README.md
++++ b/README.md
+@@ -75,12 +75,13 @@ Desde V3.3 viene activado **GoatCounter** (`goatcounter:fmmods` → `fmmods.goat
+ El build añade el script en cada página, amplía la CSP **solo con el host de ese proveedor** y añade una sección «Estadísticas de visitas» a la página de Privacidad. Un valor mal escrito se ignora con un aviso. Eventos: `kofi` (con el lugar: `cabecera`, `portada`, `ficha`, `aviso` o `pie`) y `descarga` (con el mod). Antes de activarlo, confirma con el proveedor que no usa cookies ni identificadores persistentes; si cambias de proveedor, revisa el texto de Privacidad.
+ 
+ ## Envíos de mods (V3.4)
+-El formulario de `/envia-tu-mod/` (`public/js/envio.js`) manda los datos a `/api/envio` (`netlify/functions/envio.mjs`), que crea `content/mods/<slug>.json` con el estado «🟡 Borrador / En revisión» y el mensaje de commit «Borrador de envío: …». **Nunca publica:** build.js no muestra los borradores; revísalo en el panel (filtro «Borradores / en revisión»), completa categoría, capturas y portada, y pasa el estado a «🟢 Publicado». Si no lo quieres, bórralo desde el panel. Defensas: solo desde esta web, cuerpo máximo 20 KB, campo trampa y tiempo mínimo, solo enlaces https, 3 envíos por persona y hora y 40 al día en total, y el token mínimo en una variable de entorno. **No se pide ni se guarda ningún correo** (el repositorio puede ser público): si hay que contactar con el autor, se hace por el perfil que dejó. Los commits «Borrador de envío: …» no lanzan despliegue en Netlify (`netlify.toml`), porque no cambian la web.
++El formulario de `/envia-tu-mod/` (`public/js/envio.js`) manda los datos a `/api/envio` (`netlify/functions/envio.mjs`), que crea `content/mods/<slug>.json` con el estado «🟡 Borrador / En revisión» y el mensaje de commit «Borrador de envío: …». **Nunca publica:** build.js no muestra los borradores; revísalo en el panel (filtro «Borradores / en revisión»), completa categoría, capturas y portada, y pasa el estado a «🟢 Publicado». Si no lo quieres, bórralo desde el panel. Defensas: cuerpo máximo 20 KB, campo trampa y tiempo mínimo, solo enlaces https, 3 envíos por persona y hora y 40 al día en total (V3.9: cada intento reserva su cupo con una clave propia y lo devuelve si GitHub falla; si el almacén de Netlify no responde, `/api/envio` contesta 503 y no crea nada) y el token mínimo en una variable de entorno. Las peticiones desde otras webs se rechazan por `Origin`/`Sec-Fetch-Site`, pero **eso no es un control antiabuso**: `curl` no manda esas cabeceras; el control real son los cupos. **No se pide ni se guarda ningún correo** (el repositorio puede ser público): si hay que contactar con el autor, se hace por el perfil que dejó. Los commits «Borrador de envío: …» no lanzan despliegue en Netlify (`netlify.toml`), porque no cambian la web.
+ 
+ ## Limitaciones conocidas
+ - Si no aparece el borrador de un envío, mira *Netlify → Functions → envio → Logs* y comprueba que `ENVIOS_GITHUB_TOKEN` no ha caducado.
+-- Los contadores de `/api/stats` usan «última escritura gana»: con votos simultáneos puede perderse alguno (se corrige al reconstruir el índice). Los registros de «ya votó» no caducan.
+-- `/api/stats` rechaza votos de otros sitios (`Origin`/`Sec-Fetch-Site`), sin IP o sin `STATS_SALT`; las IPv6 cuentan por /64.
++- Los contadores de `/api/stats` usan «última escritura gana»: con votos simultáneos puede perderse alguno (se corrige al reconstruir el índice). Desde V3.9 los registros de «ya votó» se borran tras 12 meses sin actividad (la limpieza corre una vez al día, 200 registros por pasada) y los contadores horarios llevan el mes en la clave (`rl:AAAA-MM:<hash>`) y se borran al mes siguiente; pasados esos 12 meses, la misma persona podría volver a votar una ficha. El GET de `/api/stats` se cachea 60 s en el CDN de Netlify (+300 s «stale-while-revalidate»): un voto tarda hasta ese tiempo en verse en otras visitas.
++- `/api/stats` rechaza votos sin IP o sin `STATS_SALT`; las IPv6 cuentan por /64. También rechaza los de otras webs (`Origin`/`Sec-Fetch-Site`), pero esa comprobación **no es un control antiabuso** (una petición sin esas cabeceras, p. ej. `curl`, pasa): el control real es el límite de 40 acciones por hora y persona.
++- Los cupos de `/api/envio` se guardan como una clave por intento en el almacén `mod-envios` (`ip-<hash>-<hora>/…` y `day-<fecha>/…`); no se limpian solas (unas decenas al día). Si un día hace falta, se pueden borrar desde el panel de Netlify (Blobs).
+ - Las capturas externas (fmsite.net…) pasan a `public/img/covers/` cuando corre la acción *Sincronizar autores y optimizar imágenes*; hasta entonces se enlazan.
+ - Una IP compartida (campus, datos móviles) cuenta como una sola persona.
+ - La CSP va en `<meta>` (no admite `frame-ancestors`; eso lo cubre `X-Frame-Options` en `_headers`). Con AdSense activo la CSP se omite (con `analytics` y sin AdSense, la CSP solo admite el host de la analítica).
+diff --git a/lib/pag-estaticas.js b/lib/pag-estaticas.js
+index 251057e..ee91355 100644
+--- a/lib/pag-estaticas.js
++++ b/lib/pag-estaticas.js
+@@ -8,7 +8,7 @@ const legal=(s,t,h)=>BX.CUR==='es'&&W(`${OL}/${s}/index.html`,page({alt:false,pa
+ legal('aviso-legal','Aviso Legal',`<p>Titular: Ferran — Contacto: ${C.email}.</p><p>${C.name} es un directorio no oficial de mods para Football Manager. No está afiliado a SEGA ni a Sports Interactive; todas las marcas pertenecen a sus propietarios. No alojamos archivos: enlazamos a servicios externos y no somos responsables de su contenido. Si eres autor y quieres retirar o corregir una ficha, escríbenos.</p>`);
+ legal('privacidad','Política de Privacidad',`<p><b>Responsable:</b> Ferran — ${C.email}.</p><p>Esta web no tiene registro de usuarios y no recoge datos que te identifiquen directamente, salvo lo que escribes en el formulario «Envía tu mod» (ver más abajo). Los enlaces de «Reportar enlace caído» abren tu cliente de correo.</p><p>La web instala un <i>service worker</i> que guarda en tu navegador copias de las páginas y recursos ya visitados para abrir más rápido y funcionar sin conexión; puedes borrarlas desde los ajustes del navegador.</p>
+ <h2>Datos que se guardan en tu navegador</h2><p>Guardamos en el almacenamiento local de tu navegador (localStorage) las preferencias que eliges y lo que has votado: tema claro/oscuro (<code>fm_theme</code>), idioma (<code>fm_lang</code>) y tus «me gusta», valoraciones, votos de «¿te funciona?» y descargas ya contadas (<code>fm_likes</code>, <code>fm_rate</code>, <code>fm_rate_sync</code>, <code>fm_works</code>, <code>fm_dl</code>), tus favoritos (<code>fm_favs</code>) y la vista y el orden que prefieres (<code>fm_view</code>, <code>fm_sort</code>). No se usan para publicidad ni para seguirte, y puedes borrarlas cuando quieras desde los ajustes del navegador.</p>
+-<h2>Valoraciones, «me gusta» y descargas</h2><p>Para que cada persona cuente una sola vez y evitar abusos, cuando valoras, das «me gusta» o pulsas «Descargar mod» nuestro servidor guarda un identificador anónimo calculado a partir de tu dirección IP con un hash con clave (no guardamos tu IP en claro), junto con la ficha y el voto. Solo se usa para contar votos y limitar abusos. Estos identificadores se conservan mientras la ficha siga publicada (hace falta para no contar dos veces al mismo visitante); si quieres que se eliminen, escríbenos.</p>
++<h2>Valoraciones, «me gusta» y descargas</h2><p>Para que cada persona cuente una sola vez y evitar abusos, cuando valoras, das «me gusta» o pulsas «Descargar mod» nuestro servidor guarda un identificador anónimo calculado a partir de tu dirección IP con un hash con clave (no guardamos tu IP en claro), junto con la ficha y el voto. Solo se usa para contar votos y limitar abusos. Estos identificadores se borran automáticamente tras 12 meses sin actividad (hasta entonces hacen falta para no contar dos veces al mismo visitante) y los contadores de límite por hora se borran al mes siguiente; si quieres que se eliminen antes, escríbenos.</p>
+ <h2>Envío de mods</h2><p>Si usas el formulario de «Envía tu mod», guardamos lo que escribes en él: el nombre del mod, el enlace de descarga, tu nombre de creador, el enlace a tu perfil (opcional), la descripción y las versiones de Football Manager. <b>No pedimos correo ni ningún otro dato de contacto.</b> Con eso se crea un borrador de ficha en el repositorio del proyecto en GitHub (que puede ser público): no se publica en la web hasta que lo revisamos y lo aprobamos, y si no lo publicamos lo borramos. Lo que figura en una ficha publicada (tu nombre y tu enlace) se mantiene mientras la ficha siga publicada; puedes pedir que se corrija o se retire escribiendo a <a href=\"mailto:${C.email}\">${C.email}</a>. Para evitar el spam y los abusos guardamos un identificador anónimo calculado a partir de tu dirección IP con un hash con clave (no guardamos tu IP en claro), solo para contar los envíos de esa hora y del día; no se usa para nada más y, si quieres que se elimine, escríbenos.</p>
+ <h2>Alojamiento</h2><p>La web se aloja en Netlify, que como cualquier servidor puede registrar tu dirección IP en sus registros técnicos. Más información en la <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">política de privacidad de Netlify</a>.</p>
+ ${C.adsense?`<h2>Publicidad</h2><p>Mostramos publicidad de Google AdSense. Google y sus socios publicitarios pueden usar cookies e identificadores para mostrar y medir anuncios. Si visitas la web desde el Espacio Económico Europeo, el Reino Unido o Suiza, te mostramos un mensaje de consentimiento (Google CMP) y solo usamos esas cookies si lo aceptas; puedes cambiar tu decisión cuando quieras. Más información en <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">cómo usa Google los datos de los sitios que usan sus servicios</a>.</p>`:''}
+diff --git a/netlify/functions/envio.mjs b/netlify/functions/envio.mjs
+index bbfda27..def5e30 100644
+--- a/netlify/functions/envio.mjs
++++ b/netlify/functions/envio.mjs
+@@ -1,11 +1,14 @@
++import {randomUUID} from 'node:crypto';
+ import {json,hid,checkOrigin} from './_lib/guard.mjs';   // V3.9 · COD-03
+ import estados from '../../lib/estado.js';   // V3.8 · COD-05: valor estable del estado (antes: texto con emoji)
+ // V3.4 · «Envía tu mod»: recibe el formulario de /envia-tu-mod/ y crea un BORRADOR en content/mods/ (estado «borrador»).
+ // Un envío NUNCA publica nada: build.js no muestra los borradores; tú los revisas en el panel y los pasas a «🟢 Publicado».
+-// Seguridad: solo desde esta misma web (Origin / Sec-Fetch-Site), cuerpo máximo 20 KB, campo trampa y tiempo mínimo contra bots,
+-// validación estricta (solo https, longitudes máximas, sin caracteres de control), límite por persona y por día, y un token de GitHub
++// Seguridad: cuerpo máximo 20 KB, campo trampa y tiempo mínimo contra bots, validación estricta (solo https, longitudes máximas, sin caracteres
++// de control), límite por persona y por día (V3.9: cupo reservado antes de crear y devuelto si falla; si el almacén cae, 503) y un token de GitHub
+ // con el permiso mínimo (variable de entorno de Netlify, nunca en el código). No se guarda ningún dato de contacto (la ficha vive en
+ // un repositorio que puede ser público): el nombre y el perfil del autor son lo que quiere que figure en la ficha.
++// V3.9 · SEG-20: la comprobación de Origin / Sec-Fetch-Site solo frena el uso desde otras webs en un navegador; curl la salta (no manda esas
++// cabeceras), así que NO es un control antiabuso: el control real son los cupos por IP y global.
+ // Variables de entorno en Netlify:
+ //   ENVIOS_GITHUB_TOKEN  (obligatoria) token «fine-grained» solo de este repositorio con «Contents: Read and write»; sin él, 503 y el formulario avisa
+ //   STATS_SALT           (obligatoria, ya la usa /api/stats) clave del hash de la IP; sin ella, 503
+@@ -43,6 +46,16 @@ const create=async(fetchFn,{token,repo,branch},ficha,now)=>{
+     if(r.status!==422)throw new Error('github '+r.status)}
+   throw new Error('slug')};
+ 
++// Reserva un hueco en «grupo»: escribe una clave única y cuenta las del grupo; si hay más de «max» la devuelve. Con lectura fuerte, de N intentos
++// simultáneos pasan como mucho «max» (el último en escribir ve a todos); puede rechazar de más, nunca de menos. Lanza si el almacén falla.
++const reserve=async(store,group,max,now)=>{
++  const key=`${group}/${String(now).padStart(15,'0')}-${randomUUID()}`;
++  await store.setJSON(key,{t:now});
++  let blobs;try{({blobs}=await store.list({prefix:group+'/'}))}catch(e){await store.delete(key).catch(()=>{});throw e}
++  if(blobs.length>max){await store.delete(key).catch(()=>{});return{ok:false}}
++  return{ok:true,key}};
++const release=(store,keys)=>Promise.all(keys.map(k=>store.delete(k).catch(()=>{})));
++
+ export const handle=async(req,ip,{store,salt,token,repo='Ferruchi77/fm-mods-comunidad',branch='main',fetchFn=globalThis.fetch,now=Date.now()}={})=>{
+   if(req.method!=='POST')return json({error:'method'},405);
+   const bad=checkOrigin(req);if(bad)return bad;
+@@ -57,15 +70,18 @@ export const handle=async(req,ip,{store,salt,token,repo='Ferruchi77/fm-mods-comu
+   const v=validate(b);if(!v.ok)return json({error:'invalid',field:v.field},400);
+   if(!salt||!token||!store)return json({error:'config'},503);
+   if(!ip)return json({error:'ip'},400);
+-  // Límites: PER_HOUR envíos por persona y hora (IP con hash y clave, nunca en claro) y PER_DAY en total al día
+-  const me=`ip-${hid(salt,ip)}-${Math.floor(now/HOUR)}`,dk=`day-${day(now)}`;
+-  let mine=0,all=0;try{mine=(await store.get(me,{type:'json'}))?.n||0;all=(await store.get(dk,{type:'json'}))?.n||0}catch{}
+-  if(mine>=PER_HOUR||all>=PER_DAY)return json({error:'rate'},429);
+-  try{await store.setJSON(me,{n:mine+1});await store.setJSON(dk,{n:all+1})}catch{}
++  // Límites: PER_HOUR envíos por persona y hora (IP con hash y clave, nunca en claro) y PER_DAY en total al día, contados por separado.
++  // V3.9 · SEG-04/09: cada intento reserva su cupo con una clave propia (sin leer-comparar-escribir) y se devuelve si no llega el 201.
++  // Si el almacén falla no se crea nada (503).
++  const mine=`ip-${hid(salt,ip)}-${Math.floor(now/HOUR)}`,all=`day-${day(now)}`,held=[];
++  try{
++    const a=await reserve(store,mine,PER_HOUR,now);if(!a.ok)return json({error:'rate'},429);held.push(a.key);
++    const g=await reserve(store,all,PER_DAY,now);if(!g.ok){await release(store,held);return json({error:'rate'},429)}held.push(g.key);
++  }catch{await release(store,held);return json({error:'store'},503)}
+   try{const slug=await create(fetchFn,{token,repo,branch},v.ficha,now);return json({ok:true,slug})}
+-  catch{return json({error:'upstream'},502)}};
++  catch{await release(store,held);return json({error:'upstream'},502)}};
+ 
+ export default async (req,context)=>{const {getStore}=await import('@netlify/blobs');
+-  return handle(req,context?.ip||req.headers.get('x-nf-client-connection-ip')||'',{store:getStore('mod-envios'),salt:process.env.STATS_SALT||undefined,token:process.env.ENVIOS_GITHUB_TOKEN||undefined,
++  return handle(req,context?.ip||req.headers.get('x-nf-client-connection-ip')||'',{store:getStore({name:'mod-envios',consistency:'strong'}),salt:process.env.STATS_SALT||undefined,token:process.env.ENVIOS_GITHUB_TOKEN||undefined,
+     repo:process.env.ENVIOS_REPO||undefined,branch:process.env.ENVIOS_BRANCH||undefined})};
+ export const config={path:'/api/envio'};
+diff --git a/netlify/functions/stats.mjs b/netlify/functions/stats.mjs
+index 7e18552..885af1f 100644
+--- a/netlify/functions/stats.mjs
++++ b/netlify/functions/stats.mjs
+@@ -7,33 +7,60 @@ import {json,hid,checkOrigin} from './_lib/guard.mjs';   // V3.9 · COD-03
+ // Lectura barata: GET devuelve un índice único (`_index`) en vez de leer un blob por ficha. El índice se reconstruye desde las fichas
+ // (la fuente de verdad) como mucho cada INDEX_TTL; cada POST lo actualiza al momento. Si dos votos coinciden y uno se pisa en el índice,
+ // el siguiente reconstruido lo corrige.
++// V3.9 · SEG-13: el GET lleva `netlify-cdn-cache-control` (CDN de Netlify: 60 s + 300 s «stale-while-revalidate»), así que una visita ya no es una invocación.
++// V3.9 · SEG-14: al caducar el índice solo uno lo reconstruye (marca `b`); el resto sirve el caducado. Si Blobs cae responde 503 {error:'down'} en vez de 500.
++// V3.9 · SEG-12: retención. Los registros de «ya votó» (<ficha>:<hash>) se borran tras RETAIN (12 meses) sin actividad y los contadores horarios rl:<mes>:<hash> al cambiar de mes;
++//   la limpieza corre como mucho una vez al día dentro de la reconstrucción del índice y toca GC_MAX registros por pasada.
++// V3.9 · SEG-20: la comprobación de Origin / Sec-Fetch-Site no es un control antiabuso (curl no manda esas cabeceras); el control real es el límite por IP.
+ // STATS_SALT es OBLIGATORIA (sin ella los votos devuelven 503). Defínela en Netlify (Site settings → Environment variables) con un texto largo y aleatorio.
+-const SLUG=/^[a-z0-9][a-z0-9-]{0,119}$/,VER=/^FM\d{2}$/,HOUR=3600e3,DAY=24*HOUR,LIMIT=40,INDEX_TTL=5*60e3,IDX='_index';
++const SLUG=/^[a-z0-9][a-z0-9-]{0,119}$/,VER=/^FM\d{2}$/,HOUR=3600e3,DAY=24*HOUR,LIMIT=40,INDEX_TTL=5*60e3,IDX='_index',GC='_gc',LEASE=30e3,RETAIN=365*DAY,GC_MAX=200;
+ const ACTIONS=['download','like','unlike','rate','works'];
+ const half=x=>Number.isFinite(x)&&Number.isInteger(x*2);
+ const blank=()=>({likes:0,downloads:0,ratingSum:0,ratingCount:0});
+ 
+-// Reconstruye el índice leyendo cada ficha (solo cuando el índice falta o ha caducado)
+-const rebuild=async(stats,now)=>{
++// Reconstruye el índice leyendo cada ficha (solo cuando el índice falta o ha caducado). Una sola reconstrucción a la vez por instancia.
++let building=null;
++const rebuild=(stats,votes,now)=>building||(building=(async()=>{
+   const {blobs}=await stats.list();const data={};
+-  await Promise.all(blobs.filter(b=>b.key!==IDX).map(async b=>{const v=await stats.get(b.key,{type:'json'});if(v)data[b.key]=v}));
++  await Promise.all(blobs.filter(b=>!b.key.startsWith('_')).map(async b=>{const v=await stats.get(b.key,{type:'json'});if(v)data[b.key]=v}));
+   await stats.setJSON(IDX,{t:now,data});
++  await gc(stats,votes,now).catch(()=>{});
+   return data;
+-};
++})().finally(()=>{building=null}));
++
++// V3.9 · SEG-12: limpieza diaria y acotada. Borra rl:<mes anterior>:* (y los rl:<hash> de antes de V3.9) y los «ya votó» sin actividad en RETAIN.
++// Los de V3.9 sin marca `u` la reciben ahora (empieza a contar su caducidad). Pasada = como mucho GC_MAX operaciones, con cursor en `_gc`.
++const gc=async(stats,votes,now)=>{
++  const st=(await stats.get(GC,{type:'json'}))||{t:0,off:0};if(now-st.t<DAY)return;
++  await stats.setJSON(GC,{...st,t:now});
++  const mes=new Date(now).toISOString().slice(0,7);
++  const {blobs}=await votes.list(),viejos=blobs.map(b=>b.key).filter(k=>k.startsWith('rl:')&&!k.startsWith('rl:'+mes+':')).slice(0,GC_MAX);
++  await Promise.all(viejos.map(k=>votes.delete(k)));let ops=viejos.length;
++  const keys=blobs.map(b=>b.key).filter(k=>!k.startsWith('rl:')),n=keys.length,lote=[];
++  for(let i=0;i<n&&ops+lote.length<GC_MAX;i++)lote.push(keys[(st.off+i)%n]);   // en paralelo: la limpieza viaja dentro de una petición GET
++  await Promise.all(lote.map(async k=>{const v=await votes.get(k,{type:'json'});if(!v)return;
++    if(v.u&&now-v.u>RETAIN)await votes.delete(k);else if(!v.u)await votes.setJSON(k,{...v,u:now})}));ops+=lote.length;
++  await stats.setJSON(GC,{t:now,off:n?(st.off+GC_MAX)%n:0})};
+ 
+ // alias = {slugNuevo: slugAntiguo} (scripts/renombrados.json): al renombrar una ficha, sus votos, valoraciones y descargas siguen guardados con el slug antiguo.
+ // Se guardan siempre con la clave antigua y al leer se devuelven con el slug nuevo.
+-export const handle=async(req,ip,{stats,votes,exists,salt,alias={},now=Date.now()})=>{
++const run=async(req,ip,{stats,votes,exists,salt,alias={},now=Date.now()})=>{
+   if(req.method==='GET'){
+     let idx=null;try{idx=await stats.get(IDX,{type:'json'})}catch{}
+-    const data=idx&&idx.data&&now-idx.t<INDEX_TTL?idx.data:await rebuild(stats,now);
++    const has=idx&&idx.data,fresh=has&&now-idx.t<INDEX_TTL,leased=has&&idx.b&&now-idx.b<LEASE;
++    let data;
++    if(fresh||leased)data=idx.data;   // índice vigente, o caducado pero alguien ya lo está reconstruyendo: se sirve tal cual
++    else{
++      if(has)try{await stats.setJSON(IDX,{...idx,b:now})}catch{}   // marca «reconstruyendo» para que el resto sirva el caducado
++      try{data=await rebuild(stats,votes,now)}catch(e){if(has)data=idx.data;else throw e}   // si falla y hay un índice viejo, mejor eso que nada
++    }
+     const inv=Object.fromEntries(Object.entries(alias).map(([n,o])=>[o,n])),out={};
+     for(const [k,v] of Object.entries(data))out[inv[k]||k]=v;
+-    return json(out,200,{'cache-control':'public, max-age=30'});
++    return json(out,200,{'cache-control':'public, max-age=30','netlify-cdn-cache-control':'public, s-maxage=60, stale-while-revalidate=300'});
+   }
+   if(req.method!=='POST')return json({error:'method'},405);
+   if(!salt)return json({error:'config'},503);   // sin STATS_SALT no se aceptan votos: nunca se usa una clave pública por defecto
+-  // Solo desde esta misma web: se rechazan peticiones entre sitios (Origin / Sec-Fetch-Site)
++  // Se rechazan peticiones de otras webs desde un navegador (Origin / Sec-Fetch-Site). No es un control antiabuso: curl no manda esas cabeceras.
+   const bad=checkOrigin(req);if(bad)return bad;
+   if(!ip)return json({error:'ip'},400);   // sin IP no hay forma de contar a cada persona una sola vez
+   let b;try{b=await req.json()}catch{return json({error:'json'},400)}
+@@ -42,7 +69,7 @@ export const handle=async(req,ip,{stats,votes,exists,salt,alias={},now=Date.now(
+   const key=alias[slug]||slug;   // clave con la que se guardan sus datos
+   const me=hid(salt,ip);
+   // límite por hora y persona
+-  const rk='rl:'+me,rl=(await votes.get(rk,{type:'json'}))||{t:now,c:0};
++  const rk=`rl:${new Date(now).toISOString().slice(0,7)}:${me}`,rl=(await votes.get(rk,{type:'json'}))||{t:now,c:0};
+   if(now-rl.t>HOUR){rl.t=now;rl.c=0}
+   if(rl.c>=LIMIT)return json({error:'rate'},429,{'retry-after':'3600'});
+   rl.c++;await votes.setJSON(rk,rl);
+@@ -53,8 +80,8 @@ export const handle=async(req,ip,{stats,votes,exists,salt,alias={},now=Date.now(
+   if(action==='like'&&!mine.like){cur.likes++;mine.like=true}
+   if(action==='unlike'&&mine.like){cur.likes=Math.max(0,cur.likes-1);mine.like=false}
+   if(action==='rate'){
+-    const v=Number(b.value);
+-    if(!half(v)||v<.5||v>5)return json({error:'bad'},400);
++    const v=b.value;   // V3.9 · SEG-11: solo número de verdad (Number(true) valía 1 y Number('4') valía 4)
++    if(typeof v!=='number'||!half(v)||v<.5||v>5)return json({error:'bad'},400);
+     if(mine.rate&&cur.ratingCount>0)cur.ratingSum+=v-mine.rate;else{cur.ratingSum+=v;cur.ratingCount++}
+     cur.ratingSum=Math.min(5*cur.ratingCount,Math.max(.5*cur.ratingCount,cur.ratingSum));
+     mine.rate=v;
+@@ -66,12 +93,15 @@ export const handle=async(req,ip,{stats,votes,exists,salt,alias={},now=Date.now(
+     const w=cur.works=cur.works||{},c=w[ver]=w[ver]||{ok:0,ko:0},prev=mine.w[ver];
+     if(prev!==v){if(prev)c[prev]=Math.max(0,c[prev]-1);c[v]++;mine.w[ver]=v}
+   }
++  mine.u=now;   // última actividad: base de la caducidad (SEG-12)
+   await Promise.all([stats.setJSON(key,cur),votes.setJSON(vk,mine)]);
+   // actualiza el índice al momento (si falla, se reconstruirá solo)
+   try{const idx=await stats.get(IDX,{type:'json'});if(idx&&idx.data){idx.data[key]=cur;await stats.setJSON(IDX,idx)}}catch{}
+   return json(cur);
+ };
+ 
++export const handle=async(req,ip,env)=>{try{return await run(req,ip,env)}catch{return json({error:'down'},503)}};
++
+ // @netlify/blobs se importa aquí (y no arriba) para que las pruebas de handle() no lo necesiten
+ export default async (req,context)=>{const {getStore}=await import('@netlify/blobs');
+   let alias={};try{const R=(await import('../../scripts/renombrados.json',{with:{type:'json'}})).default.slugs||{};alias=Object.fromEntries(Object.entries(R).map(([o,n])=>[n,o]))}catch{}
+diff --git a/tests/envio-form.test.js b/tests/envio-form.test.js
+index f11afa9..ebb8597 100644
+--- a/tests/envio-form.test.js
++++ b/tests/envio-form.test.js
+@@ -46,7 +46,7 @@ test('netlify.toml: los commits «Borrador de envío» no lanzan despliegue y el
+ test('el aviso de «Borrador de envío» coincide con el mensaje de commit que crea la función',async()=>{
+   const {handle}=await import('../netlify/functions/envio.mjs');let msg='';
+   await handle(new Request('https://x.test/api/envio',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:'Mod',url:'https://a.com/m',author:'Yo',desc:'Descripción con texto suficiente.',versions:['FM27'],consent:true,ms:9999})}),'1.1.1.1',
+-    {store:{get:async()=>null,setJSON:async()=>{}},salt:'s',token:'t',fetchFn:async(u,o)=>{msg=JSON.parse(o.body).message;return new Response('{}',{status:201})}});
++    {store:{get:async()=>null,setJSON:async()=>{},delete:async()=>{},list:async()=>({blobs:[]})},salt:'s',token:'t',fetchFn:async(u,o)=>{msg=JSON.parse(o.body).message;return new Response('{}',{status:201})}});
+   assert.ok(/^Borrador de envío/.test(msg),msg)});
+ // --- public/js/envio.js en un navegador simulado ---
+ const setup=(over={})=>{const {JSDOM}=loadJsdom();
+diff --git a/tests/envio.test.mjs b/tests/envio.test.mjs
+index a84f2ad..dc5017c 100644
+--- a/tests/envio.test.mjs
++++ b/tests/envio.test.mjs
+@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
+ import {handle,validate,httpsUrl,slugify,STATUS,PER_HOUR,PER_DAY,MIN_MS} from '../netlify/functions/envio.mjs';
+ 
+ // Almacén en memoria con la interfaz de @netlify/blobs y «GitHub» simulado (guarda lo que se crearía)
+-const store=()=>{const m=new Map();return{m,get:async k=>m.has(k)?JSON.parse(m.get(k)):null,setJSON:async(k,v)=>{m.set(k,JSON.stringify(v))}}};
++// V3.9: el cupo usa una clave por intento, así que el almacén también simula list({prefix}) y delete (y, con «lento», latencias al azar para que las peticiones se crucen)
++const store=({lento=false}={})=>{const m=new Map(),t=()=>lento?new Promise(r=>setTimeout(r,Math.random()*4)):Promise.resolve();return{m,
++  get:async k=>{await t();return m.has(k)?JSON.parse(m.get(k)):null},
++  setJSON:async(k,v)=>{await t();m.set(k,JSON.stringify(v))},
++  delete:async k=>{await t();m.delete(k)},
++  list:async({prefix=''}={})=>{await t();return{blobs:[...m.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))}}}};
+ const gh=(taken=[])=>{const calls=[];const fetchFn=async(url,o)=>{const b=JSON.parse(o.body),slug=url.match(/mods\/(.+)\.json$/)[1];calls.push({url,o,b,slug});
+   return new Response('{}',{status:taken.includes(slug)?422:201})};return{fetchFn,calls}};
+ const GOOD={title:'Marcador Pro',url:'https://www.mediafire.com/file/abc/marcador.zip',author:'Ferran',author_url:'https://x.com/ferran',desc:'Marcador nuevo para los partidos con más datos y dos colores.',versions:['FM26','FM27'],consent:true,web:'',ms:9000};
+@@ -81,3 +86,33 @@ test('la IP no se guarda en claro y IPv6 cuenta por /64',async()=>{
+   const e2=env();for(let i=0;i<PER_HOUR;i++)await post(e2,GOOD,{ip:`2001:db8:1:2:${i}::1`});assert.equal((await post(e2,GOOD,{ip:'2001:db8:1:2:ffff::9'})).status,429)});
+ test('un envío que falla en validación no gasta el límite de la persona',async()=>{
+   const e=env();for(let i=0;i<10;i++)await post(e,{...GOOD,desc:'corta'},{ip:'5.5.5.5'});assert.equal((await post(e,GOOD,{ip:'5.5.5.5'})).status,200)});
++
++// ---- V3.9 · TST-04 (SEG-04, SEG-09): regresión del límite bajo concurrencia y con el almacén caído ----
++test(`SEG-04: con límite ${PER_HOUR}, 10 peticiones concurrentes de la misma IP crean como máximo ${PER_HOUR} borradores (20 rondas con latencias al azar)`,async()=>{
++  for(let r=0;r<20;r++){
++    const e=env({store:store({lento:true})}),res=await Promise.all(Array.from({length:10},()=>post(e,GOOD,{ip:'7.7.7.7'})));
++    const st=res.map(x=>x.status);
++    assert.ok(e.calls.length<=PER_HOUR,`ronda ${r}: ${e.calls.length} borradores`);
++    assert.ok(st.every(x=>x===200||x===429),'ronda '+r+': '+st);
++    assert.equal(st.filter(x=>x===200).length,e.calls.length,'cada 200 corresponde a un borrador')}});
++test(`SEG-04: con ${PER_DAY+20} personas distintas a la vez, el cupo diario global no pasa de ${PER_DAY}`,async()=>{
++  const e=env({store:store({lento:true})}),res=await Promise.all(Array.from({length:PER_DAY+20},(_,i)=>post(e,GOOD,{ip:`10.1.${i}.1`})));
++  assert.ok(e.calls.length<=PER_DAY,String(e.calls.length));assert.ok(res.every(x=>x.status===200||x.status===429))});
++test('SEG-04: con el almacén caído (get, set, list o delete lanzan) responde 503 y no crea nada',async()=>{
++  const down=()=>{throw new Error('blobs caído')};
++  for(const broken of [{get:down,setJSON:down,delete:down,list:down},{...store(),list:down},{...store(),setJSON:down}]){
++    const e=env({store:broken}),res=await Promise.all(Array.from({length:8},()=>post(e,GOOD,{ip:'6.6.6.6'})));
++    assert.ok(res.every(x=>x.status===503),res.map(x=>x.status).join());assert.equal((await J(res[0])).error,'store');assert.equal(e.calls.length,0)}});
++test('SEG-09: el cupo se descuenta solo tras el 201: si GitHub falla, el intento no gasta ni el de la persona ni el global',async()=>{
++  const e=env({fetchFn:async()=>new Response('{}',{status:500})});
++  for(let i=0;i<PER_HOUR+3;i++)assert.equal((await post(e,GOOD,{ip:'4.4.4.4'})).status,502);
++  assert.equal(e.store.m.size,0,'no queda ninguna reserva');
++  const ok=gh();Object.assign(e,ok);
++  for(let i=0;i<PER_HOUR;i++)assert.equal((await post(e,GOOD,{ip:'4.4.4.4'})).status,200);
++  assert.equal((await post(e,GOOD,{ip:'4.4.4.4'})).status,429)});
++test('SEG-09: cupo por persona y global van por separado: quien ya superó su límite no gasta el cupo del día',async()=>{
++  const e=env();for(let i=0;i<PER_HOUR;i++)await post(e,GOOD,{ip:'3.3.3.3'});
++  for(let i=0;i<5;i++)assert.equal((await post(e,GOOD,{ip:'3.3.3.3'})).status,429);
++  const dia=[...e.store.m.keys()].filter(k=>k.startsWith('day-')).length,ip=[...e.store.m.keys()].filter(k=>k.startsWith('ip-')).length;
++  assert.equal(dia,PER_HOUR);assert.equal(ip,PER_HOUR);
++  assert.ok(![...e.store.m.keys()].some(k=>k.includes('3.3.3.3')))});
+diff --git a/tests/stats.test.mjs b/tests/stats.test.mjs
+index b33c87d..531884e 100644
+--- a/tests/stats.test.mjs
++++ b/tests/stats.test.mjs
+@@ -6,7 +6,8 @@ import {handle} from '../netlify/functions/stats.mjs';
+ const store=()=>{const m=new Map();return{m,
+   get:async(k)=>m.has(k)?JSON.parse(m.get(k)):null,
+   setJSON:async(k,v)=>{m.set(k,JSON.stringify(v))},
+-  list:async()=>({blobs:[...m.keys()].map(key=>({key}))})}};
++  delete:async(k)=>{m.delete(k)},
++  list:async({prefix=''}={})=>({blobs:[...m.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))})}};
+ const mk=()=>({stats:store(),votes:store(),exists:async s=>s!=='nope',salt:'t'});
+ const post=(env,ip,body,now)=>handle(new Request('http://x/api/stats',{method:'POST',body:JSON.stringify(body)}),ip,{...env,now});
+ const get=(env,now)=>handle(new Request('http://x/api/stats'),'1.1.1.1',{...env,now});
+@@ -95,3 +96,48 @@ test('fichas renombradas: sus votos siguen guardados con el slug antiguo y se le
+   const g=await handle(new Request('http://x/api/stats'),'1.1.1.1',{...e,now:2}),d=await g.json();
+   assert.equal(d['ficha-nueva'].likes,1);assert.ok(!d['ficha-vieja'],'al leer sale con el slug nuevo');
+ });
++
++// ---- V3.9 · TST-04 (SEG-11) y pruebas de SEG-12/13/14 ----
++test('SEG-11: la valoración exige un número de verdad (true, «4», null y listas se rechazan y no cuentan)',async()=>{
++  const e=mk();
++  for(const value of [true,false,'4','5',null,[4],{},undefined]){
++    const r=await post(e,'a',{slug:'m1',action:'rate',value});assert.equal(r.status,400,JSON.stringify(value))}
++  assert.ok(!e.stats.m.has('m1'),'ningún voto inválido llegó a contar');
++  const ok=await j(await post(e,'a',{slug:'m1',action:'rate',value:4.5}));assert.equal(ok.ratingCount,1);assert.equal(ok.ratingSum,4.5)});
++test('SEG-13: el GET lleva la caché del CDN de Netlify y el POST (y los errores) no',async()=>{
++  const e=mk(),g=await get(e,1e12);
++  assert.equal(g.headers.get('netlify-cdn-cache-control'),'public, s-maxage=60, stale-while-revalidate=300');
++  assert.equal(g.headers.get('cache-control'),'public, max-age=30');
++  const p=await post(e,'a',{slug:'m1',action:'like'},1e12);assert.equal(p.headers.get('netlify-cdn-cache-control'),null);assert.equal(p.headers.get('cache-control'),'no-store');
++  const bad=await post(e,'a',{slug:'m1',action:'hack'},1e12);assert.equal(bad.headers.get('netlify-cdn-cache-control'),null)});
++test('SEG-14: si Blobs cae, GET y POST responden 503 {error:\'down\'} en JSON (no un 500 sin cuerpo)',async()=>{
++  const down=async()=>{throw new Error('caído')},broken={get:down,setJSON:down,list:down,delete:down};
++  const e={stats:broken,votes:broken,exists:async()=>true,salt:'t'};
++  for(const r of [await get(e,1e12),await post(e,'a',{slug:'m1',action:'like'},1e12)]){assert.equal(r.status,503);assert.deepEqual(await r.json(),{error:'down'})}});
++test('SEG-14: con el índice caducado, 10 lecturas simultáneas lo reconstruyen una sola vez y las demás reciben datos',async()=>{
++  const e=mk(),t=1e12;await post(e,'a',{slug:'m1',action:'like'},t);await get(e,t);   // crea el índice
++  let lists=0;const l0=e.stats.list;e.stats.list=async(...a)=>{lists++;await new Promise(r=>setTimeout(r,5));return l0(...a)};
++  const res=await Promise.all(Array.from({length:10},()=>get(e,t+10*60e3)));
++  assert.equal(lists,1);for(const r of res){assert.equal(r.status,200);assert.equal((await r.json()).m1.likes,1)}});
++test('SEG-14: índice caducado y ya «en reconstrucción» (marca reciente): se sirve el caducado sin reconstruir; si la reconstrucción falla, también',async()=>{
++  const e=mk(),t=1e12;await post(e,'a',{slug:'m1',action:'like'},t);await get(e,t);   // crea el índice
++  const idx=JSON.parse(e.stats.m.get('_index'));e.stats.m.set('_index',JSON.stringify({...idx,b:t+10*60e3-1000}));
++  let lists=0;const l0=e.stats.list;e.stats.list=async(...a)=>{lists++;return l0(...a)};
++  assert.equal((await (await get(e,t+10*60e3)).json()).m1.likes,1);assert.equal(lists,0,'no reconstruye mientras otro lo hace');
++  e.stats.m.set('_index',JSON.stringify(idx));e.stats.list=async()=>{throw new Error('caído')};
++  const r=await get(e,t+10*60e3);assert.equal(r.status,200);assert.equal((await r.json()).m1.likes,1)});
++test('SEG-12: el contador horario lleva el mes en la clave; la limpieza diaria borra el de meses anteriores y los «ya votó» caducados (12 meses) y deja el resto',async()=>{
++  const e=mk(),DAY=864e5,t=Date.UTC(2026,11,12,12);
++  await post(e,'a',{slug:'m1',action:'like'},t);
++  assert.ok([...e.votes.m.keys()].some(k=>/^rl:2026-12:[0-9a-f]{24}$/.test(k)),'rl:AAAA-MM:hash');
++  e.votes.m.set('rl:2026-11:abc',JSON.stringify({t:1,c:3}));e.votes.m.set('rl:viejo',JSON.stringify({t:1,c:3}));   // mes anterior y formato anterior a V3.9
++  e.votes.m.set('m2:viejo',JSON.stringify({like:true,u:t-400*DAY}));e.votes.m.set('m2:reciente',JSON.stringify({like:true,u:t-30*DAY}));e.votes.m.set('m2:sinmarca',JSON.stringify({like:true}));
++  e.stats.m.delete('_index');await get(e,t+1000);   // reconstruye → limpia
++  const k=[...e.votes.m.keys()];
++  assert.ok(!k.includes('rl:2026-11:abc')&&!k.includes('rl:viejo')&&!k.includes('m2:viejo'),'borrados');
++  assert.ok(k.includes('m2:reciente'),'el reciente se conserva');
++  assert.equal(JSON.parse(e.votes.m.get('m2:sinmarca')).u,t+1000,'sin marca: empieza a contar ahora');
++  const n=e.votes.m.size;e.votes.m.set('rl:2026-10:x','{}');e.stats.m.delete('_index');await get(e,t+2000);
++  assert.ok(e.votes.m.has('rl:2026-10:x'),'solo una limpieza al día');
++  e.stats.m.delete('_index');await get(e,t+DAY+5000);assert.ok(!e.votes.m.has('rl:2026-10:x'),'al día siguiente sí');
++  assert.ok(!('_gc' in await (await get(e,t+DAY+6000)).json()),'_gc no sale como ficha')});
+-- 
+2.43.0
+

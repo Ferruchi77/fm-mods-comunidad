@@ -46,7 +46,7 @@ test('netlify.toml: los commits «Borrador de envío» no lanzan despliegue y el
 test('el aviso de «Borrador de envío» coincide con el mensaje de commit que crea la función',async()=>{
   const {handle}=await import('../netlify/functions/envio.mjs');let msg='';
   await handle(new Request('https://x.test/api/envio',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:'Mod',url:'https://a.com/m',author:'Yo',desc:'Descripción con texto suficiente.',versions:['FM27'],consent:true,ms:9999})}),'1.1.1.1',
-    {store:{get:async()=>null,setJSON:async()=>{}},salt:'s',token:'t',fetchFn:async(u,o)=>{msg=JSON.parse(o.body).message;return new Response('{}',{status:201})}});
+    {store:{get:async()=>null,setJSON:async()=>{},delete:async()=>{},list:async()=>({blobs:[]})},salt:'s',token:'t',fetchFn:async(u,o)=>{msg=JSON.parse(o.body).message;return new Response('{}',{status:201})}});
   assert.ok(/^Borrador de envío/.test(msg),msg)});
 // --- public/js/envio.js en un navegador simulado ---
 const setup=(over={})=>{const {JSDOM}=loadJsdom();

@@ -6,7 +6,8 @@ import {handle} from '../netlify/functions/stats.mjs';
 const store=()=>{const m=new Map();return{m,
   get:async(k)=>m.has(k)?JSON.parse(m.get(k)):null,
   setJSON:async(k,v)=>{m.set(k,JSON.stringify(v))},
-  list:async()=>({blobs:[...m.keys()].map(key=>({key}))})}};
+  delete:async(k)=>{m.delete(k)},
+  list:async({prefix=''}={})=>({blobs:[...m.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))})}};
 const mk=()=>({stats:store(),votes:store(),exists:async s=>s!=='nope',salt:'t'});
 const post=(env,ip,body,now)=>handle(new Request('http://x/api/stats',{method:'POST',body:JSON.stringify(body)}),ip,{...env,now});
 const get=(env,now)=>handle(new Request('http://x/api/stats'),'1.1.1.1',{...env,now});
@@ -95,3 +96,48 @@ test('fichas renombradas: sus votos siguen guardados con el slug antiguo y se le
   const g=await handle(new Request('http://x/api/stats'),'1.1.1.1',{...e,now:2}),d=await g.json();
   assert.equal(d['ficha-nueva'].likes,1);assert.ok(!d['ficha-vieja'],'al leer sale con el slug nuevo');
 });
+
+// ---- V3.9 · TST-04 (SEG-11) y pruebas de SEG-12/13/14 ----
+test('SEG-11: la valoración exige un número de verdad (true, «4», null y listas se rechazan y no cuentan)',async()=>{
+  const e=mk();
+  for(const value of [true,false,'4','5',null,[4],{},undefined]){
+    const r=await post(e,'a',{slug:'m1',action:'rate',value});assert.equal(r.status,400,JSON.stringify(value))}
+  assert.ok(!e.stats.m.has('m1'),'ningún voto inválido llegó a contar');
+  const ok=await j(await post(e,'a',{slug:'m1',action:'rate',value:4.5}));assert.equal(ok.ratingCount,1);assert.equal(ok.ratingSum,4.5)});
+test('SEG-13: el GET lleva la caché del CDN de Netlify y el POST (y los errores) no',async()=>{
+  const e=mk(),g=await get(e,1e12);
+  assert.equal(g.headers.get('netlify-cdn-cache-control'),'public, s-maxage=60, stale-while-revalidate=300');
+  assert.equal(g.headers.get('cache-control'),'public, max-age=30');
+  const p=await post(e,'a',{slug:'m1',action:'like'},1e12);assert.equal(p.headers.get('netlify-cdn-cache-control'),null);assert.equal(p.headers.get('cache-control'),'no-store');
+  const bad=await post(e,'a',{slug:'m1',action:'hack'},1e12);assert.equal(bad.headers.get('netlify-cdn-cache-control'),null)});
+test('SEG-14: si Blobs cae, GET y POST responden 503 {error:\'down\'} en JSON (no un 500 sin cuerpo)',async()=>{
+  const down=async()=>{throw new Error('caído')},broken={get:down,setJSON:down,list:down,delete:down};
+  const e={stats:broken,votes:broken,exists:async()=>true,salt:'t'};
+  for(const r of [await get(e,1e12),await post(e,'a',{slug:'m1',action:'like'},1e12)]){assert.equal(r.status,503);assert.deepEqual(await r.json(),{error:'down'})}});
+test('SEG-14: con el índice caducado, 10 lecturas simultáneas lo reconstruyen una sola vez y las demás reciben datos',async()=>{
+  const e=mk(),t=1e12;await post(e,'a',{slug:'m1',action:'like'},t);await get(e,t);   // crea el índice
+  let lists=0;const l0=e.stats.list;e.stats.list=async(...a)=>{lists++;await new Promise(r=>setTimeout(r,5));return l0(...a)};
+  const res=await Promise.all(Array.from({length:10},()=>get(e,t+10*60e3)));
+  assert.equal(lists,1);for(const r of res){assert.equal(r.status,200);assert.equal((await r.json()).m1.likes,1)}});
+test('SEG-14: índice caducado y ya «en reconstrucción» (marca reciente): se sirve el caducado sin reconstruir; si la reconstrucción falla, también',async()=>{
+  const e=mk(),t=1e12;await post(e,'a',{slug:'m1',action:'like'},t);await get(e,t);   // crea el índice
+  const idx=JSON.parse(e.stats.m.get('_index'));e.stats.m.set('_index',JSON.stringify({...idx,b:t+10*60e3-1000}));
+  let lists=0;const l0=e.stats.list;e.stats.list=async(...a)=>{lists++;return l0(...a)};
+  assert.equal((await (await get(e,t+10*60e3)).json()).m1.likes,1);assert.equal(lists,0,'no reconstruye mientras otro lo hace');
+  e.stats.m.set('_index',JSON.stringify(idx));e.stats.list=async()=>{throw new Error('caído')};
+  const r=await get(e,t+10*60e3);assert.equal(r.status,200);assert.equal((await r.json()).m1.likes,1)});
+test('SEG-12: el contador horario lleva el mes en la clave; la limpieza diaria borra el de meses anteriores y los «ya votó» caducados (12 meses) y deja el resto',async()=>{
+  const e=mk(),DAY=864e5,t=Date.UTC(2026,11,12,12);
+  await post(e,'a',{slug:'m1',action:'like'},t);
+  assert.ok([...e.votes.m.keys()].some(k=>/^rl:2026-12:[0-9a-f]{24}$/.test(k)),'rl:AAAA-MM:hash');
+  e.votes.m.set('rl:2026-11:abc',JSON.stringify({t:1,c:3}));e.votes.m.set('rl:viejo',JSON.stringify({t:1,c:3}));   // mes anterior y formato anterior a V3.9
+  e.votes.m.set('m2:viejo',JSON.stringify({like:true,u:t-400*DAY}));e.votes.m.set('m2:reciente',JSON.stringify({like:true,u:t-30*DAY}));e.votes.m.set('m2:sinmarca',JSON.stringify({like:true}));
+  e.stats.m.delete('_index');await get(e,t+1000);   // reconstruye → limpia
+  const k=[...e.votes.m.keys()];
+  assert.ok(!k.includes('rl:2026-11:abc')&&!k.includes('rl:viejo')&&!k.includes('m2:viejo'),'borrados');
+  assert.ok(k.includes('m2:reciente'),'el reciente se conserva');
+  assert.equal(JSON.parse(e.votes.m.get('m2:sinmarca')).u,t+1000,'sin marca: empieza a contar ahora');
+  const n=e.votes.m.size;e.votes.m.set('rl:2026-10:x','{}');e.stats.m.delete('_index');await get(e,t+2000);
+  assert.ok(e.votes.m.has('rl:2026-10:x'),'solo una limpieza al día');
+  e.stats.m.delete('_index');await get(e,t+DAY+5000);assert.ok(!e.votes.m.has('rl:2026-10:x'),'al día siguiente sí');
+  assert.ok(!('_gc' in await (await get(e,t+DAY+6000)).json()),'_gc no sale como ficha')});

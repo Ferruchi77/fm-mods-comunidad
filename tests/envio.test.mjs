@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import {handle,validate,httpsUrl,slugify,STATUS,PER_HOUR,PER_DAY,MIN_MS} from '../netlify/functions/envio.mjs';
 
 // Almacén en memoria con la interfaz de @netlify/blobs y «GitHub» simulado (guarda lo que se crearía)
-const store=()=>{const m=new Map();return{m,get:async k=>m.has(k)?JSON.parse(m.get(k)):null,setJSON:async(k,v)=>{m.set(k,JSON.stringify(v))}}};
+// V3.9: el cupo usa una clave por intento, así que el almacén también simula list({prefix}) y delete (y, con «lento», latencias al azar para que las peticiones se crucen)
+const store=({lento=false}={})=>{const m=new Map(),t=()=>lento?new Promise(r=>setTimeout(r,Math.random()*4)):Promise.resolve();return{m,
+  get:async k=>{await t();return m.has(k)?JSON.parse(m.get(k)):null},
+  setJSON:async(k,v)=>{await t();m.set(k,JSON.stringify(v))},
+  delete:async k=>{await t();m.delete(k)},
+  list:async({prefix=''}={})=>{await t();return{blobs:[...m.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))}}}};
 const gh=(taken=[])=>{const calls=[];const fetchFn=async(url,o)=>{const b=JSON.parse(o.body),slug=url.match(/mods\/(.+)\.json$/)[1];calls.push({url,o,b,slug});
   return new Response('{}',{status:taken.includes(slug)?422:201})};return{fetchFn,calls}};
 const GOOD={title:'Marcador Pro',url:'https://www.mediafire.com/file/abc/marcador.zip',author:'Ferran',author_url:'https://x.com/ferran',desc:'Marcador nuevo para los partidos con más datos y dos colores.',versions:['FM26','FM27'],consent:true,web:'',ms:9000};
@@ -81,3 +86,33 @@ test('la IP no se guarda en claro y IPv6 cuenta por /64',async()=>{
   const e2=env();for(let i=0;i<PER_HOUR;i++)await post(e2,GOOD,{ip:`2001:db8:1:2:${i}::1`});assert.equal((await post(e2,GOOD,{ip:'2001:db8:1:2:ffff::9'})).status,429)});
 test('un envío que falla en validación no gasta el límite de la persona',async()=>{
   const e=env();for(let i=0;i<10;i++)await post(e,{...GOOD,desc:'corta'},{ip:'5.5.5.5'});assert.equal((await post(e,GOOD,{ip:'5.5.5.5'})).status,200)});
+
+// ---- V3.9 · TST-04 (SEG-04, SEG-09): regresión del límite bajo concurrencia y con el almacén caído ----
+test(`SEG-04: con límite ${PER_HOUR}, 10 peticiones concurrentes de la misma IP crean como máximo ${PER_HOUR} borradores (20 rondas con latencias al azar)`,async()=>{
+  for(let r=0;r<20;r++){
+    const e=env({store:store({lento:true})}),res=await Promise.all(Array.from({length:10},()=>post(e,GOOD,{ip:'7.7.7.7'})));
+    const st=res.map(x=>x.status);
+    assert.ok(e.calls.length<=PER_HOUR,`ronda ${r}: ${e.calls.length} borradores`);
+    assert.ok(st.every(x=>x===200||x===429),'ronda '+r+': '+st);
+    assert.equal(st.filter(x=>x===200).length,e.calls.length,'cada 200 corresponde a un borrador')}});
+test(`SEG-04: con ${PER_DAY+20} personas distintas a la vez, el cupo diario global no pasa de ${PER_DAY}`,async()=>{
+  const e=env({store:store({lento:true})}),res=await Promise.all(Array.from({length:PER_DAY+20},(_,i)=>post(e,GOOD,{ip:`10.1.${i}.1`})));
+  assert.ok(e.calls.length<=PER_DAY,String(e.calls.length));assert.ok(res.every(x=>x.status===200||x.status===429))});
+test('SEG-04: con el almacén caído (get, set, list o delete lanzan) responde 503 y no crea nada',async()=>{
+  const down=()=>{throw new Error('blobs caído')};
+  for(const broken of [{get:down,setJSON:down,delete:down,list:down},{...store(),list:down},{...store(),setJSON:down}]){
+    const e=env({store:broken}),res=await Promise.all(Array.from({length:8},()=>post(e,GOOD,{ip:'6.6.6.6'})));
+    assert.ok(res.every(x=>x.status===503),res.map(x=>x.status).join());assert.equal((await J(res[0])).error,'store');assert.equal(e.calls.length,0)}});
+test('SEG-09: el cupo se descuenta solo tras el 201: si GitHub falla, el intento no gasta ni el de la persona ni el global',async()=>{
+  const e=env({fetchFn:async()=>new Response('{}',{status:500})});
+  for(let i=0;i<PER_HOUR+3;i++)assert.equal((await post(e,GOOD,{ip:'4.4.4.4'})).status,502);
+  assert.equal(e.store.m.size,0,'no queda ninguna reserva');
+  const ok=gh();Object.assign(e,ok);
+  for(let i=0;i<PER_HOUR;i++)assert.equal((await post(e,GOOD,{ip:'4.4.4.4'})).status,200);
+  assert.equal((await post(e,GOOD,{ip:'4.4.4.4'})).status,429)});
+test('SEG-09: cupo por persona y global van por separado: quien ya superó su límite no gasta el cupo del día',async()=>{
+  const e=env();for(let i=0;i<PER_HOUR;i++)await post(e,GOOD,{ip:'3.3.3.3'});
+  for(let i=0;i<5;i++)assert.equal((await post(e,GOOD,{ip:'3.3.3.3'})).status,429);
+  const dia=[...e.store.m.keys()].filter(k=>k.startsWith('day-')).length,ip=[...e.store.m.keys()].filter(k=>k.startsWith('ip-')).length;
+  assert.equal(dia,PER_HOUR);assert.equal(ip,PER_HOUR);
+  assert.ok(![...e.store.m.keys()].some(k=>k.includes('3.3.3.3')))});

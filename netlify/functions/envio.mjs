@@ -1,20 +1,20 @@
-import {createHmac} from 'node:crypto';
+import {randomUUID} from 'node:crypto';
+import {json,hid,checkOrigin} from './_lib/guard.mjs';   // V3.9 · COD-03
 import estados from '../../lib/estado.js';   // V3.8 · COD-05: valor estable del estado (antes: texto con emoji)
 // V3.4 · «Envía tu mod»: recibe el formulario de /envia-tu-mod/ y crea un BORRADOR en content/mods/ (estado «borrador»).
 // Un envío NUNCA publica nada: build.js no muestra los borradores; tú los revisas en el panel y los pasas a «🟢 Publicado».
-// Seguridad: solo desde esta misma web (Origin / Sec-Fetch-Site), cuerpo máximo 20 KB, campo trampa y tiempo mínimo contra bots,
-// validación estricta (solo https, longitudes máximas, sin caracteres de control), límite por persona y por día, y un token de GitHub
+// Seguridad: cuerpo máximo 20 KB, campo trampa y tiempo mínimo contra bots, validación estricta (solo https, longitudes máximas, sin caracteres
+// de control), límite por persona y por día (V3.9: cupo reservado antes de crear y devuelto si falla; si el almacén cae, 503) y un token de GitHub
 // con el permiso mínimo (variable de entorno de Netlify, nunca en el código). No se guarda ningún dato de contacto (la ficha vive en
 // un repositorio que puede ser público): el nombre y el perfil del autor son lo que quiere que figure en la ficha.
+// V3.9 · SEG-20: la comprobación de Origin / Sec-Fetch-Site solo frena el uso desde otras webs en un navegador; curl la salta (no manda esas
+// cabeceras), así que NO es un control antiabuso: el control real son los cupos por IP y global.
 // Variables de entorno en Netlify:
 //   ENVIOS_GITHUB_TOKEN  (obligatoria) token «fine-grained» solo de este repositorio con «Contents: Read and write»; sin él, 503 y el formulario avisa
 //   STATS_SALT           (obligatoria, ya la usa /api/stats) clave del hash de la IP; sin ella, 503
 //   ENVIOS_REPO          (opcional) «usuario/repositorio»; por defecto Ferruchi77/fm-mods-comunidad
 //   ENVIOS_BRANCH        (opcional) rama; por defecto main
 export const STATUS=estados.BORRADOR,MAXBODY=20000,MIN_MS=2500,HOUR=3600e3,PER_HOUR=3,PER_DAY=40;
-const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store'}});
-const norm=ip=>{const s=String(ip||'').trim();if(!s.includes(':'))return s;const m=s.match(/^((?:[0-9a-f]{1,4}:){4})/i);return m?m[1].toLowerCase()+'/64':s.toLowerCase()};
-const hid=(salt,s)=>createHmac('sha256',salt).update(norm(s)).digest('hex').slice(0,24);
 export const slugify=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' y ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'')||'mod-enviado';
 const line=(v,max)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim().slice(0,max+1):null;
 const text=(v,max)=>typeof v==='string'?v.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u2028\u2029]/g,'').replace(/\n{3,}/g,'\n\n').trim().slice(0,max+1):null;
@@ -46,11 +46,19 @@ const create=async(fetchFn,{token,repo,branch},ficha,now)=>{
     if(r.status!==422)throw new Error('github '+r.status)}
   throw new Error('slug')};
 
+// Reserva un hueco en «grupo»: escribe una clave única y cuenta las del grupo; si hay más de «max» la devuelve. Con lectura fuerte, de N intentos
+// simultáneos pasan como mucho «max» (el último en escribir ve a todos); puede rechazar de más, nunca de menos. Lanza si el almacén falla.
+const reserve=async(store,group,max,now)=>{
+  const key=`${group}/${String(now).padStart(15,'0')}-${randomUUID()}`;
+  await store.setJSON(key,{t:now});
+  let blobs;try{({blobs}=await store.list({prefix:group+'/'}))}catch(e){await store.delete(key).catch(()=>{});throw e}
+  if(blobs.length>max){await store.delete(key).catch(()=>{});return{ok:false}}
+  return{ok:true,key}};
+const release=(store,keys)=>Promise.all(keys.map(k=>store.delete(k).catch(()=>{})));
+
 export const handle=async(req,ip,{store,salt,token,repo='Ferruchi77/fm-mods-comunidad',branch='main',fetchFn=globalThis.fetch,now=Date.now()}={})=>{
   if(req.method!=='POST')return json({error:'method'},405);
-  const org=req.headers.get('origin'),sfs=req.headers.get('sec-fetch-site');
-  if(sfs&&!['same-origin','same-site','none'].includes(sfs))return json({error:'origin'},403);
-  if(org){let ok=false;try{ok=new URL(org).host===new URL(req.url).host}catch{}if(!ok)return json({error:'origin'},403)}
+  const bad=checkOrigin(req);if(bad)return bad;
   if(!/application\/json/i.test(req.headers.get('content-type')||''))return json({error:'type'},415);
   if(Number(req.headers.get('content-length')||0)>MAXBODY)return json({error:'size'},413);
   let raw;try{raw=await req.text()}catch{return json({error:'body'},400)}
@@ -62,15 +70,18 @@ export const handle=async(req,ip,{store,salt,token,repo='Ferruchi77/fm-mods-comu
   const v=validate(b);if(!v.ok)return json({error:'invalid',field:v.field},400);
   if(!salt||!token||!store)return json({error:'config'},503);
   if(!ip)return json({error:'ip'},400);
-  // Límites: PER_HOUR envíos por persona y hora (IP con hash y clave, nunca en claro) y PER_DAY en total al día
-  const me=`ip-${hid(salt,ip)}-${Math.floor(now/HOUR)}`,dk=`day-${day(now)}`;
-  let mine=0,all=0;try{mine=(await store.get(me,{type:'json'}))?.n||0;all=(await store.get(dk,{type:'json'}))?.n||0}catch{}
-  if(mine>=PER_HOUR||all>=PER_DAY)return json({error:'rate'},429);
-  try{await store.setJSON(me,{n:mine+1});await store.setJSON(dk,{n:all+1})}catch{}
+  // Límites: PER_HOUR envíos por persona y hora (IP con hash y clave, nunca en claro) y PER_DAY en total al día, contados por separado.
+  // V3.9 · SEG-04/09: cada intento reserva su cupo con una clave propia (sin leer-comparar-escribir) y se devuelve si no llega el 201.
+  // Si el almacén falla no se crea nada (503).
+  const mine=`ip-${hid(salt,ip)}-${Math.floor(now/HOUR)}`,all=`day-${day(now)}`,held=[];
+  try{
+    const a=await reserve(store,mine,PER_HOUR,now);if(!a.ok)return json({error:'rate'},429);held.push(a.key);
+    const g=await reserve(store,all,PER_DAY,now);if(!g.ok){await release(store,held);return json({error:'rate'},429)}held.push(g.key);
+  }catch{await release(store,held);return json({error:'store'},503)}
   try{const slug=await create(fetchFn,{token,repo,branch},v.ficha,now);return json({ok:true,slug})}
-  catch{return json({error:'upstream'},502)}};
+  catch{await release(store,held);return json({error:'upstream'},502)}};
 
 export default async (req,context)=>{const {getStore}=await import('@netlify/blobs');
-  return handle(req,context?.ip||req.headers.get('x-nf-client-connection-ip')||'',{store:getStore('mod-envios'),salt:process.env.STATS_SALT||undefined,token:process.env.ENVIOS_GITHUB_TOKEN||undefined,
+  return handle(req,context?.ip||req.headers.get('x-nf-client-connection-ip')||'',{store:getStore({name:'mod-envios',consistency:'strong'}),salt:process.env.STATS_SALT||undefined,token:process.env.ENVIOS_GITHUB_TOKEN||undefined,
     repo:process.env.ENVIOS_REPO||undefined,branch:process.env.ENVIOS_BRANCH||undefined})};
 export const config={path:'/api/envio'};
