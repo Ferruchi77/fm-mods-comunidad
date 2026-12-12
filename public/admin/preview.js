@@ -2,7 +2,7 @@
    · avisos de campos obligatorios, enlaces rotos y miniaturas de imágenes comprobadas en vivo. */
 (function(){
   const H=window.h||(window.CMS&&window.CMS.h)||(window.React&&window.React.createElement);
-  if(!window.CMS||!H||!window.FMFicha){console.warn('Vista previa de la ficha no disponible');return}
+  if(!window.CMS||!H||!window.FMFicha||!window.FMEstado){console.warn('Vista previa de la ficha no disponible');return}
   let META=null;
   fetch('/data/meta.json').then(r=>r.json()).then(m=>{META=m}).catch(()=>{});
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -41,13 +41,13 @@
     if(!String(raw.download_url||'').trim())miss.push('Enlace de descarga');
     else if(!isUrl(String(raw.download_url).trim()))miss.push('Enlace de descarga válido (http:// o https://)');
     if(!String(raw.description||'').trim())miss.push('Descripción');
-    const st=String(raw.status||'');
+    const st=FMEstado.estado(raw.status);
     let h='<div class="fmx">';
     h+=miss.length?`<div class="fmx-alert err"><b>⛔ Ficha incompleta: no se podrá guardar.</b> Falta: ${miss.map(esc).join(' · ')}.</div>`
                   :'<div class="fmx-alert ok">✓ Campos obligatorios completos</div>';
-    if(/borrador|revisi[oó]n/i.test(st))h+='<div class="fmx-alert warn">🟡 Estado «Borrador / En revisión»: esta ficha <b>no se publicará</b> en la web.</div>';
-    else if(/pendiente/i.test(st))h+='<div class="fmx-alert bad">🔴 Estado «Pendiente de actualización».</div>';
-    else if(/incompatible/i.test(st))h+='<div class="fmx-alert gray">⚪ Estado «Incompatible».</div>';
+    if(st==='borrador')h+='<div class="fmx-alert warn">🟡 Estado «Borrador / En revisión»: esta ficha <b>no se publicará</b> en la web.</div>';
+    else if(st==='pendiente')h+='<div class="fmx-alert bad">🔴 Estado «Pendiente de actualización».</div>';
+    else if(st==='incompatible')h+='<div class="fmx-alert gray">⚪ Estado «Incompatible».</div>';
     h+='<ul class="fmx-links">'+row('Descarga',String(raw.download_url||'').trim(),true)
       +m.auth.map(a=>row('Autor: '+esc(a.name),a.url,false)).join('')+'</ul>';
     const th=thumb('Portada',raw.cover)+(raw.screenshots||[]).map((u,i)=>thumb('Captura '+(i+1),u)).join('');

@@ -46,12 +46,13 @@
   window.addEventListener('hashchange',()=>{cur=1});
 
   // Lista de mods: etiqueta de color según el estado
-  const ST=[['borrador','draft','Borrador / En revisión'],['revisi','draft','Borrador / En revisión'],['pendiente','pend','Pendiente de actualización'],['incompatible','inc','Incompatible'],['publicado','pub','Publicado']];
+  // V3.8 · COD-05: el estado lo decide FMEstado (/admin/estado.js = lib/estado.js), igual con el valor estable que con el texto antiguo
+  const ST={borrador:['draft','Borrador / En revisión'],pendiente:['pend','Pendiente de actualización'],incompatible:['inc','Incompatible'],publicado:['pub','Publicado']};
   function list(){
     document.querySelectorAll('a[href*="#/collections/mods/entries/"],a[href*="/collections/mods/entries/"]').forEach(a=>{
       if(a.dataset.fmDone===a.textContent)return;a.dataset.fmDone=a.textContent;
-      const t=a.textContent.toLowerCase(),s=ST.find(x=>t.includes(x[0]));
-      if(s){a.dataset.fmSt=s[1];a.dataset.fmLbl=s[2]}else{delete a.dataset.fmSt;delete a.dataset.fmLbl}
+      const s=ST[window.FMEstado?FMEstado.estado(a.textContent):''];
+      if(s){a.dataset.fmSt=s[0];a.dataset.fmLbl=s[1]}else{delete a.dataset.fmSt;delete a.dataset.fmLbl}
     });
   }
   // Aviso flotante de error: Decap solo dice «falta un campo obligatorio». Aquí se añade QUÉ campos faltan y en qué pestaña.

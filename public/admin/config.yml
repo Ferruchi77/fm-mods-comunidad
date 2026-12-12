@@ -33,10 +33,10 @@ collections:
     sortable_fields: [date, modified, status, featured, title]
     # Filtros y agrupaciones rápidas de la lista
     view_filters:
-      - { label: "🟢 Publicados", field: status, pattern: "Publicado" }
-      - { label: "🟡 Borradores / en revisión", field: status, pattern: "Borrador" }
-      - { label: "🔴 Pendientes de actualización", field: status, pattern: "Pendiente" }
-      - { label: "⚪ Incompatibles", field: status, pattern: "Incompatible" }
+      - { label: "🟢 Publicados", field: status, pattern: "publicado" }
+      - { label: "🟡 Borradores / en revisión", field: status, pattern: "borrador" }
+      - { label: "🔴 Pendientes de actualización", field: status, pattern: "pendiente" }
+      - { label: "⚪ Incompatibles", field: status, pattern: "incompatible" }
       - { label: "⭐ Imprescindibles", field: featured, pattern: true }
     view_groups:
       - { label: Estado, field: status }
@@ -51,13 +51,13 @@ collections:
       - label: "Estado de la ficha *"
         name: status
         widget: select
-        default: "🟢 Publicado"
+        default: publicado
         hint: "«Publicado»: al pulsar Guardar la ficha se publica automáticamente. «Borrador / En revisión»: se guarda pero NO sale en la web. Pendiente de actualización e Incompatible sí se ven, pero te sirven para saber qué toca revisar."
         options:
-          - "🟢 Publicado"
-          - "🟡 Borrador / En revisión"
-          - "🔴 Pendiente de actualización"
-          - "⚪ Incompatible"
+          - { label: "🟢 Publicado", value: publicado }
+          - { label: "🟡 Borrador / En revisión", value: borrador }
+          - { label: "🔴 Pendiente de actualización", value: pendiente }
+          - { label: "⚪ Incompatible", value: incompatible }
       - label: "Categorías * (puedes elegir varias)"
         name: categories
         widget: relation
