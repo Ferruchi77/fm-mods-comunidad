@@ -1,0 +1,39 @@
+{
+  "authors": [
+    {
+      "name": "",
+      "ref": "krysler"
+    }
+  ],
+  "modified": "2026-12-12",
+  "updates": [
+    {
+      "note": "Se trata simplemente de una corrección para la versión 27.2 del juego y para solucionar algunos problemas extraños con los elementos fantasma o la barra lateral. La versión 2.0 del skin «Heffem» está en camino, así que, por ahora, no habrá más actualizaciones aparte de esta.",
+      "version": "V.1.3.5",
+      "date": "2026-12-09"
+    }
+  ],
+  "screenshots": [
+    "https://fmshots.com/images/2026/11/12/heffem-27-skin-player-profileea187638592e3426.jpg",
+    "https://fmshots.com/images/2026/11/12/heffem-27-skin-club-overviewe5a9fe2297621946.jpg",
+    "https://fmshots.com/images/2026/11/12/heffem-27-skin-match-statsed9d7f21a6f46975.jpg",
+    "https://fmshots.com/images/2026/11/12/heffem-27-skin-tactics-instructions29d4bd4bf11e7a66.jpg",
+    "https://fmshots.com/images/2026/11/12/heffem-27-skin-player-comparison65cfcd2a9cb3908b.jpg",
+    "https://fmshots.com/images/2026/11/12/heffem-27-skin-player-profile-226bb7fbefbea2e66.jpg",
+    "https://fmshots.com/images/2026/11/12/heffem-27-skin-squad741684be2edd7460.jpg"
+  ],
+  "featured": false,
+  "date": "2026-11-09",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://www.fmscout.com/assets/downloads/fm27/heffem-27-skin.jpg",
+  "download_url": "https://www.fmscout.com/a-heffem-skin-fm27.html",
+  "title": "Heffem Skin",
+  "card_text": "\"Skin gratuito de Krysler para FM27 (27.2) con resumen tras resultado rápido, trofeos, pestaña gráficos, instalador y versión Mac.",
+  "categories": [
+    "skins"
+  ],
+  "description": "Heffem Skin para Football Manager 27 es una skin oscura y modificador de interfaz para Windows y macOS (Apple Silicon) que rediseña las pantallas de jugador, club, comparación y partido, incorpora barra lateral opcional y colores del club, e incluye un instalador con opciones configurables y detección de packs de estadios.\n\n**Características principales**\n- Pantallas rediseñadas, navegación y partido: Reorganiza el perfil de jugador (atributos densos, radar por 90 minutos con 16 estadísticas, cifras de temporada, informe y entrenamiento en una vista), añade comparación con radar de dos jugadores, muestra en el club últimos once, partidos, personas clave, finanzas y foto de estadio, incluye en partido mapas de pases y tiros en vivo, informes de descanso y final con caras e instrucciones tácticas sobre el campo, añade tarjeta de próximo partido en Continuar con foto de estadio y colores de ambos clubes, y permite elegir entre barra lateral de Heffem o cabecera de FM.\n- Opciones del instalador y fotos de estadios: Permite configurar desde el instalador (con vista previa e interfaz en inglés o francés) navegación, fondo (de la skin o color liso), franja superior (degradado o color principal), tipo de caras (recortadas o DF11 completas en el banner), colores amarillo/naranja y escalas de color (estándar o para daltonismo con verdes en azul), además de integrar automáticamente fotos de estadios en el config.xml de packs gráficos en Windows (Documents\\Sports Interactive\\Football Manager 27\\graphics) o macOS (~/Library/Application Support/Sports Interactive/Football Manager 27/graphics).\n- Mantenimiento, desinstalación y limitaciones conocidas: Reinstala tras actualizaciones del juego (incluyendo el parche 27.2), conserva opciones al reinstalar, restaura los archivos originales y limpia las líneas del pack de estadios al desinstalar sin afectar partidas guardadas, pero las fotos de estadios siguen la lista de la base de datos por defecto (no reflejan cambios de estadio hechos con mods o editor) y algunos clubes con ID coincidente con una competición (como Machida) muestran el logo de dicha competición.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS con Apple Silicon (M1 o superior) con el juego cerrado durante la instalación.\n\n**Instalación:**\n1. En Windows, cierra Football Manager 27, extrae el archivo .zip, ejecuta el instalador aceptando el aviso de administrador (o \"Más información\" > \"Ejecutar de todas formas\" si SmartScreen bloquea el ejecutable no firmado), revisa la carpeta del juego, selecciona tus opciones e instala.\n2. En macOS (Apple Silicon, M1 o posterior), cierra Football Manager 27, extrae el .zip de Mac y abre \"Installer Heffem FM27.command\" (desde Privacidad y seguridad si el sistema lo bloquea, permitiendo acceso a Terminal en Gestión de aplicaciones si es necesario y ejecutando codesign/xattr en fm.app si aparece como dañado).\n3. Inicia Football Manager 27 (tras colocar tu pack de estadios en graphics si deseas integrarlo, y volviendo a instalar tras futuros parches del juego o usando el desinstalador para revertir los cambios)."
+}
