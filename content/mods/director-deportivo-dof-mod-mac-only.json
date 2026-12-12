@@ -19,11 +19,11 @@
     }
   ],
   "screenshots": [
-    "https://www.fmscout.com/datas/users/screenshot_2026-12-07_at_01.01.24_399779.png",
-    "https://www.fmscout.com/datas/users/screenshot_2026-12-07_at_01.01.34_399779.png",
-    "https://www.fmscout.com/datas/users/screenshot_2026-12-07_at_01.01.34_399779.png",
-    "https://www.fmscout.com/datas/users/screenshot_2026-12-07_at_01.01.46_399779.png",
-    "https://www.fmscout.com/datas/users/screenshot_2026-12-07_at_01.01.52_399779.png"
+    "/img/covers/director-deportivo-dof-mod-mac-only-s1-a5e28ecb.webp",
+    "/img/covers/director-deportivo-dof-mod-mac-only-s2-38657bc6.webp",
+    "/img/covers/director-deportivo-dof-mod-mac-only-s3-38657bc6.webp",
+    "/img/covers/director-deportivo-dof-mod-mac-only-s4-c4e8ece5.webp",
+    "/img/covers/director-deportivo-dof-mod-mac-only-s5-b120fa84.webp"
   ],
   "featured": false,
   "date": "2026-12-01",
@@ -31,7 +31,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://www.fmscout.com/datas/users/article-image-700x366_399779.png",
+  "cover": "/img/covers/director-deportivo-dof-mod-mac-only-cover-47908d09.webp",
   "download_url": "https://www.fmscout.com/a-director-mode-fm27-mod.html",
   "title": "Director deportivo DoF Mod [MAC ONLY]",
   "card_text": "Plugin BepInEx 6 para FM27 en macOS que te pone como director deportivo, delega el banquillo en la IA y abre el despacho de fichajes (F9).",
