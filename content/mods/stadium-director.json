@@ -1,0 +1,22 @@
+{
+  "authors": [
+    {
+      "ref": "fm-season-hub"
+    }
+  ],
+  "modified": "2026-12-12",
+  "featured": false,
+  "date": "2026-12-12",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "/img/uploads/stadium-director.png",
+  "download_url": "https://www.patreon.com/fmsh/posts/new-plugin-0-6-177953490",
+  "title": "Stadium Director",
+  "card_text": "Mod para Football Manager 27 con vista 3D del estadio, negociación de patrocinios, mapas de ojeo y registro económico integrado en partida.",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "Stadium Director v0.6 es un plugin para Football Manager 27 mediante BepInEx 6 (Unity IL2CPP) que añade un menú en la barra superior (justo después de Club) para gestionar la explotación comercial del estadio —precios de entradas partido a partido, vallas publicitarias y naming rights—, junto con una vista 3D del estadio y su entorno y pestañas de centro de entrenamiento y captación.\n\n**Características principales**\n- Precios de entradas por partido y asistencia: Permite fijar precios individuales para cada partido en casa (liga, copas nacionales, competiciones continentales o amistosos) hasta la víspera del encuentro, clasifica partidos en categorías S, A, B y C con multiplicadores por defecto (1,5x, 1,25x, estándar y 0,85x), envía avisos mensuales y alertas 7 días antes de nuevos partidos, calcula el impacto en asistencia y protestas (limitando rebajas a un +30 % de asistencia esperada), ajusta diferencias económicas tras partidos de copas o continentales y ofrece \"Maximise Revenue\" y \"Apply In-Game\".\n- Vista 3D del estadio, vallas publicitarias, naming rights y finanzas: Muestra el estadio en 3D con el entorno real de OpenStreetMap y Overture Maps y compatibilidad con packs de Bassy's Games, FM Tigrotto y Tao Mods; gestiona ofertas de patrocinio de vallas en pretemporada, mitad de temporada o espacios libres (con negociación de hasta 50%-200% en deslizador o hasta 10x manual, pago único o 12 cuotas, vista previa 3D en 3 cámaras, agencias a 5 años con prima por fichaje si se cumplen requisitos de reputación/liga/LED, topes de ingresos por patrocinio y colaboración con FM KitSuite); negocia naming rights de 2 a 5 temporadas en la pestaña de instalaciones del club con nombre personalizable (hasta 40 caracteres); refleja ingresos en las finanzas del juego con resúmenes mensuales y comerciales; y añade pestañas de entrenamiento/cantera y mapa de captación en 170 países.\n- Idiomas, guardado, actualizaciones y limitaciones: Adapta sus textos a 19 idiomas según el juego, ofrece modos 3D y Lite, guarda datos por partida sin modificar archivos del juego (restaurando valores al vencer o cambiar), se actualiza automáticamente, funciona en Windows (Steam y Xbox / Game Pass) con BepInEx 6 (be.791 o superior), no es compatible con Mac ni con Epic Games y no funciona con skins que incluyan menú lateral.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam o Xbox / Game Pass; no compatible con Mac ni Epic Games), BepInEx 6 (be.791 o posterior) instalado en el directorio del juego y una skin sin menú lateral.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (be.791 o superior) en tu instalación de Football Manager 27 en Windows y cierra el juego.\n2. Extrae el contenido de FM-Stadium-Director-0.6.0.zip dentro de la carpeta de plugins de BepInEx de tu instalación de Football Manager 27:\n   Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27, carga una partida y accede al nuevo menú en la barra superior, justo a la derecha de Club (verificando que no utilices una skin con menú lateral)."
+}
