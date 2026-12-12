@@ -1,0 +1,30 @@
+{
+  "instructions": "Asegúrate de tener instalado BepInEx 6 (IL2CPP) en tu carpeta de Football Manager 27.\nExtrae el archivo descargado en la carpeta de instalación de Football Manager 27 y añade tus archivos MP3 dentro de la carpeta de audio del plugin: Football Manager 27\\BepInEx\\plugins\\MusicPlayer\\audio\\\nInicia Football Manager 27 y gestiona el reproductor desde el icono de la barra de navegación o desde Ajustes -> Detallado -> Audio.",
+  "authors": [
+    {
+      "ref": "wfm18"
+    }
+  ],
+  "install_path": "",
+  "modified": "2026-12-12",
+  "updates": [
+    {
+      "date": "2026-12-07",
+      "version": "V.2027.02"
+    }
+  ],
+  "featured": false,
+  "date": "2026-12-05",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/LNao4OWGrIilpU4fvDT6bpSitvap4VWgV4jH0jYK.png",
+  "download_url": "https://sortitoutsi.net/content/80954/wfm18-music-player-plugin-202700",
+  "title": "wfm18 Music Player",
+  "card_text": "Plugin BepInEx para FM27 que reproduce tus MP3 con controles en barra, carátulas, atenuación al entrar en partido, lista y bucle",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "wfm18 Music Player Plugin es un plugin para Football Manager 27 mediante BepInEx 6 (IL2CPP) que integra un reproductor de música en la interfaz del juego para reproducir tus archivos MP3 durante los menús, la gestión y la navegación, con atenuación automática en partidos y controles accesibles desde la barra de navegación y los ajustes de audio.\n\n**Características principales**\n- Reproducción integrada, lista y bucle: Reproduce tus archivos MP3 locales en orden aleatorio (sin incluir canciones en la descarga), muestra el listado de reproducción en partida, permite repetir/bucle, reproducir, pausar, avanzar o retroceder pista y reiniciar la canción actual, y lee metadatos incrustados (título, artista, año y carátula) junto con avisos emergentes configurables de pista actual.\n- Comportamiento en partido, transiciones y ajustes: Atenúa progresivamente el volumen al entrar en un partido y retoma con una nueva pista al terminar (manteniendo la reproducción continua con Resultado Instantáneo), suaviza transiciones al cargar o cambiar partidas guardadas, conserva preferencias entre sesiones, permite ajustar el volumen o desactivar el reproductor desde Ajustes -> Detallado -> Audio y añade un icono en la barra de navegación adaptado a los colores del club.\n- Idiomas, rendimiento y limitaciones conocidas: Adapta los textos a 21 variantes de idioma según el juego, optimiza el consumo de memoria y procesamiento en sesiones largas, no es compatible con macOS por el motor de sonido y se han reportado bloqueos o incompatibilidades puntuales en versiones anteriores o con determinadas skins personalizadas.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (no compatible con macOS) y BepInEx 6 (Unity IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en tu carpeta de Football Manager 27.\n2. Extrae el archivo descargado en la carpeta de instalación de Football Manager 27 y añade tus archivos MP3 dentro de la carpeta de audio del plugin: Football Manager 27\\BepInEx\\plugins\\MusicPlayer\\audio\\\n3. Inicia Football Manager 27 y gestiona el reproductor desde el icono de la barra de navegación o desde Ajustes -> Detallado -> Audio."
+}
