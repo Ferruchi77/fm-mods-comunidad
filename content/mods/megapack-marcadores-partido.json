@@ -6,7 +6,7 @@
       "url": "https://x.com/xSethem"
     }
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-12",
   "updates": [
     {
       "version": "FM27 Scoreboard Megapack",
@@ -20,12 +20,27 @@
     },
     {
       "date": "2026-11-21"
+    },
+    {
+      "version": "V.1.7",
+      "date": "2026-12-05",
+      "note": "- 🇧🇷 Nuevos marcadores brasileños\n- 🌎 Libertadores, Sudamericana y Recopa\n- 🇩🇪 Animaciones de gol de la Bundesliga\n- ⚙️ Personalización de nombres de equipos dentro del juego"
+    },
+    {
+      "date": "2026-12-10",
+      "version": "Public Realise"
     }
   ],
   "screenshots": [
-    "/img/covers/megapack-marcadores-partido-s1-14a63514.webp",
-    "/img/covers/megapack-marcadores-partido-s2-a4f2ca3b.webp",
-    "/img/covers/megapack-marcadores-partido-s3-8edda73e.webp"
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/U1YkKFPtAYZLlC4q7h1IhmfLFV3F9cXqm0pVhqQD.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/jFGxZkcYWowpxolT1wiVPCsI8Xd94MgXESdrwKE0.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/IlNQ6V7MEQIlXzWLDnFQCHuk1iOcUNcfpjD5feIi.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/HuElFRU9fPfpQsrwXtxiEdAVr84QtrLm2OFNqoKf.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/wNBqhQsKcsuJghnCGBhzc4qFNaA8QTN1w7klEnpO.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/NnBd41Ml8sqkhXQt911XDx0wtT29NRXWDDhpj74B.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/VkN2JjlifLqqOsCYh6txj0cRiu8d9TbIlyFocTJ8.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/mGgJfJQSlyDHUbqMKcQ8YF56VAu0ZvswKC0pSYUa.png",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/gJC22YjxLnr1LKzLisSytAlM3x1WVrHV2PWUDK93.png"
   ],
   "featured": false,
   "date": "2026-04-13",
@@ -34,12 +49,12 @@
     "FM26",
     "FM27"
   ],
-  "cover": "/img/covers/megapack-marcadores-partido-cover-f5644a1b.webp",
-  "download_url": "https://sortitoutsi.net/content/76558/fm26-scoreboard-megapack-v10",
-  "title": "Megapack marcadores partido",
+  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/gDyvM16szgJeJGiWvradyRgSjWzQP7mUytwOzrJm.png",
+  "download_url": "https://sortitoutsi.net/content/81797/fmscoreboard-megapack",
+  "title": "FMScoreboard Megapack",
   "card_text": "Megapack de marcadores televisivos personalizados y oficiales para las principales ligas y torneos internacionales en FM.",
   "categories": [
     "bases-de-datos"
   ],
-  "description": "FM27 Scoreboard Megapack es un pack de marcadores televisivos personalizados para Football Manager 27 que sustituye el marcador por defecto con diseños inspirados en retransmisiones reales según la competición.\n\n**Características principales**\n- Marcadores por competición: Incluye diseños inspirados en transmisiones reales para competiciones internacionales y europeas (UEFA Champions League, Europa League, Conference League y Mundial de Clubes de la FIFA) y ligas/copas nacionales de Inglaterra, España, Alemania, Francia, Italia, Bélgica, Países Bajos, Portugal, Turquía, Serbia, República Checa y Brasil.\n- Enfoque de retransmisión: Adapta tipografías, elementos gráficos y disposición visual para simular emisiones televisivas en los partidos de Football Manager 27.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows y BepInEx 6 Unity IL2CPP (Windows x64) instalado previamente (si ya cuentas con BepInEx, puedes omitir su descarga).\n**Instalación:**\n1. Cierra Football Manager 27 por completo y haz una copia de seguridad del archivo original ui-visualtreeassets_assets_matchvisualtreeassetpreload.\n2. Extrae el archivo .zip y copia BroadcastAssets y FMScoreboards.dll dentro de Football Manager 27\\BepInEx\\plugins\\.\n3. Copia ui-visualtreeassets_assets_matchvisualtreeassetpreload en Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64\\ confirmando el reemplazo.\n4. Inicia Football Manager 27 para aplicar los nuevos marcadores en partida."
+  "description": "FMScoreboard Megapack es un paquete de marcadores televisivos y gráficos de retransmisión para Football Manager 27 que incorpora marcadores personalizados para 96 competiciones de 16 países y torneos internacionales, junto con marcadores globales dinámicos, tarjetas rojas en vivo, animaciones de gol y presentaciones televisivas previas al partido.\n\n**Características principales**\n- Marcadores de 96 competiciones, globales y tarjetas rojas: Incluye marcadores específicos de ligas, copas nacionales, competiciones continentales y mundiales de 16 países y torneos internacionales (entre ellos Inglaterra, España, Italia, Alemania, Francia, Portugal, Países Bajos, Bélgica, Turquía, Dinamarca, Polonia, Croacia, Serbia, Chequia, Japón y Brasil, además de competiciones UEFA, CONMEBOL y FIFA Club World Cup), muestra marcadores globales dinámicos en eliminatorias de ida y vuelta durante el partido de vuelta e incorpora indicadores dinámicos de tarjetas rojas (incluidas múltiples expulsiones por equipo) y personalización en partida con F9 (tamaño, posición, nombres cortos de equipos y guardado por competición).\n- Presentaciones de retransmisión y animaciones de gol: Añade presentaciones previas al partido, carteles de encuentro y alineaciones iniciales en 10 competiciones (Premier League, LaLiga EA Sports, LaLiga Hypermotion, Serie A, Coppa Italia, Supercoppa Italiana, Ligue 1, Ligue 2, Bundesliga y Bundesliga 2) y animaciones personalizadas de gol en 14 competiciones (LaLiga EA Sports, LaLiga Hypermotion, Serie A, Coppa Italia, Supercoppa Italiana, Ligue 1, Ligue 2, Bundesliga, Bundesliga 2, J1 League, J2 League, J3 League, J.League YBC Levain Cup y UEFA Champions League), optimizadas para resoluciones 16:9 (1080p, 1440p y 4K).\n- Gestión modular y compatibilidad: Funciona en partidas ya iniciadas sin requerir partida nueva, permite desactivar las presentaciones previas eliminando FMBroadcast.dll sin perder marcadores ni animaciones, desaconseja combinar varios mods de marcadores a la vez y advierte que las actualizaciones oficiales del juego pueden requerir reinstalar el archivo de interfaz modificado (con instalador experimental en beta para Apple Silicon en Mac).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (o método alternativo en beta para Apple Silicon en macOS) y BepInEx 6 (Unity IL2CPP, Windows x64) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Instala BepInEx 6 (Unity IL2CPP, x64) en la carpeta principal de Football Manager 27, ejecuta el juego una vez para generar los archivos y carpetas necesarios y ciérralo por completo.\n2. Extrae el paquete y copia FMScoreboards.dll, FMBroadcast.dll y la carpeta BroadcastAssets dentro de:\nFootball Manager 27\\BepInEx\\plugins\\\n3. Haz una copia de seguridad del archivo original y copia ui-visualtreeassets_assets_matchvisualtreeassetpreload dentro de: Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64\\\n4. Inicia Football Manager 27 y entra en un partido de una competición compatible para ver los marcadores y gráficos (pulsa F9 en partido para ajustar tamaño, posición y abreviaturas, y evita instalar múltiples mods de marcadores simultáneamente)."
 }
