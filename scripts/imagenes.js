@@ -3,7 +3,8 @@
 //   1) Portadas y capturas que son enlaces externos (hotlinking) → se descargan a public/img/covers/ en WebP.
 //      Así no se rompen si el otro sitio cambia o borra la imagen (los enlaces firmados de Patreon caducan).
 //   2) Imágenes subidas en public/img/uploads/ que son PNG/JPG/AVIF o pesan más de 400 KB → WebP de máx. 1600 px.
-//   3) De cada portada se generan además *-320.webp y *-640.webp: las tarjetas las usan con srcset y cada visitante descarga solo la que necesita
+//   3) De cada portada y de cada captura se generan además *-320.webp y *-640.webp (V3.10: antes solo de las portadas): las tarjetas y la tira de miniaturas de la ficha
+//      las usan con srcset y cada visitante descarga solo la que necesita
 //      (menos ancho de banda = menos créditos de Netlify). build.js las detecta solo.
 //      Las portadas descargadas llevan un hash de su URL en el nombre (slug-cover-1a2b3c4d.webp): si la imagen cambia, el nombre cambia, y por eso
 //      public/_headers puede cachearlas «para siempre» (immutable).
@@ -11,6 +12,7 @@
 //   node scripts/imagenes.js            hace los cambios
 //   node scripts/imagenes.js --dry      solo lista lo que haría
 //   --no-download                       no descarga las externas (solo optimiza lo local)
+//   --huerfanos                         lista los originales de public/img/covers/ que ninguna ficha usa (más sus -320/-640); con --apply los borra (paso destructivo: revisa antes la lista)
 //   --check                             no toca nada: comprueba que TODA ruta local (/img/...) de las fichas existe en disco (sale con error si falta alguna;
 //                                       la acción de GitHub lo ejecuta antes de hacer commit para no publicar enlaces rotos)
 // Garantías para no romper enlaces: una imagen descargada se valida (debe ser decodificable) y se escribe en un archivo temporal que se renombra al
@@ -61,25 +63,28 @@ async function handle(u,name,isCover){
     const rel=`/img/covers/${name}-${crypto.createHash('sha1').update(u).digest('hex').slice(0,8)}.webp`,out=p.join(PUB,rel);
     try{
       if(!fs.existsSync(out)){log(`↓ ${name}: descarga ${u.slice(0,80)}…`);if(dry)return u;
-        const buf=await download(u);writeAtomic(out,await encode(buf,isCover?COVERW:MAXW));if(isCover)await thumbOf(buf,out)}
-      else if(isCover&&!dry)await thumbOf(fs.readFileSync(out),out);
+        const buf=await download(u);writeAtomic(out,await encode(buf,isCover?COVERW:MAXW));await thumbOf(buf,out)}
+      else if(!dry)await thumbOf(fs.readFileSync(out),out);
       changed++;return rel;
     }catch(e){failed++;log(`⚠ ${name}: no se pudo descargar (${e.message}); se deja el enlace original`);return u}
   }
   if(/^\/img\/uploads\//.test(u||'')){
     const file=p.join(PUB,u);if(!fs.existsSync(file))return u;
-    if(converted.has(u)){const n=converted.get(u);if(isCover&&!dry&&n===u)await thumbOf(fs.readFileSync(file),file);return n}
+    if(converted.has(u)){const n=converted.get(u);if(!dry&&n===u)await thumbOf(fs.readFileSync(file),file);return n}
     const size=fs.statSync(file).size,isWebp=/\.webp$/i.test(u);
-    if(isWebp&&size<=BIG){if(isCover&&!dry)await thumbOf(fs.readFileSync(file),file);converted.set(u,u);return u}
+    if(isWebp&&size<=BIG){if(!dry)await thumbOf(fs.readFileSync(file),file);converted.set(u,u);return u}
     const rel=u.replace(/\.[a-z0-9]+$/i,'.webp'),out=p.join(PUB,rel);
     log(`⚙ ${name}: ${u} (${Math.round(size/1024)} KB) → WebP`);if(dry)return u;
     try{
       const buf=fs.readFileSync(file),webp=await encode(buf,isCover?COVERW:MAXW);
-      if(rel===u&&webp.length>=size){if(isCover)await thumbOf(buf,file);converted.set(u,u);return u}   // ya estaba bien: no empeorarlo
-      writeAtomic(out,webp);if(isCover)await thumbOf(buf,out);
+      if(rel===u&&webp.length>=size){await thumbOf(buf,file);converted.set(u,u);return u}   // ya estaba bien: no empeorarlo
+      writeAtomic(out,webp);await thumbOf(buf,out);
       if(rel!==u)renamedOld.add(u);
       converted.set(u,rel);changed++;return rel;
     }catch(e){failed++;log(`⚠ ${name}: no se pudo convertir ${u} (${e.message}); se deja como estaba`);converted.set(u,u);return u}
+  }
+  if(/^\/img\/covers\/[^/]+\.webp$/i.test(u||'')&&!/-(320|640)\.webp$/i.test(u)){   // V3.10 · PER-01: ya descargada antes; rellena sus -320/-640 si faltan (idempotente)
+    const file=p.join(PUB,u);if(!dry&&fs.existsSync(file))try{await thumbOf(fs.readFileSync(file),file)}catch(e){failed++;log(`⚠ ${name}: no se pudieron crear las miniaturas de ${u} (${e.message})`)}
   }
   return u;
 }
@@ -94,6 +99,13 @@ const refsOf=m=>[m.cover,...(Array.isArray(m.screenshots)?m.screenshots:[])].fil
     for(const f of files){let m;try{m=JSON.parse(fs.readFileSync(p.join(MODS,f),'utf8'))}catch{console.error(`✗ ${f}: JSON no válido`);bad++;continue}
       for(const u of refsOf(m).filter(isLocal)){n++;const file=p.join(PUB,u);if(!fs.existsSync(file)||!fs.statSync(file).size){bad++;console.error(`✗ ${f.slice(0,-5)}: falta ${u}`)}}}
     log(bad?`${bad} imagen(es) locales rotas de ${n}.`:`OK: ${n} imágenes locales referenciadas, todas existen.`);process.exit(bad?1:0)}
+  if(process.argv.includes('--huerfanos')){   // V3.10 · PER-05: originales de public/img/covers/ que ningún JSON de content/ usa (+ sus -320/-640). Solo lista; borra únicamente con --apply
+    const all=listJson(p.dirname(MODS)).map(f=>fs.readFileSync(f,'utf8')).join('\n'),apply=process.argv.includes('--apply');
+    const orph=fs.existsSync(COVERS)?fs.readdirSync(COVERS).filter(f=>/\.webp$/.test(f)&&!/-(320|640)\.webp$/.test(f)&&!all.includes('/img/covers/'+f)).sort():[];
+    let bytes=0,n=0;
+    for(const f of orph)for(const g of [f,...WIDTHS.map(w=>f.replace(/\.webp$/,`-${w}.webp`))]){const file=p.join(COVERS,g);if(!fs.existsSync(file))continue;
+      const sz=fs.statSync(file).size;bytes+=sz;n++;log(`${apply?'✗ borra':'· huérfano'} ${g} (${Math.round(sz/1024)} KB)`);if(apply)fs.unlinkSync(file)}
+    log(`${orph.length} original(es) huérfano(s) (${n} archivos con sus miniaturas, ${(bytes/1048576).toFixed(1)} MB).${apply?' Borrados.':' No se ha borrado nada: añade --apply para borrar.'}`);process.exit(0)}
   for(const f of files){
     const file=p.join(MODS,f),slug=f.slice(0,-5);let m;try{m=JSON.parse(fs.readFileSync(file,'utf8'))}catch{continue}
     const before=JSON.stringify(m);

@@ -26,3 +26,7 @@
 # Portadas y capturas: el nombre lleva un hash o se regenera con -320/-640, pero se pueden reutilizar nombres al subir una versión nueva → un día.
 /img/*
   Cache-Control: public, max-age=86400
+# V3.10 · PER-05: scripts/imagenes.js nombra lo que descarga con el hash de su URL (slug-cover-1a2b3c4d.webp y sus -320/-640): si la imagen cambia, el nombre cambia → inmutable.
+# Ojo: las portadas antiguas sin hash (slug-cover.webp) caen en la misma regla: si se sustituye una por otra con el MISMO nombre, hay que cambiarle el nombre (o usar uploads/).
+/img/covers/*
+  Cache-Control: public, max-age=31536000, immutable
