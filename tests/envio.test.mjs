@@ -18,7 +18,7 @@ test('envío válido: crea un borrador (nunca publicado) con los datos y sin con
   assert.match(c.url,/^https:\/\/api\.github\.com\/repos\/Ferruchi77\/fm-mods-comunidad\/contents\/content\/mods\/marcador-pro\.json$/);
   assert.equal(c.o.method,'PUT');assert.equal(c.o.headers.authorization,'Bearer t');assert.equal(c.b.branch,'main');assert.match(c.b.message,/^Borrador de envío: Marcador Pro$/);
   const f=JSON.parse(Buffer.from(c.b.content,'base64').toString('utf8'));
-  assert.equal(f.status,STATUS);assert.match(f.status,/Borrador/);assert.equal(f.date,'2026-12-08');
+  assert.equal(f.status,STATUS);assert.equal(f.status,'borrador');assert.equal(f.date,'2026-12-08');
   assert.equal(f.download_url,GOOD.url);assert.deepEqual(f.fm_versions,['FM27','FM26']);assert.deepEqual(f.authors,[{name:'Ferran',url:'https://x.com/ferran'}]);
   assert.deepEqual(f.categories,[]);assert.deepEqual(f.badges,[]);assert.deepEqual(f.screenshots,[]);
   assert.ok(!('email' in f)&&!('consent' in f)&&!('ms' in f)&&!('web' in f),'no se guarda nada de contacto ni de control')});

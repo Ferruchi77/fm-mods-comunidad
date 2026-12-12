@@ -1,5 +1,6 @@
 import {createHmac} from 'node:crypto';
-// V3.4 · «Envía tu mod»: recibe el formulario de /envia-tu-mod/ y crea un BORRADOR en content/mods/ (estado «🟡 Borrador / En revisión»).
+import estados from '../../lib/estado.js';   // V3.8 · COD-05: valor estable del estado (antes: texto con emoji)
+// V3.4 · «Envía tu mod»: recibe el formulario de /envia-tu-mod/ y crea un BORRADOR en content/mods/ (estado «borrador»).
 // Un envío NUNCA publica nada: build.js no muestra los borradores; tú los revisas en el panel y los pasas a «🟢 Publicado».
 // Seguridad: solo desde esta misma web (Origin / Sec-Fetch-Site), cuerpo máximo 20 KB, campo trampa y tiempo mínimo contra bots,
 // validación estricta (solo https, longitudes máximas, sin caracteres de control), límite por persona y por día, y un token de GitHub
@@ -10,7 +11,7 @@ import {createHmac} from 'node:crypto';
 //   STATS_SALT           (obligatoria, ya la usa /api/stats) clave del hash de la IP; sin ella, 503
 //   ENVIOS_REPO          (opcional) «usuario/repositorio»; por defecto Ferruchi77/fm-mods-comunidad
 //   ENVIOS_BRANCH        (opcional) rama; por defecto main
-export const STATUS='🟡 Borrador / En revisión',MAXBODY=20000,MIN_MS=2500,HOUR=3600e3,PER_HOUR=3,PER_DAY=40;
+export const STATUS=estados.BORRADOR,MAXBODY=20000,MIN_MS=2500,HOUR=3600e3,PER_HOUR=3,PER_DAY=40;
 const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store'}});
 const norm=ip=>{const s=String(ip||'').trim();if(!s.includes(':'))return s;const m=s.match(/^((?:[0-9a-f]{1,4}:){4})/i);return m?m[1].toLowerCase()+'/64':s.toLowerCase()};
 const hid=(salt,s)=>createHmac('sha256',salt).update(norm(s)).digest('hex').slice(0,24);

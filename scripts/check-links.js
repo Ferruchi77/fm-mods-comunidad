@@ -16,16 +16,33 @@
 //     «🔴 Pendiente de actualización» al llegar a MARK_AFTER semanas (3 por defecto). Un enlace dudoso nunca cuenta como roto.
 // Uso: node scripts/check-links.js   (MODS_DIR=ruta para otra carpeta; STATE_FILE=ruta del estado)
 const fs=require('fs'),p=require('path');
+const {isDraft,isPublished,ESTADOS}=require('../lib/estado.js');   // V3.8 · COD-05 / SEG-07
 const TO=15000;
 // User-Agents de navegador real: el 1.º va en la petición inicial, el 2.º en el reintento por error de socket/TLS
 const UAS=['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0'];
 const headersFor=ua=>({'user-agent':ua,accept:'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8','accept-language':'es-ES,es;q=0.9,en;q=0.8'});
+// V3.8 · SEG-07: las redirecciones se siguen a mano (antes: redirect:'follow', sin tope y a cualquier destino). Máximo MAXHOPS saltos, y solo a https y a un
+// host público (nombre de dominio normal): nunca a http, a una IP (ni 127.0.0.1, ni 169.254.169.254, ni IPv6), a localhost/*.local/*.internal, a un nombre sin punto
+// ni a una URL con usuario:contraseña. Una redirección no permitida o una cadena demasiado larga da «dudoso» (no «roto») y NO se hace la petición.
+const MAXHOPS=5,REDIRS=[301,302,303,307,308];
+const isPublicHost=h=>{h=String(h||'').toLowerCase().replace(/\.$/,'');
+  if(!h||h.startsWith('[')||/^\d+(\.\d+){3}$/.test(h))return false;                 // cualquier IP literal (v4 o v6)
+  if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h))return false;                          // nombre de dominio con al menos un punto
+  return !/(^|\.)(localhost|local|internal|intranet|lan|home|corp|private|home\.arpa)$/.test(h)};
+const redirBlock=u=>u.protocol!=='https:'?'solo https':(u.username||u.password)?'con usuario y contraseña':!isPublicHost(u.hostname)?'destino no público':'';
 // GET con cabeceras de navegador; solo interesa el código, así que se cancela el cuerpo en cuanto llegan las cabeceras
 const req=async(url,ua,fetchImpl)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),TO);
-  try{const r=await fetchImpl(url,{method:'GET',redirect:'follow',signal:c.signal,headers:headersFor(ua)});
-    try{if(r.body)await r.body.cancel()}catch{}
-    return r.status}finally{clearTimeout(t)}};
+  try{let cur=url;
+    for(let hop=0;;hop++){
+      const r=await fetchImpl(cur,{method:'GET',redirect:'manual',signal:c.signal,headers:headersFor(ua)});
+      try{if(r.body)await r.body.cancel()}catch{}
+      const loc=REDIRS.includes(r.status)&&r.headers&&typeof r.headers.get==='function'?r.headers.get('location'):null;
+      if(!loc)return r.status;
+      if(hop>=MAXHOPS)throw new Error(`demasiadas redirecciones (más de ${MAXHOPS})`);
+      let next;try{next=new URL(loc,cur)}catch{throw new Error('redirección no permitida (destino no válido)')}
+      const why=redirBlock(next);if(why)throw new Error(`redirección no permitida (${why})`);
+      cur=next.href}}finally{clearTimeout(t)}};
 const inDomains=(host,list)=>list.some(d=>host===d||host.endsWith('.'+d));
 // Webs que bloquean a los robots aunque el enlace sea correcto (X/Twitter): se dan por buenas para no abrir falsos avisos
 const SKIP=['x.com','twitter.com','t.co'];
@@ -56,8 +73,8 @@ const check=async(url,{fetchImpl=fetch,retryDelay=800}={})=>{
 const main=async()=>{
   const DIR=process.env.MODS_DIR||'content/mods';
 const mods=fs.readdirSync(DIR).filter(f=>f.endsWith('.json')).map(f=>{try{return{slug:f.slice(0,-5),...JSON.parse(fs.readFileSync(p.join(DIR,f),'utf8'))}}catch{return null}})
-  .filter(m=>m&&!m.draft&&!m.borrador&&/^https?:\/\//i.test(m.download_url||''));
-const all=fs.readdirSync(DIR).filter(f=>f.endsWith('.json')).map(f=>{try{return{slug:f.slice(0,-5),file:p.join(DIR,f),...JSON.parse(fs.readFileSync(p.join(DIR,f),'utf8'))}}catch{return null}}).filter(m=>m&&!m.draft&&!m.borrador);
+  .filter(m=>m&&!isDraft(m.status)&&/^https?:\/\//i.test(m.download_url||''));   // V3.8 · SEG-07: ni un borrador sin revisar (m.draft/m.borrador no existen en el esquema)
+const all=fs.readdirSync(DIR).filter(f=>f.endsWith('.json')).map(f=>{try{return{slug:f.slice(0,-5),file:p.join(DIR,f),...JSON.parse(fs.readFileSync(p.join(DIR,f),'utf8'))}}catch{return null}}).filter(m=>m&&!isDraft(m.status));
 const imgUrls=new Map();for(const m of all)for(const u of [m.cover,...(Array.isArray(m.screenshots)?m.screenshots:[])])if(/^https?:\/\//i.test(u||''))(imgUrls.get(u)||imgUrls.set(u,[]).get(u)).push(m.slug);
 const byUrl=new Map();for(const m of mods){const u=m.download_url.trim();(byUrl.get(u)||byUrl.set(u,[]).get(u)).push(m)}
   const urls=[...byUrl.keys(),...[...imgUrls.keys()].filter(u=>!byUrl.has(u))],res=new Map();let i=0;
@@ -72,7 +89,7 @@ const byUrl=new Map();for(const m of mods){const u=m.download_url.trim();(byUrl.
   const next={};for(const r of B)next[r.url]={fails:((st[r.url]&&st[r.url].fails)||0)+1};
   const marked=[];
   if(process.env.AUTO_MARK==='1')for(const r of B.filter(r=>next[r.url].fails>=AFTER))for(const sl of r.mods){const m=all.find(x=>x.slug===sl);
-    if(m&&/Publicado/.test(m.status||'')){const {slug,file,...raw}=m;raw.status='🔴 Pendiente de actualización';fs.writeFileSync(file,JSON.stringify(raw,null,2)+'\n');marked.push(sl)}}
+    if(m&&isPublished(m.status)){const {slug,file,...raw}=m;raw.status=ESTADOS.pendiente.value;fs.writeFileSync(file,JSON.stringify(raw,null,2)+'\n');marked.push(sl)}}
   fs.mkdirSync(p.dirname(STATE),{recursive:true});fs.writeFileSync(STATE,JSON.stringify(next,null,1)+'\n');
   const line=r=>`- **${r.mods.join(', ')}** — ${r.d} — ${r.url}`;
   const wk=r=>` (${next[r.url]?next[r.url].fails:0} semana(s) seguida(s))`;
@@ -82,5 +99,5 @@ const byUrl=new Map();for(const m of mods){const u=m.download_url.trim();(byUrl.
   fs.writeFileSync('link-report.md',md);fs.writeFileSync('link-report.json',JSON.stringify({total:rows.length,broken:B.length,unsure:U.length,imgBroken:imgRows.length,marked,rows},null,1));
   console.log(`${rows.length} enlaces: ${rows.length-B.length-U.length} bien, ${B.length} rotos, ${U.length} dudosos · ${imgRows.length} imagen(es) externa(s) caída(s)${marked.length?` · marcados: ${marked.join(', ')}`:''}`);B.concat(U,imgRows).forEach(r=>console.log(line(r)));
 };
-module.exports={check,classify,req,UAS,STEAM,PROTECTED_403};
+module.exports={check,classify,req,UAS,STEAM,PROTECTED_403,isPublicHost,MAXHOPS};
 if(require.main===module)main();

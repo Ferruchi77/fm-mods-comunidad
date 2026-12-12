@@ -12,7 +12,7 @@ const C={
   email:'fmmodscomunidad@gmail.com',            // recibe los "enlace caído"
   requests:'',       // formulario de peticiones (otro Google Form). Si lo dejas vacío, se pide por X
   requestsEmbed:'',  // opcional: URL de "incrustar" del formulario para verlo dentro de la página
-  version:'V3.6',   // versión del proyecto, formato V<mayor>.<menor> (V2.3 → V2.4 → … → V3.5 → V3.6). Súbela en cada entrega: sale en el pie de la web y en el panel
+  version:'V3.8',   // versión del proyecto, formato V<mayor>.<menor> (V2.3 → V2.4 → … → V3.6 → V3.8). Súbela en cada entrega: sale en el pie de la web y en el panel
   reload:['FM24'],   // versiones de FM en las que hay que recargar el skin/caché (en el resto el juego lo hace solo)
   slots:{'bajo-titulo':'','junto-descarga':''}, // IDs de bloque de anuncio (data-ad-slot) de AdSense
   submit:'https://forms.gle/MRgz9tF5xXea5EAn8'   // V3.4 · respaldo: formulario externo de Google que se ofrece DEBAJO del formulario propio de /envia-tu-mod/. Vacío ('') = sin respaldo
