@@ -43,13 +43,13 @@
     }
   ],
   "screenshots": [
-    "https://fmtigrotto.com/assets/img/matchday-kickoff.webp",
-    "https://fmtigrotto.com/assets/img/matchday-menu.webp",
-    "https://fmtigrotto.com/assets/img/matchday-cover.webp",
-    "https://fmtigrotto.com/assets/img/matchday-ingame-card.webp",
-    "https://fmtigrotto.com/assets/img/matchday-ingame-table.webp",
-    "https://fmtigrotto.com/assets/img/matchday-hero-pl.webp",
-    "https://fmtigrotto.com/assets/img/matchday-wall.webp"
+    "/img/covers/fm-tigrotto-matchday-s1-1da869fc.webp",
+    "/img/covers/fm-tigrotto-matchday-s2-753d7f3d.webp",
+    "/img/covers/fm-tigrotto-matchday-s3-145f7fcd.webp",
+    "/img/covers/fm-tigrotto-matchday-s4-de00d6f7.webp",
+    "/img/covers/fm-tigrotto-matchday-s5-8566643a.webp",
+    "/img/covers/fm-tigrotto-matchday-s6-b0c677bc.webp",
+    "/img/covers/fm-tigrotto-matchday-s7-2b1f4ba6.webp"
   ],
   "featured": false,
   "date": "2026-12-05",
@@ -57,7 +57,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://pbs.twimg.com/media/HYyFMowXgAAi1r6?format=jpg&name=large",
+  "cover": "/img/covers/fm-tigrotto-matchday-cover-89755aea.webp",
   "download_url": "https://fmtigrotto.com/es/tools/matchday",
   "title": "FM Tigrotto Matchday",
   "card_text": "Plugin BepInEx 6 para FM27 con tarjetas de gol en vivo, tabla dinámica, 506 estilos de TV, sonidos y posición ajustable.",
