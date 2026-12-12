@@ -1,0 +1,29 @@
+{
+  "authors": [
+    {
+      "ref": "krysler"
+    }
+  ],
+  "modified": "2026-12-12",
+  "screenshots": [
+    "https://fmshots.com/images/2026/12/11/fr-calendar65229a8ede87145e.png",
+    "https://fmshots.com/images/2026/12/11/fr-tour56c31fcefae81fb3.png",
+    "https://fmshots.com/images/2026/12/11/fr-pickf8875b0adf1f30c1.png",
+    "https://fmshots.com/images/2026/12/11/fr-youngs6924d8fe1f8a0ea2.png",
+    "https://fmshots.com/images/2026/12/11/fr-theclub9bea44da2d8d9a04.png"
+  ],
+  "featured": false,
+  "date": "2026-12-11",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://fmshots.com/images/2026/12/11/fr-fmscout-imageb01f9c7844e896b3.png",
+  "download_url": "https://www.fmscout.com/a-heffem-friendlies-fm27.html",
+  "title": "Heffem Friendlies",
+  "card_text": "Mod de Krysler76 para FM27 que organiza amistosos desde un calendario unificado, giras, trofeo propio y cantera en Windows y Mac.",
+  "categories": [
+    "app-externa"
+  ],
+  "description": "Heffem Friendlies es un mod para Football Manager 27 disponible en Windows (Steam y Game Pass / Xbox app) y macOS (Apple Silicon) que centraliza la planificación de partidos amistosos en un único calendario dentro de la partida, permitiendo organizar series, giras en el extranjero, trofeos propios y encuentros entre mánagers humanos.\n\n**Características principales**\n- Modalidades de planificación, giras y trofeo de verano: Permite programar amistosos mediante Series (eligiendo días o repartiendo encuentros entre partidos oficiales con rivales sorteados según nivel y países, con aceptación garantizada), Elección propia (un día y un club concreto, con probabilidad de rechazo según tamaño o opción para aceptar siempre), Gira (de dos a cuatro partidos fuera en otro país o región nacional) o Jugador (contra otro mánager humano de la partida), además de ofrecer plantillas de pretemporada en un clic, un trofeo de verano anual una semana antes de la temporada con historial, invitaciones/visitas de otros clubes (con aceptación automática de clubes afiliados) y calendarios independientes para reservas y juveniles.\n- Economía, multijugador, interfaz y actualizaciones: Calcula pagos al disputar el partido según reputación y distancia (pagas en casa y cobras fuera, con rendimiento decreciente si acumulas demasiados viajes pagados al año), funciona en partidas multijugador en Windows (con todos los jugadores en la misma versión) y en guardados offline con varios mánagers, se abre desde el Portal, la barra lateral con Heffem Skin o con F11 (fn + F11 en Mac), adapta su idioma a cinco idiomas según el juego, ofrece control del equipo configurable entre \"Mod only\" y \"Staff too\", se actualiza automáticamente de forma firmada desde GitHub (configurable en BepInEx/config/fr.heffem.amicaux.cfg) y es compatible con Heffem Skin, Heffem Front Office, Heffem Academy Manager y Heffem Nations Draw.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam o Game Pass / Xbox app) o macOS con Apple Silicon (M1 o superior; no compatible con Macs Intel ni con partidas multijugador en Mac por el momento) y cargador de mods BepInEx.\n\n**Instalación:**\n1. En Windows (con Football Manager 27 cerrado), extrae el archivo .zip, ejecuta el instalador (o usa la instalación manual si lo prefieres), elige la clave del mod y el idioma, haz clic en Instalar aceptando los permisos de administrador si el juego está en Program Files y abre el juego esperando un par de minutos en el primer inicio con mods.\n2. En macOS Apple Silicon (con el juego cerrado), descomprime el paquete de Mac, haz clic derecho en \"Install Friendlies.command\" y selecciona Abrir para instalar el cargador y el mod y copiar la opción de lanzamiento al portapapeles, pégala en Steam (clic derecho en FM27 > Propiedades > General > Opciones de lanzamiento) y lanza el juego desde Steam esperando unos minutos en el primer arranque.\n3. Carga una partida (nueva o existente) y abre Friendlies desde su pestaña en el Portal, desde la barra lateral con Heffem Skin o pulsando F11 (fn + F11 en Mac); para desinstalarlo, cierra el juego y ejecuta el instalador eligiendo Desinstalar en Windows o \"Uninstall Friendlies.command\" en Mac."
+}
