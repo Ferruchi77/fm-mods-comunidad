@@ -1,0 +1,29 @@
+{
+  "authors": [
+    {
+      "name": "Tao | Mods FM27",
+      "url": "https://x.com/TaoTheWayX"
+    }
+  ],
+  "modified": "2026-12-12",
+  "updates": [
+    {
+      "version": "V.1.7.2",
+      "date": "2026-12-04"
+    }
+  ],
+  "featured": false,
+  "date": "2026-12-04",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://pbs.twimg.com/media/HYtiHU-XkAAvrTq?format=jpg&name=large",
+  "download_url": "https://taomods.com.br/es/downloads/",
+  "title": "Estadios TaoMods",
+  "card_text": "Mod de estadios 3D para Football Manager 27 que añade recintos brasileños, ingleses y españole",
+  "categories": [
+    "app-externa"
+  ],
+  "description": "Descargas gratis de TaoMods para FM27 reúne paquetes gratuitos con descarga directa para Football Manager 27, incluyendo Tao Estadios (100 estadios 3D de Brasil, Premier League y LaLiga), el cargador BepInEx y la traducción al portugués de Brasil (PT-BR).\n\n**Características principales**\n- Tao Estadios (versión 1.6.1, 103 MB): Añade estadios en 3D para competiciones de Brasil (Série A, Série B y Série C), además de Premier League y LaLiga (100 estadios en total), con paquetes adicionales más amplios disponibles mediante tienda o Patreon.\n- Cargador BepInEx (versión 1.6.1, 36 MB): Proporciona el cargador de mods necesario para ejecutar complementos en FM27, pensado para instalarse una sola vez antes del primer mod si aún no utilizas mods.\n- Traducción PT-BR (versión 1.6.1, 7,8 MB): Traduce Football Manager 27 al portugués de Brasil mediante instalador, destinada a quienes juegan en ese idioma.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx instalado previamente en el directorio del juego si nunca has usado mods (la traducción PT-BR aplica si juegas en portugués de Brasil).\n\n**Instalación:**\n1. Si aún no usas mods en Football Manager 27, descarga el paquete de BepInEx (versión 1.6.1), extráelo y haz doble clic en INSTALL.bat para configurar el cargador (si ya usas mods, puedes omitir este paso).\n2. Descarga el paquete deseado de TaoMods (Tao Estadios y/o Traducción PT-BR) y sigue las instrucciones de instalación incluidas para cada paquete.\n3. Inicia Football Manager 27 para comprobar los nuevos estadios 3D o el idioma en portugués de Brasil según los paquetes instalados."
+}
