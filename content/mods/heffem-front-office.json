@@ -6,16 +6,16 @@
   ],
   "modified": "2026-12-12",
   "screenshots": [
-    "https://fmshots.com/images/2026/12/11/fo-complex9be458f24381eef9.png",
-    "https://fmshots.com/images/2026/12/11/fo-homeef02c2d04e77a47b.png",
-    "https://fmshots.com/images/2026/12/11/fo-stadium75e79536ba09141b.png",
-    "https://fmshots.com/images/2026/12/11/fo-project9d05e3a8d2331c41.png",
-    "https://fmshots.com/images/2026/12/11/fo-finances30d4df489c4f0a43.png",
-    "https://fmshots.com/images/2026/12/11/fo-partners406d1df0ebb6e2e4.png",
-    "https://fmshots.com/images/2026/12/11/fo-groupsd90b65f7fa097f3b.png",
-    "https://fmshots.com/images/2026/12/11/fo-satellites613881d833bafcbb.png",
-    "https://fmshots.com/images/2026/12/11/fo-townff7f5fdfcacae52d.png",
-    "https://fmshots.com/images/2026/12/11/fo-mapc5a8067c57fcc331.png"
+    "/img/covers/heffem-front-office-s1-cd201b6f.webp",
+    "/img/covers/heffem-front-office-s2-8d7f556b.webp",
+    "/img/covers/heffem-front-office-s3-1dc51ad1.webp",
+    "/img/covers/heffem-front-office-s4-48a9b902.webp",
+    "/img/covers/heffem-front-office-s5-a90dc231.webp",
+    "/img/covers/heffem-front-office-s6-93bc58df.webp",
+    "/img/covers/heffem-front-office-s7-d1d19e2e.webp",
+    "/img/covers/heffem-front-office-s8-7d34d6a7.webp",
+    "/img/covers/heffem-front-office-s9-ecb55e16.webp",
+    "/img/covers/heffem-front-office-s10-bae422c1.webp"
   ],
   "featured": true,
   "date": "2026-12-11",
@@ -26,7 +26,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://fmshots.com/images/2026/12/11/fo-fmscout-image54cfeac3d3f60b99.png",
+  "cover": "/img/covers/heffem-front-office-cover-28c6f30c.webp",
   "download_url": "https://www.fmscout.com/a-heffem-front-office-fm27.html",
   "title": "Heffem Front Office",
   "card_text": "Mod para FM27 que permite dirigir el club con estadio, finanzas, patrocinadores, afición, filiales y eventos en partida o multijugador",
