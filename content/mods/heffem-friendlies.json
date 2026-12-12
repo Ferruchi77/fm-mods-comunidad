@@ -6,11 +6,11 @@
   ],
   "modified": "2026-12-12",
   "screenshots": [
-    "https://fmshots.com/images/2026/12/11/fr-calendar65229a8ede87145e.png",
-    "https://fmshots.com/images/2026/12/11/fr-tour56c31fcefae81fb3.png",
-    "https://fmshots.com/images/2026/12/11/fr-pickf8875b0adf1f30c1.png",
-    "https://fmshots.com/images/2026/12/11/fr-youngs6924d8fe1f8a0ea2.png",
-    "https://fmshots.com/images/2026/12/11/fr-theclub9bea44da2d8d9a04.png"
+    "/img/covers/heffem-friendlies-s1-d257a2a0.webp",
+    "/img/covers/heffem-friendlies-s2-cd1d3b96.webp",
+    "/img/covers/heffem-friendlies-s3-8df0e589.webp",
+    "/img/covers/heffem-friendlies-s4-94d3a6d2.webp",
+    "/img/covers/heffem-friendlies-s5-91904e2f.webp"
   ],
   "featured": false,
   "date": "2026-12-11",
@@ -18,7 +18,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://fmshots.com/images/2026/12/11/fr-fmscout-imageb01f9c7844e896b3.png",
+  "cover": "/img/covers/heffem-friendlies-cover-55df2c1d.webp",
   "download_url": "https://www.fmscout.com/a-heffem-friendlies-fm27.html",
   "title": "Heffem Friendlies",
   "card_text": "Mod de Krysler76 para FM27 que organiza amistosos desde un calendario unificado, giras, trofeo propio y cantera en Windows y Mac.",
