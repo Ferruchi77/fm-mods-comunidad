@@ -1,0 +1,68 @@
+{
+  "authors": [
+    {
+      "ref": "fm-tigrotto"
+    }
+  ],
+  "modified": "2026-12-12",
+  "updates": [
+    {
+      "date": "2026-12-05",
+      "version": "V.1.0.1",
+      "note": "- CORRECCIÓN: Los avisos de gol ahora arrancan en equipos que cargan despacio, donde solo funcionaba la prueba con F8"
+    },
+    {
+      "version": "V.1.0.2",
+      "date": "2026-12-06",
+      "note": "- CORRECCIÓN: Las tarjetas de gol dejaban de salir tras el primer partido de la sesión; ahora salen en todos\n- CORRECCIÓN: Los nombres largos de equipo ya no se salen del marcador de la tarjeta\n- CORRECCIÓN: Se acabó el dorsal \"-1\" en amistosos y partidos de cantera\n- NUEVO: Selector de sonido de gol y volumen en el modo de colocación (Ctrl+Shift+D)"
+    },
+    {
+      "version": "V.1.0.6",
+      "date": "2026-12-07",
+      "note": "- CORRECCIÓN: Las tarjetas se aceleran cuando se acumulan goles, así cada gol de una jornada de copa llena tiene su tarjeta\n- CORRECCIÓN: Los goles marcados cerca del descanso y del pitido final se muestran en las pantallas del partido"
+    },
+    {
+      "date": "2026-12-07",
+      "version": "V.1.0.5",
+      "note": "- CORRECCIÓN: Abrir el informe de un jugador durante el partido ya no detiene las tarjetas de gol"
+    },
+    {
+      "date": "2026-12-07",
+      "version": "V.1.0.4",
+      "note": "- MEJORADO: El log ahora anota cada cambio de pantalla y cada gol que se quedó sin tarjeta, para encontrar las que faltan"
+    },
+    {
+      "date": "2026-12-07",
+      "note": "- CORRECCIÓN: Abrir el informe de un jugador durante el partido ya no descarta los goles que faltaban por mostrar\n- CORRECCIÓN: Ya cargan las fotos de packs de caras de regens (person/r-…) y los config.xml en subcarpetas de faces",
+      "version": "V.1.0.3"
+    },
+    {
+      "note": "- NUEVO: Tarjeta de saque inicial con el estadio, la capacidad, la hora y el tiempo\n- NUEVO: Tarjeta de gol opcional para los goles de tu propio partido, junto con el aviso de gol del juego\n- NUEVO: Tu propio sonido de gol: pon un archivo WAV en la carpeta sounds\n- NUEVO: Menú de Ctrl+Shift+D para activar o desactivar la tarjeta de saque inicial y los goles de tu partido\n- NUEVO: Los regens reciben la foto que el juego crea para ellos, con una silueta nueva cuando no hay ninguna foto\n- MEJORADO: Alineación más limpia de textos y escudos en las 506 ligas y copas\n- MEJORADO: Los clubes con el color principal casi negro usan su segundo color en las tarjetas",
+      "version": "V.1.0.7",
+      "date": "2026-12-10"
+    }
+  ],
+  "screenshots": [
+    "https://fmtigrotto.com/assets/img/matchday-kickoff.webp",
+    "https://fmtigrotto.com/assets/img/matchday-menu.webp",
+    "https://fmtigrotto.com/assets/img/matchday-cover.webp",
+    "https://fmtigrotto.com/assets/img/matchday-ingame-card.webp",
+    "https://fmtigrotto.com/assets/img/matchday-ingame-table.webp",
+    "https://fmtigrotto.com/assets/img/matchday-hero-pl.webp",
+    "https://fmtigrotto.com/assets/img/matchday-wall.webp"
+  ],
+  "featured": false,
+  "date": "2026-12-05",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://pbs.twimg.com/media/HYyFMowXgAAi1r6?format=jpg&name=large",
+  "download_url": "https://fmtigrotto.com/es/tools/matchday",
+  "title": "FM Tigrotto Matchday",
+  "card_text": "Plugin BepInEx 6 para FM27 con tarjetas de gol en vivo, tabla dinámica, 506 estilos de TV, sonidos y posición ajustable.",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "description": "FM Tigrotto Matchday es un plugin para Football Manager 27 mediante BepInEx 6 (IL2CPP) que muestra tarjetas de gol en tiempo real de otros partidos simultáneos de la jornada —con foto y dorsal del goleador, competición y jornada— seguidas de una tabla en vivo con estilo televisivo en 506 ligas y copas.\n\n**Características principales**\n- Tarjetas de gol y tabla en vivo: Muestra una tarjeta animada cuando marca otro partido de la competición durante el tuyo (con retrato del pack de caras o silueta por defecto, dorsal, etiquetas de penalti o propia puerta, escudos de tu carpeta graphics, competición, jornada y marcador global en eliminatorias de vuelta) y, a continuación, actualiza la tabla en vivo con marcadores simultáneos, flechas respecto al inicio de la jornada y colores de zona.\n- Estilos televisivos y personalización: Adapta colores y gráficos al estilo televisivo de 506 competiciones (con diseño de respaldo y logo de tu carpeta graphics para ligas sin estilo propio), permite mover y redimensionar la tarjeta en cualquier pantalla con Ctrl+Shift+D (guardando posición y tamaño para futuros partidos), probar una vista previa con F8, elegir entre 6 sonidos de gol o silenciarlos, se descarga de forma automática en segundo plano para el siguiente arranque y lee los archivos de configuración en BepInEx\\config\\fmtigrotto.matchday.cfg.\n- Bajo impacto en rendimiento: Comprueba los números del marcador aproximadamente una vez por segundo, calcula la tabla únicamente cuando se produce un gol y no dibuja nada cuando no hay avisos activos.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows y BepInEx 6 (Unity IL2CPP x64) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (Unity IL2CPP x64) en tu carpeta de Football Manager 27 y cierra el juego por completo.\n2. Descarga y extrae el archivo .zip dentro de la carpeta de plugins de BepInEx para obtener la carpeta FMTigrottoMatchday con sus dos archivos (el plugin y matchday.pak): Football Manager 27\\BepInEx\\plugins\\FMTigrottoMatchday\\\n3. Inicia Football Manager 27 y juega un partido para ver los avisos en vivo (o pulsa F8 para mostrar un gol de ejemplo y Ctrl+Shift+D para reposicionar y escalar la tarjeta; para desinstalar, cierra el juego y elimina la carpeta FMTigrottoMatchday)."
+}
