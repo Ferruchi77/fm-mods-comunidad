@@ -32,15 +32,15 @@
     }
   ],
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/U1YkKFPtAYZLlC4q7h1IhmfLFV3F9cXqm0pVhqQD.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/jFGxZkcYWowpxolT1wiVPCsI8Xd94MgXESdrwKE0.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/IlNQ6V7MEQIlXzWLDnFQCHuk1iOcUNcfpjD5feIi.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/HuElFRU9fPfpQsrwXtxiEdAVr84QtrLm2OFNqoKf.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/wNBqhQsKcsuJghnCGBhzc4qFNaA8QTN1w7klEnpO.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/NnBd41Ml8sqkhXQt911XDx0wtT29NRXWDDhpj74B.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/VkN2JjlifLqqOsCYh6txj0cRiu8d9TbIlyFocTJ8.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/mGgJfJQSlyDHUbqMKcQ8YF56VAu0ZvswKC0pSYUa.png",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/gJC22YjxLnr1LKzLisSytAlM3x1WVrHV2PWUDK93.png"
+    "/img/covers/megapack-marcadores-partido-s1-e1aee6af.webp",
+    "/img/covers/megapack-marcadores-partido-s2-1844f42c.webp",
+    "/img/covers/megapack-marcadores-partido-s3-a4ab2182.webp",
+    "/img/covers/megapack-marcadores-partido-s4-a74e31aa.webp",
+    "/img/covers/megapack-marcadores-partido-s5-5539622e.webp",
+    "/img/covers/megapack-marcadores-partido-s6-69e8626f.webp",
+    "/img/covers/megapack-marcadores-partido-s7-d08491bc.webp",
+    "/img/covers/megapack-marcadores-partido-s8-137b4011.webp",
+    "/img/covers/megapack-marcadores-partido-s9-03d1f6d6.webp"
   ],
   "featured": false,
   "date": "2026-04-13",
@@ -49,7 +49,7 @@
     "FM26",
     "FM27"
   ],
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/gDyvM16szgJeJGiWvradyRgSjWzQP7mUytwOzrJm.png",
+  "cover": "/img/covers/megapack-marcadores-partido-cover-a70d1324.webp",
   "download_url": "https://sortitoutsi.net/content/81797/fmscoreboard-megapack",
   "title": "FMScoreboard Megapack",
   "card_text": "Megapack de marcadores televisivos personalizados y oficiales para las principales ligas y torneos internacionales en FM.",
