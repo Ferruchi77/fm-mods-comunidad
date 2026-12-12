@@ -1,0 +1,23 @@
+{
+  "authors": [
+    {
+      "name": "Inohcanoss",
+      "url": "https://x.com/Inohcanoss"
+    }
+  ],
+  "modified": "2026-12-12",
+  "featured": false,
+  "date": "2026-12-08",
+  "status": "🟢 Publicado",
+  "fm_versions": [
+    "FM27"
+  ],
+  "cover": "https://static.wixstatic.com/media/f2d266_4ee7ef872a30491c9381e59103bfc259~mv2.jpg/v1/fill/w_740,h_413,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f2d266_4ee7ef872a30491c9381e59103bfc259~mv2.jpg",
+  "download_url": "https://inohcanoss93.wixsite.com/fmchilenos/post/parche-fifa-world-cup-u-17",
+  "title": "FIFA World Cup U-17",
+  "card_text": "Base de datos para FM27 que activa el Mundial Sub 17 y clasificatorios confederales con reglas, fechas, sedes, VAR, sorteos e historial.",
+  "categories": [
+    "editor-data"
+  ],
+  "description": "Parche FIFA World Cup U-17 y Clasificatorios para Football Manager 27 es una base de datos que activa el Mundial Sub-17 junto con todos los torneos clasificatorios de cada confederación, actualizando reglas, calendarios, sedes, plantillas, sorteos, ruedas de prensa e historiales de las competiciones.\n\n**Características principales**\n- Mundial Sub-17 y clasificatorios por confederación: Habilita la fase final del Mundial Sub-17 y los clasificatorios de cada confederación, con sedes neutrales, sedes confirmadas actualizadas, fechas de torneos y sorteos ajustadas, clasificatorio de Oceanía configurado como Sub-16 y corrección del historial de cada competición.\n- Normativa, plantillas y convocatorias: Actualiza las fechas de inscripción, el número máximo de jugadores de plantilla y la cantidad de suplentes en cada competición, además de configurar el uso o no uso del VAR según corresponda.\n- Presentación e interfaz de competición: Corrige los nombres oficiales y los colores de cada competición y actualiza el flujo de ruedas de prensa.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 e iniciar una partida nueva seleccionando el archivo de base de datos en la configuración inicial.\n\n**Instalación:**\n1. Descomprime el archivo descargado y copia su contenido en la carpeta de Football Manager 27 de tu usuario: C:\\Users\\XXXXX\\Documentos\\Sports Interactive\\Football Manager 27\n2. Abre Football Manager 27, selecciona iniciar una nueva carrera y haz clic arriba a la derecha en Base de Datos para marcar los parches que deseas activar.\n3. Completa la configuración de la partida y comienza la carrera."
+}
