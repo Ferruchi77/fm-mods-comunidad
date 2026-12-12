@@ -14,13 +14,13 @@
     }
   ],
   "screenshots": [
-    "https://fmshots.com/images/2026/11/12/heffem-27-skin-player-profileea187638592e3426.jpg",
-    "https://fmshots.com/images/2026/11/12/heffem-27-skin-club-overviewe5a9fe2297621946.jpg",
-    "https://fmshots.com/images/2026/11/12/heffem-27-skin-match-statsed9d7f21a6f46975.jpg",
-    "https://fmshots.com/images/2026/11/12/heffem-27-skin-tactics-instructions29d4bd4bf11e7a66.jpg",
-    "https://fmshots.com/images/2026/11/12/heffem-27-skin-player-comparison65cfcd2a9cb3908b.jpg",
-    "https://fmshots.com/images/2026/11/12/heffem-27-skin-player-profile-226bb7fbefbea2e66.jpg",
-    "https://fmshots.com/images/2026/11/12/heffem-27-skin-squad741684be2edd7460.jpg"
+    "/img/covers/heffem-skin-s1-7fb980d3.webp",
+    "/img/covers/heffem-skin-s2-8e1cc3d6.webp",
+    "/img/covers/heffem-skin-s3-6053e860.webp",
+    "/img/covers/heffem-skin-s4-e65381c8.webp",
+    "/img/covers/heffem-skin-s5-d5594ce8.webp",
+    "/img/covers/heffem-skin-s6-848af9c3.webp",
+    "/img/covers/heffem-skin-s7-c5d2cb30.webp"
   ],
   "featured": false,
   "date": "2026-11-09",
@@ -28,7 +28,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://www.fmscout.com/assets/downloads/fm27/heffem-27-skin.jpg",
+  "cover": "/img/covers/heffem-skin-cover-3a510d92.webp",
   "download_url": "https://www.fmscout.com/a-heffem-skin-fm27.html",
   "title": "Heffem Skin",
   "card_text": "\"Skin gratuito de Krysler para FM27 (27.2) con resumen tras resultado rápido, trofeos, pestaña gráficos, instalador y versión Mac.",
