@@ -30,7 +30,7 @@ test('la página de cada idioma lleva el formulario propio, con sus textos y sin
     // respaldo: el formulario externo sigue disponible debajo, abierto en pestaña nueva
     assert.match(h,/class="envio-fb"[^>]*>[^]*href="https:\/\/forms\.gle\/[^"]+" target="_blank" rel="noopener"/,l+': respaldo')}});
 test('la CSP deja a la página mandar el formulario a su propio dominio y nada más',()=>{
-  const h=rd('envia-tu-mod/index.html');assert.match(h,/connect-src 'self'[;"]/);assert.match(h,/form-action 'self'/)});
+  const h=rd('_headers').match(/^\/envia-tu-mod\/\*\n  Content-Security-Policy: (.*)$/m)[1];assert.match(h,/connect-src 'self'[;"]/);assert.match(h,/form-action 'self'/)});   // V3.13: la CSP va en _headers
 test('cada campo tiene su etiqueta y su mensaje de error accesible',()=>{
   const h=rd('envia-tu-mod/index.html');
   for(const id of ['f-title','f-url','f-author','f-author_url','f-desc','f-consent']){assert.match(h,new RegExp(`for="${id}"|<label class="cons"><input type="checkbox" id="${id}"`),id+' etiqueta');assert.match(h,new RegExp(`id="${id}-e" role="alert" hidden`),id+' error')}

@@ -78,8 +78,8 @@
       d.innerHTML='<b>Falta por revisar ('+L.length+'):</b><ul>'+L.map(x=>'<li>'+x.msg.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+(x.tab?' <i>· pestaña '+x.tab+'</i>':'')+'</li>').join('')+'</ul>';
       body.appendChild(d)});
   }
-  // Insignia de versión del proyecto (sale de /data/meta.json)
-  fetch('/data/meta.json').then(r=>r.json()).then(m=>{if(!m.version)return;const v=document.createElement('div');v.className='fm-ver';v.textContent='Panel '+m.version;document.body.appendChild(v)}).catch(()=>{});
+  // Insignia de versión del proyecto (sale de /admin/meta.json)
+  fetch('/admin/meta.json').then(r=>r.json()).then(m=>{if(!m.version)return;const v=document.createElement('div');v.className='fm-ver';v.textContent='Panel '+m.version;document.body.appendChild(v)}).catch(()=>{});
   // Acceso a la página de estadísticas y calidad
   {const l=document.createElement('a');l.className='fm-stats-link';l.href='/admin/estadisticas.html';l.target='_blank';l.textContent='📊 Estadísticas y calidad';document.body.appendChild(l)}
   const run=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{try{tabs();list();toasts()}catch(e){console.warn('ui.js',e)}})};

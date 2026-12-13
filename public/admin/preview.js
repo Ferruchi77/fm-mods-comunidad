@@ -4,7 +4,7 @@
   const H=window.h||(window.CMS&&window.CMS.h)||(window.React&&window.React.createElement);
   if(!window.CMS||!H||!window.FMFicha||!window.FMEstado){console.warn('Vista previa de la ficha no disponible');return}
   let META=null;
-  fetch('/data/meta.json').then(r=>r.json()).then(m=>{META=m}).catch(()=>{});
+  fetch('/admin/meta.json').then(r=>r.json()).then(m=>{META=m}).catch(()=>{});
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const isUrl=u=>/^https?:\/\/[^\s/$.?#][^\s]*$/i.test(u);
   const isImg=u=>isUrl(u)||/^(\/|blob:|data:image)/i.test(u);

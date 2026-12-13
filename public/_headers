@@ -1,6 +1,9 @@
-# Seguridad: nadie puede incrustar la web (el panel usa la vista previa en el mismo dominio) y se limitan permisos del navegador.
+# ÚNICO origen de cabeceras (V3.13 · SEG-22): este archivo + la CSP que build.js añade al final de dist/_headers (SEG-08). netlify.toml ya no lleva [[headers]] y vercel.json se eliminó (Vercel no lee _headers).
+# Seguridad: nadie puede incrustar la web (el panel usa la vista previa en el mismo dominio; X-Frame-Options se conserva y la CSP añade frame-ancestors) y se limitan permisos del navegador.
 /*
   X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin-allow-popups

@@ -33,7 +33,7 @@ test('I18N-01 · el texto en español sale de locales/es.json (claves legal_*), 
   assert.ok(!/\{(email|name|ana)\}/.test(pv+av),'marcador sin sustituir');
   assert.ok(!pv.includes('Estadísticas de visitas'),'sin analítica: sin sección (ANALYTICS vacía en la compilación base)');
   for(const l of Object.keys(PREF)){const js=rd(`js/i18n.${l}.js`);assert.ok(!/legal_/.test(js),`${l}: i18n.js sin claves legales`)}
-  assert.ok(!/legal_/.test(rd('data/meta.json')))});
+  assert.ok(!/legal_/.test(rd('admin/meta.json')))});
 
 test('I18N-01 · texto legal sin traducir: se ve en español marcado lang="es"; el traducido, no; nada falla',()=>{
   const T=X.crear();

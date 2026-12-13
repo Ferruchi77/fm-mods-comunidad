@@ -1,5 +1,5 @@
 // V3.8 · SEG-05 / SEG-06 / SEG-07 · Regresión: un borrador anónimo (estado «borrador», o el texto antiguo «🟡 Borrador / En revisión») NO
-// puede crear autores, salir en /data/meta.json o /data/search.json, entrar en el issue público de traducciones ni en el chequeo de enlaces.
+// puede crear autores, salir en /admin/meta.json o /data/search.json, entrar en el issue público de traducciones ni en el chequeo de enlaces.
 // Cada prueba reproduce el hallazgo de la auditoría V3.6 y se escribió ANTES del arreglo.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),os=require('os'),p=require('path'),http=require('http'),cp=require('child_process');
 const X=require('./_proyecto.js');
@@ -9,7 +9,7 @@ const anon=(i,st,extra={})=>X.ficha({title:`Borrador anónimo ${i} SECRETO${i}`,
 const pub=()=>X.ficha({title:'Mod revisado',description:'Descripción revisada del mod publicado, con texto suficiente.',authors:[{name:'Autor Revisado'}]});
 
 // ——— SEG-05 ———
-test('SEG-05 · syncAuthors ignora los borradores: no crea content/autores/<slug>.json, ni sale en /data/meta.json ni en /data/search.json',()=>{
+test('SEG-05 · syncAuthors ignora los borradores: no crea content/autores/<slug>.json, ni sale en /admin/meta.json ni en /data/search.json',()=>{
   const T=X.crear({'borr-1':anon(1,BORR[0]),'borr-2':anon(2,BORR[1]),'publicado':pub()});
   try{
     // 1) el paso de «Sincronizar autores» del workflow
@@ -20,7 +20,7 @@ test('SEG-05 · syncAuthors ignora los borradores: no crea content/autores/<slug
     assert.ok(!/Anónimo/.test(r.stdout),'ni lo menciona en el registro: '+r.stdout);
     // 2) el build completo (con la sincronización por defecto) y los datos públicos
     const b=X.compilar(T);assert.equal(b.r.status,0,b.r.stderr);
-    for(const f of ['data/meta.json','data/search.json']){const t=fs.readFileSync(p.join(b.out,f),'utf8');assert.ok(!/Anónimo|anon\d\.example|SECRETO/.test(t),f+' filtra datos de un borrador')}
+    for(const f of ['admin/meta.json','data/search.json']){const t=fs.readFileSync(p.join(b.out,f),'utf8');assert.ok(!/Anónimo|anon\d\.example|SECRETO/.test(t),f+' filtra datos de un borrador')}
     assert.ok(!fs.readdirSync(p.join(T,'content/autores')).some(f=>/anonimo/.test(f)))
   }finally{X.limpiar(T)}});
 test('SEG-05 · una ficha pasada a borrador deja de aportar autores nuevos, pero los autores ya creados no se borran',()=>{

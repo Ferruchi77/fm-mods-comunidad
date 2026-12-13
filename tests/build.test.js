@@ -19,7 +19,7 @@ test('las páginas ya traducidas no dejan atributos data-i18n sueltos ni textos 
     assert.ok(!/\{(h|n|v|t|x|ok|ko)\}/.test(h),'marcador sin sustituir')}});
 test('hay enlace «saltar al contenido», manifest, CSP y rating de accesibilidad básico',()=>{
   const h=rd('index.html');
-  assert.match(h,/class="skip"/);assert.match(h,/rel="manifest"/);assert.match(h,/Content-Security-Policy/);assert.match(h,/<main id="main"/)});
+  assert.match(h,/class="skip"/);assert.match(h,/rel="manifest"/);assert.ok(!/Content-Security-Policy/.test(h),'V3.13: la CSP ya no va en <meta> sino en _headers (tests/csp.test.js)');assert.match(h,/<main id="main"/)});
 test('la ficha incluye ¿te funciona?, compartir, favorito y migas con JSON-LD',()=>{
   const h=rd(`mod/${slugs[0]}/index.html`);
   assert.match(h,/data-works=/);assert.match(h,/class="box share"/);assert.match(h,/data-fav=/);assert.match(h,/BreadcrumbList/)});
@@ -381,21 +381,23 @@ test('V3.2 · sin analytics no hay ningún script de estadísticas y la CSP no s
   const src=read('build.js');assert.match(src,/analytics:process\.env\.ANALYTICS!==undefined\?process\.env\.ANALYTICS:'goatcounter:fmmods'/,'V3.3: por defecto GoatCounter «fmmods»; la variable ANALYTICS (también vacía) manda');
   for(const [l,pre] of Object.entries(PREF)){const h=rd(`${pre}index.html`);
     assert.ok(!/goatcounter|plausible|umami|cloudflareinsights|data-cf-beacon/i.test(h),`${l}: sin script de analítica`);
-    assert.ok(h.includes(`script-src 'self' 'unsafe-inline'; style-src`)&&h.includes(`connect-src 'self'; frame-src`),`${l}: CSP intacta`)}
+    }
+  const csp=rd('_headers').match(/^\/mod\/\*\n  Content-Security-Policy: (.*)$/m)[1];assert.ok(/script-src 'self'( 'sha256-[^']+')+; style-src/.test(csp)&&csp.includes(`connect-src 'self'; frame-src`),'V3.13: CSP en _headers sin hosts de analítica');
   assert.ok(!/Estadísticas de visitas/.test(rd('privacidad/index.html')),'Privacidad sin sección de estadísticas')});
 const buildAna=(v)=>{const out=fs.mkdtempSync(p.join(os.tmpdir(),'fm32-')),r2=cp.spawnSync(process.execPath,['build.js'],{env:{...process.env,OUT_DIR:out,SYNC_AUTHORS:'0',NO_STATS_FETCH:'1',ANALYTICS:v},encoding:'utf8'});return{out,r2,h:f=>fs.readFileSync(p.join(out,f),'utf8')}};
 test('V3.2 · con analytics se añade solo ese script, la CSP admite solo ese host y Privacidad lo explica',()=>{
   const CASOS=[['goatcounter:fmmods','GoatCounter','gc.zgo.at','fmmods.goatcounter.com'],['plausible:fmmods.com','Plausible','plausible.io','plausible.io'],['umami:123e4567-e89b-12d3-a456-426614174000@cloud.umami.is','Umami','cloud.umami.is','cloud.umami.is'],['cloudflare:0123456789abcdef0123456789abcdef','Cloudflare Web Analytics','static.cloudflareinsights.com','cloudflareinsights.com']];
   for(const [v,name,sh,ch] of CASOS){const {r2,h}=buildAna(v);assert.equal(r2.status,0,v+r2.stderr);
-    for(const f of ['index.html','en/index.html','mod/atmosfera-360/index.html']){const x=h(f),csp=x.match(/Content-Security-Policy" content="([^"]*)"/)[1];
+    const csp=h('_headers').match(/^\/mod\/\*\n  Content-Security-Policy: (.*)$/m)[1];
+    for(const f of ['index.html','en/index.html','mod/atmosfera-360/index.html']){const x=h(f);
       assert.equal((x.match(/<script[^>]*(goatcounter|plausible|umami|cloudflareinsights)[^>]*><\/script>/g)||[]).length,1,`${v} ${f}: un solo script`);
-      assert.ok(csp.includes(`script-src 'self' 'unsafe-inline' https://${sh};`),`${v}: script-src`);assert.ok(csp.includes(`connect-src 'self' https://${ch};`),`${v}: connect-src`);
+      assert.ok(new RegExp(`script-src 'self'( 'sha256-[^']+')+ https://${sh.replace(/\./g,'\\.')};`).test(csp),`${v}: script-src`);assert.ok(csp.includes(`connect-src 'self' https://${ch};`),`${v}: connect-src`);
       assert.ok(/default-src 'self'/.test(csp)&&/object-src 'none'/.test(csp)&&/form-action 'self'/.test(csp),`${v}: resto de la CSP igual`)}
     const pv=h('privacidad/index.html');assert.ok(pv.includes('Estadísticas de visitas')&&pv.includes(name)&&/no usa cookies/.test(pv),`${v}: Privacidad`)}});
 test('V3.2 · un valor de analytics mal escrito se ignora con aviso y no inyecta nada',()=>{
   for(const v of ['basura','goatcounter:','goatcounter:a"><script>x</script>','plausible:no es un dominio','umami:123@x.com','cloudflare:zzz']){const {r2,h}=buildAna(v);
     assert.equal(r2.status,0,v);assert.ok(/analytics «.*» no es válido/.test(r2.stderr+r2.stdout),`${v}: aviso`);
-    const x=h('index.html');assert.ok(!/goatcounter|plausible|umami|cloudflareinsights/i.test(x)&&!/<script>x<\/script>/.test(x),`${v}: sin script`);assert.ok(x.includes(`connect-src 'self'; frame-src`),`${v}: CSP intacta`)}});
+    const x=h('index.html');assert.ok(!/goatcounter|plausible|umami|cloudflareinsights/i.test(x)&&!/<script>x<\/script>/.test(x),`${v}: sin script`);assert.ok(h('_headers').match(/^\/mod\/\*\n  Content-Security-Policy: (.*)$/m)[1].includes(`connect-src 'self'; frame-src`),`${v}: CSP intacta`)}});
 test('V3.2 · los clics de Ko-fi (cabecera, ficha, aviso, pie) y «Descargar» llevan evento',()=>{
   for(const [l,pre] of Object.entries(PREF)){const h=rd(`${pre}mod/atmosfera-360/index.html`);
     for(const lugar of ['cabecera','ficha','pie'])assert.equal((h.match(new RegExp(`data-ev="kofi/${lugar}"`,'g'))||[]).length,1,`${l}: kofi/${lugar}`);
@@ -418,9 +420,10 @@ test('V3.2 · el dominio está en un solo sitio por archivo y coincide entre bui
 test('V3.3 · por defecto la web usa GoatCounter (fmmods) con la CSP mínima, y ANALYTICS vacía la desactiva',()=>{
   const out=fs.mkdtempSync(p.join(os.tmpdir(),'fm33-')),env={...process.env,OUT_DIR:out,SYNC_AUTHORS:'0',NO_STATS_FETCH:'1',STRICT:'1'};delete env.ANALYTICS;
   const r3=cp.spawnSync(process.execPath,['build.js'],{env,encoding:'utf8'});assert.equal(r3.status,0,r3.stderr+r3.stdout);
-  for(const f of ['index.html','en/index.html','mod/atmosfera-360/index.html']){const x=fs.readFileSync(p.join(out,f),'utf8'),csp=x.match(/Content-Security-Policy" content="([^"]*)"/)[1];
+  const csp=fs.readFileSync(p.join(out,'_headers'),'utf8').match(/^\/mod\/\*\n  Content-Security-Policy: (.*)$/m)[1];
+  for(const f of ['index.html','en/index.html','mod/atmosfera-360/index.html']){const x=fs.readFileSync(p.join(out,f),'utf8');
     assert.equal((x.match(/<script data-goatcounter="https:\/\/fmmods\.goatcounter\.com\/count" async src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/g)||[]).length,1,`${f}: un solo script de GoatCounter`);
-    assert.ok(csp.includes("script-src 'self' 'unsafe-inline' https://gc.zgo.at;")&&csp.includes("connect-src 'self' https://fmmods.goatcounter.com;"),`${f}: la CSP admite solo GoatCounter`)}
+    assert.ok(/script-src 'self'( 'sha256-[^']+')+ https:\/\/gc\.zgo\.at;/.test(csp)&&csp.includes("connect-src 'self' https://fmmods.goatcounter.com;"),`${f}: la CSP admite solo GoatCounter`)}
   const pv=fs.readFileSync(p.join(out,'privacidad/index.html'),'utf8');assert.ok(pv.includes('Estadísticas de visitas')&&pv.includes('GoatCounter')&&/no usa cookies/.test(pv),'Privacidad lo explica');
   assert.ok(!/goatcounter/i.test(rd('index.html')),'con ANALYTICS vacía (compilación base) no hay script')});
 test('V3.3 · calidad.json marca las fichas Imprescindible (feat) y el informe solo avisa',()=>{

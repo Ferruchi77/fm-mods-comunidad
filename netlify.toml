@@ -16,8 +16,4 @@
 
 [build.environment]
   NODE_VERSION = "22"
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
+# V3.13 · SEG-22: las cabeceras de seguridad viven solo en public/_headers (+ la CSP que genera build.js); aquí ya no hay [[headers]].
