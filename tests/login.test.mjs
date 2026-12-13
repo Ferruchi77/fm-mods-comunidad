@@ -75,20 +75,20 @@ const opener=origin=>{const got=[];let popup=null;return{origin,got,bind:w=>{pop
 const open=(op,html)=>{const dom=new JSDOM(html,{url:`${SITE}/api/callback?code=x&state=y`,runScripts:'dangerously',beforeParse:w=>{Object.defineProperty(w,'opener',{value:op,configurable:true})}});op.bind(dom.window);return dom};
 const OK=page('success',{token:TOKEN,provider:'github'});
 
-test('SEG-01 · una ventana de otro origen no recibe ni el saludo ni el token, aunque le escriba al popup',{skip:JSDOM?false:'jsdom no instalado (npm i --no-save jsdom)'},()=>{
+test('SEG-01 · una ventana de otro origen no recibe ni el saludo ni el token, aunque le escriba al popup',{skip:JSDOM?false:'jsdom no instalado (npm ci)'},()=>{
   const evil=opener(EVIL);open(evil,OK);
   assert.deepEqual(evil.got,[],'el saludo «authorizing:github» no va a «*»');
   evil.send('authorizing:github');evil.send('cualquier cosa');
   assert.deepEqual(evil.got,[],'el token no llega a otro origen');
   assert.ok(!evil.got.join('').includes(TOKEN))});
-test('SEG-01 · el panel (mismo origen) completa el saludo y recibe el token: el login sigue funcionando',{skip:JSDOM?false:'jsdom no instalado (npm i --no-save jsdom)'},()=>{
+test('SEG-01 · el panel (mismo origen) completa el saludo y recibe el token: el login sigue funcionando',{skip:JSDOM?false:'jsdom no instalado (npm ci)'},()=>{
   const panel=opener(SITE);open(panel,OK);
   assert.deepEqual(panel.got,['authorizing:github']);
   panel.send('authorizing:github');
   assert.equal(panel.got.length,2);
   const m=panel.got[1];assert.ok(m.startsWith('authorization:github:success:'));
   assert.deepEqual(JSON.parse(m.slice('authorization:github:success:'.length)),{token:TOKEN,provider:'github'})});
-test('SEG-01 · el mensaje de error también va solo al origen propio',{skip:JSDOM?false:'jsdom no instalado (npm i --no-save jsdom)'},()=>{
+test('SEG-01 · el mensaje de error también va solo al origen propio',{skip:JSDOM?false:'jsdom no instalado (npm ci)'},()=>{
   const evil=opener(EVIL),panel=opener(SITE),ERR=page('error',{message:'Usuario no autorizado'});
   open(evil,ERR);evil.send('authorizing:github');assert.deepEqual(evil.got,[]);
   open(panel,ERR);panel.send('authorizing:github');assert.ok(panel.got[1].startsWith('authorization:github:error:'))});

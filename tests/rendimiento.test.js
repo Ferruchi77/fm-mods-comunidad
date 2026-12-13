@@ -20,8 +20,7 @@ test('PER-01 · crea -320/-640 de las capturas (subidas y ya descargadas) sin to
   fs.rmSync(dir,{recursive:true,force:true})});
 
 // Compilación completa (la misma que build.test.js)
-const OUT=fs.mkdtempSync(p.join(os.tmpdir(),'per-'));
-const b=cp.spawnSync(process.execPath,['build.js'],{env:{...process.env,OUT_DIR:OUT,SYNC_AUTHORS:'0',NO_STATS_FETCH:'1',ANALYTICS:''},encoding:'utf8'});
+const {OUT,r:b}=require('./_sitio.js').sitio();   // V3.11 · TST-05: la misma compilación que build.test.js, compartida
 const rd=f=>fs.readFileSync(p.join(OUT,f),'utf8');
 const PREF={es:'',en:'en/',ca:'ca/',fr:'fr/',pt:'pt-br/',it:'it/'};
 

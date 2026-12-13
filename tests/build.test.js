@@ -1,7 +1,6 @@
 // Compila la web en una carpeta temporal y comprueba lo esencial de cada idioma y de las páginas nuevas.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),os=require('os'),p=require('path'),cp=require('child_process');
-const OUT=fs.mkdtempSync(p.join(os.tmpdir(),'fm-'));
-const r=cp.spawnSync(process.execPath,['build.js'],{env:{...process.env,OUT_DIR:OUT,SYNC_AUTHORS:'0',NO_STATS_FETCH:'1',STRICT:'1',ANALYTICS:''},encoding:'utf8'});   // V3.3: la compilación base va sin analítica (el valor por defecto se prueba aparte)
+const {OUT,r}=require('./_sitio.js').sitio();   // V3.11 · TST-05: compilación base compartida (sin analítica: el valor por defecto se prueba aparte)
 const rd=f=>fs.readFileSync(p.join(OUT,f),'utf8');
 const slugs=fs.readdirSync('content/mods').filter(f=>f.endsWith('.json')).map(f=>f.slice(0,-5));
 const PREF={es:'',en:'en/',ca:'ca/',fr:'fr/',pt:'pt-br/',it:'it/'};

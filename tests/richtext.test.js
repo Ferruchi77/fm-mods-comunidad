@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 let JSDOM=null;try{({JSDOM}=require('jsdom'))}catch{}
 const R=require('../public/admin/richtext.js');
 const d=JSDOM?new JSDOM('<body></body>').window.document:null;
-const skip=JSDOM?false:'jsdom no instalado (npm i --no-save jsdom)';
+const skip=JSDOM?false:'jsdom no instalado (npm ci)';
 const el=html=>{const e=d.createElement('div');e.innerHTML=html;return e};
 test('ida y vuelta: el marcado no cambia al pasar por el editor',{skip},()=>{
   for(const m of ['Hola mundo','L1\nL2\n\nPárrafo **negrita** y [color=#ff0000]rojo[/color]','- uno\n- dos **b**\n- [color=#00aa00]verde[/color]\n\nTras la lista','Intro:\n- a\n- b\nFin','[color=#ff0000]**rojo negrita**[/color] normal','a < b & c > d "q"'])

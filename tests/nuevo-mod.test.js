@@ -64,7 +64,7 @@ test('V3.3 · el script está enlazado en package.json (npm run nuevo) y no toca
 
 // V3.3 · informe de fichas incompletas en /admin/estadisticas.html (necesita jsdom; sin él se omite, igual que tests/richtext.test.js)
 let JSDOM=null;try{({JSDOM}=require('jsdom'))}catch{}
-test('V3.3 · el informe de fichas incompletas pone las Imprescindible primero, filtra, resume por campo y enlaza al panel',{skip:JSDOM?false:'jsdom no instalado (npm i --no-save jsdom)'},async()=>{
+test('V3.3 · el informe de fichas incompletas pone las Imprescindible primero, filtra, resume por campo y enlaza al panel',{skip:JSDOM?false:'jsdom no instalado (npm ci)'},async()=>{
   const html=fs.readFileSync('public/admin/estadisticas.html','utf8'),S=[{s:'a',t:'Alfa'},{s:'b',t:'Beta'},{s:'c',t:'Gamma'},{s:'d',t:'Delta'}],
     Q={mods:[{slug:'a',title:'Alfa',status:'x',feat:false,missing:['capturas']},{slug:'b',title:'Beta',status:'x',feat:true,missing:['capturas','texto breve']},{slug:'c',title:'Gamma',status:'x',feat:true,missing:[]},{slug:'d',title:'Delta',status:'x',feat:false,missing:[]}]};
   const dom=new JSDOM(html,{runScripts:'dangerously',url:'http://localhost/admin/estadisticas.html',beforeParse(w){w.fetch=u=>Promise.resolve({ok:true,json:()=>Promise.resolve(/search/.test(u)?S:/calidad/.test(u)?Q:{})})}});

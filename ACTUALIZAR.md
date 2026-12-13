@@ -28,7 +28,7 @@ git add -A
 git commit -m "V3.5"
 git push -u origin v3-5               # luego abre la pull request en GitHub
 ```
-Antes de subir puedes probar en tu ordenador: `npm i --no-save --no-package-lock sharp jsdom`, `npm test` y `STRICT=1 NO_STATS_FETCH=1 SYNC_AUTHORS=0 node build.js`. Después de fusionar: `git switch main && git pull`. Haz siempre `git pull` en `main` antes de crear una rama: el panel y los bots escriben ahí a diario.
+Antes de subir puedes probar en tu ordenador: `npm ci`, `npm test` y `STRICT=1 NO_STATS_FETCH=1 SYNC_AUTHORS=0 node build.js`. Después de fusionar: `git switch main && git pull`. Haz siempre `git pull` en `main` antes de crear una rama: el panel y los bots escriben ahí a diario.
 
 ## Sin vista previa
 `netlify.toml` tiene desactivados los despliegues de ramas y pull requests (ahorran créditos de Netlify). La comprobación de una pull request es el CI (pruebas + compilación estricta), no una web de prueba. Comprueba el resultado en la web real tras fusionar.
