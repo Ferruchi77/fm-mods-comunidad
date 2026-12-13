@@ -120,8 +120,6 @@
   "lb_close": "Fermer",
   "rep": "Signaler un lien mort",
   "rep_x": "Signaler un lien mort (via X)",
-  "rep_alt": "Votre messagerie ne s'ouvre pas ?",
-  "rep_xalt": "Prévenir via X",
   "sg_all_one": "Voir le résultat pour « {q} »",
   "sg_all_other": "Voir les {n} résultats pour « {q} »",
   "sg_none": "Aucun résultat pour « {q} »",
@@ -344,5 +342,10 @@
   "thx_msg": "Téléchargement ouvert. S'il vous a fait gagner du temps, offrez-nous un café.",
   "thx_close": "Fermer",
   "dlbar_aria": "Téléchargement rapide",
-  "nav_support": "Soutenir le site"
+  "nav_support": "Soutenir le site",
+  "seo_404_t": "Page introuvable | {name}",
+  "nf_h1": "Page introuvable",
+  "nf_p": "Ce lien n’existe pas ou la page a changé d’adresse. Essayez de chercher le mod dont vous avez besoin ou rendez-vous sur l’une de ces pages.",
+  "nf_links": "Pages utiles",
+  "rep_copy": "Copier l’adresse"
 }

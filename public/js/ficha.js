@@ -110,7 +110,7 @@ const make=ctx=>{
     if(m.install_path&&String(m.install_path).trim())return String(m.install_path).split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(path=>({label:'',path}));
     return autoPaths(m,vs)};
   const hist=m=>m.upd.length?`<div class="desc">${S('hist_h',null,'h2')}<ul class="tl">${m.upd.map(u=>`<li><time class="ud" datetime="${esc(u.date)}" data-d="long">${dt(u.date)}</time>${u.version?`<h3>${esc(u.version)}</h3>`:S('hist_upd',null,'h3')}${u.note?`<div class="rt">${rich(tx(u.note))}</div>`:''}</li>`).join('')}${m.date?`<li class="new"><time class="ud ud-new" datetime="${esc(m.date)}" data-d="long">${dt(m.date)}</time>${S('hist_init',null,'h3')}</li>`:''}</ul></div>`:'';
-  // Reportar enlace caído: correo (mailto) con asunto y cuerpo, más alternativas web por si no hay cliente de correo
+  // V3.12 · UI-11 · Reportar enlace caído: UN solo flujo. Enlace mailto con asunto y cuerpo + botón «Copiar dirección» (por si no hay cliente de correo). Sin correo configurado: solo X.
   const report=m=>{const url=`${C.url}/mod/${m.slug}/`,q=encodeURIComponent,subj=`Enlace caído: ${m.title}`,
     body=`Hola,\r\n\r\nEl enlace de descarga de «${m.title}» no funciona.\r\n\r\nFicha: ${url}\r\nEnlace roto: ${m.download_url}\r\n\r\nGracias.`,
     mail=C.email&&!/tudominio/.test(C.email)?C.email:'',
@@ -118,7 +118,7 @@ const make=ctx=>{
     // el asunto y el cuerpo del correo van siempre en español: es el idioma de quien los recibe
     A=(h,t,ext,k)=>`<a${k?I(k):''} href="${esc(h)}"${ext?' target="_blank" rel="noopener"':''}>${k?esc(T(k)):t}</a>`;
     if(!mail)return `<p class="rep-w">${A(x,'',1,'rep_x')}</p>`;
-    return `<p class="rep-w">${A(`mailto:${mail}?subject=${q(subj)}&body=${q(body)}`,'',0,'rep')}<span class="rep-alt"> · ${S('rep_alt')} ${A(`https://mail.google.com/mail/?view=cm&fs=1&to=${q(mail)}&su=${q(subj)}&body=${q(body)}`,'Gmail',1)} · ${A(`https://outlook.live.com/mail/0/deeplink/compose?to=${q(mail)}&subject=${q(subj)}&body=${q(body)}`,'Outlook',1)} · ${A(x,'',1,'rep_xalt')}</span></p>`};
+    return `<p class="rep-w">${A(`mailto:${mail}?subject=${q(subj)}&body=${q(body)}`,'',0,'rep')} <button class="btn small" type="button" data-copy="${esc(mail)}"${I('rep_copy')}>${esc(T('rep_copy'))}</button></p>`};
 
   // Cuerpo completo de la ficha (sin cabecera ni pie de la web)
   const detail=(m,opt={})=>{

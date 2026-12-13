@@ -120,8 +120,6 @@
   "lb_close": "Close",
   "rep": "Report broken link",
   "rep_x": "Report broken link (via X)",
-  "rep_alt": "Email app not opening?",
-  "rep_xalt": "Tell us on X",
   "sg_all_one": "See the result for “{q}”",
   "sg_all_other": "See all {n} results for “{q}”",
   "sg_none": "No results for “{q}”",
@@ -344,5 +342,10 @@
   "thx_msg": "Download opened. If it saved you time, buy us a coffee.",
   "thx_close": "Close",
   "dlbar_aria": "Quick download",
-  "nav_support": "Support the site"
+  "nav_support": "Support the site",
+  "seo_404_t": "Page not found | {name}",
+  "nf_h1": "Page not found",
+  "nf_p": "This link doesn’t exist or the page has moved. Try searching for the mod you need or head to one of these pages.",
+  "nf_links": "Useful pages",
+  "rep_copy": "Copy address"
 }

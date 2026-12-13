@@ -120,8 +120,6 @@
   "lb_close": "Tanca",
   "rep": "Informa d'un enllaç caigut",
   "rep_x": "Informa d'un enllaç caigut (per X)",
-  "rep_alt": "No s'obre el teu correu?",
-  "rep_xalt": "Avisa per X",
   "sg_all_one": "Veure el resultat de «{q}»",
   "sg_all_other": "Veure els {n} resultats de «{q}»",
   "sg_none": "Sense resultats per a «{q}»",
@@ -344,5 +342,10 @@
   "thx_msg": "Descàrrega oberta. Si t'ha estalviat temps, convida'ns a un cafè.",
   "thx_close": "Tanca",
   "dlbar_aria": "Descàrrega ràpida",
-  "nav_support": "Dona suport al web"
+  "nav_support": "Dona suport al web",
+  "seo_404_t": "Pàgina no trobada | {name}",
+  "nf_h1": "Pàgina no trobada",
+  "nf_p": "Aquest enllaç no existeix o la pàgina ha canviat de lloc. Prova de cercar el mod que necessites o entra per alguna d’aquestes pàgines.",
+  "nf_links": "Pàgines útils",
+  "rep_copy": "Copia l’adreça"
 }

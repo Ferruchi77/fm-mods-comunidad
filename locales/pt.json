@@ -120,8 +120,6 @@
   "lb_close": "Fechar",
   "rep": "Reportar link quebrado",
   "rep_x": "Reportar link quebrado (pelo X)",
-  "rep_alt": "Seu e-mail não abre?",
-  "rep_xalt": "Avisar pelo X",
   "sg_all_one": "Ver o resultado de “{q}”",
   "sg_all_other": "Ver os {n} resultados de “{q}”",
   "sg_none": "Nenhum resultado para “{q}”",
@@ -344,5 +342,10 @@
   "thx_msg": "Download aberto. Se isso economizou seu tempo, que tal nos pagar um café?",
   "thx_close": "Fechar",
   "dlbar_aria": "Download rápido",
-  "nav_support": "Apoie o site"
+  "nav_support": "Apoie o site",
+  "seo_404_t": "Página não encontrada | {name}",
+  "nf_h1": "Página não encontrada",
+  "nf_p": "Este link não existe ou a página mudou de lugar. Tente buscar o mod que você precisa ou acesse uma destas páginas.",
+  "nf_links": "Páginas úteis",
+  "rep_copy": "Copiar endereço"
 }
