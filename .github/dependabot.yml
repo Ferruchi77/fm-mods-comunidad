@@ -1,5 +1,6 @@
 # Dependabot: abre una PR cuando salga una versión nueva de las acciones de GitHub que usan los workflows
-# (así no vuelve a aparecer el aviso de «Node.js obsoleto»). El proyecto no tiene dependencias npm de build.
+# (así no vuelve a aparecer el aviso de «Node.js obsoleto») y de las dependencias npm de package.json / package-lock.json:
+# @netlify/blobs (la única de producción) y las devDependencies (sharp, jsdom y, desde V3.11, decap-cms).
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -8,4 +9,12 @@ updates:
       interval: weekly
     commit-message:
       prefix: "chore(deps)"
+    labels: [dependencias]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
     labels: [dependencias]

@@ -18,16 +18,17 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
       - run: node build.js --authors-only
       - name: Imágenes (solo si hay algo que hacer)
         run: |
           if node scripts/imagenes.js --dry | grep -qE '^(↓|⚙)'; then
-            npm i --no-save --no-package-lock sharp
+            npm ci
             node scripts/imagenes.js
           fi
       - name: Comprobar que no hay imágenes rotas (si falla, no se hace commit)
