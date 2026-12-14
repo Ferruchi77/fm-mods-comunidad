@@ -102,7 +102,7 @@ test('V1.9 · panel: guardar publica directo (sin flujo editorial) y descripció
   const c=read('public/admin/config.yml'),ix=read('public/admin/index.html');
   assert.ok(/^publish_mode: simple$/m.test(c)&&!/^publish_mode: editorial_workflow/m.test(c));
   assert.ok(/name: description, widget: fmrich/.test(c)&&/name: note, widget: fmrich/.test(c));
-  assert.ok(/registerWidget\('fmrich'/.test(read('public/admin/widgets.js')));
+  assert.ok(/registerWidget\('fmrich'/.test(read('public/js/widgets.js')));
   assert.ok(ix.indexOf('richtext.js')>-1&&ix.indexOf('richtext.js')<ix.indexOf('widgets.js'));
   assert.ok(/text-align:justify/.test(read('public/admin/admin.css'))&&/text-align:justify/.test(read('public/admin/preview.css')))});
 test('V1.9 · GitHub Actions: sin acciones de Node 20 y con Node moderno',()=>{
@@ -226,7 +226,7 @@ test('V2.5 · enlaces de descarga por versión: un botón por versión (la más 
   fs.rmSync(T,{recursive:true,force:true});
 });
 test('V2.5 · el panel ofrece el campo de enlaces por versión y el número de descargas va en verde de acento',()=>{
-  const cfg=read('public/admin/config.yml'),w=read('public/admin/widgets.js'),css=read('public/css/style.css');
+  const cfg=read('public/admin/config.yml'),w=read('public/js/widgets.js'),css=read('public/css/style.css');
   assert.match(cfg,/name: download_urls, widget: fmlinks, required: false/);assert.match(w,/registerWidget\('fmlinks'/);assert.match(read('public/admin/ui.js'),/'download_url','download_urls'/);
   assert.match(css,/\.st \.dl\{[^}]*color:var\(--act\)/);assert.match(css,/\.fst>\.dlc,\.fst>\.dlc b\{color:var\(--act\)\}/);
   for(const l of ['es','en','ca','fr','pt','it'])assert.match(JSON.parse(read('locales/'+l+'.json')).dl_btn_ver,/\{v\}/);
@@ -254,7 +254,7 @@ test('V2.6 · la ficha muestra las listas numeradas (<ol>) y respeta la numeraci
 test('V2.6 · el panel trae un autor preparado en los mods nuevos y el botón de lista numerada',()=>{
   const cfg=read('public/admin/config.yml'),i=cfg.indexOf('name: authors'),blk=cfg.slice(i,i+400);
   assert.match(blk,/widget: list\s+default: \[\{\}\]/);
-  assert.match(read('public/admin/widgets.js'),/insertOrderedList/);
+  assert.match(read('public/js/widgets.js'),/insertOrderedList/);
   assert.match(read('public/css/style.css'),/\.rt ol\{/);
 });
 
@@ -329,13 +329,12 @@ test('V3.1 · con /api/stats al compilar, el mensaje suma las descargas con el f
   assert.ok(es.includes('Ya se han hecho 12.345 descargas'),'es: 12.345');
   assert.ok(en.includes('12,345 downloads through this site so far'),'en: 12,345')});
 test('V3.1 · aviso tras la descarga: una vez por sesión, no vuelve en 24 h tras cerrarlo y no roba el foco',()=>{
-  const src=read('public/js/app.js'),a=src.indexOf('// V3.1·thx:start'),b=src.indexOf('// V3.1·thx:end');
-  assert.ok(a>0&&b>a,'bloque del aviso localizado');
+  const AV=require('../public/js/aviso.js');   // V3.14 · COD-07: módulo UMD (antes se recortaba el texto de app.js)
   const DAY=864e5,mkEl=()=>{const e={children:[],cls:new Set(),attrs:{},ls:{},dataset:{}};e.classList={add:c=>e.cls.add(c),remove:c=>e.cls.delete(c)};e.setAttribute=(k,v)=>{e.attrs[k]=v};e.addEventListener=(t,f)=>{e.ls[t]=f};e.appendChild=c=>{e.children.push(c);return c};e.append=(...c)=>e.children.push(...c);e.focus=()=>{throw new Error('el aviso no debe robar el foco')};let t='';Object.defineProperty(e,'textContent',{get:()=>t,set:v=>{t=v;e.children=[]}});return e};
   const make=(store,sess,links=[1])=>{const box={},ss={getItem:k=>sess[k]??null,setItem:(k,v)=>{sess[k]=v}},
     ls={get:(k,d)=>store[k]==null?d:JSON.parse(store[k]),set:(k,v)=>{store[k]=JSON.stringify(v)}},
     doc={createElement:mkEl,body:{appendChild:e=>{box.el=e}},querySelector:()=>({href:'https://ko-fi.com/x'})};
-    const thx=new Function('dlLinks','document','ls','tr','DAY','sessionStorage',src.slice(a,b)+';return thx')(links,doc,ls,k=>k,DAY,ss);return{thx,box}};
+    const thx=AV.make({dlLinks:links,document:doc,win:{sessionStorage:ss},ls,tr:k=>k});return{thx,box}};
   assert.equal(make({},{},[]).thx,null,'sin enlaces de descarga no hay aviso');
   const store={},sess={},A=make(store,sess);
   assert.equal(A.thx.show(),true,'primera descarga: se muestra');
@@ -356,7 +355,7 @@ test('V3.1 · el CSS define la barra móvil (solo <920 px, sin imprimir, con zon
   assert.match(css,/@media print\{\.dlbar,\.thx,/,'no se imprime');
   assert.match(css,/\.dlbar\{[^}]*background:var\(--hdbg\)/,'usa variables de tema (claro y oscuro)');
   assert.match(js,/IntersectionObserver\(es=>es\.forEach\(e=>bar\.classList\.toggle\('off'/,'JS que oculta la barra');
-  assert.ok(js.includes("'fm_thx_off'")&&js.includes('1*DAY'))});
+  assert.ok(read('public/js/aviso.js').includes("'fm_thx_off'")&&read('public/js/aviso.js').includes('1*DAY'))});
 test('V3.1 · el botón de la taza del encabezado tiene etiqueta accesible en cada idioma',()=>{
   for(const [l,pre] of Object.entries(PREF)){const d=JSON.parse(read(`locales/${l}.json`)),h=rd(`${pre}mod/atmosfera-360/index.html`);
     assert.ok(h.includes(`class="x kofi"`)&&h.includes(`aria-label="${d.kofi_label.replace(/'/g,'&#39;')}"`),`${l}: etiqueta de la taza`)}});
@@ -402,10 +401,9 @@ test('V3.2 · los clics de Ko-fi (cabecera, ficha, aviso, pie) y «Descargar» l
   for(const [l,pre] of Object.entries(PREF)){const h=rd(`${pre}mod/atmosfera-360/index.html`);
     for(const lugar of ['cabecera','ficha','pie'])assert.equal((h.match(new RegExp(`data-ev="kofi/${lugar}"`,'g'))||[]).length,1,`${l}: kofi/${lugar}`);
     assert.ok(rd(`${pre}index.html`).includes('data-ev="kofi/portada"'),`${l}: kofi/portada`)}
-  const js=read('public/js/app.js');assert.ok(js.includes("a.dataset.ev='kofi/aviso'"),'aviso tras la descarga');assert.ok(js.includes("track('descarga',slug)"),'descarga')});
+  const js=read('public/js/app.js');assert.ok(read('public/js/aviso.js').includes("a.dataset.ev='kofi/aviso'"),'aviso tras la descarga');assert.ok(js.includes("track('descarga',slug)"),'descarga')});
 test('V3.2 · track() habla con GoatCounter, Plausible o Umami, no hace nada sin ellos y nunca lanza error',()=>{
-  const src=read('public/js/app.js'),a=src.indexOf('// V3.2·track:start'),b=src.indexOf('// V3.2·track:end');assert.ok(a>0&&b>a);
-  const run=win=>new Function('window',src.slice(a,b)+';return track')(win);
+  const run=win=>require('../public/js/eventos.js').make(win);   // V3.14 · COD-07: módulo UMD
   const gc=[];run({goatcounter:{count:o=>gc.push(o)}})('kofi','ficha');assert.deepEqual(gc,[{path:'ev/kofi/ficha',title:'kofi · ficha',event:true}]);
   const pl=[];run({plausible:(...x)=>pl.push(x)})('descarga','mod-x');assert.deepEqual(pl,[['descarga',{props:{lugar:'mod-x'}}]]);
   const um=[];run({umami:{track:(...x)=>um.push(x)}})('kofi');assert.deepEqual(um,[['kofi',undefined]]);
@@ -432,3 +430,12 @@ test('V3.3 · calidad.json marca las fichas Imprescindible (feat) y el informe s
   const imp=slugs.filter(s=>{const m=JSON.parse(read(`content/mods/${s}.json`));return m.featured===true||(m.badges||[]).includes('Imprescindible')});
   assert.ok(imp.every(s=>q.find(m=>m.slug===s).feat),'las Imprescindible salen con feat:true');
   assert.equal(r.status,0,'fichas incompletas no hacen fallar la compilación estricta');assert.ok(/imprescindibles; detalle/.test(r.stdout),'el build resume cuántas imprescindibles están incompletas')});
+
+// V3.14 · COD-12 · la petición de estadísticas del build espera poco: un /api/stats que no contesta no alarga la compilación ni la tumba.
+test('COD-12 · /api/stats sin respuesta: el build termina en pocos segundos, sin descargas totales',async()=>{
+  const http=require('http'),srv=http.createServer(()=>{/* nunca contesta */});
+  await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));
+  const out=fs.mkdtempSync(p.join(os.tmpdir(),'fm312-')),t0=Date.now(),code=await new Promise(ok=>cp.spawn(process.execPath,['build.js'],{env:{...process.env,OUT_DIR:out,SYNC_AUTHORS:'0',URL:`http://127.0.0.1:${srv.address().port}`},stdio:'ignore'}).on('close',ok)),ms=Date.now()-t0;
+  srv.closeAllConnections&&srv.closeAllConnections();srv.close();
+  const es=fs.readFileSync(p.join(out,'mod/atmosfera-360/index.html'),'utf8');fs.rmSync(out,{recursive:true,force:true});
+  assert.equal(code,0);assert.ok(ms<7000,`el build tardó ${ms} ms esperando a /api/stats`);assert.ok(!/Ya se han hecho \d/.test(es),'sin datos: no muestra descargas totales')});

@@ -14,7 +14,7 @@ test('UI-11 · los 5 puntos salen del componente con su evento kofi/<lugar> (avi
     assert.equal(ev(home,'cabecera'),1,l);assert.equal(ev(home,'portada'),1,l);assert.equal(ev(home,'pie'),1,l);
     assert.equal(ev(fic,'ficha'),1,l);assert.equal(ev(fic,'cabecera'),1,l);assert.equal(ev(fic,'pie'),1,l);
     assert.ok(/<div class="box donate">/.test(home)&&/<div class="box donate donate-c">/.test(fic),l)}
-  assert.ok(fs.readFileSync('public/js/app.js','utf8').includes("a.dataset.ev='kofi/aviso'"))});
+  assert.ok(fs.readFileSync('public/js/aviso.js','utf8').includes("a.dataset.ev='kofi/aviso'"))});
 
 test('UI-11 · «reportar enlace»: un solo flujo (mailto + copiar dirección), sin Gmail, Outlook ni X de reserva',()=>{
   for(const [l,pre] of Object.entries(PREF)){

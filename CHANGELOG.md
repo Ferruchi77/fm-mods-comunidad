@@ -2,6 +2,20 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.14 (deuda de código, sin cambios de comportamiento)
+- **COD-01:** una sola copia de `richtext.js` y `widgets.js` (en `public/js/`, versionadas con `?v=` como `ficha.js`); se borran las de `public/admin/`.
+- **COD-04:** `lib/util.js` con un solo `slugify` y un solo hash de texto (+ `readJson`), y `tests/util.test.js` de paridad con las cinco copias anteriores.
+- **COD-02:** `public/js/marcado.js`, tokenizador UMD compartido por `rich()` (web) y el editor del panel.
+- **COD-06 (parcial):** `needs`/`provides` explícitos en cada módulo de `lib/` (orden en `lib/orden.js`, comprobado al cargar en `build.js` y en `tests/modulos.test.js`). **Pendiente:** el commit solo de formato (Prettier, 120 columnas); no había Prettier ni red. Ejecutarlo en un commit exclusivo, sin otros cambios, y comprobar que `dist/` no cambia.
+- **COD-09:** el build ya no escribe en `content/`; los autores nuevos los crea `node scripts/sync-autores.js` (el workflow lo llama así). `SYNC_AUTHORS` deja de hacer algo.
+- **COD-07:** `track()` y el aviso de descarga salen de `app.js` a `public/js/eventos.js` y `aviso.js` (UMD, probados directamente).
+- **COD-08:** fuera los oyentes de `fm:lang` (nadie lo emite), el `prev` del voto (el servidor lo ignora), `XU2` (usa `XU`) y `SZ_REL`. **Sin tocar a propósito:** `cut`/`exc` (umbrales distintos), `scripts/migrar-cms.js` (sigue en el README) y la escritura de `fm_rate_sync`.
+- **COD-10:** un JSON roto aborta el build nombrando el archivo.
+- **COD-12:** la petición a `/api/stats` del build espera como máximo 3 s.
+- **COD-13:** fábrica `perVersionControl()` para `fmpaths` y `fmlinks`.
+- **COD-14:** `decap-cms` fijado a `3.17.1` (sin `^`) y `tests/decap-ui.test.js` (versión + test de humo de `ui.js` en jsdom; se salta si jsdom no está instalado).
+- Las páginas generadas salen byte a byte iguales; cambian solo los `.js` tocados, `sw.js`, `admin/index.html` y los `?v=`. No toca `content/`. La versión visible sigue en V3.13 (subirla cambiaría el pie de todas las páginas).
+
 ## V3.13 (CSP por cabecera)
 - **SEG-08 · CSP real (alta):** la CSP de `<meta>` con `'unsafe-inline'` pasa a cabecera. `lib/salida.js` recorre los `.html` generados, calcula el sha256 de cada `<script>` inline (el JSON-LD no cuenta: no ejecuta código) y escribe la CSP al final de `dist/_headers`, una regla por carpeta de primer nivel con páginas (nunca `/*`, para que no se sume a la del panel). Públicas: sin `unsafe-inline` en `script-src` ni en `style-src`; `style-src-attr 'unsafe-inline'` se conserva solo para atributos `style=""` con colores variables (`ficha.js`, `richtext.js`). `/admin/*` lleva CSP propia (hashes de sus scripts y de los `onload`/`onerror` de la vista previa, `'wasm-unsafe-eval'`, `style-src 'unsafe-inline'`, `connect-src https:`). `X-Frame-Options` se conserva y se añade `frame-ancestors 'self'`. Con AdSense la CSP pública se omite, como antes.
 - **SEG-22 · un único origen de cabeceras (baja):** `X-Content-Type-Options` y `Referrer-Policy` pasan de `netlify.toml` a `public/_headers`; se quita el bloque `[[headers]]` y se elimina `vercel.json` (Vercel no lee `_headers`). El `ignore` de `netlify.toml` no cambia: ya cubre `public/`, `lib/`, `build.js` y `netlify.toml`.

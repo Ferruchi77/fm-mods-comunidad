@@ -1,7 +1,7 @@
 // Editor de texto enriquecido del panel (V1.9): conversión marcado ⇄ HTML del editor. Necesita jsdom (la acción «Comprobar» lo instala; sin él se omite).
 const test=require('node:test'),assert=require('node:assert/strict');
 let JSDOM=null;try{({JSDOM}=require('jsdom'))}catch{}
-const R=require('../public/admin/richtext.js');
+const R=require('../public/js/richtext.js');
 const d=JSDOM?new JSDOM('<body></body>').window.document:null;
 const skip=JSDOM?false:'jsdom no instalado (npm ci)';
 const el=html=>{const e=d.createElement('div');e.innerHTML=html;return e};

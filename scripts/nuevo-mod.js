@@ -29,7 +29,7 @@ function parseMeta(html,base){
   if(image){try{image=new URL(image,base).href}catch{image=''}if(!/^https?:\/\//i.test(image))image=''}
   return{title:title.slice(0,120),description:(M['og:description']||M['twitter:description']||M.description||'').slice(0,2000),image,site}}
 
-const slugify=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' y ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');
+const {slugify}=require('../lib/util.js');   // V3.14 · COD-04
 const today=d=>{const x=d||new Date();return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
 const isUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'}catch{return false}};
 

@@ -23,9 +23,15 @@ if(C.domain&&!process.env.URL)C.url='https://'+String(C.domain).trim().replace(/
 // El orden importa: es el mismo en que estaba el código cuando era un solo archivo. Las páginas (pag-*.js) reciben además RX
 // (lo de la página que se está generando: idioma, carpeta de salida, funciones locales).
 const BX={fs,p,C};
-const cargar=(n,RX)=>Object.assign(RX||BX,require('./lib/'+n+'.js')(BX,RX));
-for(const n of ["analitica", "catalogo", "idiomas", "traducciones", "autores", "fichas", "componentes", "datos", "tarjeta", "layout"])cargar(n);
-const PAGINAS=["pag-inicio", "pag-ficha", "pag-autores", "pag-categorias", "pag-comunidad", "pag-novedades", "pag-estaticas"];
+const ORDEN=require('./lib/orden.js');
+// V3.14 · COD-06: cada módulo declara lo que necesita y lo que aporta; si falta algo o devuelve otra cosa, falla aquí con el nombre del módulo (en vez de un «undefined» más tarde).
+const cargar=(n,RX)=>{const m=require('./lib/'+n+'.js'),T=RX||BX,falta=[...(m.needs||[]).filter(k=>!(k in BX)),...(m.needsRx||[]).filter(k=>!(RX&&k in RX))];
+  if(falta.length)throw new Error(`lib/${n}.js necesita «${falta.join('», «')}» y ningún módulo anterior lo ha creado`);
+  const r=m(BX,RX),dado=Object.keys(r).sort().join(),dec=[...(m.provides||[])].sort().join();
+  if(dado!==dec)throw new Error(`lib/${n}.js devuelve [${dado}] pero declara provides [${dec}]`);
+  return Object.assign(T,r)};
+for(const n of ORDEN.BASE)cargar(n);
+const PAGINAS=ORDEN.PAGINAS;
 const renderSite=Lang=>{
 const RX={L:Lang};
 BX.CUR=Lang;BX.BASE=BX.LM[Lang].slug?'/'+BX.LM[Lang].slug:'';BX.F.setLocale(BX.LM[Lang].loc);RX.OL=BX.OUT+BX.BASE;
@@ -34,4 +40,4 @@ for(const n of PAGINAS)cargar(n,RX);
 };
 for(const Lang of BX.LANGS)renderSite(Lang);
 BX.CUR='es';BX.BASE='';BX.F.setLocale('es-ES');for(const c of Object.values(BX.CATS))c.n=c.n0;
-cargar('salida');
+for(const n of ORDEN.FINAL)cargar(n);

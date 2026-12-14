@@ -4,18 +4,17 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 (()=>{const bt=document.getElementById('feat-toggle');if(!bt)return;const root=document.documentElement;
   const paint=()=>{const open=root.getAttribute('data-feat')!=='0',k=open?'feat_hide':'feat_show';bt.setAttribute('aria-expanded',open);bt.dataset.i18n=k;bt.textContent=window.FMi18n?FMi18n.t(k):k;bt.classList.toggle('closed',!open)};
   bt.addEventListener('click',()=>{const open=root.getAttribute('data-feat')!=='0';root.setAttribute('data-feat',open?'0':'1');try{localStorage.setItem('fm_feat',open?'0':'1')}catch{}paint()});
-  paint();addEventListener('fm:lang',paint)})();
+  paint()})();
 // i18n (public/js/i18n.js se carga antes): tr = texto traducido, trp = con plural (clave_one / clave_other)
 const i18n=window.FMi18n||{t:k=>k,tp:k=>k,locale:'es-ES',base:'',lang:'es'},B=i18n.base,tr=(k,v)=>i18n.t(k,v),trp=(k,n,v)=>i18n.tp(k,n,v);
 const q=$('#q'),grid=$('#grid'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 // Portada: la lupa de la cabecera lleva al buscador grande del hero
 const sb=$('.sbtn');if(sb&&q)sb.addEventListener('click',e=>{e.preventDefault();q.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>q.focus({preventScroll:true}),250)});
 $$('[data-copy]').forEach(b=>b.setAttribute('aria-live','polite'));
-let syncTheme=()=>{};
 const th=$('#theme');
 if(th){const cur=()=>document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';
   const sync=()=>{const l=cur()==='light';th.setAttribute('aria-label',tr(l?'theme_to_dark':'theme_to_light'));th.title=th.getAttribute('aria-label')};
-  syncTheme=sync;sync();th.addEventListener('click',()=>{const t=cur()==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('fm_theme',t)}catch{}sync()})}
+  sync();th.addEventListener('click',()=>{const t=cur()==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('fm_theme',t)}catch{}sync()})}
 const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 // Fichas renombradas: pasa tus favoritos, «me gusta» y valoraciones guardados en este navegador del slug antiguo al nuevo (window.FM_REN lo pone build.js)
 (()=>{const R=window.FM_REN;if(!R)return;try{
@@ -189,34 +188,16 @@ if(rb){
     b.addEventListener('click',e=>{const v=val(e);const slug=rb.dataset.rate,R=ls.get('fm_rate',{}),SY=ls.get('fm_rate_sync',{}),prev=R[slug]||0,s=stat(slug);
       R[slug]=v;ls.set('fm_rate',R);hov=0;
       S[slug]=prev?{...s,ratingSum:s.ratingSum+v-prev}:{...s,ratingSum:s.ratingSum+v,ratingCount:s.ratingCount+1};renderDetail();
-      post(slug,'rate',{value:v,prev:SY[slug]?prev:0}).then(r=>{if(r){S[slug]=r;SY[slug]=1;ls.set('fm_rate_sync',SY);renderDetail()}})})});
+      post(slug,'rate',{value:v}).then(r=>{if(r){S[slug]=r;SY[slug]=1;ls.set('fm_rate_sync',SY);renderDetail()}})})});
   rb.addEventListener('mouseleave',()=>{hov=0;renderDetail()})}
 // V3.2 · eventos de estadísticas (sin cookies). Solo hacen algo si la página cargó un script de analítica; nunca lanzan error. Los enlaces de Ko-fi llevan data-ev="kofi/<lugar>" y «Descargar» manda «descarga» con el mod.
-// V3.2·track:start
-const track=(name,place)=>{try{
-  if(window.goatcounter&&typeof window.goatcounter.count==='function')window.goatcounter.count({path:'ev/'+name+(place?'/'+place:''),title:name+(place?' · '+place:''),event:true});
-  else if(typeof window.plausible==='function')window.plausible(name,place?{props:{lugar:place}}:undefined);
-  else if(window.umami&&typeof window.umami.track==='function')window.umami.track(name,place?{lugar:place}:undefined)}catch{}};
-// V3.2·track:end
+const track=FMEventos.make(window);   // V3.14 · COD-07: public/js/eventos.js
 document.addEventListener('click',e=>{const a=e.target&&e.target.closest?e.target.closest('[data-ev]'):null;if(a){const [n,pl]=String(a.dataset.ev).split('/');track(n,pl)}});
 // V3.1 · barra de descarga (móvil): se oculta mientras se ve el botón de la caja de descarga
 (()=>{const bar=$('[data-dlbar]'),btn=$('.dlbox .btn.big');if(!bar||!btn||!('IntersectionObserver' in window))return;
   new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle('off',e.isIntersecting)),{threshold:.5}).observe(btn)})();
 // V3.1 · aviso tras abrir una descarga: discreto, no roba el foco (role=status), se puede cerrar, una vez por sesión y, tras cerrarlo, no vuelve en 24 h
-// V3.1·thx:start
-const thx=(()=>{if(!dlLinks.length)return null;
-  const box=document.createElement('div');box.className='thx';box.setAttribute('role','status');document.body.appendChild(box);
-  let seen=false;try{seen=sessionStorage.getItem('fm_thx_s')==='1'}catch{}
-  const off=()=>{const t=+ls.get('fm_thx_off',0);return t>0&&Date.now()-t<1*DAY};
-  const done=()=>{ls.set('fm_thx_off',Date.now());box.textContent='';box.classList.remove('on')};
-  return{show(){if(seen||off())return false;seen=true;try{sessionStorage.setItem('fm_thx_s','1')}catch{}
-    box.textContent='';const p=document.createElement('p');p.textContent=tr('thx_msg');
-    const row=document.createElement('div');row.className='thx-b';
-    const k=document.querySelector('.x.kofi');
-    if(k){const a=document.createElement('a');a.className='btn small primary';a.href=k.href;a.target='_blank';a.rel='noopener';a.dataset.ev='kofi/aviso';a.textContent=tr('kofi_label');a.addEventListener('click',done);row.appendChild(a)}
-    const c=document.createElement('button');c.type='button';c.className='btn small';c.textContent=tr('thx_close');c.addEventListener('click',done);row.appendChild(c);
-    box.append(p,row);box.classList.add('on');return true}}})();
-// V3.1·thx:end
+const thx=FMAviso.make({dlLinks,document,win:window,ls,tr});   // V3.14 · COD-07: public/js/aviso.js
 dlLinks.forEach(a=>a.addEventListener('click',()=>{const slug=a.dataset.dlc,D=ls.get('fm_dl',[]);if(!D.includes(slug)){ls.set('fm_dl',[...D,slug]);post(slug,'download')}track('descarga',slug);if(thx)thx.show()}));
 // Favorito (botón de la ficha)
 const favBtn=$('[data-fav]');
@@ -237,7 +218,6 @@ if(wk)wk.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b
   post(slug,'works',{ver:v,value:val}).then(r=>{if(r){S[slug]=r;renderWorks()}})});
 renderWorks();
 renderDetail();
-addEventListener('fm:lang',()=>{syncTheme();renderCards();renderDetail();onStats()});
 if($('[data-s]')||likeBtn||rb){const off=()=>$$('[data-stats-off]').forEach(e=>{e.hidden=false});
   if($('[data-s]')||likeBtn||rb)fetch('/api/stats').then(r=>r.ok?r.json():null).then(d=>{if(!d){off();return}S=d;loaded=true;renderCards();renderDetail();onStats()}).catch(off)}
 // Visor de imágenes (lightbox)

@@ -11,11 +11,11 @@
 // V2.8 · NADA de lo que pase aquí devuelve código de fallo: un archivo ilegible, una entrada incompleta o un texto que ya no coincide se tratan como «pendientes» y se avisan.
 // Para corregir una traducción a mano, edita su entrada en content/traducciones.json; no se toca mientras el texto original no cambie.
 // «pt» = portugués de Brasil.
-const fs=require('fs'),p=require('path'),crypto=require('crypto');
+const fs=require('fs'),p=require('path');
 const {isDraft}=require('../lib/estado.js');   // V3.8 · SEG-06
 const LANGS=['en','ca','fr','pt','it'];
 const DIR=process.env.MODS_DIR||'content/mods',FILE=process.env.TR_FILE||'content/traducciones.json';
-const hash=t=>crypto.createHash('sha1').update(String(t).trim(),'utf8').digest('hex').slice(0,12);
+const hash=t=>require('../lib/util.js').hashText(String(t).trim());   // V3.14 · COD-04
 
 const src=new Map();
 // V3.8 · SEG-06: el texto de los borradores (p. ej. envíos anónimos sin revisar) NO entra en `src`: ni se traduce, ni sale en el issue público «Traducciones pendientes»,

@@ -13,7 +13,7 @@ test('SEG-05 · syncAuthors ignora los borradores: no crea content/autores/<slug
   const T=X.crear({'borr-1':anon(1,BORR[0]),'borr-2':anon(2,BORR[1]),'publicado':pub()});
   try{
     // 1) el paso de «Sincronizar autores» del workflow
-    let r=cp.spawnSync(process.execPath,['build.js','--authors-only'],{cwd:T,encoding:'utf8'});assert.equal(r.status,0,r.stderr+r.stdout);
+    let r=cp.spawnSync(process.execPath,['scripts/sync-autores.js'],{cwd:T,encoding:'utf8'});assert.equal(r.status,0,r.stderr+r.stdout);
     const a=fs.readdirSync(p.join(T,'content/autores'));
     assert.ok(a.includes('autor-revisado.json'),'la ficha publicada sí crea su autor');
     assert.ok(!a.some(f=>/anonimo/.test(f)),'ningún autor de un borrador: '+a.filter(f=>/anonimo/.test(f)));
@@ -25,7 +25,7 @@ test('SEG-05 · syncAuthors ignora los borradores: no crea content/autores/<slug
   }finally{X.limpiar(T)}});
 test('SEG-05 · una ficha pasada a borrador deja de aportar autores nuevos, pero los autores ya creados no se borran',()=>{
   const T=X.crear({'b':anon(3,'borrador')},{'autor-existente':{name:'Autor Existente'}});
-  try{const r=cp.spawnSync(process.execPath,['build.js','--authors-only'],{cwd:T,encoding:'utf8'});assert.equal(r.status,0,r.stderr);
+  try{const r=cp.spawnSync(process.execPath,['scripts/sync-autores.js'],{cwd:T,encoding:'utf8'});assert.equal(r.status,0,r.stderr);
     assert.match(r.stdout,/no hay autores nuevos/);assert.ok(fs.existsSync(p.join(T,'content/autores/autor-existente.json')))}finally{X.limpiar(T)}});
 
 // ——— SEG-06 ———

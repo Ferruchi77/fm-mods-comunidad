@@ -6,23 +6,17 @@
    Se usa en el navegador (widgets.js) y en las pruebas (con jsdom). */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.FMRich=factory()})(typeof self!=='undefined'?self:this,function(){
 'use strict';
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=typeof module==='object'&&module.exports?require('./marcado.js'):self.FMMarcado;   // V3.14 · COD-02: el mismo tokenizador que usa rich() de ficha.js
+const esc=M.esc;
 
-const LINK=/\[([^\[\]\n]+?)\]\((https?:\/\/[^\s()]+)\)/g;   // [texto](https://…) · V3.0
-const inlineHtml=s=>{
-  const U=[];
-  const r=esc(String(s).replace(/[\u0001-\u0003]/g,'')).replace(LINK,(_,t,u)=>{U.push(u);return '\u0001'+(U.length-1)+'\u0002'+t+'\u0003'})
-    .replace(/\[color=(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/color\]/g,(_,c,t)=>`<span style="color:${c.toLowerCase()}">${t}</span>`)
-    .replace(/\*\*([^*\n]+?)\*\*/g,'<b>$1</b>');
-  return r.replace(/\u0001(\d+)\u0002/g,(_,i)=>`<a href="${U[i]}">`).replace(/\u0003/g,'</a>');
-};
+const inlineHtml=s=>M.inline(s,r=>r.replace(/\[color=(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/color\]/g,(_,c,t)=>`<span style="color:${c.toLowerCase()}">${t}</span>`).replace(/\*\*([^*\n]+?)\*\*/g,'<b>$1</b>'),u=>`<a href="${u}">`);
 
 const toHtml=text=>{
   const out=[];let list=null;   // lista abierta: {tag:'ul'|'ol', n: primer número, items}
   const flush=()=>{if(list){out.push('<'+list.tag+(list.tag==='ol'&&list.n>1?' start="'+list.n+'"':'')+'>'+list.items.map(x=>'<li>'+inlineHtml(x)+'</li>').join('')+'</'+list.tag+'>');list=null}};
   for(const raw of String(text==null?'':text).replace(/\r\n?/g,'\n').split('\n')){
-    const ul=/^\s*[-•]\s+(\S.*)$/.exec(raw),ol=!ul&&/^\s*(\d{1,2})[.)]\s+(\S.*)$/.exec(raw);
-    if(ul||ol){const tag=ul?'ul':'ol';if(list&&list.tag!==tag)flush();(list=list||{tag,n:ol?+ol[1]:1,items:[]}).items.push((ul?ul[1]:ol[2]).trim());continue}
+    const L=M.line(raw);
+    if(L.k==='ul'||L.k==='ol'){const tag=L.k;if(list&&list.tag!==tag)flush();(list=list||{tag,n:tag==='ol'?L.n:1,items:[]}).items.push(L.t.trim());continue}
     flush();
     out.push('<div>'+(raw.trim()?inlineHtml(raw.trim()):'<br>')+'</div>');
   }

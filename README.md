@@ -25,7 +25,7 @@ node build.js                       # genera dist/
 npm test                            # estadísticas, idiomas y compilación
 STRICT=1 node build.js              # como CI: falla con claves de idioma o categorías erróneas
 ```
-Variables útiles: `OUT_DIR` (carpeta de salida), `SYNC_AUTHORS=0`, `VALIDATE=warn`, `NO_STATS_FETCH=1` (no consulta `/api/stats` al compilar).
+Variables útiles: `OUT_DIR` (carpeta de salida), `VALIDATE=warn`, `NO_STATS_FETCH=1` (no consulta `/api/stats` al compilar). Los autores nuevos de las fichas los crea `node scripts/sync-autores.js` (V3.14: el build ya no escribe en `content/`).
 
 ## Diseño y anchos (V2.8)
 - El ancho del contenedor sale de `--wrap` en `public/css/style.css` (`clamp(1180px,88vw,2400px)`): se ajusta solo de portátil a 2K/ultrawide. El mínimo de tarjeta es `--card-min`; ambos se pueden retocar en la sección 1 y en la 17 del CSS.

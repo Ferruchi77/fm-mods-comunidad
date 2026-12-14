@@ -2,7 +2,8 @@
    Así la previsualización usa exactamente el mismo código que la web publicada. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.FMFicha=factory()})(typeof self!=='undefined'?self:this,function(){
 'use strict';
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=typeof module==='object'&&module.exports?require('./marcado.js'):self.FMMarcado;   // V3.14 · COD-02: tokenizador compartido con el editor del panel (richtext.js)
+const esc=M.esc;
 const vk=v=>String(v).replace(/\s+/g,'');
 const verYear=v=>2000+(parseInt(String(v).replace(/\D/g,''))||26);
 const list=x=>x==null||x===''?[]:[].concat(x);
@@ -20,20 +21,17 @@ const ACCT=/(^|\.)(patreon\.com|ko-fi\.com|buymeacoffee\.com|discord\.com|gumroa
 // rich() lo convierte en HTML (escapando SIEMPRE primero, así que nada del texto puede inyectar código); plain() lo deja en texto limpio
 // para extractos, SEO y RSS. Un texto antiguo sin marcado se ve igual que antes (párrafos y saltos de línea).
 // V3.0 · Enlaces: [texto](https://…) → <a>. Solo http(s); la URL se aparta antes de aplicar el resto del formato (para que un «_» o «*» de la URL no lo rompa).
-const LINK=/\[([^\[\]\n]+?)\]\((https?:\/\/[^\s()]+)\)/g;
-const inline=s=>{const U=[];let r=esc(String(s).replace(/[\u0001-\u0003]/g,'')).replace(LINK,(_,t,u)=>{U.push(u);return '\u0001'+(U.length-1)+'\u0002'+t+'\u0003'});
-  r=r.replace(/\[color=(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/color\]/g,(_,c,t)=>`<span style="color:${c}">${t}</span>`).replace(/\*\*([^*\n]+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`\n]+?)`/g,'<code>$1</code>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\*)/g,'$1<em>$2</em>');
-  return r.replace(/\u0001(\d+)\u0002/g,(_,i)=>`<a href="${U[i]}" target="_blank" rel="noopener nofollow ugc">`).replace(/\u0003/g,'</a>')};
+const inline=s=>M.inline(s,r=>r.replace(/\[color=(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/color\]/g,(_,c,t)=>`<span style="color:${c}">${t}</span>`).replace(/\*\*([^*\n]+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`\n]+?)`/g,'<code>$1</code>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\*)/g,'$1<em>$2</em>'),
+  u=>`<a href="${u}" target="_blank" rel="noopener nofollow ugc">`);
 const rich=t=>{
   const out=[];let p=[],ul=null,ol=null;
   const fp=()=>{if(p.length){out.push('<p>'+p.map(inline).join('<br>')+'</p>');p=[]}},fu=()=>{if(ul){out.push('<ul>'+ul.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ul>');ul=null}},
     fo=()=>{if(ol){out.push('<ol'+(ol.n>1?' start="'+ol.n+'"':'')+'>'+ol.items.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ol>');ol=null}};
   for(const raw of String(t==null?'':t).replace(/\r\n?/g,'\n').split('\n')){
-    const li=/^\s*[-•]\s+(\S.*)$/.exec(raw);
-    if(li){fp();fo();(ul=ul||[]).push(li[1].trim());continue}
-    const nm=/^\s*(\d{1,2})[.)]\s+(\S.*)$/.exec(raw);          // «1. », «2. »… = lista numerada (V2.6); si no empieza en 1 se respeta el número
-    if(nm){fp();fu();(ol=ol||{n:+nm[1],items:[]}).items.push(nm[2].trim());continue}
-    if(!raw.trim()){fp();fu();fo();continue}
+    const L=M.line(raw);   // «- » = lista con guiones · «1. », «2. »… = lista numerada (V2.6); si no empieza en 1 se respeta el número
+    if(L.k==='ul'){fp();fo();(ul=ul||[]).push(L.t.trim());continue}
+    if(L.k==='ol'){fp();fu();(ol=ol||{n:L.n,items:[]}).items.push(L.t.trim());continue}
+    if(L.k==='blank'){fp();fu();fo();continue}
     fu();fo();p.push(raw.trim())}
   fp();fu();fo();return out.join('')};
 const plain=t=>String(t==null?'':t).replace(/\[([^\[\]\n]+?)\]\(https?:\/\/[^\s()]+\)/g,'$1').replace(/\[\/?color(=#[0-9a-fA-F]{6})?\]/g,'').replace(/\*\*([^*\n]+?)\*\*/g,'$1').replace(/`([^`\n]+?)`/g,'$1').replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\*)/g,'$1$2').replace(/^\s*[-•]\s+/gm,'').replace(/\s+/g,' ').trim();

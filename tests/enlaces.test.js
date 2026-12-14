@@ -1,5 +1,5 @@
 // V3.0 · Enlaces [texto](https://…) y emojis/banderas en el texto enriquecido (descripción y notas de versión).
-const test=require('node:test'),assert=require('node:assert/strict'),FM=require('../public/js/ficha.js'),RT=require('../public/admin/richtext.js');
+const test=require('node:test'),assert=require('node:assert/strict'),FM=require('../public/js/ficha.js'),RT=require('../public/js/richtext.js');
 
 test('V3.0 · rich() convierte [texto](https://…) en enlace seguro y respeta el resto del formato',()=>{
   const h=FM.rich('Mira [la **web**](https://a.com/x_y*z*?a=1&b=2) ya');

@@ -1,5 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {json,hid,checkOrigin} from './_lib/guard.mjs';   // V3.9 · COD-03
+import util from '../../lib/util.js';   // V3.14 · COD-04: un solo slugify
 import estados from '../../lib/estado.js';   // V3.8 · COD-05: valor estable del estado (antes: texto con emoji)
 // V3.4 · «Envía tu mod»: recibe el formulario de /envia-tu-mod/ y crea un BORRADOR en content/mods/ (estado «borrador»).
 // Un envío NUNCA publica nada: build.js no muestra los borradores; tú los revisas en el panel y los pasas a «🟢 Publicado».
@@ -15,7 +16,7 @@ import estados from '../../lib/estado.js';   // V3.8 · COD-05: valor estable de
 //   ENVIOS_REPO          (opcional) «usuario/repositorio»; por defecto Ferruchi77/fm-mods-comunidad
 //   ENVIOS_BRANCH        (opcional) rama; por defecto main
 export const STATUS=estados.BORRADOR,MAXBODY=20000,MIN_MS=2500,HOUR=3600e3,PER_HOUR=3,PER_DAY=40;
-export const slugify=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' y ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'')||'mod-enviado';
+export const slugify=s=>util.slugify(s)||'mod-enviado';   // V3.14 · COD-04
 const line=(v,max)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim().slice(0,max+1):null;
 const text=(v,max)=>typeof v==='string'?v.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u2028\u2029]/g,'').replace(/\n{3,}/g,'\n\n').trim().slice(0,max+1):null;
 // Solo https, sin usuario/contraseña, con un dominio de verdad (nada de IP ni localhost)

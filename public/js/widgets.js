@@ -3,7 +3,7 @@
               Guarda el mismo formato de siempre: YYYY-MM-DD.
    · fmpaths → una ruta de instalación por cada «Versión de FM» elegida en el mod. Guarda una lista [{version, path}].
    · fmrich  → (V1.9) editor de texto enriquecido para la descripción y los cambios de cada versión: negrita, lista con guiones, lista numerada (V2.6), color de texto, enlaces y emojis/banderas (V3.0).
-               Guarda texto con un marcado sencillo ([texto](https://…), **negrita**, [color=#rrggbb]…[/color], líneas «- »); la conversión vive en /admin/richtext.js. */
+               Guarda texto con un marcado sencillo ([texto](https://…), **negrita**, [color=#rrggbb]…[/color], líneas «- »); la conversión vive en /js/richtext.js. */
 (function(){
   const CMSx=window.CMS,h=window.h||(CMSx&&CMSx.h),mk=window.createClass||(CMSx&&CMSx.createClass);
   if(!CMSx||!h||!mk){console.warn('widgets.js: panel no disponible');return}
@@ -19,7 +19,9 @@
   const DatePreview=mk({render(){return h('span',null,String(this.props.value||''))}});
   CMSx.registerWidget('fmdate',DateControl,DatePreview);
 
-  const PathsControl=mk({
+  // V3.14 · COD-13 · fmpaths y fmlinks eran casi idénticos (incluido el vigilante de 500 ms): una fábrica con lo que cambia en cada uno.
+  //   o.field: campo que se guarda en cada {version, <field>} · o.trim: si se recorta el valor al guardarlo · o.empty / o.placeholder / o.help: textos
+  const perVersionControl=o=>mk({
     // Decap no vuelve a pintar este campo cuando cambias «Versiones de FM» en otro, así que se lee el borrador al día (getEntry) y se vigila cada medio segundo.
     versions(){
       const e=this.props.getEntry?this.props.getEntry():this.props.entry,d=e&&e.get&&e.get('data'),v=plain(d&&d.get&&d.get('fm_versions'));
@@ -28,57 +30,36 @@
     componentDidMount(){this._k=this.versions().join('|');this._t=setInterval(()=>{const k=this.versions().join('|');if(k!==this._k){this._k=k;this.forceUpdate()}},500)},
     componentWillUnmount(){clearInterval(this._t)},
     current(){const v=plain(this.props.value);return Array.isArray(v)?v:[]},
-    set(ver,path,all){
+    set(ver,val,all){
       const keep=this.current().filter(x=>x&&x.version!==ver);
-      if(path.trim())keep.push({version:ver,path});
+      if(val.trim())keep.push({version:ver,[o.field]:o.trim?val.trim():val});
       keep.sort((a,b)=>all.indexOf(a.version)-all.indexOf(b.version));
       this.props.onChange(keep);
     },
     render(){
       const vs=this.versions(),cur=this.current(),box={border:'1px solid #d5d9e2',borderRadius:'8px',padding:'12px',background:'#f8f9fb'};
       if(vs.length<2)return h('div',{style:box,id:this.props.forID},
-        h('p',{style:{margin:0,color:'#475066'}},'Elige 2 o más «Versiones de FM» en la pestaña 1 para poder poner una ruta distinta a cada una. Con una sola versión basta el campo «Ruta de instalación» de arriba.'));
+        h('p',{style:{margin:0,color:'#475066'}},o.empty));
       return h('div',{style:box,id:this.props.forID},
         vs.map(ver=>{const x=cur.find(c=>c&&c.version===ver);
           return h('label',{key:ver,style:{display:'flex',alignItems:'center',gap:'10px',margin:'0 0 8px'}},
             h('b',{style:{minWidth:'62px'}},ver),
-            h('input',{type:'text',value:x?x.path:'',placeholder:'Vacío = se calcula sola según la categoría',
+            h('input',{type:'text',value:x?x[o.field]:'',placeholder:o.placeholder,
               onChange:e=>this.set(ver,e.target.value,vs),style:{flex:1,padding:'8px 10px',border:'1px solid #c9ced8',borderRadius:'6px',font:'inherit'}}));
         }),
-        h('p',{style:{margin:'6px 0 0',fontSize:'12px',color:'#6b7280'}},'Si dejas una versión vacía, esa usa la ruta automática. En la web cada ruta sale con su botón «Copiar ruta · FMxx».'));
+        h('p',{style:{margin:'6px 0 0',fontSize:'12px',color:'#6b7280'}},o.help));
     }
   });
+  const PathsControl=perVersionControl({field:'path',trim:false,
+    empty:'Elige 2 o más «Versiones de FM» en la pestaña 1 para poder poner una ruta distinta a cada una. Con una sola versión basta el campo «Ruta de instalación» de arriba.',
+    placeholder:'Vacío = se calcula sola según la categoría',
+    help:'Si dejas una versión vacía, esa usa la ruta automática. En la web cada ruta sale con su botón «Copiar ruta · FMxx».'});
   const PathsPreview=mk({render(){return h('span',null,'')}});
   CMSx.registerWidget('fmpaths',PathsControl,PathsPreview);
-  const LinksControl=mk({
-    // Decap no vuelve a pintar este campo cuando cambias «Versiones de FM» en otro, así que se lee el borrador al día (getEntry) y se vigila cada medio segundo.
-    versions(){
-      const e=this.props.getEntry?this.props.getEntry():this.props.entry,d=e&&e.get&&e.get('data'),v=plain(d&&d.get&&d.get('fm_versions'));
-      return Array.isArray(v)?v.filter(Boolean):[];
-    },
-    componentDidMount(){this._k=this.versions().join('|');this._t=setInterval(()=>{const k=this.versions().join('|');if(k!==this._k){this._k=k;this.forceUpdate()}},500)},
-    componentWillUnmount(){clearInterval(this._t)},
-    current(){const v=plain(this.props.value);return Array.isArray(v)?v:[]},
-    set(ver,url,all){
-      const keep=this.current().filter(x=>x&&x.version!==ver);
-      if(url.trim())keep.push({version:ver,url:url.trim()});
-      keep.sort((a,b)=>all.indexOf(a.version)-all.indexOf(b.version));
-      this.props.onChange(keep);
-    },
-    render(){
-      const vs=this.versions(),cur=this.current(),box={border:'1px solid #d5d9e2',borderRadius:'8px',padding:'12px',background:'#f8f9fb'};
-      if(vs.length<2)return h('div',{style:box,id:this.props.forID},
-        h('p',{style:{margin:0,color:'#475066'}},'Elige 2 o más «Versiones de FM» en la pestaña 1 para poder poner un enlace de descarga distinto a cada una. Con una sola versión basta el campo «Enlace de descarga» de arriba.'));
-      return h('div',{style:box,id:this.props.forID},
-        vs.map(ver=>{const x=cur.find(c=>c&&c.version===ver);
-          return h('label',{key:ver,style:{display:'flex',alignItems:'center',gap:'10px',margin:'0 0 8px'}},
-            h('b',{style:{minWidth:'62px'}},ver),
-            h('input',{type:'text',value:x?x.url:'',placeholder:'https://…  (vacío = se usa el enlace de descarga general)',
-              onChange:e=>this.set(ver,e.target.value,vs),style:{flex:1,padding:'8px 10px',border:'1px solid #c9ced8',borderRadius:'6px',font:'inherit'}}));
-        }),
-        h('p',{style:{margin:'6px 0 0',fontSize:'12px',color:'#6b7280'}},'Es opcional. Si dejas una versión vacía, esa versión usa el enlace de descarga general. Si no rellenas ninguna, la ficha muestra un solo botón «Descargar mod»; si rellenas alguna, la web muestra un botón «Descargar para FMxx» por cada versión.'));
-    }
-  });
+  const LinksControl=perVersionControl({field:'url',trim:true,
+    empty:'Elige 2 o más «Versiones de FM» en la pestaña 1 para poder poner un enlace de descarga distinto a cada una. Con una sola versión basta el campo «Enlace de descarga» de arriba.',
+    placeholder:'https://…  (vacío = se usa el enlace de descarga general)',
+    help:'Es opcional. Si dejas una versión vacía, esa versión usa el enlace de descarga general. Si no rellenas ninguna, la ficha muestra un solo botón «Descargar mod»; si rellenas alguna, la web muestra un botón «Descargar para FMxx» por cada versión.'});
   const LinksPreview=mk({render(){return h('span',null,'')}});
   CMSx.registerWidget('fmlinks',LinksControl,LinksPreview);
 
