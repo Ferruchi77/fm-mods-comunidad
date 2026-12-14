@@ -11,7 +11,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}h1{font-size:1.5rem;m
 .tabs{display:flex;gap:6px;margin:18px 0 12px;flex-wrap:wrap}.tabs button{padding:8px 14px;border:1px solid var(--bd);border-radius:999px;background:var(--s);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}.tabs button[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:#fff}
 .w{overflow-x:auto;background:var(--s);border:1px solid var(--bd);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:640px}
 th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}td.n,th.n{text-align:right}td:first-child{white-space:normal;min-width:200px}
-th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mu);cursor:pointer;user-select:none;position:sticky;top:0;background:var(--s)}th[aria-sort]::after{content:" ▲"}th[aria-sort=descending]::after{content:" ▼"}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mu);user-select:none;position:sticky;top:0;background:var(--s)}th button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}th button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}th[aria-sort]::after{content:" ▲"}th[aria-sort=descending]::after{content:" ▼"}
 tr:last-child td{border-bottom:0}.bad{color:var(--bad);font-weight:700}.ok{color:var(--ok)}.tag{display:inline-block;margin:1px 4px 1px 0;padding:0 8px;border:1px solid var(--bd);border-radius:999px;font-size:.78rem;color:var(--mu)}
 .flt[hidden],.sm[hidden]{display:none}.star{color:#d97706;font-weight:700}.flt{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.flt label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}.sm{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.sm button{padding:4px 10px;border:1px solid var(--bd);border-radius:999px;background:var(--s);color:var(--tx);font:inherit;font-size:.82rem;cursor:pointer}.sm button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
 .mu{color:var(--mu)}.note{color:var(--mu);font-size:.88rem;margin:10px 0 0}.err{color:var(--bad)}
@@ -24,7 +24,7 @@ tr:last-child td{border-bottom:0}.bad{color:var(--bad);font-weight:700}.ok{color
 <div class="w"><table><thead id="h"></thead><tbody id="b"></tbody></table></div>
 <p class="note" id="note"></p>
 <script>
-const $=s=>document.querySelector(s),T={};let tab='st',sort={st:['downloads',-1],pr:['ko',-1],ql:['feat',-1]},qfld='';;
+const $=s=>document.querySelector(s),T={};let tab='st',sort={st:['downloads',-1],pr:['ko',-1],ql:['feat',-1]},qfld='',foc=null;;
 const avg=s=>s&&s.ratingCount?s.ratingSum/s.ratingCount:0;
 const ko=s=>Object.values((s&&s.works)||{}).reduce((a,w)=>a+w.ko,0),ok=s=>Object.values((s&&s.works)||{}).reduce((a,w)=>a+w.ok,0);
 const cols={
@@ -42,9 +42,9 @@ const cell=(r,c)=>{const td=document.createElement('td'),k=c[0],v=r[k];if(c[2])t
  else td.textContent=v==null?'':v;return td};
 function draw(){
  const h=$('#h'),b=$('#b');h.replaceChildren();b.replaceChildren();
- const tr=document.createElement('tr');cols[tab].forEach(c=>{const th=document.createElement('th');th.textContent=c[1];if(c[2])th.className='n';
+ let fb=null;const tr=document.createElement('tr');cols[tab].forEach(c=>{const th=document.createElement('th'),bt=document.createElement('button');bt.type='button';bt.textContent=c[1];th.append(bt);if(c[2])th.className='n';
   if(sort[tab][0]===c[0])th.setAttribute('aria-sort',sort[tab][1]>0?'ascending':'descending');
-  th.onclick=()=>{sort[tab]=[c[0],sort[tab][0]===c[0]?-sort[tab][1]:(c[2]?-1:1)];draw()};tr.append(th)});h.append(tr);
+  bt.onclick=()=>{sort[tab]=[c[0],sort[tab][0]===c[0]?-sort[tab][1]:(c[2]?-1:1)];foc=c[0];draw()};if(foc===c[0])fb=bt;tr.append(th)});h.append(tr);if(fb)fb.focus();foc=null;
  const [k,d]=sort[tab];let src=rows[tab];
  if(tab==='ql'){if($('#onlyF').checked)src=src.filter(r=>r.feat);if($('#onlyI').checked)src=src.filter(r=>r.n);if(qfld)src=src.filter(r=>r.missing.includes(qfld))}
  const R=[...src].sort((x,y)=>{const a=x[k],c=y[k];let o=typeof a==='string'?a.localeCompare(c,'es'):((+a||0)-(+c||0));o*=d;return o||(tab==='ql'?(y.feat-x.feat)||(y.n-x.n)||String(x.t).localeCompare(String(y.t),'es'):0)});

@@ -360,5 +360,6 @@
   "legal_priv_stats": "<h2>Estadísticas de visitas</h2><p>Para saber qué páginas se usan y mejorar la web medimos las visitas con {ana}, un servicio de estadísticas que no usa cookies ni guarda identificadores persistentes en tu dispositivo. Registra de forma agregada las páginas vistas, la web desde la que llegas, el país, el tipo de dispositivo y de navegador, y cuántas veces se pulsa «Descargar mod» y los enlaces de apoyo en Ko-fi. No se usa para publicidad ni se cruza con otros datos.</p>",
   "legal_priv_terceros": "<h2>Enlaces a terceros</h2><p>Los enlaces a Ko-fi, X y a las descargas externas (MediaFire, MEGA, Drive…) se rigen por las políticas de cada servicio.</p>",
   "legal_priv_derechos": "<h2>Tus derechos</h2><p>Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a <a href=\"mailto:{email}\">{email}</a>.</p>",
-  "rep_copy": "Copiar dirección"
+  "rep_copy": "Copiar dirección",
+  "results_h2": "Resultados"
 }

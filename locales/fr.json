@@ -347,5 +347,6 @@
   "nf_h1": "Page introuvable",
   "nf_p": "Ce lien n’existe pas ou la page a changé d’adresse. Essayez de chercher le mod dont vous avez besoin ou rendez-vous sur l’une de ces pages.",
   "nf_links": "Pages utiles",
-  "rep_copy": "Copier l’adresse"
+  "rep_copy": "Copier l’adresse",
+  "results_h2": "Résultats"
 }

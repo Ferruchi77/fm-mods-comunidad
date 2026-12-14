@@ -29,6 +29,7 @@ $$('.card').forEach(c=>{const box=$('.ph-b',c);if(!box||$('.b-dyn',box))return;
 const markFavs=()=>{const F=favs();$$('.card').forEach(c=>c.classList.toggle('is-fav',F.includes(c.dataset.slug)))};markFavs();
 const post=(slug,action,extra={})=>fetch('/api/stats',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug,action,...extra}),keepalive:true}).then(r=>r.ok?r.json():null).catch(()=>null);
 const fmt=n=>new Intl.NumberFormat(i18n.locale).format(n);
+const ICS='<span class="ic ic-star" aria-hidden="true"></span>',ICU='<span class="ic ic-up" aria-hidden="true"></span>';   // iconos SVG (UI-10)
 const DL='<svg class="dl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 15v3a3 3 0 003 3h10a3 3 0 003-3v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const likeBtn=$('[data-like]'),dlLinks=$$('[data-dlc]'),rb=$('[data-rate]');
 let S={},hov=0,loaded=false,onStats=()=>{};
@@ -55,8 +56,8 @@ if(q&&sg){let idx=null,items=[],act=-1,tm;
     const w=t.split(/\s+/).filter(Boolean);
     items=all.filter(m=>w.every(x=>m.n.includes(x))).map(m=>{const nt=norm(ttl(m));return{m,sc:nt.startsWith(w[0])?0:nt.includes(w[0])?1:2}}).sort((x,y)=>x.sc-y.sc).map(x=>x.m);
     const top=items.slice(0,6);
-    sg.innerHTML=top.length?top.map((m,i)=>`<a class="sg-i" role="option" id="sg-${i}" aria-selected="false" href="${B}/mod/${eh(m.s)}/"><img src="${eh(m.i||'/img/placeholder.svg')}" alt="" loading="lazy" width="64" height="36"><span class="sg-t"><b>${hl(ttl(m),w[0])}</b><small>${eh(m.a)}${m.c.length?' · '+eh(m.c.map((x,i)=>(m.cx&&m.cx[i]&&m.cx[i][i18n.lang])||x).join(', ')):''}</small></span><span class="sg-v">${m.v.map(x=>`<i>${eh(x)}</i>`).join('')}</span></a>`).join('')+`<a class="sg-all" href="${B}/?q=${encodeURIComponent(v)}">${eh(trp('sg_all',items.length,{q:v}))}</a>`
-      :`<div class="sg-no"><b>${eh(tr('sg_none',{q:v}))}</b><span>${tr('sg_none_hint').replace('href="/','href="'+B+'/')}</span></div>`;
+    sg.innerHTML=`<div role="listbox" id="sg-l" aria-label="${eh(tr('sg_aria'))}">`+(top.length?top.map((m,i)=>`<a class="sg-i" role="option" id="sg-${i}" aria-selected="false" href="${B}/mod/${eh(m.s)}/"><img src="${eh(m.i||'/img/placeholder.svg')}" alt="" loading="lazy" width="64" height="36"><span class="sg-t"><b>${hl(ttl(m),w[0])}</b><small>${eh(m.a)}${m.c.length?' · '+eh(m.c.map((x,i)=>(m.cx&&m.cx[i]&&m.cx[i][i18n.lang])||x).join(', ')):''}</small></span><span class="sg-v">${m.v.map(x=>`<i>${eh(x)}</i>`).join('')}</span></a>`).join('')+'</div>'+`<a class="sg-all" href="${B}/?q=${encodeURIComponent(v)}">${eh(trp('sg_all',items.length,{q:v}))}</a>`
+      :'</div>'+`<div class="sg-no"><b>${eh(tr('sg_none',{q:v}))}</b><span>${tr('sg_none_hint').replace('href="/','href="'+B+'/')}</span></div>`);
     sg.hidden=false;q.setAttribute('aria-expanded','true');act=-1};
   q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,120)});
   q.addEventListener('focus',()=>{load();if(q.value.trim().length>1)run()});
@@ -173,7 +174,7 @@ const renderDetail=()=>{
   if(likeBtn){const slug=likeBtn.dataset.like,s=stat(slug),on=ls.get('fm_likes',[]).includes(slug),d=$('[data-dl]');
     likeBtn.classList.toggle('on',on);likeBtn.setAttribute('aria-pressed',on);$('b',likeBtn).textContent=s.likes?fmt(s.likes):'';
     if(d)d.innerHTML=DL+trp('dl',s.downloads,{n:fmt(s.downloads)});
-    const fr=$('[data-fr]'),fl=$('[data-fl]');if(fr)fr.innerHTML=s.ratingCount?'★ <b>'+avg(s)+'</b> <i>('+trp('vote',s.ratingCount)+')</i>':'★ '+tr('fr_none');if(fl)fl.innerHTML='👍 <b>'+fmt(s.likes)+'</b> '+trp('likes',s.likes)}
+    const fr=$('[data-fr]'),fl=$('[data-fl]');if(fr)fr.innerHTML=s.ratingCount?ICS+' <b>'+avg(s)+'</b> <i>('+trp('vote',s.ratingCount)+')</i>':ICS+' '+tr('fr_none');if(fl)fl.innerHTML=ICU+' <b>'+fmt(s.likes)+'</b> '+trp('likes',s.likes)}
   if(rb){const slug=rb.dataset.rate,s=stat(slug),mine=ls.get('fm_rate',{})[slug]||0,v=hov||mine;
     $$('[data-star]',rb).forEach((b,i)=>{b.classList.toggle('on',v>=i+1);b.classList.toggle('half',v===i+.5);b.setAttribute('aria-pressed',mine>=i+1||mine===i+.5)});
     $('.rtxt',rb).textContent=hov?trp('rate_hover',hov,{n:nf(hov)}):s.ratingCount?trp('rate_sum',s.ratingCount,{a:avg(s),n:s.ratingCount})+(mine?' · '+tr('rate_mine',{n:nf(mine)}):''):mine?tr('rate_mine_off',{n:nf(mine)}):tr('rate_none')}};
@@ -201,7 +202,7 @@ const thx=FMAviso.make({dlLinks,document,win:window,ls,tr});   // V3.14 · COD-0
 dlLinks.forEach(a=>a.addEventListener('click',()=>{const slug=a.dataset.dlc,D=ls.get('fm_dl',[]);if(!D.includes(slug)){ls.set('fm_dl',[...D,slug]);post(slug,'download')}track('descarga',slug);if(thx)thx.show()}));
 // Favorito (botón de la ficha)
 const favBtn=$('[data-fav]');
-const paintFav=()=>{if(!favBtn)return;const on=favs().includes(favBtn.dataset.fav);favBtn.classList.toggle('on',on);favBtn.setAttribute('aria-pressed',on);$('.fav-ic',favBtn).textContent=on?'♥':'♡';favBtn.title=tr(on?'fav_remove':'fav_add')};
+const paintFav=()=>{if(!favBtn)return;const on=favs().includes(favBtn.dataset.fav);favBtn.classList.toggle('on',on);favBtn.setAttribute('aria-pressed',on);$('.fav-ic',favBtn).classList.toggle('is-on',on);favBtn.title=tr(on?'fav_remove':'fav_add')};
 if(favBtn)favBtn.addEventListener('click',()=>{const sl=favBtn.dataset.fav,L=favs();ls.set(FAV,L.includes(sl)?L.filter(x=>x!==sl):[...L,sl]);paintFav();markFavs()});
 paintFav();
 // «¿Te funciona con FMxx?»: un voto por versión (se puede cambiar); los totales vienen de /api/stats
@@ -224,7 +225,7 @@ if($('[data-s]')||likeBtn||rb){const off=()=>$$('[data-stats-off]').forEach(e=>{
 const shot=$('#shot');
 if(shot){let idx=0,ov,img,cnt,pv,nx,last;
   const list=()=>{const t=$$('.thumbs button');return t.length?t.map(b=>b.dataset.src):[shot.getAttribute('src')]};
-  const show=i=>{const L=list();idx=(i+L.length)%L.length;img.src=L[idx];cnt.textContent=L.length>1?(idx+1)+' / '+L.length:'';pv.hidden=nx.hidden=L.length<2};
+  const show=i=>{const L=list();idx=(i+L.length)%L.length;img.src=L[idx];img.alt=shot.getAttribute('alt')||'';cnt.textContent=L.length>1?(idx+1)+' / '+L.length:'';pv.hidden=nx.hidden=L.length<2};
   const close=()=>{ov.hidden=true;document.documentElement.style.overflow='';if(last)last.focus()};
   const build=()=>{ov=document.createElement('div');ov.className='lb';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.innerHTML='<button class="lb-x" type="button">×</button><button class="lb-p" type="button">‹</button><img alt=""><button class="lb-nx" type="button">›</button><span class="lb-c"></span>';
     document.body.append(ov);img=$('img',ov);cnt=$('.lb-c',ov);pv=$('.lb-p',ov);nx=$('.lb-nx',ov);
@@ -232,7 +233,7 @@ if(shot){let idx=0,ov,img,cnt,pv,nx,last;
   const labels=()=>{ov.setAttribute('aria-label',tr('lb_aria'));$('.lb-x',ov).setAttribute('aria-label',tr('lb_close'));pv.setAttribute('aria-label',tr('prev'));nx.setAttribute('aria-label',tr('next'))};
   const open=()=>{if(!ov)build();labels();last=document.activeElement;show(Math.max(0,list().indexOf(shot.getAttribute('src'))));ov.hidden=false;document.documentElement.style.overflow='hidden';$('.lb-x',ov).focus()};
   shot.addEventListener('click',open);shot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
-  document.addEventListener('keydown',e=>{if(!ov||ov.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+  document.addEventListener('keydown',e=>{if(!ov||ov.hidden)return;if(e.key==='Tab'){const f=$$('button:not([hidden])',ov);if(!f.length)return;const a=document.activeElement,i=f.indexOf(a);if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}}if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
 }
 // PWA básica: el service worker (/sw.js) guarda lo ya visitado para abrir más rápido y funcionar sin conexión
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})});

@@ -347,5 +347,6 @@
   "nf_h1": "Page not found",
   "nf_p": "This link doesn’t exist or the page has moved. Try searching for the mod you need or head to one of these pages.",
   "nf_links": "Useful pages",
-  "rep_copy": "Copy address"
+  "rep_copy": "Copy address",
+  "results_h2": "Results"
 }
