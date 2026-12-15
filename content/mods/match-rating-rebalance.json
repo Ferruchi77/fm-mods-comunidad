@@ -1,0 +1,18 @@
+{
+  "title": "MATCH RATING REBALANCE",
+  "status": "🟡 Borrador / En revisión",
+  "date": "2026-12-15",
+  "download_url": "https://mega.nz/file/cl5klbIR#h1IiJ5iR2gNX9dQ4QBeEjUxKuiy9jTvLzPDjJQziDgo",
+  "description": "One of the first things I wanted to investigate was something that had bothered me for years: the way Football Manager evaluates player performances.\n\nIn particular, I have always felt that the game fails to adequately distinguish between ordinary, good and truly exceptional performances.\n\nSeeing a player finish the season with 30–40 combined goals and assists, win the Player of the Season award and still end up with an average rating of around 7.35 never made much sense to me. Similarly, seeing players selected for the Champions League Team of the Season with average ratings ranging from 7.05 to 7.25 always felt strangely underwhelming. These are supposedly some of the best-performing players in European football, yet their ratings hardly reflect that level of achievement.\n\nThe problem becomes even more apparent when looking at defenders and midfielders whose contributions cannot simply be measured in goals and assists.\n\nThe objective of this project is not to artificially inflate everyone's ratings nor to make every position finish the season with an identical average. It is to create a more meaningful distinction between poor, average, good and exceptional performances, regardless of position.\n\nGoals and assists should remain highly valuable. An outstanding goalscorer should be rewarded accordingly, just as an outstanding playmaker, centre-back or goalkeeper should be capable of achieving exceptional ratings by excelling at the responsibilities of their respective roles.\n\nThe project therefore focuses on two fundamental principles:\n\nVertical balance: Increasing the distinction between poor, average, good and exceptional performances within the same position.\n\nHorizontal balance: Ensuring that players in different positions have a comparable opportunity to earn exceptional ratings by excelling at their respective roles.\n \nNeither principle should come at the expense of the other.",
+  "categories": [],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [],
+  "authors": [
+    {
+      "name": "valandilancalimon"
+    }
+  ],
+  "screenshots": []
+}
