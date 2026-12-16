@@ -70,7 +70,7 @@ test('V1.9 · la fecha del historial de versiones está destacada (clase ud) y e
   const h=rd('mod/regenesis-27/index.html');
   assert.ok(/<time class="ud" datetime="2026-11-10"/.test(h)&&/<time class="ud ud-new"/.test(h));
   assert.ok(/time\.ud[^{]*\{[^}]*background:var\(--s2\)/.test(read('public/css/style.css')))});
-test('V1.9 · la portada muestra 50 mods de golpe',()=>{assert.ok(/const PAGE=50,/.test(read('public/js/app.js')))});
+// V3.17 · TST-02: «50 mods de golpe» y «Cargar más» se prueban ejecutando app.js (tests/app.test.js), no con una regex sobre su código.
 test('V1.9 · Novedades: filtros, salto por meses y tarjetas con fecha, tipo y portada (y la portada usa las mismas tarjetas)',()=>{
   for(const l of Object.keys(PREF)){
     const h=rd(PREF[l]+'novedades/index.html');
@@ -90,7 +90,6 @@ test('V1.9 · el nombre del mod se traduce en cada idioma (tarjeta, ficha, SEO y
     else if(l!=='es')assert.equal(sj.tt[l],e.text,`${l}: buscador`);
     if(!e.pending||l==='es')assert.ok(sj.n.includes(nm(e.text)),`${l}: el buscador encuentra «${e.text}»`)}
   assert.ok(sj.n.includes(nm(base)),'el buscador encuentra el nombre original');
-  assert.ok(/ttl=m=>\(m\.tt&&m\.tt\[i18n\.lang\]\)/.test(read('public/js/app.js')));
   TR.warn(t,pend)});
 test('V1.9 · texto enriquecido: negrita, color y listas con guiones; escapa HTML y se limpia en extractos',()=>{
   assert.equal(FM.rich('Hola **mundo** [color=#ff0000]rojo[/color]\nlinea2\n\n- uno\n- dos <b>x</b>\n\nFin <script>'),
@@ -120,8 +119,7 @@ test('V2.2 · el CSS define el acento y los tokens en :root y la portada tiene b
   assert.ok(/<details class="howto"><summary>/.test(h));
   assert.ok(/<span class="ph-b">/.test(h),'app.js añade ahí la insignia Nuevo');
 });
-test('V2.2 · app.js crea las píldoras de versión a partir del select y las sincroniza',()=>{
-  const a=read('public/js/app.js');assert.ok(/className='vpills'/.test(a)&&/\.vp'\)\.forEach/.test(a.replace(/\$\$\(/,'$$(')))});
+// V3.17 · TST-02: las píldoras de versión se prueban ejecutando app.js (tests/app.test.js).
 
 test('V2.3 · Inicio (/) y catálogo (/mods/): el catálogo con filtros vive en /mods/ y la portada trae categorías, imprescindibles y novedades',()=>{
   const h=rd('index.html'),m=rd('mods/index.html');
@@ -168,10 +166,9 @@ test('V2.3 · el nombre del mod sale traducido en cada idioma (también en espa�
   TR.warn(t,pend);
 });
 
-test('V2.3 · las páginas llevan window.FM_REN y app.js migra favoritos, me gusta y valoraciones al slug nuevo',()=>{
+test('V2.3 · las páginas llevan window.FM_REN (la migración en el navegador la prueba tests/app.test.js)',()=>{
   const R=JSON.parse(read('scripts/renombrados.json')).slugs;
   assert.ok(rd('index.html').includes('window.FM_REN='+JSON.stringify(R)));
-  const a=read('public/js/app.js');assert.ok(/window\.FM_REN/.test(a)&&/'fm_favs','fm_likes'/.test(a)&&/'fm_rate','fm_rate_sync'/.test(a));
 });
 
 test('V2.3 · search.json lleva el nombre en español (si difiere del original) para que las sugerencias salgan en el idioma de la página',(t)=>{
@@ -348,13 +345,12 @@ test('V3.1 · aviso tras la descarga: una vez por sesión, no vuelve en 24 h tra
   assert.equal(make(store,{}).thx.show(),false,'sesión nueva pero cerrado hace menos de 24 h');
   store.fm_thx_off=JSON.stringify(Date.now()-.5*DAY);assert.equal(make(store,{}).thx.show(),false,'12 h: aún no');
   store.fm_thx_off=JSON.stringify(Date.now()-1.1*DAY);assert.equal(make(store,{}).thx.show(),true,'26 h: vuelve a poder salir')});
-test('V3.1 · el CSS define la barra móvil (solo <920 px, sin imprimir, con zona segura) y el JS la oculta junto a la caja',()=>{
-  const css=read('public/css/style.css'),js=read('public/js/app.js');
+test('V3.1 · el CSS define la barra móvil (solo <920 px, sin imprimir, con zona segura)',()=>{
+  const css=read('public/css/style.css');   // la parte de JS (ocultar la barra junto a la caja) se prueba en tests/app.test.js
   assert.match(css,/\.dlbar\{display:none\}/,'oculta en escritorio por defecto');
   assert.match(css,/@media\(max-width:919px\)\{[^@]*body\[data-dlbar\]\{padding-bottom:calc\([^)]*env\(safe-area-inset-bottom/,'hueco para no tapar el pie');
   assert.match(css,/@media print\{\.dlbar,\.thx,/,'no se imprime');
   assert.match(css,/\.dlbar\{[^}]*background:var\(--hdbg\)/,'usa variables de tema (claro y oscuro)');
-  assert.match(js,/IntersectionObserver\(es=>es\.forEach\(e=>bar\.classList\.toggle\('off'/,'JS que oculta la barra');
   assert.ok(read('public/js/aviso.js').includes("'fm_thx_off'")&&read('public/js/aviso.js').includes('1*DAY'))});
 test('V3.1 · el botón de la taza del encabezado tiene etiqueta accesible en cada idioma',()=>{
   for(const [l,pre] of Object.entries(PREF)){const d=JSON.parse(read(`locales/${l}.json`)),h=rd(`${pre}mod/atmosfera-360/index.html`);
@@ -401,7 +397,7 @@ test('V3.2 · los clics de Ko-fi (cabecera, ficha, aviso, pie) y «Descargar» l
   for(const [l,pre] of Object.entries(PREF)){const h=rd(`${pre}mod/atmosfera-360/index.html`);
     for(const lugar of ['cabecera','ficha','pie'])assert.equal((h.match(new RegExp(`data-ev="kofi/${lugar}"`,'g'))||[]).length,1,`${l}: kofi/${lugar}`);
     assert.ok(rd(`${pre}index.html`).includes('data-ev="kofi/portada"'),`${l}: kofi/portada`)}
-  const js=read('public/js/app.js');assert.ok(read('public/js/aviso.js').includes("a.dataset.ev='kofi/aviso'"),'aviso tras la descarga');assert.ok(js.includes("track('descarga',slug)"),'descarga')});
+  assert.ok(read('public/js/aviso.js').includes("a.dataset.ev='kofi/aviso'"),'aviso tras la descarga')});   // el evento «descarga» al pulsar el enlace se prueba en tests/app.test.js
 test('V3.2 · track() habla con GoatCounter, Plausible o Umami, no hace nada sin ellos y nunca lanza error',()=>{
   const run=win=>require('../public/js/eventos.js').make(win);   // V3.14 · COD-07: módulo UMD
   const gc=[];run({goatcounter:{count:o=>gc.push(o)}})('kofi','ficha');assert.deepEqual(gc,[{path:'ev/kofi/ficha',title:'kofi · ficha',event:true}]);
