@@ -1,5 +1,6 @@
 # Comprobaciones automáticas en cada cambio: pruebas + compilación estricta (falla si faltan claves de idioma o hay categorías inexistentes).
 # Las traducciones pendientes NO hacen fallar nada (se avisan en el issue «Traducciones pendientes»).
+# V3.17 · TST-07: tras compilar, presupuesto de peso, validador HTML y axe sobre dist/ (solo avisan).
 name: Comprobar
 on:
   push:
@@ -32,3 +33,26 @@ jobs:
           NO_STATS_FETCH: '1'
           OUT_DIR: ${{ runner.temp }}/dist
         run: node build.js
+      # V3.17 · TST-07 · Calidad de dist/ (la compilación estricta de arriba). Los tres pasos SOLO AVISAN: ninguno hace fallar el CI (ni por traducciones pendientes ni por un hallazgo nuevo).
+      - name: Presupuesto de peso por página (solo avisa)
+        run: node scripts/presupuesto.js "${{ runner.temp }}/dist"   # HTML ≤ 100 KB y total ≤ 300 KB en gzip; una anotación ::warning por página que se pasa
+      # Los dos pasos siguientes NO instalan nada (SEG-17: nada se instala sin package-lock.json): se activan solos cuando `vnu-jar` / `pa11y-ci` estén en devDependencies y `npm ci` los traiga.
+      - name: Validar el HTML de dist/ con el validador Nu (solo avisa)
+        if: ${{ hashFiles('node_modules/vnu-jar/package.json') != '' }}
+        continue-on-error: true
+        run: |
+          if java -jar "$(node -p "require('vnu-jar')")" --errors-only --skip-non-html "${{ runner.temp }}/dist" > "${{ runner.temp }}/vnu.txt" 2>&1; then echo "HTML válido (sin errores)"
+          else head -n 60 "${{ runner.temp }}/vnu.txt"; echo "::warning title=HTML no válido::El validador Nu encontró errores en dist/; ver el registro de este paso"; fi
+      - name: Accesibilidad con axe (pa11y-ci) en portada, catálogo, novedades, envío y una ficha (solo avisa)
+        if: ${{ hashFiles('node_modules/pa11y-ci/package.json') != '' }}
+        continue-on-error: true
+        run: |
+          D="${{ runner.temp }}/dist"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$D" >/dev/null 2>&1 &
+          sleep 2
+          SLUG=$(node -p "require('$D/data/search.json')[0].s")
+          node -e "
+            const u=['/','/mods/','/novedades/','/envia-tu-mod/','/mod/$SLUG/'].map(x=>'http://127.0.0.1:4173'+x);
+            require('fs').writeFileSync('pa11yci.json',JSON.stringify({defaults:{runners:['axe'],standard:'WCAG2AA',timeout:60000,chromeLaunchConfig:{executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}},urls:u}))"
+          if npx --no-install pa11y-ci --config pa11yci.json; then echo "Sin problemas de accesibilidad en las páginas comprobadas"
+          else echo "::warning title=Accesibilidad::axe encontró problemas en alguna página comprobada; ver el registro de este paso"; fi
