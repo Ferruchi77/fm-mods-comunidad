@@ -67,7 +67,7 @@ test('categoría: pulsar una píldora filtra, marca la activa y «Limpiar filtro
   const cat=a.dataset.cat;s.click(a);
   assert.equal(vis(s).length,n(cat));assert.ok(vis(s).every(c=>tiene(c,'c',cat)));assert.equal(s.w.location.search,'?cat='+cat);
   assert.ok(s.$$('[data-cat]').filter(b=>b.classList.contains('on')).every(b=>b.dataset.cat===cat));
-  s.click(s.$('#reset'));assert.equal(s.$$('[data-cat].on').length,0);assert.equal(vis(s).length,Math.min(50,cards.length))}));
+  s.click(s.$('#reset'));const on=s.$$('[data-cat].on');assert.equal(on.length,1,'solo queda marcada «Todas»');assert.equal(on[0].dataset.cat,'');assert.equal(vis(s).length,Math.min(50,cards.length))}));
 
 test('búsqueda en el catálogo: sin mayúsculas ni acentos, con retardo, y la consulta queda en la URL',con(M,{},async s=>{
   const cards=s.$$('#grid .card'),t=cards[0].dataset.t.split(/[^a-z0-9]+/).find(x=>x.length>=4);assert.ok(t);
@@ -191,9 +191,9 @@ test('«me gusta»: guarda en el navegador, manda like/unlike al servidor y usa 
   const s=await abre(F(),{post:b=>resp(stats({likes:b.action==='like'?7:6}))});
   try{const btn=s.$('[data-like]');assert.equal(btn.getAttribute('aria-pressed'),'false');
     s.click(btn);assert.deepEqual(s.ls('fm_likes'),[slug]);assert.equal(btn.getAttribute('aria-pressed'),'true');assert.ok(btn.classList.contains('on'));
-    await s.sleep(20);assert.deepEqual(s.posts().map(c=>c.body),[{slug,action:'like'}]);assert.equal(s.$('b',btn).textContent,'7');
+    await s.sleep(20);assert.deepEqual(s.posts().map(c=>c.body),[{slug,action:'like'}]);assert.equal(btn.querySelector('b').textContent,'7');
     s.click(btn);assert.deepEqual(s.ls('fm_likes'),[]);assert.equal(btn.getAttribute('aria-pressed'),'false');await s.sleep(20);
-    assert.deepEqual(s.posts().map(c=>c.body.action),['like','unlike']);assert.equal(s.$('b',btn).textContent,'6')}finally{s.cierra()}});
+    assert.deepEqual(s.posts().map(c=>c.body.action),['like','unlike']);assert.equal(btn.querySelector('b').textContent,'6')}finally{s.cierra()}});
 
 test('«me gusta» con el servidor caído: el voto se guarda y se ve igualmente (optimista), sin errores',async t=>{
   if(!loadJsdom())return t.skip('jsdom no instalado');const slug=FICHA(),s=await abre(F());
