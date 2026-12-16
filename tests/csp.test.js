@@ -45,10 +45,11 @@ test('SEG-08/22 · «/*» conserva X-Frame-Options y suma las cabeceras de netli
   assert.equal((rd('_headers').match(/^\/admin\/\*$/gm)||[]).length,2,'/admin/* = noindex (fijo) + CSP (generada)');
   assert.match(regla('/admin/*'),/X-Robots-Tag: noindex/)});
 
-test('SEG-08 · CSP del panel: scripts propios + hashes (inline y onload/onerror de la vista previa), sin unsafe-eval, y lo que Decap necesita',()=>{
+test('SEG-08 · CSP del panel: scripts propios + hashes (inline y onload/onerror de la vista previa), unsafe-eval (AJV de Decap) y lo que Decap necesita',()=>{
   const pol=csp('/admin/*');assert.ok(pol);const ss=dir(pol,'script-src');
   assert.ok(ss.includes("'self'")&&ss.includes("'wasm-unsafe-eval'")&&ss.includes("'unsafe-hashes'"));
-  assert.ok(!ss.includes("'unsafe-inline'")&&!ss.includes("'unsafe-eval'"));
+  assert.ok(!ss.includes("'unsafe-inline'"));
+  assert.ok(ss.includes("'unsafe-eval'"),'Decap compila el esquema de config.yml con new Function');
   const ad=htmls.filter(x=>x.rel[0]==='admin');assert.ok(ad.length>=2);
   for(const {rel,h} of ad)for(const t of inline(h))assert.ok(ss.includes(sha(t)),rel.join('/')+': hash de script inline');
   const prev=rd('admin/preview.js'),hs=[...prev.matchAll(/\son(?:load|error)="([^"]*)"/g)].map(m=>m[1]);assert.ok(hs.length>=3,'la vista previa usa onload/onerror');
