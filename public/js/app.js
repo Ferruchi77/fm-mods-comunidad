@@ -37,9 +37,9 @@ const stat=slug=>({likes:0,downloads:0,ratingSum:0,ratingCount:0,...(S[slug]||{}
 const avg=s=>new Intl.NumberFormat(i18n.locale,{minimumFractionDigits:1,maximumFractionDigits:1}).format(s.ratingSum/s.ratingCount);
 const nf=v=>new Intl.NumberFormat(i18n.locale).format(v);
 const renderCards=()=>$$('[data-s]').forEach(el=>{const s=stat(el.dataset.s),t=[];
-  if(s.ratingCount)t.push(`<span class="r" title="${tr('st_rating')}">★ ${avg(s)} <i>(${s.ratingCount})</i></span>`);
+  if(s.ratingCount)t.push(`<span class="r" title="${tr('st_rating')}">${ICS} ${avg(s)} <i>(${s.ratingCount})</i></span>`);
   if(s.downloads)t.push(`<span class="dl" title="${tr('st_dl')}">${DL}${fmt(s.downloads)}</span>`);
-  if(s.likes)t.push(`<span title="${tr('st_like')}">👍 ${fmt(s.likes)}</span>`);
+  if(s.likes)t.push(`<span title="${tr('st_like')}">${ICU} ${fmt(s.likes)}</span>`);
   el.innerHTML=t.join('');el.hidden=!t.length});
 
 // Búsqueda en vivo: sugerencias al escribir (en todas las páginas) con retardo corto y teclado

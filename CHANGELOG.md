@@ -2,6 +2,37 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.17 (tests y calidad continua)
+- **TST-02 · `app.js` y `sw.js` se ejecutan en las pruebas:** `tests/app.test.js` carga `public/js/app.js` en jsdom sobre el HTML real compilado (portada, catálogo, ficha) con `fetch` simulado: filtros, búsqueda y sugerencias, «Cargar más» (50 mods de golpe), píldoras de versión y votos. `tests/sw.test.js` ejecuta el `sw.js` compilado (con `__BUILD__` ya sustituido) en un contexto `vm` con caché y red simuladas. Se quitan de `tests/build.test.js` las aserciones por expresión regular sobre el texto de `app.js`, que se rompían al reformatear sin probar comportamiento. **`app.js` no se reescribe:** solo el arnés y las pruebas.
+- **TST-03 · `syncAuthors` y la validación de fichas con carpeta temporal:** `tests/sync-autores-ramas.test.js` ejecuta `scripts/sync-autores.js` sobre una copia mínima (solo `content/mods` y `content/autores`) y `tests/fichas-validacion.test.js` cubre `lib/fichas.js` (carga y las rutas de error: una ficha rota no se publica en silencio).
+- **TST-06 · cobertura de ramas y mutación en los módulos críticos:** nuevo `scripts/mutar.js`, un mutador manual **sin dependencias** (cambia `===` por `!==`, `&&` por `||`, `true` por `false`, quita un `!`…, ejecuta las pruebas que cubren ese módulo sobre una **copia** del proyecto y anota los mutantes que «sobreviven»). Cubre `lib/fichas.js`, `lib/estado.js`, `lib/salida.js`, `netlify/functions/_lib/guard.mjs` y `lib/datos.js`. **No se ejecuta en `npm test` ni en el CI.** Uso: `node scripts/mutar.js [--modulo lib/fichas.js] [--max 30] [--semilla 1] [--lista] [--min 70]`.
+- **TST-07 · calidad de `dist/` en el CI (solo avisa):** `scripts/presupuesto.js` mide cada página (HTML + css/js/fuentes que carga, en gzip) y avisa con un `::warning` si pasa de 100 KB de HTML o 300 KB en total (`tests/presupuesto.test.js` lo prueba con un `dist/` artificial; que el sitio crezca no rompe `npm test`). `ci.yml` añade tres pasos tras la compilación estricta: presupuesto (activo), validador HTML Nu y axe con `pa11y-ci`. **Los dos últimos no instalan nada** (SEG-17): se activan solos cuando `vnu-jar` / `pa11y-ci` estén en `devDependencies` y `npm ci` los traiga. Ninguno hace fallar el CI.
+- **Pruebas:** 374 en verde. Ninguna exige «0 traducciones pendientes».
+- No toca `content/`, `public/img/` ni `locales/`. Versión **V3.17** en el pie de la web (`build.js`) y en `package.json` (3.17.0).
+
+## V3.16 (SEO e i18n menor)
+- **I18N-05 · ids únicos en la bandera inglesa:** el `clipPath` `fmuj` se pintaba dos veces en `/en/` (botón y menú) con el mismo id (HTML inválido). `flag(l,k)` en `lib/componentes.js` da a cada uso el suyo (`fmuj-<k>`). Comprobado en las 972 páginas: ningún id repetido.
+- **I18N-04 · textos sueltos a `locales/`:** «mods» de la portada, el `aria-label` de la publicidad (`ad_label`) y las meta descriptions de categorías y versiones salen de claves y se cortan con `cut()` (≤ 155 caracteres, nunca a media palabra).
+- **I18N-07 · una sola clave de búsqueda:** `searchKey(m)` (en `lib/datos.js`) alimenta `data-t` de la parrilla y `n` de `search.json`; antes las sugerencias no incluían el texto breve (`card_text`) y los mismos términos daban resultados distintos.
+- **I18N-02 · un feed RSS por idioma:** `/rss.xml` (es) y `/en/`, `/ca/`, `/fr/`, `/pt-br/`, `/it/rss.xml`, con canal, «Nuevo:»/«Actualizado:» y categorías desde `locales/*.json`; cada página anuncia y enlaza el feed de su idioma.
+- **I18N-08 · `theme-color` y manifiesto:** `theme-color` alineado con el fondo real (`#0f172a`) y `manifest.webmanifest` con `lang` e `id`.
+- **I18N-03 (opcional) · NO hecho a propósito:** el índice de sitemaps por idioma queda pendiente (`sitemap.xml` sigue siendo un solo archivo válido, pero grande).
+- **Pruebas:** `tests/seo-i18n.test.js`. No toca `content/` ni `public/img/`. Versión **V3.16** (3.16.0).
+
+## V3.15 (interfaz y accesibilidad)
+- **UI-04 · contraste de no texto ≥ 3:1 (WCAG 1.4.11):** `--bd2` y `--star-off` suben a `#6b7c9c` (tema oscuro) y `#738298` (claro). Medido: 4,24:1 sobre el fondo oscuro (3,85:1 sobre las tarjetas) y 3,91:1 / 3,57:1 en claro; antes 2,0:1 y 2,56:1 (bordes) y 1,8:1 y 1,5:1 (estrella).
+- **UI-02 · jerarquía de títulos:** h2 oculto «Resultados» (`results_h2`) antes de la parrilla. **Ninguna de las 972 páginas salta de h1 a h3** (antes, 378).
+- **UI-03 · visor de imágenes:** trampa de foco con Tab dentro del diálogo (`aria-modal`), y el foco vuelve a la miniatura al cerrar.
+- **UI-01:** `alt=""` en la portada de la tarjeta (repetía el h3).
+- **UI-09 · violeta real:** `.b-violeta` pasa a `#7c3aed` con texto blanco (5,7:1); `.b-verde` y `.b-nuevo` siguen en verde, así que la opción «Violeta» del panel ya se distingue.
+- **UI-05:** `aria-live="polite"` en `#count`.
+- **UI-06:** sin `fm_theme` guardado, el tema sale de `prefers-color-scheme` (script de cabecera en `lib/layout.js`).
+- **UI-07:** botones de cabecera móvil de 44 px.
+- **UI-08:** el enlace y el div que no eran `option` salen del `role="listbox"` de las sugerencias.
+- **UI-10:** iconos SVG (máscara CSS `.ic`) en lugar de emojis para 👍 👎 ♡ ★ en la ficha, en las valoraciones y en la línea de estadísticas de las tarjetas (`app.js`).
+- **UI-12:** `<button>` dentro de cada `<th>` y `aria-sort` en `admin/estadisticas.html` (ordenable con teclado).
+- No toca `content/` ni `public/img/`. Versión **V3.15** (3.15.0).
+
 ## V3.14 (deuda de código, sin cambios de comportamiento)
 - **COD-01:** una sola copia de `richtext.js` y `widgets.js` (en `public/js/`, versionadas con `?v=` como `ficha.js`); se borran las de `public/admin/`.
 - **COD-04:** `lib/util.js` con un solo `slugify` y un solo hash de texto (+ `readJson`), y `tests/util.test.js` de paridad con las cinco copias anteriores.

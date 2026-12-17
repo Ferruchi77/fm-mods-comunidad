@@ -16,8 +16,8 @@ Directorio no oficial de mods de Football Manager. Web estática generada con `n
 | `netlify/functions/stats.mjs` | API de estadísticas (Netlify Blobs) |
 | `netlify/functions/envio.mjs` | «Envía tu mod» (V3.4): recibe el formulario y crea un borrador en `content/mods/` (GitHub API) |
 | `netlify/functions/auth.mjs`, `callback.mjs` | Login del panel con GitHub OAuth (alternativa a Identity) |
-| `scripts/` | Utilidades (traducciones, imágenes, enlaces, pendientes) |
-| `tests/` | Pruebas (`npm test`) |
+| `scripts/` | Utilidades (traducciones, imágenes, enlaces, pendientes) y, desde V3.17, `presupuesto.js` (peso por página; lo usa el CI) y `mutar.js` (mutación manual de los módulos críticos; no va en el CI) |
+| `tests/` | Pruebas (`npm test`); desde V3.17 también ejecutan `app.js` y `sw.js` en jsdom/vm |
 
 ## Desarrollo
 ```
