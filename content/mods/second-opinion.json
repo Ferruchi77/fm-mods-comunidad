@@ -1,0 +1,19 @@
+{
+  "title": "Second Opinion",
+  "status": "borrador",
+  "date": "2026-12-19",
+  "download_url": "https://www.mediafire.com/file/rzdp9502ma53wqd/SecondOpinion-0.7.35-Free.zip/file",
+  "description": "A BepInEx plugin that adds an advice window to FM27. Select a player and press F2 on Windows\n(fn+F2 on Mac), or click your club's badge on the screen.\n\nIt tells you whether the player is worth it and why, what to offer and where to stop, contract and\nagent advice, how he compares with your best player in his position, cheaper players in your\nleague, your shortlist with a quick verdict, squad registration rules, and your own loan ratings\nand notes.\n\nIt only advises: it never fills in or submits an offer. What FM doesn't say is shown as \"not known\", never guessed. It changes no game files and no saves.\n\nLanguages: English (UK and US), Italian, Chinese, Korean.\n\nNeeds BepInEx 6 (IL2CPP) already installed; it is not included. The In-Game Editor is not needed. Mac and Windows, tested on Steam. Not for Game Pass.\n\nInstall: close FM. On Windows drag the zip's \"BepInEx\" folder into the Football Manager 27 folder. On Mac copy only the \"SecondOpinion\" folder into BepInEx/plugins. On Windows 11, right-click the zip > Properties > Unblock before unzipping. Read-me files in four languages are in the zip.",
+  "categories": [],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [],
+  "authors": [
+    {
+      "name": "Second Opinion",
+      "url": "https://github.com/sec0nd0pini0n/second-opinion"
+    }
+  ],
+  "screenshots": []
+}
