@@ -1,0 +1,19 @@
+{
+  "title": "Social90FM",
+  "status": "borrador",
+  "date": "2026-12-26",
+  "download_url": "https://github.com/superlongevity/social90fm/releases/latest",
+  "description": "Social90FM shows a shareable match card when your match ends in Football Manager 27.\n\nWhat it includes:\n- Result card with teams, score, scorers, assists, cards and competition, in the competition's own colour\n- Player of the match card with photo and rating\n- QR code to send the cards to your phone over your home Wi-Fi, ready to share\n- Works with instant results\n- Notice in the main menu when a new version is out\n\nWhat it changes in the game: it only adds the card and a small button in the bottom right corner. It does not change game files, saves, the database or match results.\n\nRequirements: Windows and BepInEx 6 for Unity IL2CPP (win-x64). Tested on the Steam version. Club logos and player faces come from the graphics packs you already have installed.\n\nInstall: download Social90FM.zip and extract the Social90FM folder into Football Manager 27\\BepInEx\\plugins. To remove it, delete that folder.\n\nKnown limits: yellow cards are not shown after an instant result, because the game does not list them. Penalty shootouts and aggregate scores are supported but not yet tested in a real cup tie.\n\nFree and open source (MIT). Unofficial fan project, not affiliated with Sports Interactive or SEGA.",
+  "categories": [],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [],
+  "authors": [
+    {
+      "name": "Superlongevity",
+      "url": "https://github.com/superlongevity"
+    }
+  ],
+  "screenshots": []
+}
