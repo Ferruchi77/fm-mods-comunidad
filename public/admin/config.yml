@@ -4,7 +4,7 @@ backend:
   name: github
   repo: Ferruchi77/fm-mods-comunidad
   branch: main
-  base_url: https://fm-mods-comunidad.netlify.app
+  base_url: https://fmmodscomunidad.com
   auth_endpoint: api/auth
 # V1.9 · Publicación directa: «Guardar» hace commit en main. Con el estado «🟢 Publicado» la ficha se publica sola al guardar (sin ramas, sin
 # pasos de «Listo» ni «Publicar»). Los «🟡 Borrador / En revisión» también se guardan, pero build.js NO los publica en la web.
@@ -13,7 +13,7 @@ publish_mode: simple
 # local_backend: true   # solo para trabajar en local con «npx decap-server»; no hace falta en producción
 logo_url: /img/icon-512.png
 locale: es
-site_url: https://fm-mods-comunidad.netlify.app
+site_url: https://fmmodscomunidad.com
 media_folder: public/img/uploads
 public_folder: /img/uploads
 slug:
