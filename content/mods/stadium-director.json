@@ -8,15 +8,18 @@
   "updates": [
     {
       "date": "2026-12-12",
-      "version": "V.0.6.2"
+      "version": "V.0.6.2",
+      "note": "- Se corrigió el error que provocaba que la vista 3D se quedara en blanco cuando otro mod ya había cargado los sombreadores del juego.\n- Se corrigió la visualización de precios en libras: el plugin ahora usa la moneda configurada en Preferencias, por lo que un precio de entrada introducido como 40 € se mantendrá en 40 €.\n- Se corrigió el fallo en la detección de moneda con algunas monedas e idiomas del juego, como el Kč, o cantidades abreviadas en ¥ y kr.\n- Se corrigió el error que provocaba que al abrir el equipo B se sobrescribieran los precios de las entradas del primer equipo.\n- Se corrigió el error que impedía que Stadium Director se abriera hasta 20 minutos después del final del partido.\n- Se corrigió el error que provocaba que el texto de Stadium Director ignorara el escalado de texto del juego.\n- Se corrigió la falta del registro de errores: los errores ahora se guardan en BepInEx\\StadiumDirector-errors.log y se conservan entre sesiones."
     },
     {
       "date": "2026-12-14",
-      "version": "V.0.6.3"
+      "version": "V.0.6.3",
+      "note": "- Corrección: el precio de la entrada se aplica únicamente al partido seleccionado.\n- Corrección: la opción «Abrir en el estadio 3D» abre el partido correcto.\n- Corrección: las partidas guardadas con varios entrenadores siguen al club activo.\n- Corrección: los mensajes de la bandeja de entrada ya no aparecen en clubes o partidas guardadas distintos a los que corresponden.\n- Corrección: los pasos de la negociación de vallas publicitarias se ajustan según la oferta realizada."
     },
     {
       "date": "2026-12-20",
-      "version": "V.0.6.6"
+      "version": "V.0.6.6",
+      "note": "- Corrección: el modo 3D se quedaba bloqueado en la advertencia, a pesar de que los sombreadores (shaders) del juego ya se habían cargado (Steam)\n- Corrección: la ciudad que rodea al estadio no aparecía cuando los servidores de mapas estaban caídos (ahora hay más servidores de respaldo)\n- Corrección: un fallo en la descarga ya no provoca la eliminación de la ciudad que ya estaba guardada"
     }
   ],
   "featured": false,
