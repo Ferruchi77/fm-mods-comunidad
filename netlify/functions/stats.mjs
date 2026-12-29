@@ -20,11 +20,11 @@ const blank=()=>({likes:0,downloads:0,ratingSum:0,ratingCount:0});
 
 // Reconstruye el índice leyendo cada ficha (solo cuando el índice falta o ha caducado). Una sola reconstrucción a la vez por instancia.
 let building=null;
-const rebuild=(stats,votes,now)=>building||(building=(async()=>{
+const rebuild=(stats,votes,now,limpiar)=>building||(building=(async()=>{
   const {blobs}=await stats.list();const data={};
   await Promise.all(blobs.filter(b=>!b.key.startsWith('_')).map(async b=>{const v=await stats.get(b.key,{type:'json'});if(v)data[b.key]=v}));
   await stats.setJSON(IDX,{t:now,data});
-  await gc(stats,votes,now).catch(()=>{});
+  await (limpiar||gc)(stats,votes,now).catch(()=>{});
   return data;
 })().finally(()=>{building=null}));
 
@@ -44,7 +44,7 @@ const gc=async(stats,votes,now)=>{
 
 // alias = {slugNuevo: slugAntiguo} (scripts/renombrados.json): al renombrar una ficha, sus votos, valoraciones y descargas siguen guardados con el slug antiguo.
 // Se guardan siempre con la clave antigua y al leer se devuelven con el slug nuevo.
-const run=async(req,ip,{stats,votes,exists,salt,alias={},now=Date.now()})=>{
+const run=async(req,ip,{stats,votes,exists,salt,alias={},now=Date.now(),limpiar})=>{
   if(req.method==='GET'){
     let idx=null;try{idx=await stats.get(IDX,{type:'json'})}catch{}
     const has=idx&&idx.data,fresh=has&&now-idx.t<INDEX_TTL,leased=has&&idx.b&&now-idx.b<LEASE;
@@ -52,7 +52,7 @@ const run=async(req,ip,{stats,votes,exists,salt,alias={},now=Date.now()})=>{
     if(fresh||leased)data=idx.data;   // índice vigente, o caducado pero alguien ya lo está reconstruyendo: se sirve tal cual
     else{
       if(has)try{await stats.setJSON(IDX,{...idx,b:now})}catch{}   // marca «reconstruyendo» para que el resto sirva el caducado
-      try{data=await rebuild(stats,votes,now)}catch(e){if(has)data=idx.data;else throw e}   // si falla y hay un índice viejo, mejor eso que nada
+      try{data=await rebuild(stats,votes,now,limpiar)}catch(e){if(has)data=idx.data;else throw e}   // si falla y hay un índice viejo, mejor eso que nada
     }
     const inv=Object.fromEntries(Object.entries(alias).map(([n,o])=>[o,n])),out={};
     for(const [k,v] of Object.entries(data))out[inv[k]||k]=v;

@@ -58,7 +58,14 @@ Variables útiles: `OUT_DIR` (carpeta de salida), `VALIDATE=warn`, `NO_STATS_FET
 - **`build.js` dividido (V3.6):** los ajustes siguen en `build.js`; el generador vive en `lib/`. Cada módulo recibe el contexto compartido `BX` (las páginas, además `RX`) y devuelve lo que usan los siguientes; el orden de carga está al final de `build.js`. Para añadir una página nueva: crea `lib/pag-xxx.js` (copia uno parecido) y añádelo a la lista `PAGINAS` de `build.js`. `lib/` viaja siempre entera con `build.js`.
 
 ## Publicidad (AdSense)
-**No activar por ahora** (`adsense:''` en `build.js`). Motivos: con `adsense` informado el build **elimina toda la CSP** (la `<meta>` no se escribe) y añade `ads.txt`, el script de Google y la sección «Publicidad» de Privacidad. Antes de plantearlo: (1) dominio propio ya funcionando (V3.2), (2) unos meses de datos de GoatCounter para saber visitas y qué fichas funcionan, (3) escribir primero una CSP que admita los dominios de Google (`pagead2.googlesyndication.com` y los que pida AdSense) y probarla, (4) revisar Privacidad y el mensaje de consentimiento. Mientras tanto, la web se financia con Ko-fi.
+Se activa **sin tocar código**, con variables de entorno en el alojamiento (Cloudflare Pages o Netlify): `ADSENSE` (`ca-pub-` + 16 cifras), `SLOT_BAJO_TITULO` y `SLOT_JUNTO_DESCARGA` (los números de cada bloque). Si `ADSENSE` está vacía o mal escrita, no hay anuncios y todo queda como antes. Al activarla el build añade `ads.txt`, el script de Google, los bloques y la sección «Publicidad» de Privacidad, y **mantiene la CSP**, ampliada con los dominios de Google.
+
+Pasos recomendados:
+1. Da de alta el sitio en AdSense y espera la aprobación (`ads.txt` ya se publica solo).
+2. En AdSense → Privacidad y mensajes, crea y publica el mensaje de **consentimiento europeo (RGPD)** y actívalo para tu sitio: es obligatorio para visitantes del EEE, Reino Unido y Suiza.
+3. Primero con `ADS_CSP` sin definir: la CSP viaja como `Content-Security-Policy-Report-Only` (no bloquea nada). Abre la web en Chrome, F12 → Consola, y mira si hay avisos «Refused to…» de dominios de Google que falten.
+4. Cuando no salgan avisos, define `ADS_CSP=enforce` para aplicarla. La lista de dominios está en `GADS` de `lib/layout.js`.
+5. El panel `/admin/` no se ve afectado.
 
 ## Dominio propio (V3.2)
 1. Compra el dominio y ponlo como **dominio principal** en Netlify (Domain management). Netlify rellena la variable `URL` y el build la usa sola (canónicas, `hreflang`, `sitemap.xml`, `og:url`).

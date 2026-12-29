@@ -8,13 +8,14 @@ const C={
   kofi:'https://ko-fi.com/fmmodscomunidad',      // Ko-fi / Buy Me a Coffee / PayPal.me
   domain:'',                                // V3.2 · dominio propio sin https:// (p. ej. 'fmmodscomunidad.com'). Si Netlify ya lo tiene como principal, la variable URL manda y esto no hace falta
   analytics:process.env.ANALYTICS!==undefined?process.env.ANALYTICS:'goatcounter:fmmods',      // V3.2/V3.3 · estadísticas SIN cookies (GoatCounter: fmmods.goatcounter.com). La variable de entorno ANALYTICS manda; ANALYTICS vacía = sin script. Formatos: 'goatcounter:CODIGO' · 'plausible:tudominio.com' · 'umami:ID_DEL_SITIO@cloud.umami.is' · 'cloudflare:TOKEN'
-  adsense:'',                                // 'ca-pub-XXXXXXXXXXXXXXXX' cuando te aprueben AdSense
+  adsense:/^ca-pub-\d{16}$/.test(process.env.ADSENSE||'')?process.env.ADSENSE:'',   // 'ca-pub-XXXXXXXXXXXXXXXX' cuando te aprueben AdSense. Se activa con la variable de entorno ADSENSE (si no tiene ese formato, se ignora)
+  adsCsp:process.env.ADS_CSP==='enforce'?'enforce':'report',   // con AdSense: 'report' (por defecto) envía la CSP como Content-Security-Policy-Report-Only (avisa en la consola pero no bloquea anuncios); ADS_CSP=enforce la aplica
   email:'fmmodscomunidad@gmail.com',            // recibe los "enlace caído"
   requests:'',       // formulario de peticiones (otro Google Form). Si lo dejas vacío, se pide por X
   requestsEmbed:'',  // opcional: URL de "incrustar" del formulario para verlo dentro de la página
   version:'V3.17',   // versión del proyecto, formato V<mayor>.<menor> (V2.3 → V2.4 → … → V3.16 → V3.17). Súbela en cada entrega: sale en el pie de la web y en el panel
   reload:['FM24'],   // versiones de FM en las que hay que recargar el skin/caché (en el resto el juego lo hace solo)
-  slots:{'bajo-titulo':'','junto-descarga':''}, // IDs de bloque de anuncio (data-ad-slot) de AdSense
+  slots:{'bajo-titulo':/^\d{6,12}$/.test(process.env.SLOT_BAJO_TITULO||'')?process.env.SLOT_BAJO_TITULO:'','junto-descarga':/^\d{6,12}$/.test(process.env.SLOT_JUNTO_DESCARGA||'')?process.env.SLOT_JUNTO_DESCARGA:''}, // IDs de bloque de anuncio (data-ad-slot) de AdSense
   submit:'https://forms.gle/MRgz9tF5xXea5EAn8'   // V3.4 · respaldo: formulario externo de Google que se ofrece DEBAJO del formulario propio de /envia-tu-mod/. Vacío ('') = sin respaldo
 };
 if(C.domain&&!process.env.URL)C.url='https://'+String(C.domain).trim().replace(/^https?:\/\//i,'').replace(/\/+$/,'');   // V3.2: dominio propio (la variable URL de Netlify manda sobre esto)
