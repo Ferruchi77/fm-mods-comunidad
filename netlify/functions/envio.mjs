@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {json,hid,checkOrigin} from './_lib/guard.mjs';   // V3.9 · COD-03
-import util from '../../lib/util.js';   // V3.14 · COD-04: un solo slugify
+import util from '../../lib/slug.js';   // V3.14 · COD-04: un solo slugify
 import estados from '../../lib/estado.js';   // V3.8 · COD-05: valor estable del estado (antes: texto con emoji)
 // V3.4 · «Envía tu mod»: recibe el formulario de /envia-tu-mod/ y crea un BORRADOR en content/mods/ (estado «borrador»).
 // Un envío NUNCA publica nada: build.js no muestra los borradores; tú los revisas en el panel y los pasas a «🟢 Publicado».
