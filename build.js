@@ -3,7 +3,7 @@ const fs=require('fs'),p=require('path');
 // ====== AJUSTES (edita solo esto) ======
 const C={
   name:'FM Mods Comunidad',
-  url:process.env.URL||(process.env.VERCEL_PROJECT_PRODUCTION_URL&&'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL)||'https://fm-mods-comunidad.netlify.app',
+  url:process.env.URL||(process.env.VERCEL_PROJECT_PRODUCTION_URL&&'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL)||'https://fmmodscomunidad.com',
   x:'FMModsComunidad',
   kofi:'https://ko-fi.com/fmmodscomunidad',      // Ko-fi / Buy Me a Coffee / PayPal.me
   domain:'',                                // V3.2 · dominio propio sin https:// (p. ej. 'fmmodscomunidad.com'). Si Netlify ya lo tiene como principal, la variable URL manda y esto no hace falta
