@@ -7,13 +7,13 @@
   ],
   "modified": "2026-12-29",
   "screenshots": [
-    "https://merique.digital/img/second-opinion/1.0/verdict.gif",
-    "https://merique.digital/img/second-opinion/1.0/plan.gif",
-    "https://merique.digital/img/second-opinion/1.0/sell.gif",
-    "https://merique.digital/img/second-opinion/1.0/team.gif",
-    "https://merique.digital/img/second-opinion/1.0/staff.gif",
-    "https://merique.digital/img/second-opinion/1.0/loans.gif",
-    "https://merique.digital/img/second-opinion/1.0/look.gif"
+    "/img/covers/second-opinion-s1-42a52d1f.webp",
+    "/img/covers/second-opinion-s2-b796d4a7.webp",
+    "/img/covers/second-opinion-s3-74c583de.webp",
+    "/img/covers/second-opinion-s4-e39484b3.webp",
+    "/img/covers/second-opinion-s5-4860dcf8.webp",
+    "/img/covers/second-opinion-s6-c7371b89.webp",
+    "/img/covers/second-opinion-s7-77af842d.webp"
   ],
   "date": "2026-12-20",
   "badges": [],
@@ -21,7 +21,7 @@
   "fm_versions": [
     "FM27"
   ],
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/KJ1ZRnucZMqFD99SXHYWNl77YY72dxYy2glw7WKk.png",
+  "cover": "/img/covers/second-opinion-cover-6eb2a7df.webp",
   "download_url": "https://sortitoutsi.net/content/82194/second-opinion-10-buy-sell-renew-or-let-go-advice-inside-fm27-free-mac-and-windows",
   "title": "Second Opinion",
   "card_text": "Asistente en partida para Football Manager 27 en 18 idiomas con veredictos de fichajes, plan de plantilla, cesiones y staff.",
