@@ -92,22 +92,39 @@ if(det){
   band.append(d);det.after(band);
   if(box!==det&&!box.textContent.trim().replace(/^\S+$/,''))box.remove();else if(box!==det&&box.children.length===1&&box.firstElementChild.matches('h2'))box.remove()}
 
- /* instalación: elegir tienda y, si hay varias, versión de FM */
- const rows=$$('aside .pr',det).filter(r=>$('code.path',r)&&$('[data-copy]',r));
- if(rows.length&&(rows.some(r=>/steam/i.test($('code.path',r).textContent))||rows.some(r=>r.dataset.epic||r.dataset.xbox))){
+ /* instalación: en todos los mods, tienda + versiones compatibles */
+ const box=$('aside .box[data-vers]',det);
+ if(box){
+  const vers=box.dataset.vers.split(',').filter(Boolean);
+  const rows=$$('.pr',box).map(r=>{const c=$('code.path',r),b=$('[data-copy]',r);let v='';try{v=JSON.parse(b.dataset.p).v||''}catch{}return c?{el:r,v,path:c.textContent,epic:r.dataset.epic||'',xbox:r.dataset.xbox||''}:null}).filter(Boolean);
   const text=$$('.desc li,.desc p',det).map(n=>n.textContent).join('\n');
-  const ver=r=>{try{return JSON.parse($('[data-copy]',r).dataset.p).v||''}catch{return''}};
-  const alt=el('div','pr'),code=el('code','path'),copy=el('button','btn');copy.type='button';alt.append(code,copy);alt.hidden=true;rows[rows.length-1].after(alt);
-  copy.addEventListener('click',()=>navigator.clipboard?.writeText(code.textContent).then(()=>{copy.textContent='✓'},()=>{}));
-  let store=['',null],row=rows[rows.length-1];
-  const paint=()=>{const [key,re]=store;rows.forEach(r=>r.hidden=!!key||r!==row);alt.hidden=!key;if(!key)return;
-   const m=text.match(new RegExp('Windows '+re+':\\s*([^\\n]+)','i')),p=row.dataset[key]||(m?m[1].trim():'');code.textContent=p||T.na;copy.disabled=!p;copy.textContent=p?(es?'Copiar ruta':'Copy path'):T.na};
+  const num=v=>(v.match(/\d+/)||[''])[0];
+  /* ¿la ruta nombra esta versión, otra o ninguna? */
+  const names=(p,v)=>new RegExp('(Manager ?|FM)(20)?'+num(v)+'(?!\\d)','i').test(p);
+  const forVer=v=>{const own=rows.filter(r=>r.v===v);if(own.length)return own;const free=rows.filter(r=>!r.v);
+   const exact=free.filter(r=>names(r.path,v));return exact.length?exact:free.filter(r=>!vers.some(o=>o!==v&&names(r.path,o)))};
+  let store='',ver=vers[vers.length-1]||'';
+  const out=el('div','rv-paths');
+  const paint=()=>{const list=forVer(ver);let paths;
+   if(!store)paths=list.map(r=>r.path);
+   else{const line=(text.match(new RegExp('Windows '+(store==='epic'?'Epic':'Game ?Pass')+':\\s*([^\\n]+)','i'))||[])[1];
+    paths=list.map(r=>r[store]).filter(Boolean);
+    if(!paths.length&&line&&!vers.some(o=>o!==ver&&names(line,o)))paths=[line.trim()];
+    /* una ruta de Documentos no depende de la tienda */
+    if(!paths.length)paths=list.map(r=>r.path).filter(p=>!/steam/i.test(p))}
+   out.textContent='';
+   (paths.length?[...new Set(paths)]:['']).forEach(p=>{const pr=el('div','pr'),code=el('code','path'),btn=el('button','btn');btn.type='button';code.textContent=p||T.na;btn.disabled=!p;
+    btn.textContent=p?(es?'Copiar ruta':'Copy path')+(ver?' · '+ver:''):T.na;
+    btn.addEventListener('click',()=>navigator.clipboard?.writeText(p).then(()=>{btn.textContent='✓ '+(es?'Copiada':'Copied')},()=>{}));
+    pr.append(code,btn);out.append(pr)})};
   const group=(items,on,pick)=>{const g=el('div','rv-stores');items.forEach(([label,val])=>{const b=el('button','');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',val===on);
    b.addEventListener('click',()=>{$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));pick(val);paint()});g.append(b)});return g};
-  const stores=[['',null],['epic','Epic'],['xbox','Game ?Pass']];
-  const sel=el('div','rv-sel');sel.append(group([['Steam',stores[0]],['Epic Games',stores[1]],['Game Pass',stores[2]]].map(([l,v])=>[l,v]),stores[0],v=>store=v));store=stores[0];
-  if(rows.length>1&&rows.every(ver))sel.append(group(rows.map(r=>[ver(r),r]),row,r=>row=r));
-  rows[0].before(el('p','meta',T.where),sel);paint()}
+  const sel=el('div','rv-sel');sel.append(group([['Steam',''],['Epic Games','epic'],['Game Pass','xbox']],store,v=>store=v));
+  if(vers.length)sel.append(group(vers.map(v=>[v,v]),ver,v=>ver=v));
+  rows.forEach(r=>r.el.hidden=true);
+  const anchor=$('.steps',box);
+  [el('p','meta',T.where),sel,out].forEach(n=>anchor?anchor.before(n):box.append(n));
+  paint()}
 
  /* barra de descarga siempre visible */
  if(!preview&&dl){const bar=el('div','rv-bar',`<span><b></b><small></small></span>`);$('b',bar).textContent=$('h1')?.textContent||'';$('small',bar).textContent=host;bar.append(bigBtn());document.body.append(bar)}
