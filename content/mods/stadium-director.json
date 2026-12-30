@@ -4,7 +4,7 @@
       "ref": "fm-season-hub"
     }
   ],
-  "modified": "2026-12-29",
+  "modified": "2026-12-30",
   "updates": [
     {
       "date": "2026-12-12",
@@ -21,6 +21,15 @@
       "version": "V.0.6.6",
       "note": "- Corrección: el modo 3D se quedaba bloqueado en la advertencia, a pesar de que los sombreadores (shaders) del juego ya se habían cargado (Steam)\n- Corrección: la ciudad que rodea al estadio no aparecía cuando los servidores de mapas estaban caídos (ahora hay más servidores de respaldo)\n- Corrección: un fallo en la descarga ya no provoca la eliminación de la ciudad que ya estaba guardada"
     }
+  ],
+  "screenshots": [
+    "/img/uploads/medaltvfootballmanager2720261211150709940-mya8ass4-1.png",
+    "/img/uploads/medaltvfootballmanager2720261203212335563-mya8ass4-2.png",
+    "/img/uploads/medaltvfootballmanager2720261120192848296-mya8ass4-3.png",
+    "/img/uploads/medaltvfootballmanager2720261209145145686-mya8ass4-4.png",
+    "/img/uploads/medaltvfootballmanager2720261209121801690-mya8ass4-5.png",
+    "/img/uploads/medaltvfootballmanager2720261209113555678-mya8ass4-6.png",
+    "/img/uploads/medaltvfootballmanager2720261209195802121-mya8ass4-7.png"
   ],
   "featured": false,
   "date": "2026-12-12",
