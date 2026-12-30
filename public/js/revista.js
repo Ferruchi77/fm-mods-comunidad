@@ -1,5 +1,7 @@
 /* Diseño «revista»: mejora las páginas ya generadas sin sustituir sus funciones (favoritos, votos, descargas e idiomas siguen en app.js). */
 (()=>{
+const run=(document,preview)=>{
+if(preview&&document.querySelector('.rv-cover'))return;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e};
 const lang=document.documentElement.lang||'es',es=lang.startsWith('es');
@@ -10,6 +12,20 @@ const write=v=>{try{localStorage.setItem('fm_favs',JSON.stringify(v))}catch{}};
 const fecha=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?T.none:x.toLocaleDateString(lang,{day:'numeric',month:'short',year:'numeric'})};
 const HEART='<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.600C1.500 8 3.500 4.500 7 4.500c2 0 3.500 1 5 3 1.500-2 3-3 5-3 3.500 0 5.500 3.500 4 6.900-2 4.200-9 8.600-9 8.600z"/></svg>';
 
+/* Inclinación fluida: se interpola en cada fotograma, sin transiciones CSS que vayan por detrás del ratón */
+function tilt(c){
+ const s=el('span','rv-shine');s.setAttribute('aria-hidden','true');c.append(s);
+ let r,tx=0,ty=0,tl=0,x=0,y=0,l=0,raf=0;
+ const step=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;l+=(tl-l)*.18;
+  const rest=!tl&&Math.abs(x)+Math.abs(y)+Math.abs(l)<.05;
+  c.style.transform=rest?'':`perspective(900px) translateY(${l.toFixed(2)}px) rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`;
+  raf=rest||Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tl-l)<.02?0:requestAnimationFrame(step)};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(step)};
+ c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;r=c.getBoundingClientRect();tl=-6;go()});
+ c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!r)return;r=r||c.getBoundingClientRect();
+  ty=((e.clientX-r.left)/r.width-.5)*9;tx=(.5-(e.clientY-r.top)/r.height)*9;go()});
+ c.addEventListener('pointerleave',()=>{tx=ty=tl=0;r=null;go()})}
+
 /* Tarjetas: fechas, corazón e inclinación */
 $$('.card[data-slug]').forEach(c=>{const cb=$('.cb',c),cf=$('.cf',c);if(!cb||!cf||$('.rv-dates',c))return;
  const t=$('time[data-pre]',cf),d=el('div','rv-dates');
@@ -19,7 +35,7 @@ $$('.card[data-slug]').forEach(c=>{const cb=$('.cb',c),cf=$('.cf',c);if(!cb||!cf
  h.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=c.dataset.slug,f=read(),on=!f.includes(id);write(on?[...f,id]:f.filter(x=>x!==id));
   $$(`.card[data-slug="${id}"]`).forEach(x=>{x.classList.toggle('is-fav',on);$('.rv-heart',x)?.setAttribute('aria-pressed',on)});
   const s=$('#show');if(s&&s.value==='favs')s.dispatchEvent(new Event('change'))});
- c.append(h);
+ c.append(h);tilt(c);
 });
 
 /* Catálogo: botón directo de favoritos */
@@ -31,14 +47,14 @@ if(show){const b=el('button','rv-favtab',HEART+' '+T.favs);b.type='button';
 
 /* Portada: total real de descargas */
 const facts=$('.pt-copy .facts');
-if(facts&&window.fetch)fetch('/api/stats').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const n=Object.values(j).reduce((a,x)=>a+(x.downloads||0),0);if(n)facts.append(el('span','',`<b>${n.toLocaleString(lang)}</b> ${T.dl}`))}).catch(()=>{});
+if(!preview&&facts&&window.fetch)fetch('/api/stats').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const n=Object.values(j).reduce((a,x)=>a+(x.downloads||0),0);if(n)facts.append(el('span','',`<b>${n.toLocaleString(lang)}</b> ${T.dl}`))}).catch(()=>{});
 
 /* Ficha del mod */
 const det=$('.det'),shot=$('#shot');
-if(det&&shot){
+if(det){
  document.body.classList.add('rv-mod');
  const wrap=det.parentElement,thumbs=$('.thumbs',det),btns=thumbs?$$('button',thumbs):[];
- const srcs=btns.length?btns.map(b=>b.dataset.src):[shot.getAttribute('src')];
+ const srcs=btns.length?btns.map(b=>b.dataset.src):shot?[shot.getAttribute('src')]:[];
  const hero=el('header','rv-cover'),inner=el('div','rv-in');
  const slides=srcs.map((s,i)=>{const im=new Image();im.alt='';im.className=i?'':'on';if(i)im.dataset.src=s;else im.src=s;hero.append(im);return im});
  [$('.crumb',wrap),$('.bd',wrap),$('h1',wrap),$('.byline',wrap)].forEach(n=>n&&inner.append(n));
@@ -47,14 +63,14 @@ if(det&&shot){
  const dl=$('.dlbox [data-dlc]'),host=$('.dlbox .dlhost')?.textContent.trim()||'';
  const bigBtn=()=>{const b=el('button','btn primary big');b.type='button';b.textContent=dl.textContent;b.addEventListener('click',()=>dl.click());return b};
  if(dl){inner.append(bigBtn(),el('small','rv-host'));$('.rv-host',inner).textContent=host}
- hero.append(inner);wrap.before(hero);
+ hero.append(inner);const alerts=preview&&wrap.querySelector('.fmx');alerts?alerts.after(hero):wrap.before(hero);
 
  let k=0,off=false;
  const load=i=>{const x=slides[i];if(x.dataset.src&&!x.getAttribute('src'))x.src=x.dataset.src};
- if(slides.length>1){load(1);setInterval(()=>{if(off)return;slides[k].classList.remove('on');k=(k+1)%slides.length;load(k);load((k+1)%slides.length);slides[k].classList.add('on')},5000)}
+ if(!preview&&slides.length>1){load(1);setInterval(()=>{if(off)return;slides[k].classList.remove('on');k=(k+1)%slides.length;load(k);load((k+1)%slides.length);slides[k].classList.add('on')},5000)}
 
  /* capturas fijas: se amplían con el visor de siempre */
- if(btns.length){det.before(thumbs);thumbs.classList.add('rv-grid');
+ if(btns.length&&shot){det.before(thumbs);thumbs.classList.add('rv-grid');
   btns.forEach(b=>{const im=$('img',b);if(im){if(b.dataset.srcset){im.sizes='280px';im.srcset=b.dataset.srcset}else im.src=b.dataset.src}b.addEventListener('click',()=>setTimeout(()=>shot.click(),0))});
   shot.classList.add('rv-hide')}
 
@@ -76,26 +92,32 @@ if(det&&shot){
   band.append(d);det.after(band);
   if(box!==det&&!box.textContent.trim().replace(/^\S+$/,''))box.remove();else if(box!==det&&box.children.length===1&&box.firstElementChild.matches('h2'))box.remove()}
 
- /* instalación: elegir plataforma. Steam muestra las rutas de la ficha (puede haber una por versión) */
+ /* instalación: elegir tienda y, si hay varias, versión de FM */
  const rows=$$('aside .pr',det).filter(r=>$('code.path',r)&&$('[data-copy]',r));
- if(rows.length&&rows.some(r=>/steam/i.test($('code.path',r).textContent))){
+ if(rows.length&&(rows.some(r=>/steam/i.test($('code.path',r).textContent))||rows.some(r=>r.dataset.epic||r.dataset.xbox))){
   const text=$$('.desc li,.desc p',det).map(n=>n.textContent).join('\n');
+  const ver=r=>{try{return JSON.parse($('[data-copy]',r).dataset.p).v||''}catch{return''}};
   const alt=el('div','pr'),code=el('code','path'),copy=el('button','btn');copy.type='button';alt.append(code,copy);alt.hidden=true;rows[rows.length-1].after(alt);
   copy.addEventListener('click',()=>navigator.clipboard?.writeText(code.textContent).then(()=>{copy.textContent='✓'},()=>{}));
-  const tabs=el('div','rv-stores');
-  [['Steam',null],['Epic Games','Epic'],['Game Pass','Game ?Pass']].forEach(([n,re],i)=>{const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',!i);
-   b.addEventListener('click',()=>{$$('button',tabs).forEach(x=>x.setAttribute('aria-pressed',x===b));
-    rows.forEach(r=>r.hidden=!!re);alt.hidden=!re;if(!re)return;
-    const m=text.match(new RegExp('Windows '+re+':\\s*([^\\n]+)','i'));code.textContent=m?m[1].trim():T.na;copy.disabled=!m;copy.textContent=m?(es?'Copiar ruta':'Copy path'):T.na});
-   tabs.append(b)});
-  rows[0].before(el('p','meta',T.where),tabs)}
+  let store=['',null],row=rows[rows.length-1];
+  const paint=()=>{const [key,re]=store;rows.forEach(r=>r.hidden=!!key||r!==row);alt.hidden=!key;if(!key)return;
+   const m=text.match(new RegExp('Windows '+re+':\\s*([^\\n]+)','i')),p=row.dataset[key]||(m?m[1].trim():'');code.textContent=p||T.na;copy.disabled=!p;copy.textContent=p?(es?'Copiar ruta':'Copy path'):T.na};
+  const group=(items,on,pick)=>{const g=el('div','rv-stores');items.forEach(([label,val])=>{const b=el('button','');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',val===on);
+   b.addEventListener('click',()=>{$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));pick(val);paint()});g.append(b)});return g};
+  const stores=[['',null],['epic','Epic'],['xbox','Game ?Pass']];
+  const sel=el('div','rv-sel');sel.append(group([['Steam',stores[0]],['Epic Games',stores[1]],['Game Pass',stores[2]]].map(([l,v])=>[l,v]),stores[0],v=>store=v));store=stores[0];
+  if(rows.length>1&&rows.every(ver))sel.append(group(rows.map(r=>[ver(r),r]),row,r=>row=r));
+  rows[0].before(el('p','meta',T.where),sel);paint()}
 
  /* barra de descarga siempre visible */
- if(dl){const bar=el('div','rv-bar',`<span><b></b><small></small></span>`);$('b',bar).textContent=$('h1')?.textContent||'';$('small',bar).textContent=host;bar.append(bigBtn());document.body.append(bar)}
+ if(!preview&&dl){const bar=el('div','rv-bar',`<span><b></b><small></small></span>`);$('b',bar).textContent=$('h1')?.textContent||'';$('small',bar).textContent=host;bar.append(bigBtn());document.body.append(bar)}
 
  /* pausa */
+ if(!preview){
  const p=el('button','btn small','❚❚');p.type='button';p.id='pt-pause';p.setAttribute('aria-label',T.pause);p.setAttribute('aria-pressed','false');
  p.addEventListener('click',()=>{off=!off;document.body.classList.toggle('pt-off',off);p.textContent=off?'▶':'❚❚';p.setAttribute('aria-pressed',off);p.setAttribute('aria-label',off?T.play:T.pause)});
- document.body.append(p)
+ document.body.append(p)}
 }
+};
+if(/^\/admin/.test(location.pathname))window.FMRevista=run;else run(document);
 })();

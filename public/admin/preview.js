@@ -53,7 +53,7 @@
     const th=thumb('Portada',raw.cover)+(raw.screenshots||[]).map((u,i)=>thumb('Captura '+(i+1),u)).join('');
     if(th)h+='<div class="fmx-imgs">'+th+'</div>';
     // dispara la comprobación de enlaces dentro del iframe de la vista previa
-    h+=`<img src="${GIF}" alt="" width="1" height="1" style="position:absolute;opacity:0" onload="parent.FMLinkCheck&&parent.FMLinkCheck(this)">`;
+    h+=`<img src="${GIF}" alt="" width="1" height="1" style="position:absolute;opacity:0" onload="parent.FMLinkCheck&&parent.FMLinkCheck(this);parent.FMRevista&&parent.FMRevista(this.ownerDocument,true)">`;
     return h+'</div>';
   };
 

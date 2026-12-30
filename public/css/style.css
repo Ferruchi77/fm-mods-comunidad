@@ -644,3 +644,9 @@ body.pt-off .rv-cover>img{animation-play-state:paused!important}
 @media(min-width:1000px){body.rv-mod .det aside{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 body.rv-mod .det aside>*{margin:0;order:6}body.rv-mod .det aside>.dlbox{order:1}body.rv-mod .det aside>.box:first-child{order:2}body.rv-mod .det aside>.works{order:3}body.rv-mod .det aside>.donate{order:4}body.rv-mod .det aside>.share{order:5}}
 .pr[hidden]{display:none}
+.rv-sel{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.fm-preview{padding-bottom:20px}
+/* inclinación y raya de luz en diagonal */
+.card{position:relative;overflow:hidden;transition:box-shadow .25s,border-color .2s}.card:hover{transform:none;will-change:transform;box-shadow:0 18px 36px #0006}
+.rv-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#ffffff3d 50%,transparent 60%);transform:translateX(-110%)}
+.card:hover .rv-shine{transform:translateX(110%);transition:transform .7s ease}

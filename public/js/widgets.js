@@ -30,16 +30,26 @@
     componentDidMount(){this._k=this.versions().join('|');this._t=setInterval(()=>{const k=this.versions().join('|');if(k!==this._k){this._k=k;this.forceUpdate()}},500)},
     componentWillUnmount(){clearInterval(this._t)},
     current(){const v=plain(this.props.value);return Array.isArray(v)?v:[]},
-    set(ver,val,all){
-      const keep=this.current().filter(x=>x&&x.version!==ver);
-      if(val.trim())keep.push({version:ver,[o.field]:o.trim?val.trim():val});
+    set(ver,val,all,key=o.field){
+      const cur=this.current(),row=Object.assign({version:ver},cur.find(x=>x&&x.version===ver));
+      if(val.trim())row[key]=o.trim?val.trim():val;else delete row[key];
+      const keep=cur.filter(x=>x&&x.version!==ver);
+      if(Object.keys(row).length>1)keep.push(row);
       keep.sort((a,b)=>all.indexOf(a.version)-all.indexOf(b.version));
       this.props.onChange(keep);
     },
     render(){
       const vs=this.versions(),cur=this.current(),box={border:'1px solid #d5d9e2',borderRadius:'8px',padding:'12px',background:'#f8f9fb'};
-      if(vs.length<2)return h('div',{style:box,id:this.props.forID},
+      if(vs.length<(o.min||2))return h('div',{style:box,id:this.props.forID},
         h('p',{style:{margin:0,color:'#475066'}},o.empty));
+      const input=(ver,x,key,placeholder)=>h('input',{type:'text',value:(x&&x[key])||'',placeholder,
+        onChange:e=>this.set(ver,e.target.value,vs,key),style:{flex:1,padding:'8px 10px',border:'1px solid #c9ced8',borderRadius:'6px',font:'inherit'}});
+      if(o.fields)return h('div',{style:box,id:this.props.forID},
+        vs.map(ver=>{const x=cur.find(c=>c&&c.version===ver);
+          return h('fieldset',{key:ver,style:{border:'1px solid #c9ced8',borderRadius:'8px',margin:'0 0 10px',padding:'10px'}},h('legend',{style:{fontWeight:700}},ver),
+            o.fields.map(([key,name,ph])=>h('label',{key,style:{display:'flex',alignItems:'center',gap:'10px',margin:'0 0 8px'}},h('span',{style:{minWidth:'92px'}},name),input(ver,x,key,ph))));
+        }),
+        h('p',{style:{margin:'6px 0 0',fontSize:'12px',color:'#6b7280'}},o.help));
       return h('div',{style:box,id:this.props.forID},
         vs.map(ver=>{const x=cur.find(c=>c&&c.version===ver);
           return h('label',{key:ver,style:{display:'flex',alignItems:'center',gap:'10px',margin:'0 0 8px'}},
@@ -50,10 +60,11 @@
         h('p',{style:{margin:'6px 0 0',fontSize:'12px',color:'#6b7280'}},o.help));
     }
   });
-  const PathsControl=perVersionControl({field:'path',trim:false,
-    empty:'Elige 2 o más «Versiones de FM» en la pestaña 1 para poder poner una ruta distinta a cada una. Con una sola versión basta el campo «Ruta de instalación» de arriba.',
-    placeholder:'Vacío = se calcula sola según la categoría',
-    help:'Si dejas una versión vacía, esa usa la ruta automática. En la web cada ruta sale con su botón «Copiar ruta · FMxx».'});
+  // Rutas por versión de FM y tienda: {version, path (Steam), epic, xbox}
+  const PathsControl=perVersionControl({field:'path',trim:false,min:1,
+    fields:[['path','Steam','Vacío = se calcula sola'],['epic','Epic Games','Program Files (x86)\\Epic Games\\…'],['xbox','Game Pass','XboxGames\\…\\Content\\…']],
+    empty:'Elige primero las «Versiones de FM» en la pestaña 1.',
+    help:'Cada versión puede tener una ruta distinta. Lo que dejes vacío en Steam se calcula solo. En Epic Games y Game Pass, si no hay ruta, la web pone «No disponible».'});
   const PathsPreview=mk({render(){return h('span',null,'')}});
   CMSx.registerWidget('fmpaths',PathsControl,PathsPreview);
   const LinksControl=perVersionControl({field:'url',trim:true,

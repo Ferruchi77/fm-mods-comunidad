@@ -89,9 +89,6 @@ collections:
         multiple: true
         required: false
       - { label: "⭐ Destacado (Imprescindible)", name: featured, widget: boolean, default: false, required: false, hint: "Si lo marcas, el mod sale como Imprescindible en la portada y puedes ordenar la lista por esto." }
-      - { label: Flags / Etiquetas, name: tags, widget: list, required: false }
-      - { label: "Parche del juego con el que lo has probado (ej. 27.0.1)", name: compat_patch, widget: string, required: false }
-      - { label: "Aviso de compatibilidad (opcional, ej. Requiere la última actualización)", name: compat_note, widget: string, required: false }
       - { label: "Fecha de publicación *", name: date, widget: fmdate }
       - { label: "Última modificación (sirve para ordenar la lista)", name: modified, widget: fmdate, required: false }
       # ───── Pestaña 2 · Autores y enlaces ─────
@@ -124,7 +121,7 @@ collections:
       - { label: Capturas de pantalla, name: screenshots, widget: fmshots, required: false }
       - { label: "Descripción *", name: description, widget: fmrich, min_height: 260, hint: "Texto justificado. Usa los botones para negrita, lista con guiones (• Lista), lista numerada (1. Lista) y color de texto." }
       - { label: "Ruta de instalación (la misma para todas las versiones; vacío = se calcula sola; una ruta por línea si hay varias)", name: install_path, widget: text, required: false }
-      - { label: "Rutas de instalación por versión de FM (opcional)", name: install_paths, widget: fmpaths, required: false, hint: "Aparece una casilla por cada versión que hayas elegido en «Versiones de FM». Si rellenas alguna, manda sobre el campo de arriba." }
+      - { label: "Rutas de instalación de Steam, Epic Games y Game Pass (opcional)", name: install_paths, widget: fmpaths, required: false, hint: "Una fila por cada versión de FM del mod. Lo que dejes vacío en Steam se calcula solo; en Epic y Game Pass, si no hay ruta, la web pone «No disponible»." }
       - { label: Instrucciones (una línea por paso; vacío = genéricas), name: instructions, widget: text, required: false }
       - label: Historial de actualizaciones (añade una entrada cada vez que subas una versión nueva)
         name: updates
