@@ -1,12 +1,39 @@
 {
+  "title": "Atmósfera 360",
+  "card_text": "Recrea una retransmisión de TV real con marcadores, gráficos, vallas LED dinámicas y pancartas personalizadas en decenas de ligas.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [
+    "De pago"
+  ],
+  "featured": true,
+  "date": "2026-09-09",
+  "modified": "2026-12-30",
   "authors": [
     {
       "name": "MiguelFM",
       "url": "https://x.com/MiguelFMAds"
     }
   ],
+  "download_url": "https://www.patreon.com/MiguelFMAdboards/posts/atmosfera-1-8-8-177191741?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link",
+  "cover": "/img/covers/atmosfera-360-cover-3916ef25.webp",
+  "screenshots": [
+    "/img/covers/atmosfera-360-s1-47c7e76d.webp",
+    "/img/covers/atmosfera-360-s1-b9785317.webp"
+  ],
+  "description": "Atmósfera  es un mod de retransmisión televisiva y ambientación para Football Manager 27 que replica la presentación de TV de 14 ligas —incluyendo marcadores, animaciones de gol, alineaciones, paneles de estadísticas, repeticiones y vallas publicitarias—, además de ofrecer módulos separados de comentarios y cánticos.\n\n**Características principales**\n- Retransmisión televisiva de 14 ligas: Incluye paquetes gráficos y paneles adaptados al estilo e idioma de cada competición para Premier League (marcador 26/27, animación de gol, alineaciones y datos), Ligue 1, Serie A (en italiano), Bundesliga, LaLiga, Liga Portugal, Süper Lig, Ekstraklasa (paquete 2026), Jupiler Pro League, Eredivisie (en neerlandés), HNL de Croacia, Superliga de Serbia (en serbio), Superliga de Grecia (en griego) y Scottish Premiership, con cortinilla de repetición personalizada y la tecla ESC para omitir paneles de formaciones y estadísticas.\n- Plugins incluidos y módulos independientes: Reúne las últimas actualizaciones de los plugins Atmosfera360.MatchData, AtmosferaGoals, BallTextureInject, CinematicInjector, Matchday y PopupMod dentro del paquete TV BROADCASTING MOD (recomendado instalar desde cero si se tienen versiones anteriores), añade nuevas vallas en AdboardInjector para Serbia, Grecia, Escocia y Países Bajos (renovadas para la temporada 26/27), y mantiene sin cambios los paquetes separados de CommentaryAudio y FM26Ultra-Sonic Pack Ultimate (cánticos).\n- Ajustes de presentación y rendimiento: Ajusta las alineaciones en pantalla incluso cuando el equipo tiene muchas líneas, acorta automáticamente los nombres largos en el banquillo y mantiene un rendimiento de alrededor de 60 fps durante todo el partido.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y espacio para los paquetes elegidos (TV BROADCASTING MOD como base; AdboardInjector, CommentaryAudio y FM26Ultra-Sonic Pack Ultimate como descargas opcionales o independientes si no se tenían ya instalados).\n\n**Instalación:**\n1. Cierra Football Manager 27 por completo (si ya cuentas con versiones anteriores del mod, se recomienda instalar TV BROADCASTING MOD desde cero).\n2. Copia el contenido de la carpeta descargada directamente dentro del directorio principal de instalación de Football Manager 27.\n3. Inicia Football Manager 27; el primer arranque tardará un poco más de lo habitual de forma normal (pulsa ESC en partido si deseas saltar los paneles de formaciones y estadísticas).",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-12-30",
+  "install_paths": [
+    {
+      "version": "FM26",
+      "path": "\\Steam\\steamapps\\common\\Football Manager 26\\BepInEx\\plugins"
+    }
+  ],
   "updates": [
     {
       "date": "2026-10-25",
@@ -31,32 +58,5 @@
       "version": "V.1.8.8",
       "note": "Durante las últimas semanas, he estado trabajando liga por liga para garantizar que cada partido ofrezca la misma experiencia que una retransmisión televisiva del país en cuestión: marcador, paneles informativos, alineaciones, repeticiones y animaciones personalizadas para los goles.\n\n🏆 Ligas incluidas\n\n🏴 Premier League\n\n- Nuevo marcador y animación de gol (temporada 26/27).\n- Presentación de las alineaciones antes del partido.\n- Gráficos en pantalla: jugador del partido, gráfico de radar, comparativas entre jugadores, resultados de otros encuentros y pantallas de cierre de partido.\n\n🇫🇷 Ligue 1\n\n- Marcador inspirado en la retransmisión francesa, con escudos de los clubes de gran tamaño y animaciones de gol personalizadas.\n- Gráficos en pantalla durante el partido y alineaciones presentadas en un panel al estilo televisivo.\n\n🇮🇹 Serie A\n\n- Marcador que incluye el logotipo y los colores de la cadena de televisión.\n- Alineaciones iniciales presentadas en una pizarra táctica.\n- Paneles completos en italiano: jugador a seguir, comparativas, otros resultados, goles en propia puerta y pantallas de cierre de partido.\n\n🇩🇪 Bundesliga\n\n- Presentación de las alineaciones iniciales y paneles que se despliegan desde el marcador.\n- Conjunto completo de estadísticas del partido.\n\n🇪🇸 LaLiga\n\n- Marcador que alterna entre los nombres de los equipos y sus escudos.\n- Títulos, alineaciones, jugador del partido, comparativas, gráficos de radar y paneles situados bajo el marcador.\n\n🇵🇹 Liga Portugal\n\n- Marcador y alineaciones con el terreno de juego representado en horizontal.\n- Paneles previos y posteriores al partido con transiciones fotograma a fotograma.\n\n🇹🇷 Süper Lig\n\n- Experiencia completa al estilo de la retransmisión turca: marcador, tarjetas, clasificación de la liga y rótulos para las repeticiones.\n\n🇵🇱 Ekstraklasa\n\n- Paquete completo para 2026: marcador, goles, alineaciones iniciales, estadísticas, clasificación, equipos juveniles, paneles de jugadores y pantallas de cierre.\n\n🇧🇪 Jupiler Pro League\n\n- Marcador, goles, logotipo de la cadena de televisión y gráficos en pantalla.\n\n🇳🇱 Eredivisie\n\n- Nuevo marcador, paneles informativos y presentación de las alineaciones en neerlandés. 🇭🇷 HNL de Croacia\n\n- Nuevo marcador que incluye los escudos de los clubes y bloques con los colores de cada equipo.\n- Pancartas y la tabla de clasificación de la liga.\n\n🇷🇸 Superliga de Serbia\n\n- Estadísticas de los jugadores, comparativas, gráficos de radar, anuncios de goles en serbio y tabla de clasificación con los escudos de los clubes.\n\n🇬🇷 Superliga de Grecia\n\n- Nuevo marcador, alineaciones y paneles informativos, con texto en griego.\n\n🏴 Premiership de Escocia\n\n- Marcador, logotipo de la cadena de televisión, telón de fondo en el terreno de juego, vallas publicitarias y tabla de clasificación."
     }
-  ],
-  "install_paths": [
-    {
-      "version": "FM26",
-      "path": "\\Steam\\steamapps\\common\\Football Manager 26\\BepInEx\\plugins"
-    }
-  ],
-  "screenshots": [
-    "/img/covers/atmosfera-360-s1-47c7e76d.webp",
-    "/img/covers/atmosfera-360-s1-b9785317.webp"
-  ],
-  "featured": true,
-  "date": "2026-09-09",
-  "badges": [
-    "De pago"
-  ],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/atmosfera-360-cover-3916ef25.webp",
-  "download_url": "https://www.patreon.com/MiguelFMAdboards/posts/atmosfera-1-8-8-177191741?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link",
-  "title": "Atmósfera 360",
-  "card_text": "Recrea una retransmisión de TV real con marcadores, gráficos, vallas LED dinámicas y pancartas personalizadas en decenas de ligas.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "Qué está incluido\nMarcador de la liga, en lugar del marcador genérico del juego.\n\nAlineaciones que muestran los once iniciales de ambos equipos antes del partido\n\nCinemáticas cuando aparece el estadio\n\nLogotipo de televisión en la esquina, como en una transmisión en vivo.\n\nAnuncios LED móviles en las vallas publicitarias junto al campo de juego.\n\nPancartas de los aficionados en las gradas del Camp Nou, el Bernabéu y el Metropolitano.\n\nHumo de colores del equipo local\n\nVisualización de goles, tarjetas, sustituciones y lesiones, con el diseño del mod."
+  ]
 }
