@@ -9,9 +9,6 @@ function show(n){s[k].classList.remove('on');k=n;load(k);const x=s[k];x.classLis
 function next(){show(queue.shift());if(!queue.length)queue=round();load(queue[0])}
 if(s.length>1){next();setInterval(()=>{if(!off)next()},3500)}
 if(b)b.onclick=()=>{off=!off;document.body.classList.toggle('pt-off',off);b.textContent=off?'▶':'❚❚';b.setAttribute('aria-pressed',off)};
-document.querySelectorAll('#feat .card').forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();
- c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')});
- c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})
 // Fila en movimiento: todos los mods en orden aleatorio, una foto de cada uno por vuelta, sin repetir foto hasta gastar las del mod
 const wall=$('.pt-wall');if(wall){const track=wall.firstElementChild,all=JSON.parse(wall.dataset.mods);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

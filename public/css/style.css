@@ -591,9 +591,6 @@ time.ud-new,.tl time.ud-new{background:var(--ac-soft);border-color:var(--ac);col
 /* ---------- Diseño «revista» (public/js/revista.js) ---------- */
 .nav a[data-cat],.nav a[data-cat]+.navsep{display:none}
 .rv-hide{display:none!important}
-.card{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-.card:hover{transform:perspective(800px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-.card .ph img{transition:scale .45s}.card:hover .ph img{scale:1.08}
 .card .cb{display:flex;flex-direction:column;flex:1}
 .card .ex{display:block;-webkit-line-clamp:none;line-clamp:none;overflow:visible;max-height:none;min-height:0}
 .rv-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding:9px 0;border-top:1px solid var(--bd);font-size:.82rem;font-weight:700;white-space:nowrap}
@@ -643,3 +640,7 @@ body.pt-off .rv-cover>img{animation-play-state:paused!important}
 .rv-cover .btn.big,.rv-bar .btn.big{width:auto;flex:none;border-radius:99px;padding-inline:28px;margin:0}
 .rv-in .byline .upd{background:#000a;border-color:#fff6;color:#fff}
 .rv-bar span{flex:1}
+/* pantallas anchas: cajas en tres columnas, alineadas */
+@media(min-width:1000px){body.rv-mod .det aside{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+body.rv-mod .det aside>*{margin:0;order:6}body.rv-mod .det aside>.dlbox{order:1}body.rv-mod .det aside>.box:first-child{order:2}body.rv-mod .det aside>.works{order:3}body.rv-mod .det aside>.donate{order:4}body.rv-mod .det aside>.share{order:5}}
+.pr[hidden]{display:none}

@@ -20,8 +20,7 @@ $$('.card[data-slug]').forEach(c=>{const cb=$('.cb',c),cf=$('.cf',c);if(!cb||!cf
   $$(`.card[data-slug="${id}"]`).forEach(x=>{x.classList.toggle('is-fav',on);$('.rv-heart',x)?.setAttribute('aria-pressed',on)});
   const s=$('#show');if(s&&s.value==='favs')s.dispatchEvent(new Event('change'))});
  c.append(h);
- c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')});
- c.addEventListener('pointerleave',()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')})});
+});
 
 /* Catálogo: botón directo de favoritos */
 const show=$('#show');
@@ -46,7 +45,7 @@ if(det&&shot){
  const ver=($('.upd',inner)?.textContent.match(/\(([^()]+)\)\s*$/)||[])[1];
  if(ver)inner.append(el('p','rv-ver',`${T.ver} <b></b>`)),$('.rv-ver b',inner).textContent=ver;
  const dl=$('.dlbox [data-dlc]'),host=$('.dlbox .dlhost')?.textContent.trim()||'';
- const bigBtn=()=>{const b=el('button','btn primary big');b.type='button';b.textContent=dl.textContent+(ver?' '+ver:'');b.addEventListener('click',()=>dl.click());return b};
+ const bigBtn=()=>{const b=el('button','btn primary big');b.type='button';b.textContent=dl.textContent;b.addEventListener('click',()=>dl.click());return b};
  if(dl){inner.append(bigBtn(),el('small','rv-host'));$('.rv-host',inner).textContent=host}
  hero.append(inner);wrap.before(hero);
 
@@ -77,15 +76,19 @@ if(det&&shot){
   band.append(d);det.after(band);
   if(box!==det&&!box.textContent.trim().replace(/^\S+$/,''))box.remove();else if(box!==det&&box.children.length===1&&box.firstElementChild.matches('h2'))box.remove()}
 
- /* instalación: elegir plataforma */
- const code=$('code.path'),copy=code&&code.parentElement.querySelector('[data-copy]');
- if(code&&copy){const text=$$('.desc li,.desc p',document).map(n=>n.textContent).join('\n'),base=copy.dataset.copy,label=copy.textContent;
-  const ruta=(re,start)=>{const m=text.match(new RegExp('Windows '+re+':\\s*([^\\n]+)','i'));return m?m[1].trim():base.toLowerCase().startsWith(start)?base:''};
+ /* instalación: elegir plataforma. Steam muestra las rutas de la ficha (puede haber una por versión) */
+ const rows=$$('aside .pr',det).filter(r=>$('code.path',r)&&$('[data-copy]',r));
+ if(rows.length&&rows.some(r=>/steam/i.test($('code.path',r).textContent))){
+  const text=$$('.desc li,.desc p',det).map(n=>n.textContent).join('\n');
+  const alt=el('div','pr'),code=el('code','path'),copy=el('button','btn');copy.type='button';alt.append(code,copy);alt.hidden=true;rows[rows.length-1].after(alt);
+  copy.addEventListener('click',()=>navigator.clipboard?.writeText(code.textContent).then(()=>{copy.textContent='✓'},()=>{}));
   const tabs=el('div','rv-stores');
-  [['Steam','Steam','steam'],['Epic Games','Epic','epic'],['Game Pass','Game ?Pass','xbox']].forEach(([n,re,s],i)=>{const p=ruta(re,s),b=el('button','',n);b.type='button';
-   const pick=()=>{$$('button',tabs).forEach(x=>x.setAttribute('aria-pressed',x===b));code.textContent=p||T.na;copy.dataset.copy=p;copy.disabled=!p;copy.textContent=p?label:T.na};
-   b.addEventListener('click',pick);tabs.append(b);if(!i)setTimeout(pick,0)});
-  code.parentElement.before(el('p','meta',T.where),tabs)}
+  [['Steam',null],['Epic Games','Epic'],['Game Pass','Game ?Pass']].forEach(([n,re],i)=>{const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',!i);
+   b.addEventListener('click',()=>{$$('button',tabs).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    rows.forEach(r=>r.hidden=!!re);alt.hidden=!re;if(!re)return;
+    const m=text.match(new RegExp('Windows '+re+':\\s*([^\\n]+)','i'));code.textContent=m?m[1].trim():T.na;copy.disabled=!m;copy.textContent=m?(es?'Copiar ruta':'Copy path'):T.na});
+   tabs.append(b)});
+  rows[0].before(el('p','meta',T.where),tabs)}
 
  /* barra de descarga siempre visible */
  if(dl){const bar=el('div','rv-bar',`<span><b></b><small></small></span>`);$('b',bar).textContent=$('h1')?.textContent||'';$('small',bar).textContent=host;bar.append(bigBtn());document.body.append(bar)}
