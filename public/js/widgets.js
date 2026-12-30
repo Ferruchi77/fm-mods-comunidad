@@ -63,6 +63,68 @@
   const LinksPreview=mk({render(){return h('span',null,'')}});
   CMSx.registerWidget('fmlinks',LinksControl,LinksPreview);
 
+  // ───── fmshots (V3.18) · capturas: varias a la vez. Guarda la misma lista de rutas/URL de siempre ─────
+  const ShotsControl=mk({
+    shouldComponentUpdate(){return true},   // sin esto Decap no avisa de la imagen elegida en la biblioteca
+    getInitialState(){return{busy:''}},
+    // admite también el formato de una lista de Decap antigua ({shot}) en copias locales del navegador
+    current(){const v=plain(this.props.value);return Array.isArray(v)?v.map(x=>x&&typeof x==='object'?x.shot:x).filter(Boolean):[]},
+    add(list){this.props.onChange(this.current().concat(list))},
+    componentDidUpdate(){   // imagen elegida en la biblioteca
+      const id=this.props.forID,m=this.props.mediaPaths,p=m&&m.get&&m.get(id);
+      if(p){this.props.onRemoveInsertedMedia(id);this.add([].concat(plain(p)))}
+    },
+    async upload(e){
+      const input=e.target,files=Array.from(input.files||[]),done=[],bad=[],seen=new Set();input.value='';
+      const stamp=Date.now().toString(36);
+      for(let i=0;i<files.length;i++){
+        const f=files[i],dot=f.name.lastIndexOf('.'),ext=f.name.slice(dot+1).toLowerCase();
+        const base=f.name.slice(0,dot).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'captura';
+        const name=base+'-'+stamp+'-'+(i+1)+'.'+ext;   // nombre único: no pisa otra imagen ni pregunta si reemplazar
+        this.setState({busy:'Añadiendo '+(i+1)+' de '+files.length+'…'});
+        try{
+          // dos archivos idénticos comparten identificador en Decap y solo se subiría uno: el repetido se ignora
+          const key=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))).join();
+          if(seen.has(key))continue;seen.add(key);
+          await this.props.onPersistMedia(new File([f],name,{type:f.type}),{field:this.props.field});done.push('/img/uploads/'+name)}
+        catch(err){console.warn(err);bad.push(f.name)}
+      }
+      this.setState({busy:''});
+      if(done.length)this.add(done);
+      if(bad.length)window.alert('No se han podido añadir: '+bad.join(', '));
+    },
+    addUrl(){
+      const u=(window.prompt('Dirección de la imagen (https://…):','https://')||'').trim();
+      if(/^https?:\/\/[^\s/]+\.[^\s]+$/i.test(u))this.add([u]);else if(u&&u!=='https://')window.alert('La dirección debe empezar por http:// o https://');
+    },
+    library(){this.props.onOpenMediaLibrary({controlID:this.props.forID,forImage:true,allowMultiple:false,field:this.props.field})},
+    move(i,d){const l=this.current(),j=i+d;if(j<0||j>=l.length)return;const x=l[i];l[i]=l[j];l[j]=x;this.props.onChange(l)},
+    remove(i){const l=this.current();l.splice(i,1);this.props.onChange(l)},
+    src(v){   // imagen recién subida (aún sin publicar): se usa la copia en memoria (blob:)
+      try{const a=this.props.getAsset(v,this.props.field),s=a?String(a):'';return /^blob:/.test(s)?s:v}catch(e){return v}
+    },
+    render(){
+      const l=this.current(),busy=this.state.busy;
+      const btn=(label,title,onClick,off)=>h('button',{type:'button',className:'fms-b',title,'aria-label':label.length>1?undefined:title,onClick,disabled:!!off||!!busy},label);
+      return h('div',{id:this.props.forID,className:'fms'},
+        h('div',{className:'fms-bar'},
+          h('label',{className:'fms-b fms-main'},busy||'Elige imágenes',
+            h('input',{type:'file',accept:'image/*',multiple:true,disabled:!!busy,onChange:e=>this.upload(e),className:'fms-file'})),
+          btn('Biblioteca','Elegir una imagen ya subida',()=>this.library()),
+          btn('Desde URL','Añadir una imagen con su dirección',()=>this.addUrl())),
+        l.length?h('div',{className:'fms-grid'},l.map((v,i)=>h('figure',{key:v+i},
+          h('img',{src:this.src(v),alt:'Captura '+(i+1)}),
+          h('figcaption',null,
+            btn('←','Mover antes',()=>this.move(i,-1),i===0),
+            h('span',null,i+1),
+            btn('→','Mover después',()=>this.move(i,1),i===l.length-1),
+            btn('✕','Quitar la captura '+(i+1),()=>this.remove(i))))))
+          :h('p',{className:'fms-help'},'Puedes seleccionar varias imágenes a la vez (Ctrl o Mayús + clic).'));
+    }
+  });
+  const ShotsPreview=mk({render(){return h('span',null,'')}});
+  CMSx.registerWidget('fmshots',ShotsControl,ShotsPreview);
+
   // ───── fmrich · editor de texto enriquecido (justificado) ─────
   const RT=window.FMRich;
   if(RT){

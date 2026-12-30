@@ -2,6 +2,12 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.18 (subir imágenes desde el panel)
+- **Arreglado «TypeError: Failed to fetch» al guardar una ficha con una imagen nueva:** la CSP del panel no permitía `blob:` en `connect-src`, y Decap lee con `fetch()` la imagen elegida antes de subirla a GitHub. Cambia `lib/salida.js` y se añade la comprobación en `tests/csp.test.js`.
+- **La imagen subida ya se ve en la vista previa:** Decap 3.17.1 buscaba la imagen en la web antes de estar publicada. Actualizado a **Decap 3.20.0**.
+- **Capturas de varias en varias:** campo propio `fmshots` («Elige imágenes», biblioteca, URL, ordenar y quitar). Los datos guardados no cambian de formato.
+- Versión **V3.18** en el pie de la web (`build.js`) y en `package.json` (3.18.0).
+
 ## V3.17 (tests y calidad continua)
 - **TST-02 · `app.js` y `sw.js` se ejecutan en las pruebas:** `tests/app.test.js` carga `public/js/app.js` en jsdom sobre el HTML real compilado (portada, catálogo, ficha) con `fetch` simulado: filtros, búsqueda y sugerencias, «Cargar más» (50 mods de golpe), píldoras de versión y votos. `tests/sw.test.js` ejecuta el `sw.js` compilado (con `__BUILD__` ya sustituido) en un contexto `vm` con caché y red simuladas. Se quitan de `tests/build.test.js` las aserciones por expresión regular sobre el texto de `app.js`, que se rompían al reformatear sin probar comportamiento. **`app.js` no se reescribe:** solo el arnés y las pruebas.
 - **TST-03 · `syncAuthors` y la validación de fichas con carpeta temporal:** `tests/sync-autores-ramas.test.js` ejecuta `scripts/sync-autores.js` sobre una copia mínima (solo `content/mods` y `content/autores`) y `tests/fichas-validacion.test.js` cubre `lib/fichas.js` (carga y las rutas de error: una ficha rota no se publica en silencio).

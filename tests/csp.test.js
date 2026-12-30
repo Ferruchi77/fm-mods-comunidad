@@ -56,6 +56,7 @@ test('SEG-08 · CSP del panel: scripts propios + hashes (inline y onload/onerror
   for(const t of hs)assert.ok(ss.includes(sha(t)),'hash del manejador «'+t.slice(0,40)+'»');
   assert.ok(dir(pol,'style-src').includes("'unsafe-inline'"),'Decap inyecta <style>');
   assert.ok(dir(pol,'connect-src').includes('https:'),'GitHub API y sondeo de enlaces de la vista previa');
+  assert.ok(dir(pol,'connect-src').includes('blob:'),'Decap lee con fetch() la imagen recién elegida antes de subirla (V3.18)');
   for(const k of ['img-src','frame-src'])assert.ok(dir(pol,k).includes("'self'")||dir(pol,k).includes('https:'),k);
   assert.ok(dir(pol,'img-src').includes('blob:'));assert.deepEqual(dir(pol,'frame-ancestors'),["'self'"]);assert.deepEqual(dir(pol,'object-src'),["'none'"]);
   const ix=rd('admin/index.html');assert.ok(!inline(ix).length&&!/<script[^>]*src="https?:/i.test(ix),'/admin/ solo carga scripts propios')});

@@ -46,3 +46,16 @@ html body *:not(#fm-x):not(code):not(pre):not(.fmr-ta):not(.fmr-em){font-family:
 .fmr-ed a{color:#2563eb;text-decoration:underline;cursor:text}
 .fmr-emo{display:flex;flex-wrap:wrap;gap:2px;padding:8px 10px;background:#fafbfd;border-bottom:1px solid #dfdfe3;max-height:140px;overflow:auto}
 .fmr-em{width:34px;height:34px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;font:20px/1 "Twemoji Country Flags","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;cursor:pointer}.fmr-em:hover{background:#e8edff;border-color:#2563eb}
+/* V3.18 · capturas (fmshots) */
+.fms{border:1px solid #d5d9e2;border-radius:8px;padding:12px;background:#f8f9fb}
+.fms-bar{display:flex;flex-wrap:wrap;gap:8px}
+.fms-b{border:1px solid #c9ced8;border-radius:6px;background:#fff;color:#1f2937;padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.fms-b:disabled{opacity:.4;cursor:default}
+.fms-main{position:relative;background:#2563eb;border-color:#2563eb;color:#fff}
+.fms-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.fms-main:focus-within{outline:2px solid #1f2937;outline-offset:2px}
+.fms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.fms-grid figure{margin:0;background:#fff;border:1px solid #d5d9e2;border-radius:8px;overflow:hidden}
+.fms-grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.fms-grid figcaption{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px}
+.fms-help{margin:10px 0 0;color:#6b7280;font-size:13px}

@@ -121,7 +121,7 @@ collections:
       - { label: "Enlaces de descarga por versión de FM (opcional)", name: download_urls, widget: fmlinks, required: false, hint: "Solo si la descarga es distinta para cada versión del juego: sale una casilla por cada versión elegida en «Versiones de FM». Lo que dejes vacío usa el enlace general de arriba. Si no rellenas nada, la web muestra un solo botón." }
       # ───── Pestaña 3 · Contenido y multimedia ─────
       - { label: Imagen de portada, name: cover, widget: image, required: false, hint: "Sube un archivo o usa «Insertar desde URL». Mira la vista previa: comprueba que la imagen carga." }
-      - { label: Capturas de pantalla, name: screenshots, widget: list, required: false, field: { label: Captura, name: shot, widget: image } }
+      - { label: Capturas de pantalla, name: screenshots, widget: fmshots, required: false }
       - { label: "Descripción *", name: description, widget: fmrich, min_height: 260, hint: "Texto justificado. Usa los botones para negrita, lista con guiones (• Lista), lista numerada (1. Lista) y color de texto." }
       - { label: "Ruta de instalación (la misma para todas las versiones; vacío = se calcula sola; una ruta por línea si hay varias)", name: install_path, widget: text, required: false }
       - { label: "Rutas de instalación por versión de FM (opcional)", name: install_paths, widget: fmpaths, required: false, hint: "Aparece una casilla por cada versión que hayas elegido en «Versiones de FM». Si rellenas alguna, manda sobre el campo de arriba." }
