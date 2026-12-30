@@ -71,14 +71,13 @@ test('V1.9 · la fecha del historial de versiones está destacada (clase ud) y e
   assert.ok(/<time class="ud" datetime="2026-11-10"/.test(h)&&/<time class="ud ud-new"/.test(h));
   assert.ok(/time\.ud[^{]*\{[^}]*background:var\(--s2\)/.test(read('public/css/style.css')))});
 // V3.17 · TST-02: «50 mods de golpe» y «Cargar más» se prueban ejecutando app.js (tests/app.test.js), no con una regex sobre su código.
-test('V1.9 · Novedades: filtros, salto por meses y tarjetas con fecha, tipo y portada (y la portada usa las mismas tarjetas)',()=>{
+test('V1.9 · Novedades: filtros, salto por meses y tarjetas con fecha, tipo y portada ',()=>{
   for(const l of Object.keys(PREF)){
     const h=rd(PREF[l]+'novedades/index.html');
     for(const id of ['nv-list','nv-per','nv-ver','nv-count','nv-reset','nv-empty'])assert.ok(h.includes(`id="${id}"`),`${l}: falta #${id}`);
     assert.ok(/class="nv-seg"/.test(h)&&/class="nv-jump"/.test(h)&&/<section class="nv-m" id="m-\d{4}-\d{2}">/.test(h));
     assert.ok(/<li class="nv nv-(new|upd)"[^>]*data-nt="(new|update)"[^>]*data-dt="\d{4}-\d{2}-\d{2}"/.test(h));
-    assert.ok(/<time class="ud/.test(h),l)}
-  assert.ok(/<ul class="nvl nv-home"><li class="nv/.test(rd('index.html')))});
+    assert.ok(/<time class="ud/.test(h),l)}});
 test('V1.9 · el nombre del mod se traduce en cada idioma (tarjeta, ficha, SEO y buscador)',(t)=>{
   // V2.8 · basado en los datos: traducción si existe; si está pendiente, el nombre original (fallback). Lo pendiente solo avisa.
   const sl=slugs.includes('megapack-de-caras-3d')?'megapack-de-caras-3d':slugs[0],m=JSON.parse(read(`content/mods/${sl}.json`)),base=String(m.title).trim(),pend=new Set();
@@ -110,24 +109,20 @@ test('V1.9 · GitHub Actions: sin acciones de Node 20 y con Node moderno',()=>{
     for(const m of y.matchAll(/node-version:\s*(\d+)/g))assert.ok(+m[1]>=22,`${f}: node ${m[1]}`)}
   assert.ok(/NODE_VERSION = "(2[2-9]|[3-9]\d)"/.test(read('netlify.toml')))});
 
-test('V2.2 · el CSS define el acento y los tokens en :root y la portada tiene buscador central, píldoras con icono y guía colapsable',()=>{
+test('V2.2 · el CSS define el acento y los tokens en :root y la portada tiene capturas en movimiento e imprescindibles',()=>{
   const css=read('public/css/style.css'),h=rd('index.html');
   assert.match(css,/:root\{[^}]*--ac:#10b981/);assert.match(css,/:root\[data-theme="light"\]\{[^}]*--ac:#047857/);
-  assert.ok(/<section class="wrap hero">[\s\S]*<form class="search search-hero"/.test(h),'el buscador está en el hero');
-  assert.equal((h.match(/id="q"/g)||[]).length,1,'un solo #q');
-  assert.ok(/<a href="\/mods\/\?cat=[a-z-]+" data-cat="[a-z-]+" title="[^"]*"><svg/.test(h),'píldoras de categoría con icono');
-  assert.ok(/<details class="howto"><summary>/.test(h));
+  assert.ok(/class="pt-screen pt-slides"/.test(h)&&/class="pt-tape"/.test(h)&&/class="pt-wall" data-mods=/.test(h),'capturas, franja y fila en movimiento');
+  assert.ok(!/id="q"/.test(h),'la portada no lleva buscador');
   assert.ok(/<span class="ph-b">/.test(h),'app.js añade ahí la insignia Nuevo');
 });
 // V3.17 · TST-02: las píldoras de versión se prueban ejecutando app.js (tests/app.test.js).
 
-test('V2.3 · Inicio (/) y catálogo (/mods/): el catálogo con filtros vive en /mods/ y la portada trae categorías, imprescindibles y novedades',()=>{
+test('V2.3 · Inicio (/) y catálogo (/mods/): el catálogo con filtros vive en /mods/ y la portada trae los imprescindibles',()=>{
   const h=rd('index.html'),m=rd('mods/index.html');
   assert.ok(!/id="grid"/.test(h),'la portada ya no lleva el catálogo completo');
-  assert.ok(/id="cats"[\s\S]*class="cat-tile" href="\/categoria\//.test(h),'teselas de categoría');
   assert.ok(/class="hero-cta"[\s\S]*href="\/mods\/"/.test(h),'botón a todos los mods');
-  assert.ok(/id="feat"/.test(h)&&/id="latest"/.test(h)&&/nv-home/.test(h));
-  assert.ok(/<form class="search search-hero" action="\/mods\/"/.test(h),'el buscador del hero envía al catálogo');
+  assert.ok(/id="feat"/.test(h));
   assert.ok(/location\.replace\('\/mods\/'\+location\.search/.test(h),'redirige los enlaces antiguos /?cat=…');
   assert.ok(/id="grid"/.test(m)&&/id="ver"/.test(m)&&/<h1[^>]*>[^<]+<\/h1>/.test(m),'catálogo con filtros y su h1');
   assert.ok(/<a class="nl" href="\/" aria-current="page"/.test(h)&&/<a class="nl" href="\/mods\/" aria-current="page"/.test(m),'menú: página actual marcada');

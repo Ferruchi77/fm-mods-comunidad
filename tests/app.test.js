@@ -150,20 +150,20 @@ test('sin fichas renombradas en el navegador no se reescribe nada en localStorag
 // ---------- búsqueda en vivo (sugerencias) ----------
 const buscaTermino=async()=>{const {OUT}=sitio(),L=JSON.parse(fs.readFileSync(p.join(OUT,'data/search.json'),'utf8')),nm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),t=nm(L[0].t).split(/[^a-z0-9]+/).find(x=>x.length>=4);assert.ok(t,'el primer título tiene una palabra de 4+ letras');return{L,t}};   // palabra del TÍTULO de la primera ficha
 test('sugerencias: con 2+ letras muestra hasta 6 fichas que coinciden, con enlace a su ficha y la coincidencia resaltada',async t=>{
-  if(!loadJsdom())return t.skip('jsdom no instalado');const {L,t:q}=await buscaTermino(),s=await abre('index.html');
+  if(!loadJsdom())return t.skip('jsdom no instalado');const {L,t:q}=await buscaTermino(),s=await abre('como-instalar/index.html');
   try{const esp=L.filter(m=>m.n.includes(q));s.escribe(s.$('#q'),q);await s.sleep(220);
     const it=s.$$('#sg .sg-i');assert.equal(it.length,Math.min(6,esp.length));assert.equal(s.$('#sg').hidden,false);assert.equal(s.$('#q').getAttribute('aria-expanded'),'true');
     for(const a of it)assert.match(a.getAttribute('href'),/^\/mod\/[^/]+\/$/);assert.ok(it.every(a=>esp.some(m=>a.getAttribute('href')==='/mod/'+m.s+'/')));
     assert.ok(s.$$('#sg mark').length>0,'resalta lo escrito')}finally{s.cierra()}});
 
 test('sugerencias: una sola letra no busca; sin coincidencias muestra «sin resultados»; Escape cierra',async t=>{
-  if(!loadJsdom())return t.skip('jsdom no instalado');const s=await abre('index.html');
+  if(!loadJsdom())return t.skip('jsdom no instalado');const s=await abre('como-instalar/index.html');
   try{s.escribe(s.$('#q'),'a');await s.sleep(220);assert.equal(s.$('#sg').hidden,true);
     s.escribe(s.$('#q'),'zzzzqqxx');await s.sleep(220);assert.equal(s.$('#sg').hidden,false);assert.equal(s.$$('#sg .sg-i').length,0);assert.match(s.$('#sg .sg-no').textContent,/zzzzqqxx/);
     s.tecla(s.$('#q'),'Escape');assert.equal(s.$('#sg').hidden,true);assert.equal(s.$('#q').getAttribute('aria-expanded'),'false')}finally{s.cierra()}});
 
 test('sugerencias con teclado: ↓ recorre las opciones marcándolas (aria-activedescendant) y es cíclico',async t=>{
-  if(!loadJsdom())return t.skip('jsdom no instalado');const {t:q}=await buscaTermino(),s=await abre('index.html');
+  if(!loadJsdom())return t.skip('jsdom no instalado');const {t:q}=await buscaTermino(),s=await abre('como-instalar/index.html');
   try{s.escribe(s.$('#q'),q);await s.sleep(220);const n=s.$$('#sg .sg-i').length;assert.ok(n>=1);
     s.tecla(s.$('#q'),'ArrowDown');const on=s.$$('#sg .sg-i.on');assert.equal(on.length,1);assert.equal(on[0],s.$$('#sg .sg-i')[0]);assert.equal(on[0].getAttribute('aria-selected'),'true');assert.equal(s.$('#q').getAttribute('aria-activedescendant'),on[0].id);
     for(let i=0;i<n;i++)s.tecla(s.$('#q'),'ArrowDown');assert.equal(s.$$('#sg .sg-i.on').length,1);assert.ok(s.$$('#sg .sg-i')[0].classList.contains('on'),'tras n pulsaciones más vuelve a la primera');
@@ -172,12 +172,12 @@ test('sugerencias con teclado: ↓ recorre las opciones marcándolas (aria-activ
 test('sugerencias: el nombre del mod sale en el idioma de la página (traducción si la hay, el original si no)',async t=>{
   if(!loadJsdom())return t.skip('jsdom no instalado');
   const E=[{s:'x',t:'Título ES',tt:{en:'English Title'},a:'A',v:['FM27'],c:[],cx:[],i:'/img/placeholder.svg',n:'titulo es english title'}];
-  for(const [ruta,esperado] of [['index.html','Título ES'],['en/index.html','English Title']]){const s=await abre(ruta,{search:E});
+  for(const [ruta,esperado] of [['como-instalar/index.html','Título ES'],['en/como-instalar/index.html','English Title']]){const s=await abre(ruta,{search:E});
     try{s.escribe(s.$('#q'),'titulo');await s.sleep(220);assert.equal(s.$('#sg .sg-t b').textContent,esperado,ruta)}finally{s.cierra()}}});
 
 test('sugerencias: el título de una ficha con HTML se escapa (no se inserta como marcado)',async t=>{
   if(!loadJsdom())return t.skip('jsdom no instalado');
-  const mal=[{s:'x',t:'<img src=x onerror=alert(1)>',tt:{},a:'A&B <b>',v:['FM27'],c:[],cx:[],i:'/img/placeholder.svg',n:'inyeccion'}],s=await abre('index.html',{search:mal});
+  const mal=[{s:'x',t:'<img src=x onerror=alert(1)>',tt:{},a:'A&B <b>',v:['FM27'],c:[],cx:[],i:'/img/placeholder.svg',n:'inyeccion'}],s=await abre('como-instalar/index.html',{search:mal});
   try{s.escribe(s.$('#q'),'inyeccion');await s.sleep(220);const it=s.$$('#sg .sg-i');assert.equal(it.length,1);
     assert.equal(it[0].querySelectorAll('img').length,1,'solo la portada, no una <img> inyectada');assert.equal(it[0].querySelectorAll('b').length,1,'solo el título en <b>, no el <b> del autor');
     assert.ok(it[0].textContent.includes('<img src=x onerror=alert(1)>'));assert.ok(it[0].textContent.includes('A&B <b>'))}finally{s.cierra()}});
@@ -277,6 +277,7 @@ test('tema: el botón alterna claro/oscuro, lo guarda y actualiza su etiqueta ac
   s.click(b);const t1=root.getAttribute('data-theme');assert.ok(['light','dark'].includes(t1));assert.equal(s.raw('fm_theme'),t1);assert.notEqual(b.getAttribute('aria-label'),antes);assert.equal(b.title,b.getAttribute('aria-label'));
   s.click(b);assert.notEqual(root.getAttribute('data-theme'),t1);assert.equal(b.getAttribute('aria-label'),antes)}));
 
-test('«Imprescindibles» se pliega y se despliega, y lo recuerda',con('index.html',{},async s=>{
-  const b=s.$('#feat-toggle'),root=s.d.documentElement;assert.ok(b);const abierto=root.getAttribute('data-feat')!=='0';assert.equal(b.getAttribute('aria-expanded'),String(abierto));
-  s.click(b);assert.equal(root.getAttribute('data-feat'),abierto?'0':'1');assert.equal(s.raw('fm_feat'),abierto?'0':'1');assert.equal(b.getAttribute('aria-expanded'),String(!abierto))}));
+test('portada: el botón de pausa detiene y reanuda el movimiento',con('index.html',{},async s=>{
+  const b=s.$('#pt-pause');assert.ok(b);assert.equal(b.getAttribute('aria-pressed'),'false');assert.ok(s.$('.pt-slides img')&&s.$('.pt-wall[data-mods]')&&s.$('.pt-now'));
+  s.w.eval(require('fs').readFileSync('public/js/portada.js','utf8'));
+  s.click(b);assert.equal(b.getAttribute('aria-pressed'),'true');assert.ok(s.d.body.classList.contains('pt-off'));s.click(b);assert.equal(b.getAttribute('aria-pressed'),'false')}));
