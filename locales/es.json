@@ -364,5 +364,8 @@
   "legal_priv_terceros": "<h2>Enlaces a terceros</h2><p>Los enlaces a Ko-fi, X y a las descargas externas (MediaFire, MEGA, Drive…) se rigen por las políticas de cada servicio.</p>",
   "legal_priv_derechos": "<h2>Tus derechos</h2><p>Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a <a href=\"mailto:{email}\">{email}</a>.</p>",
   "rep_copy": "Copiar dirección",
-  "results_h2": "Resultados"
+  "results_h2": "Resultados",
+  "pt_pause": "Pausar movimiento",
+  "pt_prev": "Captura anterior",
+  "pt_next": "Captura siguiente"
 }

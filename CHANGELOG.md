@@ -2,6 +2,16 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.19 (interfaz: auditoría visual y de usabilidad)
+- **Tarjetas válidas y accesibles:** la tarjeta pasa de `<a class="card">` a `<article class="card">` con **un solo enlace** (el título), estirado por toda la tarjeta con `.card-link::after`. El botón de favoritos ya no queda dentro de un enlace (HTML inválido) y el lector de pantalla lee solo el título, no toda la tarjeta. Cambia `lib/tarjeta.js` y `public/css/style.css`; `revista.js` no cambia su lógica. El anillo de foco se dibuja sobre toda la tarjeta.
+- **Portada con buscador y categorías:** el buscador (el mismo de las demás páginas, con sugerencias) y las categorías vuelven a la portada, encima de «Mods imprescindibles». Ojo: **revierte** la decisión anterior de «la portada no lleva buscador» (la prueba de `build.test.js` ahora exige exactamente un `id="q"`).
+- **Hero:** flechas «anterior/siguiente» (`#pt-prev`, `#pt-next`) y pausa dentro del marco de la captura, 44×44 px, con nombre traducido (claves `pt_pause`, `pt_prev`, `pt_next` en los 6 idiomas). Solo la captura visible lleva `alt`; el resto va con `alt=""`. Captura más baja (900 px de ancho máximo). Se elimina la franja amarilla (`.pt-tape`), que repetía los mismos mods que el hero y la rejilla, y la fila de portadas se oculta en móvil.
+- **Movimiento reducido:** con «reducir movimiento» la portada arranca en pausa; el brillo del bloque «café» (`.donate`) hace 3 pulsos y para, y se apaga con `prefers-reduced-motion`.
+- **Móvil:** la cabecera deja fija solo la fila superior; la navegación se desvanece por el borde derecho; los mods destacados usan tarjeta compacta (≈200 px en vez de ≈500 px); los bloques «café» y «X» apilan el icono; zonas táctiles de 44 px; texto mínimo de 12 px; logo con `aria-label`.
+- **Tarjetas:** sin la etiqueta «Imprescindible» dentro de la propia sección «Mods imprescindibles»; «—» en vez de «Sin cambios» cuando no hay actualización.
+- **`portada.css` consolidado:** una sola declaración por regla (`.pt-stage` estaba 3 veces), sin `::after` oculto, sin animaciones CSS ya sin uso y casi sin `!important`.
+- **Pruebas:** `tests/interfaz.test.js` (nuevo); `tests/build.test.js` y `tests/seo-i18n.test.js` adaptados a `<article class="card">` y a la portada sin franja y con buscador. No toca `content/` ni `public/img/`. Versión **V3.19** (3.19.0).
+
 ## V3.18 (subir imágenes desde el panel)
 - **Arreglado «TypeError: Failed to fetch» al guardar una ficha con una imagen nueva:** la CSP del panel no permitía `blob:` en `connect-src`, y Decap lee con `fetch()` la imagen elegida antes de subirla a GitHub. Cambia `lib/salida.js` y se añade la comprobación en `tests/csp.test.js`.
 - **La imagen subida ya se ve en la vista previa:** Decap 3.17.1 buscaba la imagen en la web antes de estar publicada. Actualizado a **Decap 3.20.0**.

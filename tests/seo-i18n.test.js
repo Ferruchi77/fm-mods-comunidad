@@ -43,7 +43,7 @@ test('I18N-04 · meta description de categorías y versiones: ≤155 y nunca cor
 test('I18N-07 · el buscador de sugerencias (search.json) y el de la parrilla (data-t) usan la misma clave',()=>{
   const un=s=>s.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
   const S=JSON.parse(rd('data/search.json')),T={};
-  for(const m of rd('mods/index.html').matchAll(/<a class="card" href="\/mod\/([^/"]+)\/"[^>]*? data-t="([^"]*)"/g))T[m[1]]=un(m[2]);
+  for(const m of rd('mods/index.html').matchAll(/<article class="card" data-slug="([^"]+)"[^>]*? data-t="([^"]*)"/g))T[m[1]]=un(m[2]);
   assert.equal(Object.keys(T).length,S.length,'una tarjeta por mod');
   const dif=S.filter(x=>T[x.s]!==x.n).map(x=>x.s);assert.deepEqual(dif.slice(0,5),[],`${dif.length} mod(s) con clave distinta`)});
 test('I18N-07 · el texto breve (card_text) ya cuenta en las sugerencias',()=>{

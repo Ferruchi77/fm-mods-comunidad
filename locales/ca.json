@@ -351,5 +351,8 @@
   "nf_p": "Aquest enllaç no existeix o la pàgina ha canviat de lloc. Prova de cercar el mod que necessites o entra per alguna d’aquestes pàgines.",
   "nf_links": "Pàgines útils",
   "rep_copy": "Copia l’adreça",
-  "results_h2": "Resultats"
+  "results_h2": "Resultats",
+  "pt_pause": "Pausa el moviment",
+  "pt_prev": "Captura anterior",
+  "pt_next": "Captura següent"
 }

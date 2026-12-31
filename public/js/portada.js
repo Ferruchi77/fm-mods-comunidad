@@ -4,10 +4,13 @@ const load=i=>{const x=s[i];if(x&&x.dataset.src&&!x.getAttribute('src'))x.src=x.
 const groups=Object.values(s.reduce((g,x,i)=>{(g[x.dataset.u]=g[x.dataset.u]||[]).push(i);return g},{}));
 const round=()=>groups.flatMap(g=>{const a=[...g];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,2)});
 let queue=round();
-function show(n){s[k].classList.remove('on');k=n;load(k);const x=s[k];x.classList.add('on');$('.pt-bg').src=x.src;
+const hist=[];   // capturas ya mostradas, para el botón «anterior»
+// Solo la captura visible lleva texto alternativo (el resto va con alt="")
+function show(n){s[k].classList.remove('on');s[k].alt='';k=n;load(k);const x=s[k];x.alt=x.dataset.n;x.classList.add('on');$('.pt-bg').src=x.src;
  $('.pt-now').textContent=x.dataset.n;$('.pt-now').href=$('.pt-screen').href=x.dataset.u}
-function next(){show(queue.shift());if(!queue.length)queue=round();load(queue[0])}
-if(s.length>1){next();setInterval(()=>{if(!off)next()},3500)}
+function next(){hist.push(k);if(hist.length>30)hist.shift();show(queue.shift());if(!queue.length)queue=round();load(queue[0])}
+function prev(){if(hist.length)show(hist.pop())}
+if(s.length>1){next();setInterval(()=>{if(!off)next()},3500);const pb=$('#pt-prev'),nb=$('#pt-next');if(pb)pb.onclick=prev;if(nb)nb.onclick=next}
 if(b)b.onclick=()=>{off=!off;document.body.classList.toggle('pt-off',off);b.textContent=off?'▶':'❚❚';b.setAttribute('aria-pressed',off)};
 // Si el sistema pide menos movimiento, la portada arranca en pausa (el botón la reanuda)
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){off=true;document.body.classList.add('pt-off');if(b){b.textContent='▶';b.setAttribute('aria-pressed','true')}}

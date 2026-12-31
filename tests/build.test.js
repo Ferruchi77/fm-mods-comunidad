@@ -62,7 +62,7 @@ test('srcset: tarjetas con 320/640 y ancho real del original',()=>{
 const FM=require('../public/js/ficha.js'),read=f=>fs.readFileSync(f,'utf8'),TR=require('./_trad.js');
 test('V1.9 · «Más como este» usa las mismas tarjetas y parrilla que «Imprescindibles», fuera de la barra lateral',()=>{
   const all=slugs.map(s=>rd(`mod/${s}/index.html`)).join('\n');
-  assert.ok(/<section class="rel-sec"><h2[^>]*>[^<]+<\/h2><div class="grid feat-grid"><a class="card"/.test(all));
+  assert.ok(/<section class="rel-sec"><h2[^>]*>[^<]+<\/h2><div class="grid feat-grid"><article class="card"/.test(all));
   assert.ok(!/class="box rel"/.test(all));
   const h=rd('mod/regenesis-27/index.html'),aside=h.slice(h.indexOf('<aside>'),h.indexOf('</aside>'));
   assert.ok(!aside.includes('rel-sec'),'los relacionados no van dentro de la barra lateral')});
@@ -84,7 +84,7 @@ test('V1.9 · el nombre del mod se traduce en cada idioma (tarjeta, ficha, SEO y
   const nm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),sj=JSON.parse(rd('data/search.json')).find(x=>x.s===sl);
   for(const l of Object.keys(PREF)){const e=TR.expected(base,l),h=rd(PREF[l]+`mod/${sl}/index.html`);
     assert.ok(h.includes(`<h1>${FM.esc(e.text)}</h1>`),`${l}: h1`);assert.ok(h.includes(`<title>${FM.esc(e.text)} (`),`${l}: title`);
-    assert.ok(rd(PREF[l]+'mods/index.html').includes(`<h3>${FM.esc(e.text)}</h3>`),`${l}: tarjeta`);
+    assert.ok(rd(PREF[l]+'mods/index.html').includes(`>${FM.esc(e.text)}</a></h3>`),`${l}: tarjeta`);
     if(e.pending)pend.add(`${sl} (${l})`);
     else if(l!=='es')assert.equal(sj.tt[l],e.text,`${l}: buscador`);
     if(!e.pending||l==='es')assert.ok(sj.n.includes(nm(e.text)),`${l}: el buscador encuentra «${e.text}»`)}
@@ -112,8 +112,8 @@ test('V1.9 · GitHub Actions: sin acciones de Node 20 y con Node moderno',()=>{
 test('V2.2 · el CSS define el acento y los tokens en :root y la portada tiene capturas en movimiento e imprescindibles',()=>{
   const css=read('public/css/style.css'),h=rd('index.html');
   assert.match(css,/:root\{[^}]*--ac:#10b981/);assert.match(css,/:root\[data-theme="light"\]\{[^}]*--ac:#047857/);
-  assert.ok(/class="pt-screen pt-slides"/.test(h)&&/class="pt-tape"/.test(h)&&/class="pt-wall" data-mods=/.test(h),'capturas, franja y fila en movimiento');
-  assert.ok(!/id="q"/.test(h),'la portada no lleva buscador');
+  assert.ok(/class="pt-screen pt-slides"/.test(h)&&/class="pt-wall" data-mods=/.test(h),'capturas y fila en movimiento');
+  assert.equal((h.match(/id="q"/g)||[]).length,1,'V3.19: la portada lleva buscador (uno solo)');
   assert.ok(/<span class="ph-b">/.test(h),'app.js añade ahí la insignia Nuevo');
 });
 // V3.17 · TST-02: las píldoras de versión se prueban ejecutando app.js (tests/app.test.js).
@@ -176,8 +176,8 @@ test('V2.4 · textos corregidos en español mediante la entrada es de traduccion
   const m=rd('mods/index.html');let n=0;
   for(const s of slugs){const mod=JSON.parse(read(`content/mods/${s}.json`)),base=String(mod.title||'').trim(),es=TR.get(base,'es');
     if(!es||es===base)continue;n++;
-    assert.ok(m.includes(`<h3>${FM.esc(es)}</h3>`)&&!m.includes(`<h3>${FM.esc(base)}</h3>`),`${s}: «${es}» en vez de «${base}»`);
-    for(const l of TR.LANGS)assert.ok(rd(PREF[l]+'mods/index.html').includes(`<h3>${FM.esc(TR.expected(base,l).text)}</h3>`),`${s}: ${l} no cambia`)}
+    assert.ok(m.includes(`>${FM.esc(es)}</a></h3>`)&&!m.includes(`>${FM.esc(base)}</a></h3>`),`${s}: «${es}» en vez de «${base}»`);
+    for(const l of TR.LANGS)assert.ok(rd(PREF[l]+'mods/index.html').includes(`>${FM.esc(TR.expected(base,l).text)}</a></h3>`),`${s}: ${l} no cambia`)}
   if(!n)t.diagnostic('AVISO: no hay entradas «es» en traducciones.json (nada que comprobar)')});
 test('V2.5 · las descripciones, instrucciones y avisos de compatibilidad se traducen en cada idioma (ficha y SEO)',(t)=>{
   // V2.8 · basado en los datos: la ficha y su meta description llevan la traducción si existe o, si está pendiente, el texto base (fallback sin error)

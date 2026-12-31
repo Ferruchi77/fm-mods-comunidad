@@ -662,13 +662,13 @@ body.rv-mod .det aside>*{margin:0;order:6}body.rv-mod .det aside>.dlbox{order:1}
   .hd{top:-49px}
   .nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
   /* Mods destacados en móvil: miniatura a la izquierda, tarjeta compacta (≈200 px en vez de ≈500 px) */
-  body[data-home] .grid.feat-grid{grid-template-columns:minmax(0,1fr);gap:12px}
-  .feat-grid .card{flex-direction:row;align-items:stretch}
-  .feat-grid .ph{flex:0 0 38%;max-width:150px;width:auto;aspect-ratio:auto;min-height:120px}
-  .feat-grid .cb{min-width:0;padding:10px 12px}
-  .feat-grid .ex{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .feat-grid .rv-dates{display:none}
-  .feat-grid .cf{min-height:0;padding-top:6px;padding-right:48px}
+  body[data-home] .feat .grid.feat-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .feat .feat-grid .card{flex-direction:row;align-items:stretch}
+  .feat .feat-grid .ph{flex:0 0 38%;max-width:150px;width:auto;aspect-ratio:auto;min-height:120px}
+  .feat .feat-grid .cb{min-width:0;padding:10px 12px}
+  .feat .feat-grid .ex{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .feat .feat-grid .rv-dates{display:none}
+  .feat .feat-grid .cf{min-height:0;padding-top:6px;padding-right:48px}
 }
 /* Bloques «café» y «X» en pantallas estrechas: el icono va arriba y el texto usa todo el ancho */
 @media(max-width:520px){
@@ -680,3 +680,19 @@ body.rv-mod .det aside>*{margin:0;order:6}body.rv-mod .det aside>.dlbox{order:1}
   .card .cf{padding-right:56px}
   .ft nav a{display:inline-block;padding:8px 0}
 }
+
+/* Tarjeta = <article> con un único enlace (el título) que se estira por toda la tarjeta; el corazón queda por encima */
+.card{cursor:pointer}
+.card-link{color:inherit;text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;z-index:1}
+.card-link:focus-visible{outline:0}
+.card-link:focus-visible::after{outline:2px solid var(--act);outline-offset:-4px;border-radius:var(--r-l)}
+.card:has(.card-link:focus-visible){transform:translateY(-4px);border-color:var(--ac);box-shadow:var(--sh-hover)}
+.grid:not(.list) .card:has(.card-link:focus-visible) .hv{opacity:1}
+.card .rv-heart{z-index:2}
+@media(prefers-reduced-motion:reduce){.card:has(.card-link:focus-visible){transform:none}}
+/* Portada: buscador y categorías */
+.home-find{margin-top:var(--sp-6)}
+.home-find .search-hero{margin:0 auto;max-width:640px}
+.hcats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+@media(pointer:coarse){.hcats .pill{min-height:44px}}
