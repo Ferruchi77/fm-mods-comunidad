@@ -36,7 +36,12 @@
 .pt-stage .pt-copy{padding-top:20px;padding-bottom:16px}
 .pt-stage .pt-copy h1{font-size:clamp(2.2rem,4.4vw,3.6rem);max-width:none;margin-bottom:8px}
 .pt-stage .pt-copy p{margin-top:6px;margin-bottom:6px}
-.pt-show{max-width:min(1100px,calc((100vh - 200px)*16/9))}
+.pt-show{max-width:min(900px,calc((100vh - 200px)*16/9))}
 @media(max-width:700px){.pt-show{max-width:100%}}
 .pt-wall>div{animation:none!important}.pt-wall a{flex:none;padding-right:14px}.pt-wall img{margin:0}
 @media(max-width:700px){.pt-wall img{width:280px;height:158px}}
+/* V3.19 · interfaz: pausa dentro del hero, sin franja repetida, movimiento reducido */
+.pt-show #pt-pause{position:absolute;top:12px;right:28px;bottom:auto;min-width:44px;min-height:44px;z-index:2}
+.pt-tape{display:none}   /* repetía los mismos mods que el hero y la rejilla */
+@media(max-width:700px){.pt-wall{display:none}}
+@media(prefers-reduced-motion:reduce){.pt-tape>div,.pt-slides img.on{animation:none!important}.pt-slides img{transition:none}}
