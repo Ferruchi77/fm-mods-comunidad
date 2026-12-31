@@ -15,14 +15,15 @@ test('la portada (en los 6 idiomas) lleva buscador, categorías, flechas y pausa
     assert.equal((h.match(/role="search"/g)||[]).length,1,`${l}: un buscador`);
     assert.ok(/<nav class="hcats"[^>]*>(<a class="pill" href="\/(?:[a-z-]+\/)?mods\/\?cat=[^"]+">[\s\S]*?<\/a>)+<\/nav>/.test(h),`${l}: categorías`);
     const frame=h.slice(h.indexOf('class="pt-frame"'),h.indexOf('class="pt-now"'));
-    for(const id of ['pt-prev','pt-next','pt-pause'])assert.ok(frame.includes(`id="${id}"`),`${l}: ${id} dentro del marco`);
+    assert.ok(/class="pt-bar"><button[^>]*id="pt-pause"[\s\S]*?class="pt-frame"/.test(h),`${l}: pausa encima de la captura`);
+    for(const id of ['pt-prev','pt-next'])assert.ok(frame.includes(`id="${id}"`),`${l}: ${id} dentro del marco`);
     assert.ok(!h.includes('pt-tape'),`${l}: sin franja`);
     const imgs=[...frame.matchAll(/<img [^>]*>/g)].map(m=>m[0]);assert.ok(imgs.length>1);
     assert.ok(/alt="[^"]+"/.test(imgs[0])&&imgs.slice(1).every(i=>/ alt=""/.test(i)),`${l}: solo la captura visible lleva alt`);
     for(const id of ['pt-prev','pt-next','pt-pause'])assert.ok(new RegExp(`id="${id}"[^>]*aria-label="[^"]{3,}"`).test(h),`${l}: ${id} con nombre`)}});
 
 test('los textos nuevos existen en los 6 idiomas',()=>{
-  for(const l of Object.keys(PREF)){const j=JSON.parse(read(`locales/${l}.json`));for(const k of ['pt_pause','pt_prev','pt_next'])assert.ok(String(j[k]||'').trim(),`${l}.${k}`)}});
+  for(const l of Object.keys(PREF)){const j=JSON.parse(read(`locales/${l}.json`));for(const k of ['pt_pause','pt_play','app_note','pt_prev','pt_next'])assert.ok(String(j[k]||'').trim(),`${l}.${k}`)}});
 
 test('movimiento reducido: la portada arranca en pausa y el brillo del bloque «café» se apaga',()=>{
   assert.match(read('public/js/portada.js'),/prefers-reduced-motion:reduce/);
@@ -34,6 +35,6 @@ test('portada.css consolidado: una sola declaración de .pt-stage, sin animacion
   assert.ok(!/@keyframes|infinite|pt-tape|::after/.test(css));
   assert.ok((css.match(/!important/g)||[]).length<=3)});
 
-test('versión V3.19 coherente en build.js, package.json y CHANGELOG',()=>{
-  assert.match(read('build.js'),/version:'V3\.19'/);assert.equal(JSON.parse(read('package.json')).version,'3.19.0');
-  assert.match(read('CHANGELOG.md'),/^## V3\.19 /m)});
+test('versión V3.20 coherente en build.js, package.json y CHANGELOG',()=>{
+  assert.match(read('build.js'),/version:'V3\.20'/);assert.equal(JSON.parse(read('package.json')).version,'3.20.0');
+  assert.match(read('CHANGELOG.md'),/^## V3\.20 /m)});

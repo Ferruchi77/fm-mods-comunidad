@@ -65,7 +65,7 @@ test('las píldoras de versión se crean desde el <select>, lo ocultan y lo mant
 test('categoría: pulsar una píldora filtra, marca la activa y «Limpiar filtros» la quita',con(M,{},async s=>{
   const cards=s.$$('#grid .card'),n=c=>cards.filter(x=>tiene(x,'c',c)).length,a=s.$$('a[data-cat]').find(x=>n(x.dataset.cat)>0&&n(x.dataset.cat)<=50);assert.ok(a);
   const cat=a.dataset.cat;s.click(a);
-  assert.equal(vis(s).length,n(cat));assert.ok(vis(s).every(c=>tiene(c,'c',cat)));assert.equal(s.w.location.search,'?cat='+cat);
+  assert.equal(vis(s).length,n(cat));assert.ok(vis(s).every(c=>tiene(c,'c',cat)));assert.equal(s.w.location.search,'?cat='+JSON.parse(s.$(`button[data-cat="${cat}"]`).dataset.u).es);
   assert.ok(s.$$('[data-cat]').filter(b=>b.classList.contains('on')).every(b=>b.dataset.cat===cat));
   s.click(s.$('#reset'));const on=s.$$('[data-cat].on');assert.equal(on.length,1,'solo queda marcada «Todas»');assert.equal(on[0].dataset.cat,'');assert.equal(vis(s).length,Math.min(50,cards.length))}));
 
@@ -278,6 +278,6 @@ test('tema: el botón alterna claro/oscuro, lo guarda y actualiza su etiqueta ac
   s.click(b);assert.notEqual(root.getAttribute('data-theme'),t1);assert.equal(b.getAttribute('aria-label'),antes)}));
 
 test('portada: el botón de pausa detiene y reanuda el movimiento',con('index.html',{},async s=>{
-  const b=s.$('#pt-pause');assert.ok(b);assert.equal(b.getAttribute('aria-pressed'),'false');assert.ok(s.$('.pt-slides img')&&s.$('.pt-wall[data-mods]')&&s.$('.pt-now'));
+  const b=s.$('#pt-pause');assert.ok(b);const t0=b.getAttribute('aria-label');assert.ok(s.$('.pt-slides img')&&s.$('.pt-wall[data-mods]')&&s.$('.pt-now'));
   s.w.eval(require('fs').readFileSync('public/js/portada.js','utf8'));
-  s.click(b);assert.equal(b.getAttribute('aria-pressed'),'true');assert.ok(s.d.body.classList.contains('pt-off'));s.click(b);assert.equal(b.getAttribute('aria-pressed'),'false')}));
+  s.click(b);assert.notEqual(b.getAttribute('aria-label'),t0);assert.ok(s.d.body.classList.contains('pt-off'));s.click(b);assert.equal(b.getAttribute('aria-label'),t0)}));

@@ -122,7 +122,7 @@ if(det){
   const sel=el('div','rv-sel');sel.append(group([['Steam',''],['Epic Games','epic'],['Game Pass','xbox']],store,v=>store=v));
   if(vers.length)sel.append(group(vers.map(v=>[v,v]),ver,v=>ver=v));
   rows.forEach(r=>r.el.hidden=true);
-  const anchor=$('.steps',box);
+  const anchor=$('.steps',box)||$('.inst-guide',box);
   [el('p','meta',T.where),sel,out].forEach(n=>anchor?anchor.before(n):box.append(n));
   paint()}
 

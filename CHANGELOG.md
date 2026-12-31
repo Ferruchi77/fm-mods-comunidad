@@ -2,6 +2,14 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.20 (portada, categorías y ficha)
+- Botón de pausa con texto, encima de la captura de la portada (clave `pt_play`).
+- Métricas en orden descargas, valoración, me gusta (tarjetas y ficha).
+- Las tarjetas entran de izquierda a derecha al cambiar de categoría (no con «reducir movimiento»).
+- URL de categoría según el nombre en cada idioma (`plugins`, `graficos`, `graphics`…), con 301 desde las antiguas.
+- Apps externas: sin selector de ruta; texto configurable en Categorías → App externa.
+- Se quitan los pasos de instalación genéricos; se conservan las «instrucciones» propias de cada ficha.
+
 ## V3.19 (interfaz: auditoría visual y de usabilidad)
 - **Tarjetas válidas y accesibles:** la tarjeta pasa de `<a class="card">` a `<article class="card">` con **un solo enlace** (el título), estirado por toda la tarjeta con `.card-link::after`. El botón de favoritos ya no queda dentro de un enlace (HTML inválido) y el lector de pantalla lee solo el título, no toda la tarjeta. Cambia `lib/tarjeta.js` y `public/css/style.css`; `revista.js` no cambia su lógica. El anillo de foco se dibuja sobre toda la tarjeta.
 - **Portada con buscador y categorías:** el buscador (el mismo de las demás páginas, con sugerencias) y las categorías vuelven a la portada, encima de «Mods imprescindibles». Ojo: **revierte** la decisión anterior de «la portada no lleva buscador» (la prueba de `build.test.js` ahora exige exactamente un `id="q"`).

@@ -11,9 +11,10 @@ function show(n){s[k].classList.remove('on');s[k].alt='';k=n;load(k);const x=s[k
 function next(){hist.push(k);if(hist.length>30)hist.shift();show(queue.shift());if(!queue.length)queue=round();load(queue[0])}
 function prev(){if(hist.length)show(hist.pop())}
 if(s.length>1){next();setInterval(()=>{if(!off)next()},3500);const pb=$('#pt-prev'),nb=$('#pt-next');if(pb)pb.onclick=prev;if(nb)nb.onclick=next}
-if(b)b.onclick=()=>{off=!off;document.body.classList.toggle('pt-off',off);b.textContent=off?'▶':'❚❚';b.setAttribute('aria-pressed',off)};
-// Si el sistema pide menos movimiento, la portada arranca en pausa (el botón la reanuda)
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){off=true;document.body.classList.add('pt-off');if(b){b.textContent='▶';b.setAttribute('aria-pressed','true')}}
+const setOff=v=>{off=v;document.body.classList.toggle('pt-off',v);if(!b)return;const t=v?b.dataset.play:b.dataset.pause;b.setAttribute('aria-label',t);b.querySelector('.pt-ic').textContent=v?'▶':'❚❚';b.querySelector('.pt-tx').textContent=t};
+if(b)b.onclick=()=>setOff(!off);
+// La portada arranca en movimiento; solo si el sistema pide menos movimiento arranca en pausa (el botón la reanuda)
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)setOff(true);
 // Fila en movimiento: todos los mods en orden aleatorio, una foto de cada uno por vuelta, sin repetir foto hasta gastar las del mod
 const wall=$('.pt-wall');if(wall&&(!window.matchMedia||matchMedia('(min-width:701px)').matches)){const track=wall.firstElementChild,all=JSON.parse(wall.dataset.mods);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

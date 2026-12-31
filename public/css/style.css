@@ -696,3 +696,7 @@ body.rv-mod .det aside>*{margin:0;order:6}body.rv-mod .det aside>.dlbox{order:1}
 .home-find .search-hero{margin:0 auto;max-width:640px}
 .hcats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
 @media(pointer:coarse){.hcats .pill{min-height:44px}}
+
+/* V3.20 · entrada de las tarjetas al cambiar de categoría (de izquierda a derecha) */
+@media(prefers-reduced-motion:no-preference){.grid.slide .card:not([hidden]){animation:cat-in .4s ease-out backwards;animation-delay:calc(var(--i,0)*45ms)}@keyframes cat-in{from{opacity:0;transform:translateX(-32px)}}}
+.app-note{white-space:pre-line}

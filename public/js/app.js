@@ -37,8 +37,8 @@ const stat=slug=>({likes:0,downloads:0,ratingSum:0,ratingCount:0,...(S[slug]||{}
 const avg=s=>new Intl.NumberFormat(i18n.locale,{minimumFractionDigits:1,maximumFractionDigits:1}).format(s.ratingSum/s.ratingCount);
 const nf=v=>new Intl.NumberFormat(i18n.locale).format(v);
 const renderCards=()=>$$('[data-s]').forEach(el=>{const s=stat(el.dataset.s),t=[];
-  if(s.ratingCount)t.push(`<span class="r" title="${tr('st_rating')}">${ICS} ${avg(s)} <i>(${s.ratingCount})</i></span>`);
   if(s.downloads)t.push(`<span class="dl" title="${tr('st_dl')}">${DL}${fmt(s.downloads)}</span>`);
+  if(s.ratingCount)t.push(`<span class="r" title="${tr('st_rating')}">${ICS} ${avg(s)} <i>(${s.ratingCount})</i></span>`);
   if(s.likes)t.push(`<span title="${tr('st_like')}">${ICU} ${fmt(s.likes)}</span>`);
   el.innerHTML=t.join('');el.hidden=!t.length});
 
@@ -109,7 +109,10 @@ $$('.ph img,.sg-i img').forEach(i=>{if(i.complete&&i.naturalWidth===0)fb(i)});
 $$('.ph img').forEach(i=>{const d=()=>i.closest('.ph').classList.add('ld');if(i.complete)d();else{i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true})}});
 if(grid){
   const cards=$$('.card',grid),empty=$('#empty'),emsg=$('#empty-msg'),erst=$('#empty-reset'),u=new URLSearchParams(location.search);
-  const sel=$('#ver'),srt=$('#sort'),aut=$('#aut'),price=$('#price'),show=$('#show'),vw=$('#view'),fbar=$('#favbar'),cnt=$('#count'),rs=$('#reset'),pos=new Map(cards.map((c,i)=>[c,i]));let cat=u.get('cat')||'';sel.value=u.get('ver')||'';
+  const sel=$('#ver'),srt=$('#sort'),aut=$('#aut'),price=$('#price'),show=$('#show'),vw=$('#view'),fbar=$('#favbar'),cnt=$('#count'),rs=$('#reset'),pos=new Map(cards.map((c,i)=>[c,i]));// La URL lleva el slug de cada idioma (data-u); por dentro se filtra con el id de la categoría. Los enlaces antiguos (?cat=<id>) siguen valiendo
+  const U=Object.fromEntries($$('button[data-cat][data-u]').map(b=>[b.dataset.cat,JSON.parse(b.dataset.u)]));
+  const catId=v=>U[v]?v:Object.keys(U).find(k=>Object.values(U[k]).includes(v))||v,catSlug=(k,l)=>(U[k]&&U[k][l])||k;
+  let cat=catId(u.get('cat')||''),shown,slideT;sel.value=u.get('ver')||'';
   const okOpt=(el,v)=>[...el.options].some(o=>o.value===v)?v:'';
   srt.value=okOpt(srt,u.has('sort')?u.get('sort'):ls.get('fm_sort',''));   // el orden elegido se recuerda entre visitas
   aut.value=okOpt(aut,u.get('aut')||'');price.value=okOpt(price,u.get('price')||'');show.value=okOpt(show,u.get('show')||'');q.value=u.get('q')||'';
@@ -123,14 +126,19 @@ if(grid){
   const sorted=()=>{if(srt.value==='actualizados')return [...cards].sort((a,b)=>lmv(b)-lmv(a)||pos.get(a)-pos.get(b));const f=SCORE[srt.value];return [...cards].sort((a,b)=>(f?f(stat(b.dataset.slug))-f(stat(a.dataset.slug)):0)||pos.get(a)-pos.get(b))};
   const PAGE=50,more=$('#more'),mw=$('#more-w'),mn=$('#more-n');let limit=PAGE;
   const apply=()=>{const t=norm(q.value.trim());let n=0,k=0;
-    sorted().forEach(c=>{const ok=(!cat||c.dataset.c.split(' ').includes(cat))&&(!sel.value||c.dataset.v.split(' ').includes(sel.value))&&(!aut.value||c.dataset.a.split('|').includes(aut.value))&&(!price.value||(price.value==='paid')===(c.dataset.p==='1'))&&showOk(c)&&(!t||c.dataset.t.includes(t));n+=ok;const vis=ok&&k<limit;if(vis)k++;c.hidden=!vis;grid.append(c)});
+    sorted().forEach(c=>{const ok=(!cat||c.dataset.c.split(' ').includes(cat))&&(!sel.value||c.dataset.v.split(' ').includes(sel.value))&&(!aut.value||c.dataset.a.split('|').includes(aut.value))&&(!price.value||(price.value==='paid')===(c.dataset.p==='1'))&&showOk(c)&&(!t||c.dataset.t.includes(t));n+=ok;const vis=ok&&k<limit;if(vis)k++;c.hidden=!vis});
+    sorted().forEach((c,i)=>{if(grid.children[i]!==c)grid.insertBefore(c,grid.children[i]||null)});   // solo se mueve lo que cambia: así no se reinicia la animación
+    // Transición de izquierda a derecha al cambiar de categoría (el CSS la anula con «reducir movimiento»)
+    if(cat!==shown){if(shown!==undefined||cat){grid.classList.remove('slide');$$('.card:not([hidden])',grid).forEach((c,i)=>c.style.setProperty('--i',Math.min(i,11)));void grid.offsetWidth;grid.classList.add('slide');clearTimeout(slideT);slideT=setTimeout(()=>grid.classList.remove('slide'),1000)}shown=cat}
     if(mw){mw.hidden=n<=k;if(n>k){more.textContent=tr('more',{n:Math.min(PAGE,n-k)});mn.textContent=tr('showing',{k,n})}}
     empty.hidden=n>0;if(!n&&emsg){const qq=q.value.trim(),vv=sel.value&&sel.options[sel.selectedIndex].text;emsg.textContent=show.value==='favs'&&!favs().length?tr('empty_favs'):qq&&vv?tr('empty_qv',{q:qq,v:vv}):qq?tr('empty_q',{q:qq}):vv?tr('empty_v',{v:vv}):tr('empty_f');if(erst)erst.hidden=!(cat||sel.value||srt.value||aut.value||price.value||show.value||qq)}cnt.textContent=trp('count',n)+(['valorados','descargados','gustados'].includes(srt.value)&&!loaded?' · '+tr('no_stats'):'');rs.hidden=!(cat||sel.value||srt.value||aut.value||price.value||show.value||q.value.trim());
     if(fbar)fbar.hidden=show.value!=='favs';ls.set('fm_sort',srt.value);
     $$('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===cat));
     $$('.vp').forEach(b=>{const on=b.dataset.v===sel.value;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-    const s=new URLSearchParams();if(cat)s.set('cat',cat);if(q.value.trim())s.set('q',q.value.trim());if(sel.value)s.set('ver',sel.value);if(srt.value)s.set('sort',srt.value);if(aut.value)s.set('aut',aut.value);if(price.value)s.set('price',price.value);if(show.value)s.set('show',show.value);
-    history.replaceState(null,'',s.toString()?'?'+s:location.pathname)};
+    const s=new URLSearchParams();if(cat)s.set('cat',catSlug(cat,i18n.lang));if(q.value.trim())s.set('q',q.value.trim());if(sel.value)s.set('ver',sel.value);if(srt.value)s.set('sort',srt.value);if(aut.value)s.set('aut',aut.value);if(price.value)s.set('price',price.value);if(show.value)s.set('show',show.value);
+    history.replaceState(null,'',s.toString()?'?'+s:location.pathname);
+    // El selector de idioma conserva los filtros, con el slug del idioma de destino
+    $$('#lang a[data-lang]').forEach(a=>{const q2=new URLSearchParams(s);if(cat)q2.set('cat',catSlug(cat,a.dataset.lang));a.setAttribute('href',a.getAttribute('href').split('?')[0]+(q2.toString()?'?'+q2:''))})};
   const fresh=()=>{limit=PAGE;apply()};let dbt;q.addEventListener('input',()=>{clearTimeout(dbt);dbt=setTimeout(fresh,120)});sel.addEventListener('change',fresh);srt.addEventListener('change',fresh);[aut,price,show].forEach(e=>e.addEventListener('change',fresh));if(more)more.addEventListener('click',()=>{const before=$$('.card:not([hidden])',grid).length;limit+=PAGE;apply();const v=$$('.card:not([hidden])',grid)[before];if(v)v.focus()});const clr=()=>{cat='';q.value='';sel.value='';srt.value='';aut.value='';price.value='';show.value='';fresh();q.dispatchEvent(new Event('input'));q.focus()};rs.addEventListener('click',clr);if(erst)erst.addEventListener('click',clr);
   q.form.addEventListener('submit',e=>{e.preventDefault();fresh();$('#ultimos').scrollIntoView()});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;e.preventDefault();cat=b.dataset.cat;fresh();if(b.tagName==='A')$('#ultimos').scrollIntoView()});
