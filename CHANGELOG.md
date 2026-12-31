@@ -2,6 +2,10 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.22 (vuelta atrás de la V3.21)
+- La cabecera de la ficha y su botón de pausa vuelven a como estaban en la V3.20.
+- «Mis favoritos» y el corazón de las tarjetas en los 6 idiomas.
+
 ## V3.21 (ficha y favoritos)
 - La captura de la cabecera de la ficha se ve entera, más pequeña y con el título debajo.
 - «Mis favoritos» y el resto de textos de `revista.js` en los 6 idiomas.

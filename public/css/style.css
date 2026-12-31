@@ -700,13 +700,3 @@ body.rv-mod .det aside>*{margin:0;order:6}body.rv-mod .det aside>.dlbox{order:1}
 /* V3.20 · entrada de las tarjetas al cambiar de categoría (de izquierda a derecha) */
 @media(prefers-reduced-motion:no-preference){.grid.slide .card:not([hidden]){animation:cat-in .4s ease-out backwards;animation-delay:calc(var(--i,0)*45ms)}@keyframes cat-in{from{opacity:0;transform:translateX(-32px)}}}
 .app-note{white-space:pre-line}
-
-/* V3.21 · cabecera de la ficha: la captura se ve entera (16:9, sin recorte, zoom ni velo) y el título va debajo */
-.rv-cover{--rv-w:min(calc(100% - 32px),960px,calc(46vh * 16 / 9));flex-direction:column;align-items:center;justify-content:flex-start;min-height:0}
-.rv-cover::before{content:"";flex:none;width:var(--rv-w);aspect-ratio:16/9;margin-top:16px}
-.rv-cover::after{content:none}
-.rv-cover>img{top:16px;bottom:auto;left:0;right:0;margin:0 auto;width:var(--rv-w);height:auto;aspect-ratio:16/9;object-fit:contain}
-.rv-cover>img.on{animation:none!important}
-.rv-cover .rv-in{padding-top:18px}
-.rv-cover .rv-in{padding-bottom:22px}.rv-cover .rv-in h1{font-size:clamp(2rem,5vw,3.6rem)}
-body.rv-mod #pt-pause{background:#000c;color:#fff;border:2px solid #fff}
