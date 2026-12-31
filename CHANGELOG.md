@@ -2,6 +2,10 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.21 (ficha y favoritos)
+- La captura de la cabecera de la ficha se ve entera, más pequeña y con el título debajo.
+- «Mis favoritos» y el resto de textos de `revista.js` en los 6 idiomas.
+
 ## V3.20 (portada, categorías y ficha)
 - Botón de pausa con texto, encima de la captura de la portada (clave `pt_play`).
 - Métricas en orden descargas, valoración, me gusta (tarjetas y ficha).

@@ -4,9 +4,16 @@ const run=(document,preview)=>{
 if(preview&&document.querySelector('.rv-cover'))return;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e};
-const lang=document.documentElement.lang||'es',es=lang.startsWith('es');
-const T=es?{pub:'Publicado',upd:'Actualizado',none:'Sin cambios',ver:'Versión actual',dl:'descargas',favs:'Mis favoritos',pause:'Pausar movimiento',play:'Reanudar movimiento',hist:'actualizaciones',see:'Ver el historial',where:'Indica dónde tienes instalado el juego:',na:'No disponible',fav:'Favorito'}
- :{pub:'Published',upd:'Updated',none:'No changes',ver:'Current version',dl:'downloads',favs:'My favourites',pause:'Pause motion',play:'Resume motion',hist:'updates',see:'See history',where:'Where is your game installed?',na:'Not available',fav:'Favourite'};
+const lang=document.documentElement.lang||'es';
+// Textos propios de este diseño en los 6 idiomas (se elige por el atributo lang de la página)
+const DIC={
+ es:{pub:'Publicado',upd:'Actualizado',none:'Sin cambios',ver:'Versión actual',dl:'descargas',favs:'Mis favoritos',pause:'Pausar movimiento',play:'Reanudar movimiento',hist:'actualizaciones',see:'Ver el historial',where:'Indica dónde tienes instalado el juego:',na:'No disponible',fav:'Favorito',copy:'Copiar ruta',copied:'Copiada'},
+ en:{pub:'Published',upd:'Updated',none:'No changes',ver:'Current version',dl:'downloads',favs:'My favourites',pause:'Pause motion',play:'Resume motion',hist:'updates',see:'See history',where:'Where is your game installed?',na:'Not available',fav:'Favourite',copy:'Copy path',copied:'Copied'},
+ ca:{pub:'Publicat',upd:'Actualitzat',none:'Sense canvis',ver:'Versió actual',dl:'descàrregues',favs:'Els meus preferits',pause:'Pausa el moviment',play:'Reprèn el moviment',hist:'actualitzacions',see:'Mostra l\'historial',where:'Indica on tens instal·lat el joc:',na:'No disponible',fav:'Preferit',copy:'Copia la ruta',copied:'Copiada'},
+ fr:{pub:'Publié',upd:'Mis à jour',none:'Aucun changement',ver:'Version actuelle',dl:'téléchargements',favs:'Mes favoris',pause:'Mettre en pause',play:'Reprendre le mouvement',hist:'mises à jour',see:'Voir l’historique',where:'Où le jeu est-il installé ?',na:'Non disponible',fav:'Favori',copy:'Copier le chemin',copied:'Copié'},
+ pt:{pub:'Publicado',upd:'Atualizado',none:'Sem alterações',ver:'Versão atual',dl:'downloads',favs:'Meus favoritos',pause:'Pausar movimento',play:'Retomar movimento',hist:'atualizações',see:'Ver o histórico',where:'Onde o jogo está instalado?',na:'Não disponível',fav:'Favorito',copy:'Copiar caminho',copied:'Copiado'},
+ it:{pub:'Pubblicato',upd:'Aggiornato',none:'Nessuna modifica',ver:'Versione attuale',dl:'download',favs:'I miei preferiti',pause:'Metti in pausa',play:'Riprendi il movimento',hist:'aggiornamenti',see:'Vedi la cronologia',where:'Dove è installato il gioco?',na:'Non disponibile',fav:'Preferito',copy:'Copia percorso',copied:'Copiato'}};
+const T=DIC[lang.slice(0,2)]||DIC.es;
 const read=()=>{try{const v=JSON.parse(localStorage.getItem('fm_favs'));return Array.isArray(v)?v:[]}catch{return[]}};
 const write=v=>{try{localStorage.setItem('fm_favs',JSON.stringify(v))}catch{}};
 const fecha=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?T.none:x.toLocaleDateString(lang,{day:'numeric',month:'short',year:'numeric'})};
@@ -114,8 +121,8 @@ if(det){
     if(!paths.length)paths=list.map(r=>r.path).filter(p=>!/steam/i.test(p))}
    out.textContent='';
    (paths.length?[...new Set(paths)]:['']).forEach(p=>{const pr=el('div','pr'),code=el('code','path'),btn=el('button','btn');btn.type='button';code.textContent=p||T.na;btn.disabled=!p;
-    btn.textContent=p?(es?'Copiar ruta':'Copy path')+(ver?' · '+ver:''):T.na;
-    btn.addEventListener('click',()=>navigator.clipboard?.writeText(p).then(()=>{btn.textContent='✓ '+(es?'Copiada':'Copied')},()=>{}));
+    btn.textContent=p?T.copy+(ver?' · '+ver:''):T.na;
+    btn.addEventListener('click',()=>navigator.clipboard?.writeText(p).then(()=>{btn.textContent='✓ '+T.copied},()=>{}));
     pr.append(code,btn);out.append(pr)})};
   const group=(items,on,pick)=>{const g=el('div','rv-stores');items.forEach(([label,val])=>{const b=el('button','');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',val===on);
    b.addEventListener('click',()=>{$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));pick(val);paint()});g.append(b)});return g};

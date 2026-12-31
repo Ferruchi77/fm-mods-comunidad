@@ -35,6 +35,10 @@ test('portada.css consolidado: una sola declaración de .pt-stage, sin animacion
   assert.ok(!/@keyframes|infinite|pt-tape|::after/.test(css));
   assert.ok((css.match(/!important/g)||[]).length<=3)});
 
-test('versión V3.20 coherente en build.js, package.json y CHANGELOG',()=>{
-  assert.match(read('build.js'),/version:'V3\.20'/);assert.equal(JSON.parse(read('package.json')).version,'3.20.0');
-  assert.match(read('CHANGELOG.md'),/^## V3\.20 /m)});
+test('versión V3.21 coherente en build.js, package.json y CHANGELOG',()=>{
+  assert.match(read('build.js'),/version:'V3\.21'/);assert.equal(JSON.parse(read('package.json')).version,'3.21.0');
+  assert.match(read('CHANGELOG.md'),/^## V3\.21 /m)});
+
+test('revista.js trae sus textos en los 6 idiomas y la cabecera de la ficha no recorta la captura',()=>{
+  const js=read('public/js/revista.js');for(const l of Object.keys(PREF))assert.match(js,new RegExp(`\\n ${l}:\\{pub:`),l);
+  assert.match(read('public/css/style.css'),/\.rv-cover>img\{[^}]*object-fit:contain\}/)});
