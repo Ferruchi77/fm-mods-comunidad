@@ -1,29 +1,29 @@
 {
+  "title": "Megapack Chandales",
+  "card_text": "Megapack de chándales oficiales y personalizados para entrenadores y banquillos que incluye clubes de 60 ligas de todo el mundo.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos",
+    "dia-de-partido"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-12",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "MR T KITS",
       "url": "https://x.com/GThorne18281"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://www.mediafire.com/file/u1aohmghatxx7vv/MR_T_TRACKSUITS_MEGA_PACK.zip/file?action=check",
+  "cover": "/img/covers/megapack-chandales-cover-8fda85ba.webp",
   "screenshots": [
     "/img/covers/megapack-chandales-s1-c816f108.webp",
     "/img/covers/megapack-chandales-s2-ed9f1941.webp",
     "/img/covers/megapack-chandales-s3-df7d3629.webp"
-  ],
-  "featured": false,
-  "date": "2026-11-12",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/megapack-chandales-cover-8fda85ba.webp",
-  "download_url": "https://www.mediafire.com/file/u1aohmghatxx7vv/MR_T_TRACKSUITS_MEGA_PACK.zip/file?action=check",
-  "title": "Megapack Chandales",
-  "card_text": "Megapack de chándales oficiales y personalizados para entrenadores y banquillos que incluye clubes de 60 ligas de todo el mundo.",
-  "categories": [
-    "bases-de-datos",
-    "dia-de-partido"
   ],
   "description": "MR T Tracksuit Mega Pack es un mod gráfico para Football Manager que añade chándales personalizados y detallados de clubes de fútbol para la indumentaria in-game.\n\nQué incluye:\n- Un megapack que abarca 60 ligas de todo el mundo, con diseños personalizados de chaquetas y pantalones de chándal que incorporan los colores, escudos y patrocinadores reales de los equipos."
 }
