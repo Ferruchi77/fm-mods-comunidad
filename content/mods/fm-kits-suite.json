@@ -1,12 +1,37 @@
 {
+  "title": "FM Kits Suite",
+  "card_text": "Creador de equipaciones 3D integrado en FM27: diseña kits personalizados, marcas, patrocinadores y genera ligas enteras en un clic.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [
+    "De pago"
+  ],
+  "date": "2026-10-31",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "FM Tigrotto",
       "url": "https://x.com/fmtigrotto"
     }
   ],
+  "download_url": "https://fmtigrotto.com/es/tools/kits-suite",
+  "cover": "/img/covers/fm-kits-suite-cover.webp",
+  "screenshots": [
+    "https://fmtigrotto.com/assets/img/suite40-editor.webp",
+    "https://fmtigrotto.com/assets/img/suite40-templates.webp",
+    "https://fmtigrotto.com/assets/img/suite40-league.webp",
+    "https://fmtigrotto.com/assets/img/suite40-fonts.webp",
+    "https://fmtigrotto.com/assets/img/suite40-bench.webp",
+    "https://fmtigrotto.com/assets/img/suite40-launch-photo.webp",
+    "https://fmtigrotto.com/assets/img/suite40-ingame.webp"
+  ],
+  "description": "FM Kits Suite es un plugin para Football Manager 27 mediante BepInEx 6 que integra un creador y editor de equipaciones en 3D, generador de ligas completas, chándales de banquillo y exportación de equipaciones 2D directamente dentro del juego.\n\n**Características principales**\n- Editor 3D, catálogo y generación por liga: Permite diseñar hasta seis equipaciones por club (tres de campo y tres de portero, con creación de tercera equipación si falta) sobre un catálogo de 4.836 plantillas de 330 marcas (1.115 fuentes de nombre/número y más de 2.000 logos de patrocinadores), revisar o modificar colores antes de generar, cargar plantillas propias, deshacer/rehacer y generar equipaciones para toda una competición en un clic.\n- Logotipos, fuentes, banquillo y presentación: Edita posición, tamaño, color, contorno y acabados (holográfico, 3D, bordado, metálico o PNG propios) en camiseta, pantalón y medias; configura fuentes con curva, tamaño y colores independientes; diseña chándales de banquillo con 50 plantillas para clubes masculinos y femeninos y genera fotos/pósters de lanzamiento en varios formatos.\n- Equipaciones 2D, colecciones y compatibilidad: Exporta kits 2D en estilos FM27, SS y FC'12, organiza colecciones vinculadas a cada partida sin alterar archivos previos, se actualiza de forma firmada en segundo plano (las descargas completas son necesarias para nuevas plantillas) y funciona junto a FM Kit Switcher e In-Game Kits Plugin en inglés, portugués y español.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (sin probar oficialmente en macOS), membresía activa para la descarga del paquete y BepInEx 6 (Unity IL2CPP x64) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Instala BepInEx 6 (Unity IL2CPP x64) en la carpeta de Football Manager 27 y abre el juego una vez para generar su estructura.\n2. Cierra Football Manager 27 y copia la carpeta `FMKitSuite` del archivo descargado (que ya incluye plantillas y fuentes) en: Football Manager 27\\BepInEx\\plugins\\FMKitSuite\\ (si actualizas sobre una versión previa, copia encima de la carpeta antigua para que se limpien las plantillas obsoletas al iniciar).\n3. Carga tu partida y abre el editor o el generador de ligas desde el botón flotante de FM Kits Suite en la pantalla de club, selección o competición.",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-12-11",
   "updates": [
     {
       "date": "2026-11-01",
@@ -37,30 +62,30 @@
       "date": "2026-12-04",
       "note": "- NUEVO: Mueve el botón: pasa el ratón por encima, haz clic en el candado y arrastra\n- NUEVO: Haz clic derecho en el candado para restablecer la posición\n- MEJORADO: El botón ahora flota por su cuenta y funciona con skins\n- CORRECCIÓN: Solo aparece en las páginas de club, selección y competición",
       "version": "V.0.3.3"
+    },
+    {
+      "note": "- CORRECCIÓN Los escudos de los clubes y los números oficiales de las camisetas vuelven a funcionar tras la última actualización de FM27",
+      "date": "2026-12-09",
+      "version": "V.0.3.4"
+    },
+    {
+      "note": "- CORRECCIÓN La temporada de la foto de lanzamiento sale de la fecha de tu partida",
+      "date": "2026-12-14",
+      "version": "V.0.3.5"
+    },
+    {
+      "version": "V.0.3.6",
+      "note": "- NUEVO Vuelve a crear la tercera equipación para los clubes que no la tienen\n- MEJORADO Las equipaciones que faltan se vuelven a crear al cargar una partida\n- CORRECCIÓN Cargar otra partida ya no cierra el juego",
+      "date": "2026-12-21"
+    },
+    {
+      "date": "2026-12-30",
+      "version": "V.0.4.1"
+    },
+    {
+      "note": "- NUEVO Catálogo totalmente nuevo: 4836 plantillas de 330 marcas, con favoritas y filtro por diseño\n- NUEVO Revisa y cambia los colores antes de generar\n- NUEVO 525 fuentes más, 1115 en total, y una fuente para toda la liga\n- NUEVO Logos en el pantalón y las medias, y acabados para los logos\n- NUEVO 25 chándales más, 50 en total\n- MEJORADO Nuevo diseño del editor y de la ventana de la liga\n- MEJORADO Mejores colores reales, colores de portero y selecciones",
+      "version": "V.0.4.0",
+      "date": "2026-12-30"
     }
-  ],
-  "screenshots": [
-    "/img/covers/fm-kits-suite-s1-3b32fcc1.webp",
-    "/img/covers/fm-kits-suite-s2-4d32b08b.webp",
-    "/img/covers/fm-kits-suite-s3-a1191f19.webp",
-    "/img/covers/fm-kits-suite-s4-f701be99.webp",
-    "/img/covers/fm-kits-suite-s5-dfc96221.webp",
-    "/img/covers/fm-kits-suite-s6-21f3c3f2.webp"
-  ],
-  "date": "2026-10-31",
-  "badges": [
-    "De pago"
-  ],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/fm-kits-suite-cover.webp",
-  "download_url": "https://fmtigrotto.com/es/tools/kits-suite",
-  "title": "FM Kits Suite",
-  "card_text": "Creador de equipaciones 3D integrado en FM27: diseña kits personalizados, marcas, patrocinadores y genera ligas enteras en un clic.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "FM Kits Suite es un plugin y creador de equipaciones integrado en Football Manager 27 que permite diseñar, generar y guardar camisetas, conjuntos, chándales de banquillo y kits 2D directamente dentro del juego sin exportar ni copiar archivos manualmente.\n\n**Características principales**\n- Editor 3D en partida y chándales de banquillo: Permite crear y editar equipaciones (primera, segunda, tercera, tres de portero y chándal de banquillo en pestaña propia) con vista previa 3D interactiva sobre jugador o prenda aislada, 1.948 plantillas de 92 marcas, carga de plantillas personalizadas, 25 diseños de chándal para fútbol masculino y femenino (o propios en FMKitSuite\\Bench Designs), 590 tipografías de nombres y dorsales, más de 120 proveedores y más de 1.500 patrocinadores, escudos/PNG propios y deshacer/rehacer.\n- Generación por competición, 2D y pósteres: Desde la ficha de competición permite generar kits para todos los clubes de golpe o editarlos uno a uno, genera kits 2D al estilo FM27, FC'12 y SS (masculino y femenino, incluidas selecciones nacionales) y crea imágenes o pósteres de lanzamiento en formato 16:9 o 4:5.\n- Colecciones por partida y autoactualización: Guarda los kits en colecciones vinculadas a cada partida sin borrar los anteriores ni modificar el guardado base, incluye compatibilidad con skins como Jonukas y descarga actualizaciones automáticamente en segundo plano para aplicarlas al siguiente inicio.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (Unity IL2CPP, x64) instalado previamente en la carpeta del juego e iniciado al menos una vez.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (Unity IL2CPP, x64) en tu carpeta de Football Manager 27 y haber ejecutado el juego una vez.\n2. Cierra Football Manager 27, extrae el archivo descargado y copia la carpeta FMKitSuite dentro de: Football Manager 27\\BepInEx\\plugins\\\n3. Verifica que existen BepInEx\\plugins\\FMKitSuite\\FMKitsHub.KitSuite.dll y BepInEx\\plugins\\FMKitSuite\\Templates, abre el juego, carga tu partida y pulsa el recuadro de FM Kits Suite en la pantalla de un club o competición."
+  ]
 }
