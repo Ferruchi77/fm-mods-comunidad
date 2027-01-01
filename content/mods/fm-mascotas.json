@@ -1,10 +1,24 @@
 {
+  "title": "FM Mascotas",
+  "card_text": "Mod para FM27 que introduce más de 50 mascotas 3D animadas con comportamientos dinámicos, celebraciones e invasiones de campo.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM26",
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-11",
+  "modified": "2027-01-01",
   "authors": [
     {
       "ref": "joni9"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://sortitoutsi.net/content/78459/fmmascotmod-over-50-living-3d-club-mascots",
+  "cover": "/img/covers/fm-mascotas-cover-9d141fda.webp",
   "screenshots": [
     "/img/covers/fm-mascotas-s1-6c0eee96.webp",
     "/img/covers/fm-mascotas-s2-12cc8a8c.webp",
@@ -12,20 +26,6 @@
     "/img/covers/fm-mascotas-s4-a036e303.webp",
     "/img/covers/fm-mascotas-s5-938b5253.webp",
     "/img/covers/fm-mascotas-s6-df6a1f3e.webp"
-  ],
-  "featured": false,
-  "date": "2026-11-11",
-  "status": "publicado",
-  "fm_versions": [
-    "FM26",
-    "FM27"
-  ],
-  "cover": "/img/covers/fm-mascotas-cover-9d141fda.webp",
-  "download_url": "https://sortitoutsi.net/content/78459/fmmascotmod-over-50-living-3d-club-mascots",
-  "title": "FM Mascotas",
-  "card_text": "Mod para FM27 que introduce más de 50 mascotas 3D animadas con comportamientos dinámicos, celebraciones e invasiones de campo.",
-  "categories": [
-    "bases-de-datos"
   ],
   "description": "FMMascotMod es un plugin para Football Manager 27 y FM26 que incorpora más de 50 mascotas 3D animadas de clubes en el motor de partido, con inteligencia alrededor del estadio, reacciones en directo, animaciones especiales y complementos de física para aves y cuadrúpedos.\n\n**Características principales**\n- Comportamiento en partido y celebraciones: Patrullan el perímetro del estadio, siguen el balón en tiempo real, animan a la grada, participan en paseos previos y descansos, reaccionan a jugadas y tarjetas, realizan 14 poses y 6 bailes, invaden el campo en goles tardíos (a partir del minuto 75/78), corren tras la portería en penaltis y protagonizan persecuciones, peleas o abrazos en empates sin bloquear a jugadores ni árbitros.\n- Complementos físicos y compatibilidad: Incluye 54 mascotas de Alemania, Inglaterra, Italia, España, Portugal, Francia, Países Bajos, Escocia, Bélgica y Turquía, simulación de vuelo y aterrizaje para águilas (fly.dll) y animación cuadrúpeda para cabras como Hennes IX (hennes.dll), con integración con MVPGraphicsJGT y 3D-LiveActionCam, además de plantillas y herramientas para crear mascotas propias.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (o FM26) y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en la carpeta de instalación de Football Manager 27.\n2. Extrae el archivo descargado y coloca la carpeta completa FMMascotMod dentro de: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27 y entra a un partido en 3D para ver las mascotas disponibles en el estadio."
 }
