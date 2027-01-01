@@ -1,13 +1,28 @@
 {
-  "instructions": "Cierra Football Manager 27 y descarga el archivo comprimido de FaceDrop.\nExtrae el archivo comprimido, ejecuta FaceDrop-Setup.exe y selecciona Instalar (o Actualizar si ya tenías una versión anterior para conservar tus imágenes).\nInicia Football Manager 27 con normalidad y arrastra, pega con Ctrl+V o busca con Ctrl+G las imágenes directamente sobre el elemento que quieras personalizar.",
+  "title": "FaceDrop",
+  "card_text": "Arrastra y suelta o pega fotos de cara directamente sobre cualquier jugador, newgen o mánager en FM27 al instante y sin editar configs.",
+  "status": "publicado",
+  "categories": [
+    "dia-de-partido"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [],
+  "featured": false,
+  "date": "2026-11-04",
+  "modified": "2027-01-01",
   "authors": [
     {
       "url": "https://x.com/bifi_93",
       "name": "Steven"
     }
   ],
+  "download_url": "https://ko-fi.com/s/789026e7b3",
+  "cover": "/img/covers/facedrop-cover.webp",
+  "description": "FaceDrop es una herramienta y plugin para Football Manager 27 en Windows que permite asignar o actualizar rostros, logotipos y fotos de estadios o ciudades directamente dentro del juego mediante arrastrar y soltar, pegar o búsqueda rápida sin editar archivos config.xml ni reiniciar.\n\n**Características principales**\n- Asignación instantánea sin IDs: Permite arrastrar una imagen sobre un retrato, pegarla con Ctrl+V o abrir una búsqueda de imágenes con Ctrl+G para asignar rostros a jugadores reales (masculinos y femeninos), regens, entrenadores o periodistas, así como logotipos de clubes, competiciones y selecciones y fotos de estadios o ciudades en skins compatibles.\n- Recorte automático local (Cutout): Elimina el fondo, encuadra y endereza la cabeza y redimensiona la imagen en formato facepack de forma totalmente local en tu PC sin subir archivos.\n- Persistencia y gestión automatizada: Aplica los rostros de jugadores reales y logotipos en todas tus partidas (y los de regens, entrenadores o periodistas por carrera), detecta automáticamente la carpeta de datos de usuario de FM27 y ofrece instalador de un clic con opciones de instalación, actualización y desinstalación sin alterar las partidas guardadas.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (incluye BepInEx en el instalador; si Windows muestra aviso de seguridad al no estar firmado, pulsa Más información y Ejecutar de todas formas).\n\n**Instalación:**\n1. Cierra Football Manager 27 y descarga el archivo comprimido de FaceDrop.\n2. Extrae el archivo comprimido, ejecuta FaceDrop-Setup.exe y selecciona Instalar (o Actualizar si ya tenías una versión anterior para conservar tus imágenes).\n3. Inicia Football Manager 27 con normalidad y arrastra, pega con Ctrl+V o busca con Ctrl+G las imágenes directamente sobre el elemento que quieras personalizar.",
   "install_path": "",
-  "modified": "2026-12-11",
+  "instructions": "Cierra Football Manager 27 y descarga el archivo comprimido de FaceDrop.\nExtrae el archivo comprimido, ejecuta FaceDrop-Setup.exe y selecciona Instalar (o Actualizar si ya tenías una versión anterior para conservar tus imágenes).\nInicia Football Manager 27 con normalidad y arrastra, pega con Ctrl+V o busca con Ctrl+G las imágenes directamente sobre el elemento que quieras personalizar.",
   "updates": [
     {
       "note": "✅ Real players new face drop across ALL saves\n✅ Women's teams fixed\n✅ Removing a face brings back the standard head",
@@ -53,21 +68,11 @@
       "date": "2026-12-07",
       "version": "V.0.6.1",
       "note": "🍎 NUEVO: FaceDrop para Mac (beta) – Intel y Apple silicon\n🔧Skins como las de @Jonukas94 y @FMRocknrolla: ahora también es posible intercambiar los escudos que aparecen en las propias pantallas de la skin\n✅Actualizado para la version de FM27.2.0"
+    },
+    {
+      "note": "- Cambia el tamaño de las imágenes directamente en el juego: coloca el cursor sobre una imagen y usa Ctrl+Más / Ctrl+Menos; con Ctrl+0 puedes restablecer el tamaño original. Esto se aplica a las imágenes añadidas con FaceDrop, incluidos los logotipos.\n- Tus imágenes ahora también aparecen en el buscador de FM, una vez que FaceDrop ha detectado a esa persona en otro lugar, por ejemplo, en su perfil.\n- Se muestran breves mensajes en pantalla que explican por qué algo no ha funcionado, en lugar de emitir simplemente un pitido.\n- Corrección para FM 27.2: las personas sin imagen vuelven a ser reconocidas correctamente.\n- Corrección: algunas imágenes que ya habías añadido habían desaparecido tras la actualización a FM 27.2; ahora han vuelto, por lo que no es necesario añadirlas de nuevo.\n- Corrección: tras eliminar una imagen mediante Ctrl+Supr, puedes añadir una nueva al instante.",
+      "date": "2026-12-15",
+      "version": "V.0.6.2"
     }
-  ],
-  "featured": false,
-  "date": "2026-11-04",
-  "badges": [],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/facedrop-cover.webp",
-  "download_url": "https://ko-fi.com/s/789026e7b3",
-  "title": "FaceDrop",
-  "card_text": "Arrastra y suelta o pega fotos de cara directamente sobre cualquier jugador, newgen o mánager en FM27 al instante y sin editar configs.",
-  "categories": [
-    "dia-de-partido"
-  ],
-  "description": "FaceDrop es una herramienta y plugin para Football Manager 27 en Windows que permite asignar o actualizar rostros, logotipos y fotos de estadios o ciudades directamente dentro del juego mediante arrastrar y soltar, pegar o búsqueda rápida sin editar archivos config.xml ni reiniciar.\n\n**Características principales**\n- Asignación instantánea sin IDs: Permite arrastrar una imagen sobre un retrato, pegarla con Ctrl+V o abrir una búsqueda de imágenes con Ctrl+G para asignar rostros a jugadores reales (masculinos y femeninos), regens, entrenadores o periodistas, así como logotipos de clubes, competiciones y selecciones y fotos de estadios o ciudades en skins compatibles.\n- Recorte automático local (Cutout): Elimina el fondo, encuadra y endereza la cabeza y redimensiona la imagen en formato facepack de forma totalmente local en tu PC sin subir archivos.\n- Persistencia y gestión automatizada: Aplica los rostros de jugadores reales y logotipos en todas tus partidas (y los de regens, entrenadores o periodistas por carrera), detecta automáticamente la carpeta de datos de usuario de FM27 y ofrece instalador de un clic con opciones de instalación, actualización y desinstalación sin alterar las partidas guardadas.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (incluye BepInEx en el instalador; si Windows muestra aviso de seguridad al no estar firmado, pulsa Más información y Ejecutar de todas formas).\n\n**Instalación:**\n1. Cierra Football Manager 27 y descarga el archivo comprimido de FaceDrop.\n2. Extrae el archivo comprimido, ejecuta FaceDrop-Setup.exe y selecciona Instalar (o Actualizar si ya tenías una versión anterior para conservar tus imágenes).\n3. Inicia Football Manager 27 con normalidad y arrastra, pega con Ctrl+V o busca con Ctrl+G las imágenes directamente sobre el elemento que quieras personalizar."
+  ]
 }
