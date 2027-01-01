@@ -1,22 +1,22 @@
 {
+  "title": "Marcadores barra superior",
+  "card_text": "Plugin que aprovecha el espacio libre junto a las pestañas para mostrar todos los marcadores que quepan en pantalla.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-19",
+  "modified": "2027-01-01",
   "authors": [
     {
       "ref": "fm-season-hub"
     }
   ],
-  "modified": "2026-12-11",
-  "featured": false,
-  "date": "2026-11-19",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/marcadores-barra-superior-cover-51fac8f1.webp",
   "download_url": "https://fmseasonhub.com/es/plugins/bookmarksunlocked-fm27",
-  "title": "Marcadores barra superior",
-  "card_text": "Plugin que aprovecha el espacio libre junto a las pestañas para mostrar todos los marcadores que quepan en pantalla.",
-  "categories": [
-    "bases-de-datos"
-  ],
+  "cover": "/img/covers/marcadores-barra-superior-cover-51fac8f1.webp",
   "description": "Bookmarks Unlocked es un plugin para Football Manager 27 que aprovecha el espacio libre junto a las pestañas para mostrar todos los marcadores que quepan en cada pantalla, en lugar de limitarse al hueco fijo del juego.\n\n**Características principales**\n- Expansión dinámica de marcadores: Aprovecha el espacio disponible a la derecha de las pestañas en cada pantalla y reajusta los marcadores visibles en menos de un segundo sin invadir el espacio reservado a las pestañas del juego.\n- Integración nativa sin menús extra: Utiliza el panel de marcadores habitual del juego para fijar, quitar o reordenar accesos y funciona con etiquetas activadas o desactivadas.\n- Sin cambios en guardado ni preferencias: No escribe datos en la partida ni en las preferencias y se desinstala eliminando la carpeta del plugin.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 para Unity IL2CPP (win-x64, build 791 o posterior) instalado previamente en la carpeta del juego (iniciado una vez para generar LogOutput.log e interop).\n\n**Instalación:**\n1. Crea la carpeta BepInEx\\plugins\\BookmarksUnlocked dentro de la carpeta de Football Manager 27 (donde se encuentra fm.exe) y extrae el contenido del .zip hasta obtener BepInEx\\plugins\\BookmarksUnlocked\\BookmarksUnlocked.dll.\n2. Inicia Football Manager 27, carga una partida y revisa BepInEx\\LogOutput.log si deseas confirmar la carga del plugin.\n3. Configura o reordena tus marcadores desde el panel nativo del juego en la barra de marcadores."
 }
