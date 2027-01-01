@@ -1,5 +1,11 @@
 # Cómo subir una versión nueva a GitHub (sin errores)
 
+## Estado actual (enero 2027)
+- **Migración del estado de las fichas: hecha.** Las 91 fichas usan ya los valores estables (`status: publicado`), y `.github/estado-migracion.json` conserva el registro. No hay que volver a ejecutar `scripts/migrar-estado.js`.
+- **Alojamiento: Cloudflare Pages.** Dirección oficial `https://fmmodscomunidad.com`. `*.netlify.app` y `*.pages.dev` redirigen con 301 a ese dominio.
+- **Login del panel: hecho.** Se usa la GitHub App «FM Mods Panel Admin», instalada solo en `fm-mods-comunidad`, con permisos limitados y caducidad de 8 h. `GITHUB_CLIENT_ID` y `GITHUB_CLIENT_SECRET` están actualizados en Cloudflare Pages y en Netlify. Login y guardado en `/admin/` comprobados. La OAuth App antigua («FM Mods Comunidad CMS») está revocada y eliminada.
+- **AdSense: no activado.** No hay definidas las variables `ADSENSE`, `SLOT_BAJO_TITULO`, `SLOT_JUNTO_DESCARGA` ni `ADS_CSP`. La web no muestra anuncios y no se ha hecho ningún paso de la sección «Publicidad» del README.
+
 El zip de cada versión trae **solo los archivos que cambian**, con su ruta real (`public/css/style.css`, `locales/es.json`…).
 
 ## Dos tipos de cambio, dos caminos (V3.5)
@@ -14,7 +20,7 @@ El zip de cada versión trae **solo los archivos que cambian**, con su ruta real
 3. Abajo, en *Commit changes*, escribe el mensaje (por ejemplo `V3.5`) y marca **«Create a new branch for this commit and start a pull request»**. Ponle un nombre a la rama (por ejemplo `v3-5`). Pulsa **Propose changes** y luego **Create pull request**.
 4. **Borra lo obsoleto en esa misma rama** (GitHub no borra lo que ya no está en el zip). La lista está en `scripts/obsoletos.json` y el CI la imprime como aviso amarillo (`BORRA …`). En la pull request, pestaña *Files changed*, o en *Code*: cambia a la rama `v3-5` (desplegable de ramas), abre el archivo → `⋯` → *Delete file* → deja marcado *Commit directly to the v3-5 branch*. Una carpeta se borra archivo a archivo.
 5. Espera a que la comprobación **Comprobar** salga **en verde** en la pull request. Si sale en **rojo, no fusiones**: abre el detalle, copia el error y pásalo a Claude.
-6. Pulsa **Merge pull request** (y luego *Delete branch*). Netlify despliega solo al llegar a `main`.
+6. Pulsa **Merge pull request** (y luego *Delete branch*). Cloudflare Pages despliega solo al llegar a `main`.
 7. Mira la web real y la pestaña *Actions*: *Comprobar* vuelve a correr sobre `main`.
 
 **Si algo sale mal después:** abre la pull request ya fusionada y pulsa **Revert**. GitHub crea otra pull request que deshace el cambio; fusiónala.
@@ -31,7 +37,7 @@ git push -u origin v3-5               # luego abre la pull request en GitHub
 Antes de subir puedes probar en tu ordenador: `npm ci`, `npm test` y `STRICT=1 NO_STATS_FETCH=1 SYNC_AUTHORS=0 node build.js`. Después de fusionar: `git switch main && git pull`. Haz siempre `git pull` en `main` antes de crear una rama: el panel y los bots escriben ahí a diario.
 
 ## Sin vista previa
-`netlify.toml` tiene desactivados los despliegues de ramas y pull requests (ahorran créditos de Netlify). La comprobación de una pull request es el CI (pruebas + compilación estricta), no una web de prueba. Comprueba el resultado en la web real tras fusionar.
+Conviene tener desactivadas en Cloudflare Pages las vistas previas de ramas y pull requests (ahorran builds); `netlify.toml` ya no aplica al alojamiento. La comprobación de una pull request es el CI (pruebas + compilación estricta), no una web de prueba. Comprueba el resultado en la web real tras fusionar.
 
 ## Reglas de oro
 - **No subas nunca** `content/` ni `public/img/` desde un zip salvo que se te indique expresamente (por ejemplo, para traducciones o para renombrar fichas): ahí está lo que el panel y las acciones van guardando (fichas, capturas…) y lo pisarías. Si hay que subir fichas, hazlo **justo después de descargar el zip**, antes de editar nada en el panel, y **directo a `main`** (*Commit directly to the main branch*), no por pull request: el contenido no pasa por ramas.
@@ -47,9 +53,9 @@ Antes de subir puedes probar en tu ordenador: `npm ci`, `npm test` y `STRICT=1 N
 - **V3.18 sube estos archivos:** `lib/salida.js`, `build.js`, `package.json`, `package-lock.json`, `CHANGELOG.md`, `ACTUALIZAR.md`, `public/js/widgets.js`, `public/admin/config.yml`, `public/admin/admin.css` y `tests/csp.test.js`.
 - **V3.17 sube estos archivos (rama `v3.17-tests`):** `.github/workflows/ci.yml`, `scripts/presupuesto.js` y `scripts/mutar.js` (nuevos) y `tests/` (`app.test.js`, `sw.test.js`, `fichas-validacion.test.js`, `sync-autores-ramas.test.js`, `presupuesto.test.js` nuevos; `build.test.js` modificado). No hay archivos que borrar. Los pasos de validador HTML y axe del CI **no instalan nada**: solo se activan si añades `vnu-jar` / `pa11y-ci` a `devDependencies` (y actualizas `package-lock.json` con `npm install`). `node scripts/mutar.js` es manual: no se ejecuta en el CI.
 - **V3.8 sube estos archivos (todos en la misma pull request, rama `v3.8-borradores-y-jsonld`):** `build.js`, `package.json`, `CHANGELOG.md`, `ACTUALIZAR.md`, `public/admin/config.yml`, `public/admin/index.html`, `public/admin/preview.js`, `public/admin/ui.js`, `lib/estado.js` (nuevo), `lib/autores.js`, `lib/fichas.js`, `lib/layout.js`, `lib/salida.js`, `netlify/functions/envio.mjs`, `scripts/check-links.js`, `scripts/marcar-pendientes.js`, `scripts/translate.js`, `scripts/migrar-estado.js` (nuevo) y `tests/` (`_proyecto.js`, `borradores.test.js`, `estado.test.js`, `jsonld.test.js` nuevos; `envio.test.mjs` modificado). No hay archivos que borrar. **No toca `content/` ni `public/img/`.**
-- **V3.8 · migración del estado de las fichas (tú decides cuándo):** tras fusionar la pull request, `config.yml` ya usa valores estables y las fichas siguen con el texto antiguo (la web no cambia). Para migrarlas: `node scripts/migrar-estado.js` (informe), `node scripts/migrar-estado.js --fichas` (simulación), `node scripts/migrar-estado.js --fichas --apply` y subir `content/mods/` + `.github/estado-migracion.json` **directo a `main`**. Vuelta atrás: `--fichas --rollback --apply` (y `--config --rollback --apply` para `config.yml`).
+- **V3.8 · migración del estado de las fichas (hecha; se conserva como referencia):** tras fusionar la pull request, `config.yml` ya usa valores estables y las fichas siguen con el texto antiguo (la web no cambia). Para migrarlas: `node scripts/migrar-estado.js` (informe), `node scripts/migrar-estado.js --fichas` (simulación), `node scripts/migrar-estado.js --fichas --apply` y subir `content/mods/` + `.github/estado-migracion.json` **directo a `main`**. Vuelta atrás: `--fichas --rollback --apply` (y `--config --rollback --apply` para `config.yml`).
 - **V3.6 subía estos archivos:** `build.js` (ahora solo ajustes y orden de carga), `package.json`, `CHANGELOG.md`, `ACTUALIZAR.md`, `README.md`, `netlify.toml`, la carpeta nueva **`lib/`** entera (18 archivos: `lib/analitica.js`, `lib/autores.js`, `lib/catalogo.js`, `lib/componentes.js`, `lib/datos.js`, `lib/fichas.js`, `lib/idiomas.js`, `lib/layout.js`, `lib/pag-autores.js`, `lib/pag-categorias.js`, `lib/pag-comunidad.js`, `lib/pag-estaticas.js`, `lib/pag-ficha.js`, `lib/pag-inicio.js`, `lib/pag-novedades.js`, `lib/salida.js`, `lib/tarjeta.js`, `lib/traducciones.js`), `tests/build.test.js` y `tests/traducciones.test.js`. No hay archivos que borrar. **No toca `content/` ni `public/img/`.**
-- **Antes de que funcione el formulario «Envía tu mod» (V3.4, una sola vez):** crea el token de GitHub (README, punto 3b) y guárdalo en Netlify como `ENVIOS_GITHUB_TOKEN`; sin él el formulario avisa de que falla. Luego prueba un envío tú mismo y borra el borrador desde el panel.
+- **Antes de que funcione el formulario «Envía tu mod» (V3.4, una sola vez):** crea el token de GitHub (README, punto 3b) y guárdalo en Cloudflare Pages como `ENVIOS_GITHUB_TOKEN`; sin él el formulario avisa de que falla. Luego prueba un envío tú mismo y borra el borrador desde el panel.
 - **Usar el importador (V3.3):** en tu ordenador, `npm run nuevo -- https://…` crea el borrador en `content/mods/` y la portada en `public/img/covers/`; sube ambos **directo a `main`** (es contenido) y termina la ficha en el panel.
 
 ## Banderas en Windows (V3.0, una sola vez)

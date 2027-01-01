@@ -38,13 +38,13 @@ test('I18N-01 · el texto en español sale de locales/es.json (claves legal_*), 
 test('I18N-01 · texto legal sin traducir: se ve en español marcado lang="es"; el traducido, no; nada falla',()=>{
   const T=X.crear();
   try{
-    const f=p.join(T,'locales/en.json'),j=JSON.parse(fs.readFileSync(f,'utf8'));j.legal_priv_terceros='<h2>Third parties</h2><p>Prueba.</p>';fs.writeFileSync(f,JSON.stringify(j,null,2)+'\n');
+    const f=p.join(T,'locales/en.json'),j=JSON.parse(fs.readFileSync(f,'utf8'));delete j.legal_priv_envio;j.legal_priv_terceros='<h2>Third parties</h2><p>Prueba.</p>';fs.writeFileSync(f,JSON.stringify(j,null,2)+'\n');
     const {r,out}=X.compilar(T,{SYNC_AUTHORS:'0',STRICT:'1'});assert.equal(r.status,0,r.stderr);
     const en=fs.readFileSync(p.join(out,'en/privacidad/index.html'),'utf8'),fr=fs.readFileSync(p.join(out,'fr/privacidad/index.html'),'utf8');
     assert.ok(en.includes('<h2>Third parties</h2><p>Prueba.</p>')&&!en.includes('<div lang="es"><h2>Third parties'),'bloque traducido, sin lang="es"');
     assert.ok(en.includes(`<div lang="es">${ES.legal_priv_envio.replace(/\{email\}/g,EMAIL)}</div>`),'bloque pendiente en español con lang="es"');
-    assert.ok(!/<div lang="es"><h2>Enlaces a terceros/.test(en)&&/<div lang="es"><h2>Enlaces a terceros/.test(fr),'solo el pendiente');
-    assert.match(r.stderr+r.stdout,/locales\/en\.json: 12 texto\(s\) de la interfaz pendientes/)}
+    assert.ok(!/<div lang="es"><h2>Enlaces a terceros/.test(en)&&!/<div lang="es"><h2>Hébergement|<div lang="es"><h2>Hosting/.test(en)&&fr.includes('<h2>Hébergement</h2>')&&!fr.includes('<div lang="es"><h2>Hébergement'),'solo el pendiente, y fr usa su traducción');
+    assert.match(r.stderr+r.stdout,/locales\/en\.json: 1 texto\(s\) de la interfaz pendientes/)}
   finally{X.limpiar(T)}});
 
 test('SEG-12 · Privacidad refleja la retención de /api/stats (12 meses sin actividad; contador por hora, al mes siguiente) y coincide con el código',()=>{

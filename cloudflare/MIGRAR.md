@@ -1,5 +1,7 @@
 # Pasar de Netlify a Cloudflare Pages
 
+> **Estado: migración completada.** La web está en Cloudflare Pages con el dominio `https://fmmodscomunidad.com`, y `*.netlify.app` y `*.pages.dev` redirigen con 301 a él. Esta guía se conserva como referencia. **No definas `URL` apuntando a `*.pages.dev`** (ver README, «Despliegue»).
+
 Sustituye `NOMBRE` por el nombre de tu proyecto en Cloudflare.
 
 ## 0. Antes de subir nada
@@ -16,7 +18,7 @@ Cloudflare → Storage & Databases → D1 → crear `fm-mods`. En su **Console**
 Workers & Pages → Create → **Pages** → conectar el repositorio (rama `main`).
 - Build command: `node build.js && node cloudflare/ajustes.js`
 - Output directory: `dist`
-- Variables: `NODE_VERSION`=`22`, `URL`=`https://NOMBRE.pages.dev`, `STATS_SALT` (la misma que en Netlify), `ENVIOS_GITHUB_TOKEN`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GITHUB_ALLOWED_IDS` (o `GITHUB_ALLOWED_USERS`). Las claves, como **Secret**.
+- Variables: `NODE_VERSION`=`22`, `STATS_SALT` (la misma que en Netlify), `ENVIOS_GITHUB_TOKEN`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GITHUB_ALLOWED_IDS` (o `GITHUB_ALLOWED_USERS`). Las claves, como **Secret**.
 
 Si no puedes ver un valor secreto en Netlify, genera uno nuevo (token o client secret en GitHub). Con un `STATS_SALT` nuevo no pasa nada grave.
 
