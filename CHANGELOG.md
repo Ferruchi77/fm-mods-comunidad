@@ -2,6 +2,10 @@
 
 *Formato de versión: **V2.3** (mayor.menor). La siguiente será V2.4, y así sucesivamente.*
 
+## V3.23 (rutas por tienda y fechas en las tarjetas)
+- En los plugins de BepInEx, Steam, Epic Games y Game Pass muestran su ruta por defecto.
+- Las tarjetas vuelven a enseñar la fecha de creación y la de última actualización, también en la portada y en móvil.
+
 ## V3.22 (vuelta atrás de la V3.21)
 - La cabecera de la ficha y su botón de pausa vuelven a como estaban en la V3.20.
 - «Mis favoritos» y el corazón de las tarjetas en los 6 idiomas.

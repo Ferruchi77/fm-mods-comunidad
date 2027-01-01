@@ -664,7 +664,7 @@ body.rv-mod .det aside>*{margin:0;order:6}body.rv-mod .det aside>.dlbox{order:1}
   .feat .feat-grid .ph{flex:0 0 38%;max-width:150px;width:auto;aspect-ratio:auto;min-height:120px}
   .feat .feat-grid .cb{min-width:0;padding:10px 12px}
   .feat .feat-grid .ex{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .feat .feat-grid .rv-dates{display:none}
+  .feat .feat-grid .rv-dates{padding:6px 0;gap:2px}
   .feat .feat-grid .cf{min-height:0;padding-top:6px;padding-right:48px}
 }
 /* Bloques «café» y «X» en pantallas estrechas: el icono va arriba y el texto usa todo el ancho */

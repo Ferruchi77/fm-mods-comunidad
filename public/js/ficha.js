@@ -101,7 +101,12 @@ const make=ctx=>{
   const forVer=(d,v)=>{const y=String(verYear(v));return d.replace(/Football Manager (\d{4}|\d{2})/gi,(_,n)=>'Football Manager '+(n.length===4?y:y.slice(-2)))};
   const autoPaths=(m,vs)=>{const dirs=[...new Set((m.cats.length?m.cats:['graficos']).map(c=>String(catOf(c).dir||'').trim()).filter(Boolean))];
     return vs.flatMap(v=>dirs.map(d=>({label:m.vers.length>1?v:'',path:isFull(d)?forVer(d,v):`Documentos/Sports Interactive/Football Manager ${verYear(v)}/${d}`})))};
-  const installPaths=m=>{
+  // V3.23 · plugins (BepInEx): las tres tiendas salen por defecto. Lo escrito en la ficha para Epic o Game Pass manda.
+  const stores=x=>{const p=x.path.replace(/^\\+(?=Steam\\)/i,''),hit=p.match(/BepInEx[\\/]plugins.*$/i);if(!hit)return x;
+    const n=(p.match(/Football ?Manager (\d+)/i)||[])[1]||String(verYear(x.label||ctx.LATEST||'FM27')).slice(-2);
+    return {...x,path:p,epic:x.epic||`Epic Games\\FootballManager${n}\\${hit[0]}`,xbox:x.xbox||`XboxGames\\Football Manager ${n}\\Content\\${hit[0]}`}};
+  const installPaths=m=>rawPaths(m).map(stores);
+  const rawPaths=m=>{
     const vs=m.vers.length?m.vers:['FM26'];
     const cp=list(m.install_paths).map(x=>{if(!x)return x;const label=String(x.version||'').trim(),o={label,path:String(x.path||'').trim()};for(const k of ['epic','xbox'])if(String(x[k]||'').trim())o[k]=String(x[k]).trim();if(!o.path&&(o.epic||o.xbox))o.path=String(m.install_path||'').split(/\r?\n/)[0].trim()||(autoPaths(m,label?[label]:vs)[0]||{}).path||'';return o}).filter(x=>x&&x.path&&(!x.label||m.vers.includes(x.label))).sort((a,b)=>m.vers.indexOf(a.label)-m.vers.indexOf(b.label));
     if(cp.length){const have=new Set(cp.map(x=>x.label));return [...cp,...autoPaths(m,vs.filter(v=>!have.has(v)))]}

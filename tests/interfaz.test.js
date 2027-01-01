@@ -35,9 +35,9 @@ test('portada.css consolidado: una sola declaración de .pt-stage, sin animacion
   assert.ok(!/@keyframes|infinite|pt-tape|::after/.test(css));
   assert.ok((css.match(/!important/g)||[]).length<=3)});
 
-test('versión V3.22 coherente en build.js, package.json y CHANGELOG',()=>{
-  assert.match(read('build.js'),/version:'V3\.22'/);assert.equal(JSON.parse(read('package.json')).version,'3.22.0');
-  assert.match(read('CHANGELOG.md'),/^## V3\.22 /m)});
+test('versión V3.23 coherente en build.js, package.json y CHANGELOG',()=>{
+  assert.match(read('build.js'),/version:'V3\.23'/);assert.equal(JSON.parse(read('package.json')).version,'3.23.0');
+  assert.match(read('CHANGELOG.md'),/^## V3\.23 /m)});
 
 test('«Mis favoritos» está en los 6 idiomas',()=>{
   const js=read('public/js/revista.js');for(const l of Object.keys(PREF))assert.match(js,new RegExp(`[{,]${l}:\\['`),l)});

@@ -63,9 +63,9 @@
   });
   // Rutas por versión de FM y tienda: {version, path (Steam), epic, xbox}
   const PathsControl=perVersionControl({field:'path',trim:false,min:1,
-    fields:[['path','Steam','Vacío = se calcula sola'],['epic','Epic Games','Program Files (x86)\\Epic Games\\…'],['xbox','Game Pass','XboxGames\\…\\Content\\…']],
+    fields:[['path','Steam','Vacío = se calcula sola'],['epic','Epic Games','Vacío = automática en plugins'],['xbox','Game Pass','Vacío = automática en plugins']],
     empty:'Elige primero las «Versiones de FM» en la pestaña 1.',
-    help:'Cada versión puede tener una ruta distinta. Lo que dejes vacío en Steam se calcula solo. En Epic Games y Game Pass, si no hay ruta, la web pone «No disponible».'});
+    help:'Cada versión puede tener una ruta distinta. Lo que dejes vacío en Steam se calcula solo. En los plugins de BepInEx, Epic Games y Game Pass también salen solos.'});
   const PathsPreview=mk({render(){return h('span',null,'')}});
   CMSx.registerWidget('fmpaths',PathsControl,PathsPreview);
   const LinksControl=perVersionControl({field:'url',trim:true,

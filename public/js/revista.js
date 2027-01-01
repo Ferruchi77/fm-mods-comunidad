@@ -9,7 +9,9 @@ const T=es?{pub:'Publicado',upd:'Actualizado',none:'Sin cambios',ver:'Versión a
  :{pub:'Published',upd:'Updated',none:'No changes',ver:'Current version',dl:'downloads',favs:'My favourites',pause:'Pause motion',play:'Resume motion',hist:'updates',see:'See history',where:'Where is your game installed?',na:'Not available',fav:'Favourite'};
 // «Mis favoritos» y el corazón de las tarjetas, en los 6 idiomas
 const [favs,fav]={es:['Mis favoritos','Favorito'],en:['My favourites','Favourite'],ca:['Els meus preferits','Preferit'],fr:['Mes favoris','Favori'],pt:['Meus favoritos','Favorito'],it:['I miei preferiti','Preferito']}[lang.slice(0,2)]||['Mis favoritos','Favorito'];
-Object.assign(T,{favs,fav});
+// Fechas de las tarjetas (creación y última actualización), en los 6 idiomas
+const [made,upd]={es:['Creado','Actualizado'],en:['Created','Updated'],ca:['Creat','Actualitzat'],fr:['Créé','Mis à jour'],pt:['Criado','Atualizado'],it:['Creato','Aggiornato']}[lang.slice(0,2)]||['Creado','Actualizado'];
+Object.assign(T,{favs,fav,made,upd});
 const read=()=>{try{const v=JSON.parse(localStorage.getItem('fm_favs'));return Array.isArray(v)?v:[]}catch{return[]}};
 const write=v=>{try{localStorage.setItem('fm_favs',JSON.stringify(v))}catch{}};
 const fecha=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?T.none:x.toLocaleDateString(lang,{day:'numeric',month:'short',year:'numeric'})};
@@ -31,7 +33,7 @@ function tilt(c){
 /* Tarjetas: fechas, corazón e inclinación */
 $$('.card[data-slug]').forEach(c=>{const cb=$('.cb',c),cf=$('.cf',c);if(!cb||!cf||$('.rv-dates',c))return;
  const t=$('time[data-pre]',cf),d=el('div','rv-dates');
- d.append(el('span','',`<small>${t?T.upd:T.pub}</small> ${fecha(t?t.getAttribute('datetime'):c.dataset.nw)}`));
+ d.append(el('span','',`<small>${T.made}</small> ${fecha(c.dataset.nw)}`),el('span','',`<small>${T.upd}</small> ${t?fecha(t.getAttribute('datetime')):'—'}`));
  cb.insertBefore(d,cf);
  const h=el('button','rv-heart',HEART);h.type='button';h.setAttribute('aria-label',T.fav);h.setAttribute('aria-pressed',read().includes(c.dataset.slug));
  h.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=c.dataset.slug,f=read(),on=!f.includes(id);write(on?[...f,id]:f.filter(x=>x!==id));h.classList.toggle('pop',on);
@@ -117,8 +119,8 @@ if(det){
    else{const line=(text.match(new RegExp('Windows '+(store==='epic'?'Epic':'Game ?Pass')+':\\s*([^\\n]+)','i'))||[])[1];
     paths=list.map(r=>r[store]).filter(Boolean);
     if(!paths.length&&line&&!vers.some(o=>o!==ver&&names(line,o)))paths=[line.trim()];
-    /* una ruta de Documentos no depende de la tienda */
-    if(!paths.length)paths=list.map(r=>r.path).filter(p=>!/steam/i.test(p))}
+    /* una ruta de Documentos no depende de la tienda: se mantiene aunque haya rutas de plugins */
+    paths=[...paths,...list.filter(r=>!r[store]&&!/steam/i.test(r.path)).map(r=>r.path)]}
    out.textContent='';
    (paths.length?[...new Set(paths)]:['']).forEach(p=>{const pr=el('div','pr'),code=el('code','path'),btn=el('button','btn');btn.type='button';code.textContent=p||T.na;btn.disabled=!p;
     btn.textContent=p?(es?'Copiar ruta':'Copy path')+(ver?' · '+ver:''):T.na;
