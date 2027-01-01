@@ -1,10 +1,26 @@
 {
+  "title": "Heffem Front Office",
+  "card_text": "Mod para FM27 que permite dirigir el club con estadio, finanzas, patrocinadores, afición, filiales y eventos en partida o multijugador",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [
+    "Imprescindible"
+  ],
+  "featured": true,
+  "date": "2026-12-11",
+  "modified": "2027-01-01",
   "authors": [
     {
       "ref": "krysler"
     }
   ],
-  "modified": "2026-12-12",
+  "download_url": "https://www.fmscout.com/a-heffem-front-office-fm27.html",
+  "cover": "/img/covers/heffem-front-office-cover-28c6f30c.webp",
   "screenshots": [
     "/img/covers/heffem-front-office-s1-cd201b6f.webp",
     "/img/covers/heffem-front-office-s2-8d7f556b.webp",
@@ -17,21 +33,17 @@
     "/img/covers/heffem-front-office-s9-ecb55e16.webp",
     "/img/covers/heffem-front-office-s10-bae422c1.webp"
   ],
-  "featured": true,
-  "date": "2026-12-11",
-  "badges": [
-    "Imprescindible"
-  ],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/heffem-front-office-cover-28c6f30c.webp",
-  "download_url": "https://www.fmscout.com/a-heffem-front-office-fm27.html",
-  "title": "Heffem Front Office",
-  "card_text": "Mod para FM27 que permite dirigir el club con estadio, finanzas, patrocinadores, afición, filiales y eventos en partida o multijugador",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "Heffem Front Office es un mod para Football Manager 27 disponible en Windows (Steam y Game Pass) y macOS (Apple Silicon) que permite gestionar el club a nivel institucional y ejecutivo dentro de la partida —estadio, finanzas, patrocinadores, afición, directiva, clubes afiliados y entorno municipal o nacional— partiendo de los datos reales del guardado y escribiendo los cambios en el juego.\n\n**Características principales**\n- Estadio, finanzas y entorno urbano: Permite ampliar o renovar el estadio grada por grada (con cierre de asientos y posibles contratiempos durante las obras), diseñar uno nuevo o alquilar/comprar uno al ayuntamiento, fijar precios de entradas y organizar eventos, gestionar ingresos, gastos, deuda, previsión a cinco años, préstamos, seguros, planes de recuperación y peticiones presupuestarias a la directiva, desarrollar proyectos formativos y juveniles, añadir hasta diez edificios de club o inversiones externas y colaborar o negociar con el ayuntamiento, la región y programas nacionales.\n- Patrocinadores, afición, vida institucional y eventos: Incorpora negociación con marcas con carácter y exigencias propias, giras amistosas de pretemporada, gestión de grupos de aficionados (ultras, familias, independientes), tienda del club, redes sociales y fundación, promesas en asamblea general, compra de clubes satélites, adquisición de acciones con fortuna personal o candidatura a la presidencia, rivalidades, leyendas, Salón de la Fama y más de 150 eventos a lo largo de la temporada (con resolución automática por parte del cuerpo técnico si vence el plazo).\n- Modularidad, multijugador, idiomas y actualizaciones: Permite activar o desactivar módulos en Opciones (manteniendo Finanzas activa como base), ajustar el coste de los proyectos entre el 50 % y el 200 %, funciona en partidas nuevas o existentes y en multijugador en Windows (el host sincroniza para todos y cada jugador requiere la misma versión), se abre desde el Portal, la barra lateral con Heffem Skin o con F6 (fn + F6 en Mac), adapta su idioma a diez idiomas según el juego, incluye actualización automática firmada desde GitHub (configurable en BepInEx/config/fr.heffem.direction.cfg) y es compatible con Heffem Skin, Heffem Academy Manager y Heffem Nations Draw.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam o Game Pass / Xbox app) o macOS con Apple Silicon (M1 o superior; no compatible con Macs Intel ni con partidas multijugador en Mac por el momento) y cargador de mods BepInEx.\n\n**Instalación:**\n1. En Windows (con Football Manager 27 cerrado), extrae el archivo descargado, ejecuta el instalador (o usa la instalación manual si lo prefieres), selecciona la clave del mod y el idioma, haz clic en Instalar aceptando los permisos de administrador si el juego está en Program Files y abre el juego esperando un par de minutos en el primer arranque con mods (y, si deseas revertir peticiones sustituidas del juego base, usa Opciones > Pantalla > \"Hide the game's replaced requests\").\n2. En macOS Apple Silicon (con el juego cerrado), descomprime el paquete de Mac, haz clic derecho en \"Install Front Office.command\" y selecciona Abrir para instalar el cargador y el mod y copiar la opción de lanzamiento al portapapeles, pégala en Steam (clic derecho en FM27 > Propiedades > General > Opciones de lanzamiento) y lanza el juego desde Steam esperando unos minutos en el primer inicio.\n3. Carga una partida (nueva o existente) y abre Front Office desde su pestaña en el Portal, desde la barra lateral con Heffem Skin o pulsando F6 (fn + F6 en Mac); para desinstalarlo, cierra el juego y ejecuta el instalador eligiendo Desinstalar en Windows o \"Uninstall Front Office.command\" en Mac."
+  "description": "Heffem Front Office es un mod para Football Manager 27 disponible en Windows (Steam y Game Pass) y macOS (Apple Silicon) que permite gestionar el club a nivel institucional y ejecutivo dentro de la partida (estadio, finanzas, patrocinadores, afición, directiva, clubes afiliados, selecciones y entorno municipal o nacional) partiendo de los datos reales del guardado y escribiendo los cambios en el juego.\n\n**Características principales**\n- Estadio, finanzas, grupos y entorno urbano: Permite ampliar o renovar el estadio grada por grada (con cierre de asientos y posibles contratiempos), diseñar uno nuevo o alquilar/comprar uno al ayuntamiento, fijar precios de entradas, organizar conciertos/eventos y ofrecer el recinto a selecciones nacionales, gestionar ingresos, gastos, deuda, previsión a cinco años, préstamos, seguros y peticiones presupuestarias, desarrollar proyectos formativos y juveniles, añadir diez edificios de club o inversiones externas, administrar clubes satélites desde la pestaña Group (con nombres propios, protección frente a ventas de mayoría y presupuestos juveniles conservados), incorporar ocho eventos de estadio (también en recintos alquilados o pequeños) y negociar con ayuntamiento, región y programas nacionales.\n- Patrocinadores, afición, vida institucional y eventos: Incorpora negociación con marcas con carácter y exigencias propias, giras amistosas de pretemporada, gestión de grupos de aficionados (ultras, familias, independientes), tienda del club, redes sociales y fundación, promesas en asamblea general, compra de acciones o candidatura a la presidencia, rivalidades, leyendas, Salón de la Fama y más de 150 eventos a lo largo de la temporada.\n- Modularidad, multijugador, idiomas y actualizaciones: Permite activar o desactivar módulos en Opciones (manteniendo Finanzas activa como base), ajustar el coste de los proyectos entre el 50 % y el 200 %, funciona en partidas nuevas o existentes y en multijugador en Windows (el host sincroniza para todos y cada jugador requiere la misma versión), se abre desde el Portal, la barra lateral con Heffem Skin o con F6 (fn + F6 en Mac), adapta su idioma a diez idiomas más griego parcial según el juego, incluye actualización automática firmada desde GitHub (configurable en BepInEx/config/fr.heffem.direction.cfg) y es compatible con Heffem Skin, Heffem Academy Manager y Heffem Nations Draw.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam o Game Pass / Xbox app) o macOS con Apple Silicon (M1 o superior; no compatible con Macs Intel ni con partidas multijugador en Mac por el momento) y cargador de mods BepInEx.\n\n**Instalación:**\n1. En Windows (con Football Manager 27 cerrado), extrae el archivo descargado, ejecuta el instalador (o usa la instalación manual si lo prefieres), selecciona la clave del mod y el idioma, haz clic en Instalar aceptando los permisos de administrador si el juego está en Program Files y abre el juego esperando un par de minutos en el primer arranque con mods (y, si deseas revertir peticiones sustituidas del juego base, usa Opciones > Pantalla > \"Hide the game's replaced requests\").\n2. En macOS Apple Silicon (con el juego cerrado), descomprime el paquete de Mac, haz clic derecho en \"Install Front Office.command\" y selecciona Abrir para instalar el cargador y el mod y copiar la opción de lanzamiento al portapapeles, pégala en Steam (clic derecho en FM27 > Propiedades > General > Opciones de lanzamiento) y lanza el juego desde Steam esperando unos minutos en el primer inicio.\n3. Carga una partida (nueva o existente) y abre Front Office desde su pestaña en el Portal, desde la barra lateral con Heffem Skin o pulsando F6 (fn + F6 en Mac); para desinstalarlo, cierra el juego y ejecuta el instalador eligiendo Desinstalar en Windows o \"Uninstall Front Office.command\" en Mac.",
+  "updates": [
+    {
+      "version": "V.1.1",
+      "date": "2026-12-15",
+      "note": "- Novedad: reembolsa o renegocia tus préstamos\n- Novedad: estilos de estadio, cubiertas y terreno de juego con calefacción para tu nuevo estadio\n- Novedad: cláusulas contractuales que realmente tienen efecto\n- Novedad: adquiere pequeñas participaciones en tu club en cualquier momento\n- Novedad: el mapa de territorio ahora abarca el mundo entero\n- Novedad: clubes matriz extranjeros y préstamos por parte de tu club matriz\n- Nuevo idioma: vietnamita (gracias, Connor)\n- Los salarios de los seleccionadores nacionales ahora se tienen en cuenta\n- Leyendas: menos retiradas prematuras; un homenaje en lugar de una simple despedida\n- Se respetan las obras en el estadio planificadas por el juego\n- Corregido: cambio entre entrenadores en el modo multijugador\n- Ajustes de equilibrio y numerosas correcciones menores"
+    },
+    {
+      "note": "- Novedad: Se han rediseñado la mayoría de las páginas (finanzas, deudas, presupuestos, propiedad, estadio, venta de entradas, aficionados, visión del club, rivalidades, selección nacional…).\n- Novedad: Pestaña de grupo para gestionar tus clubes satélite.\n- Novedad: Nombra tu grupo y cambia el nombre de sus clubes.\n- Novedad: Ofrece tu estadio a las selecciones nacionales (en lugar de un solo partido, ya que antes no funcionaba).\n- Novedad: Ocho eventos en el estadio, también para estadios alquilados y pequeños.\n- Novedad: Ventanas de confirmación más claras.\n- Correcciones.",
+      "version": "V.1.3.0",
+      "date": "2026-12-27"
+    }
+  ]
 }
