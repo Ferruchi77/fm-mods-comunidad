@@ -1,31 +1,31 @@
 {
+  "title": "Referee Kits",
+  "card_text": "Plugin y gráficos para Football Manager 27 que implementa equipaciones arbitrales personalizadas para evitar errores visuales.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos",
+    "dia-de-partido"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "date": "2026-11-02",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "Fm27 By Mike",
       "url": "https://x.com/mike94170"
     }
   ],
+  "download_url": "https://www.patreon.com/MikeAvelik/posts/referee-kit-for-174179205",
+  "cover": "/img/covers/referee-kits-cover.webp",
+  "description": "Referee Kit for FM27 (by Tifos By Mike) es un mod gratuito diseñado para Football Manager 27 que permite añadir equipaciones oficiales o personalizadas para los árbitros durante los partidos en 3D.",
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins\nDocuments\\Sports Interactive\\Football Manager 27\\graphics",
-  "modified": "2026-12-11",
   "updates": [
     {
       "date": "2026-11-10",
       "version": "V.1.1",
       "note": "Actualización con la salida oficial del juego"
     }
-  ],
-  "date": "2026-11-02",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/referee-kits-cover.webp",
-  "download_url": "https://www.patreon.com/MikeAvelik/posts/referee-kit-for-174179205",
-  "title": "Referee Kits",
-  "card_text": "Plugin y gráficos para Football Manager 27 que implementa equipaciones arbitrales personalizadas para evitar errores visuales.",
-  "categories": [
-    "bases-de-datos",
-    "dia-de-partido"
-  ],
-  "description": "Referee Kit for FM27 (by Tifos By Mike) es un mod gratuito diseñado para Football Manager 27 que permite añadir equipaciones oficiales o personalizadas para los árbitros durante los partidos en 3D."
+  ]
 }
