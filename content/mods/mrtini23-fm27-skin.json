@@ -1,12 +1,34 @@
 {
+  "title": "MrTini23 FM27 skin",
+  "card_text": "Skin personalizada para FM27 con diseño rediseñado, barra lateral completa, modos oscuro/por defecto y opciones por resolución.",
+  "status": "publicado",
+  "categories": [
+    "skins"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [
+    "De pago"
+  ],
+  "date": "2026-10-30",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "MrTini23",
       "url": "https://x.com/MrTini23"
     }
   ],
+  "download_url": "https://www.patreon.com/mrtini23/posts/mrtini-fm27-skin-174999453",
+  "cover": "https://www.patreon.com/media-u/v3/810012862",
+  "screenshots": [
+    "https://fmmodscomunidad.com/img/covers/mrtini23-fm27-skin-cover.webp",
+    "/img/covers/mrtini23-fm27-skin-s1.webp",
+    "/img/covers/mrtini23-fm27-skin-s2.webp",
+    "/img/covers/mrtini23-fm27-skin-s3.webp"
+  ],
+  "description": "MrTini FM27 Skin es una skin para Football Manager 27 diseñada para Windows y macOS (con variantes de barra lateral completa, colores oscuros o por defecto y opciones adaptadas a distintas resoluciones y escalados, como 1080p y 4K) que rediseña múltiples pantallas e incorpora accesos directos y utilidades en partida.\n\n**Características principales**\n- Interfaz, barras y pantallas rediseñadas: Ofrece versión con barra lateral completa, temas oscuros y por defecto, adaptaciones específicas de resolución y escalado, página de inicio de noticias rediseñada, barra de marcadores expandida según el espacio disponible, contador de ofertas de fichajes pendientes en el botón de reclutamiento y números de atributos en la búsqueda de empleados.\n- Atajos y acciones rápidas en partida: Incorpora botones de simular en la barra de navegación secundaria, calendario y programación de partidos, programación con filtro por tipo de partido, más columnas y ancho editable (en Windows), inicio de entrenamiento de jugadas preferidas desde el perfil del jugador, botones de transparencia para recuadros y fondos, además de opciones en Windows para ojear a todos en noticias NXGN, dar descanso a toda la plantilla, elogiar o criticar entrenamientos individuales en bloque y mover el marcador a la izquierda.\n- Instalador asistido, gráficos y reversión: Detecta y restaura el catálogo original antes de reinstalar si ya existen archivos previos, muestra si el último arranque cargó la skin (con el primer error si falla), localiza packs de estadios y trofeos hasta cuatro niveles dentro de la carpeta graphics y ajusta el escalado o parámetros necesarios según el sistema.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS, coincidencia entre los ajustes de interfaz/escalado del juego y la variante de skin instalada, y los packs gráficos compatibles en la carpeta graphics si se desean mostrar estadios y trofeos (en macOS puede requerirse aprobar la herramienta en Ajustes del Sistema > Privacidad y seguridad y esperar la verificación inicial del sistema).\n\n**Instalación:**\n1. Descarga y extrae el paquete de MrTini FM27 Skin correspondiente a tu sistema operativo y cierra Football Manager 27.\n2. Ejecuta el instalador incluido (en Windows) o el script/aplicación correspondiente (en macOS), selecciona la variante deseada (resolución/escalado, barra lateral y tema) y pulsa Install para aplicar los archivos y comprobar los packs gráficos detectados.\n3. Abre Football Manager 27, asegúrate de que las preferencias de interfaz y escalado coinciden con la variante instalada y verifica en partida que las pantallas y elementos gráficos cargan correctamente.",
   "install_path": "\\steam\\steamapps\\common\\Football Manager 27\\fm_data\\StandaloneWindows64",
-  "modified": "2026-12-12",
   "updates": [
     {
       "version": "V.2.0",
@@ -36,28 +58,27 @@
       "note": "- Se agregó soporte para la nueva actualización SI 27.1.1\n- Varias correcciones de errores/correcciones de retrasos\n- Página de inicio de noticias rediseñada",
       "version": "V.2.2",
       "date": "2026-11-24"
+    },
+    {
+      "note": "Se ha añadido compatibilidad con la nueva actualización 27.2 de SI",
+      "date": "2026-12-09",
+      "version": "V.2.3"
+    },
+    {
+      "note": "Se corrigió un problema por el cual la visualización de los partidos no funcionaba correctamente en la versión con barra lateral completa.",
+      "date": "2026-12-12",
+      "version": "V.2.3.1"
+    },
+    {
+      "note": "- Se corrigió un problema por el cual las formaciones no funcionaban correctamente en las pantallas de medio tiempo y final del partido.\n- Se corrigió un problema por el cual los rasgos no aparecían en el perfil del jugador.",
+      "date": "2026-12-13",
+      "version": "V.2.3.2"
+    },
+    {
+      "version": "V.2.3.3",
+      "date": "2026-12-15",
+      "note": "Se añadió compatibilidad con la nueva actualización 27.2.1 de SI."
     }
   ],
-  "screenshots": [
-    "/img/covers/mrtini23-fm27-skin-s1.webp",
-    "/img/covers/mrtini23-fm27-skin-s2.webp",
-    "/img/covers/mrtini23-fm27-skin-s3.webp"
-  ],
-  "date": "2026-10-30",
-  "compat_note": "",
-  "badges": [
-    "De pago"
-  ],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/mrtini23-fm27-skin-cover.webp",
-  "download_url": "https://www.patreon.com/mrtini23/posts/mrtini-fm27-skin-174999453",
-  "title": "MrTini23 FM27 skin",
-  "card_text": "Skin personalizada para FM27 con diseño rediseñado, barra lateral completa, modos oscuro/por defecto y opciones por resolución.",
-  "categories": [
-    "skins"
-  ],
-  "description": "MrTini FM27 Skin es una skin para Football Manager 27 diseñada para Windows y macOS (con variantes de barra lateral completa, colores oscuros o por defecto y opciones adaptadas a distintas resoluciones y escalados, como 1080p y 4K) que rediseña múltiples pantallas e incorpora accesos directos y utilidades en partida.\n\n**Características principales**\n- Interfaz, barras y pantallas rediseñadas: Ofrece versión con barra lateral completa, temas oscuros y por defecto, adaptaciones específicas de resolución y escalado, página de inicio de noticias rediseñada, barra de marcadores expandida según el espacio disponible, contador de ofertas de fichajes pendientes en el botón de reclutamiento y números de atributos en la búsqueda de empleados.\n- Atajos y acciones rápidas en partida: Incorpora botones de simular en la barra de navegación secundaria, calendario y programación de partidos, programación con filtro por tipo de partido, más columnas y ancho editable (en Windows), inicio de entrenamiento de jugadas preferidas desde el perfil del jugador, botones de transparencia para recuadros y fondos, además de opciones en Windows para ojear a todos en noticias NXGN, dar descanso a toda la plantilla, elogiar o criticar entrenamientos individuales en bloque y mover el marcador a la izquierda.\n- Instalador asistido, gráficos y reversión: Detecta y restaura el catálogo original antes de reinstalar si ya existen archivos previos, muestra si el último arranque cargó la skin (con el primer error si falla), localiza packs de estadios y trofeos hasta cuatro niveles dentro de la carpeta graphics y ajusta el escalado o parámetros necesarios según el sistema.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS, coincidencia entre los ajustes de interfaz/escalado del juego y la variante de skin instalada, y los packs gráficos compatibles en la carpeta graphics si se desean mostrar estadios y trofeos (en macOS puede requerirse aprobar la herramienta en Ajustes del Sistema > Privacidad y seguridad y esperar la verificación inicial del sistema).\n\n**Instalación:**\n1. Descarga y extrae el paquete de MrTini FM27 Skin correspondiente a tu sistema operativo y cierra Football Manager 27.\n2. Ejecuta el instalador incluido (en Windows) o el script/aplicación correspondiente (en macOS), selecciona la variante deseada (resolución/escalado, barra lateral y tema) y pulsa Install para aplicar los archivos y comprobar los packs gráficos detectados.\n3. Abre Football Manager 27, asegúrate de que las preferencias de interfaz y escalado coinciden con la variante instalada y verifica en partida que las pantallas y elementos gráficos cargan correctamente."
+  "compat_note": ""
 }
