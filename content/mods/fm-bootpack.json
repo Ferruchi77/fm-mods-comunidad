@@ -1,35 +1,35 @@
 {
-  "instructions": "",
+  "title": "FM Bootpack",
+  "card_text": "Añade modelos y diseños reales de botas de fútbol al motor gráfico del juego mediante paquetes de colecciones.",
+  "status": "publicado",
+  "categories": [
+    "app-externa"
+  ],
+  "fm_versions": [
+    "FM27",
+    "FM26"
+  ],
+  "badges": [],
+  "featured": false,
+  "date": "2025-11-03",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "beni",
       "url": "https://x.com/benithemaker"
     }
   ],
-  "modified": "2026-12-12",
+  "download_url": "https://sortitoutsi.net/content/74959/fm26-bootpack",
+  "cover": "/img/covers/fm27-bootpack-cover.webp",
+  "screenshots": [
+    "/img/covers/fm27-bootpack-s1.webp"
+  ],
+  "description": "Bootpack es una herramienta de instalación para Football Manager 27 y Windows/macOS que añade colecciones de botas en 3D al juego modificando el paquete de recursos de personajes sin afectar a la interfaz ni a las partidas guardadas.\n\n**Características principales**\n- Colecciones de botas en 3D: Permite instalar conjuntos preconfigurados de botas (con colección gratuita incluida y colecciones adicionales de pago mediante licencia) aplicándolos directamente sobre art-characters-shared-player_assets_all.bundle.\n- Instalación asistida y actualizaciones: Descarga e instala la colección seleccionada desde la aplicación con aviso automático cuando hay actualizaciones disponibles (manteniendo el ejecutable y la carpeta Collections juntos).\n- Compatibilidad de plataforma y partida: Funciona en Windows y macOS, respeta las partidas guardadas y no altera elementos de interfaz.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS (en Windows se recomienda ejecutar como administrador y omitir el aviso de SmartScreen/Defender si aparece al no estar firmado; en macOS es necesario ejecutar fix-permissions.sh en Terminal y conceder acceso en Gestión de aplicaciones si el sistema lo solicita).\n\n**Instalación:**\n1. Extrae el archivo comprimido conservando el ejecutable y la carpeta Collections en el mismo directorio.\n2. Ejecuta la aplicación como administrador en Windows (o sigue el proceso de permisos en macOS), selecciona la colección deseada y pulsa Install Collection.",
+  "instructions": "",
   "updates": [
     {
       "version": "V.2.0.1",
       "date": "2026-03-03"
     }
-  ],
-  "screenshots": [
-    "/img/covers/fm27-bootpack-s1.webp"
-  ],
-  "featured": false,
-  "date": "2025-11-03",
-  "badges": [],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27",
-    "FM26"
-  ],
-  "cover": "/img/covers/fm27-bootpack-cover.webp",
-  "download_url": "https://sortitoutsi.net/content/74959/fm26-bootpack",
-  "title": "FM Bootpack",
-  "card_text": "Añade modelos y diseños reales de botas de fútbol al motor gráfico del juego mediante paquetes de colecciones.",
-  "categories": [
-    "app-externa"
-  ],
-  "description": "Bootpack es una herramienta de instalación para Football Manager 27 y Windows/macOS que añade colecciones de botas en 3D al juego modificando el paquete de recursos de personajes sin afectar a la interfaz ni a las partidas guardadas.\n\n**Características principales**\n- Colecciones de botas en 3D: Permite instalar conjuntos preconfigurados de botas (con colección gratuita incluida y colecciones adicionales de pago mediante licencia) aplicándolos directamente sobre art-characters-shared-player_assets_all.bundle.\n- Instalación asistida y actualizaciones: Descarga e instala la colección seleccionada desde la aplicación con aviso automático cuando hay actualizaciones disponibles (manteniendo el ejecutable y la carpeta Collections juntos).\n- Compatibilidad de plataforma y partida: Funciona en Windows y macOS, respeta las partidas guardadas y no altera elementos de interfaz.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS (en Windows se recomienda ejecutar como administrador y omitir el aviso de SmartScreen/Defender si aparece al no estar firmado; en macOS es necesario ejecutar fix-permissions.sh en Terminal y conceder acceso en Gestión de aplicaciones si el sistema lo solicita).\n\n**Instalación:**\n1. Extrae el archivo comprimido conservando el ejecutable y la carpeta Collections en el mismo directorio.\n2. Ejecuta la aplicación como administrador en Windows (o sigue el proceso de permisos en macOS), selecciona la colección deseada y pulsa Install Collection."
+  ]
 }
