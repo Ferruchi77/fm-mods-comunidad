@@ -1,10 +1,37 @@
 {
+  "title": "Broadcast and Immersion",
+  "card_text": "Recrea el realismo televisivo con marcadores, gráficos oficiales y una inmersión visual total en cada partido.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM26",
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-05",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "GuruOfNauru"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://sortitoutsi.net/content/78271/fm27-broadcast-and-immersion",
+  "cover": "/img/covers/broadcast-and-immersion-cover.webp",
+  "screenshots": [
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/jYe8JeG5ktWOx8L9pdSriado2yJQxTNHROI73nOD.png?width=880",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/WPCfxIHRbv4ZS11Z2TDIQfaueNTkVhx7exDX1Ztz.png?width=880",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/nlv4aGIcvej6cgqWPGxChzVyBx2Tnnry0NnvrxpV.png?width=880",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/bFWBtXo3DP7lWsMdJFDg0RrW4ulND7tKcVbomM9p.png?width=880",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/qTH8UNCaTwk1w8iuPi4CBu4seuftCVISn6QePucO.png?width=880",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/yLsRyYdqqAOt6eMwkHCFdMt3KT9ab26Fkia87OUK.png?width=880",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/VjA1ix1ZtKEQCP8xZAv6PDEiw8TV0ynyHTT9nWWs.png?width=880",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/DUABlVZAGGemHAXFTAEBq9PxQnjaaK3Wu5WDqTnl.png?width=880",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/tVvoLpcXetbsFSu3AwsixF9OcmiqaknP3EZgcZDl.png?width=880",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/NO6tWjgdFnSuj9QRG1FfbeRzmA3e8Yu6RlPsxhDY.png?width=880"
+  ],
+  "description": "FM27 Broadcast and Immersion (FM27 Broadcast Suite) es un plugin unificado para Football Manager 27 mediante BepInEx que transforma la experiencia 3D de partido en una retransmisión televisiva con dirección de cámara dinámica, repeticiones inteligentes, interfaz limpia, transiciones por competición, vista en primera persona (POV) de mánager/grada y reproductor de partidos pasados estilo YouTube.\n\n**Características principales**\n- Dirección de cámara y repeticiones según estadio: Adapta planos y secuencias a la capacidad del estadio (de 0 cámaras en recintos menores de 250 localidades hasta 8 cámaras de seguimiento, grada, dron y POV arbitral en estadios de 60.000 o más), añade tratamientos dedicados para fuera de juego y tecnología de línea de gol, y conserva el comportamiento normal fuera de los cortes dirigidos.\n- Presentación televisiva, POV y reproductor: Oculta la interfaz por defecto (manteniendo compatibilidad con overlays separados como FMScoreboards), añade marcas de agua de competición, canal configurable en esquina superior derecha (con PNGs HIGH/MID/LOW o texto/colores editables e indicador LIVE), vista POV de mánager/grada con tableta 3D y reproductor tipo YouTube para partidos pasados con línea de tiempo, búsqueda, silencio y acceso a controles nativos.\n- Controles y configuración: Centraliza ajustes en un archivo de configuración de BepInEx (con atajos como ALT para POV, clic central para nombres, clic izquierdo+derecho para HUD/reproductor, F8 para cortes automáticos y compatibilidad con la skin WTS).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27, cargador BepInEx y los plugins de BassyBoy (especialmente CameraInject).\n\n**Instalación:**\n1. Instala BepInEx y los plugins requeridos de BassyBoy en el directorio de Football Manager 27.\n2. Descomprime el archivo del mod y copia su DLL en una subcarpeta dentro de `BepInEx\\plugins\\` (por ejemplo, `BepInEx\\plugins\\BroadcastAndImmersion\\`), colocando los PNG de canal (`HIGH`, `MID`, `LOW`) si utilizas gráficos personalizados.\n3. Ajusta el archivo de configuración de BepInEx (`fm27.broadcastsuite.unified.cfg`) si deseas modificar textos, colores o rutas de logos, e inicia Football Manager 27.\n",
   "updates": [
     {
       "note": "- Mejor rendimiento\n- Al hacer clic en el logo de la liga y el canal de TV, también se activa y desactiva la interfaz de usuario (al igual que con el botón derecho + izquierdo del ratón)\n- Mejores pases para los cortes\n- El goleador ahora siempre es el primer jugador en realizar el corte\n- Menos tomas de los suplentes\n- Repeticiones con más zoom\n- Cámaras con zoom alto disponibles para una mayor calidad\n- Los partidos anteriores se inician en pausa\n- Corrección de errores menores",
@@ -20,27 +47,16 @@
       "note": "- Actualizado para la version de FM27.2.0\n- Pequeñas mejoras",
       "version": "V.1.6.1",
       "date": "2026-12-10"
+    },
+    {
+      "note": "- Se añadió la opción de que los canales de televisión sean archivos PNG\n- Se corrigieron algunos detalles menores",
+      "version": "V.1.7",
+      "date": "2026-12-30"
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Hecha compatible con la skin WTS",
+      "version": "V.1.7.1"
     }
-  ],
-  "screenshots": [
-    "/img/covers/broadcast-and-immersion-s1-4772302a.webp",
-    "/img/covers/broadcast-and-immersion-s2-69d961da.webp",
-    "/img/covers/broadcast-and-immersion-s3-6df7ac37.webp",
-    "/img/covers/broadcast-and-immersion-s4-af10993b.webp"
-  ],
-  "featured": false,
-  "date": "2026-11-05",
-  "status": "publicado",
-  "fm_versions": [
-    "FM26",
-    "FM27"
-  ],
-  "cover": "/img/covers/broadcast-and-immersion-cover.webp",
-  "download_url": "https://sortitoutsi.net/content/78271/fm27-broadcast-and-immersion",
-  "title": "Broadcast and Immersion",
-  "card_text": "Recrea el realismo televisivo con marcadores, gráficos oficiales y una inmersión visual total en cada partido.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "FM27 Broadcast and Immersion es un plugin unificado para Football Manager 27 que transforma la experiencia de partido en 3D en una retransmisión televisiva con dirección de cámara dinámica, repeticiones inteligentes, interfaz limpia, vista en primera persona del entrenador o grada, identidad de competición/canal y reproductor de partidos pasados.\n\n**Características principales**\n- Dirección de cámara y sistema según estadio: Adapta planos, secuencias de goles, repeticiones especiales de fuera de juego y línea de gol, y posiciones de cámara según la capacidad del estadio (de sin cámaras en recintos menores de 250 espectadores hasta configuraciones de élite con 8 cámaras de seguimiento, grada, dron y POV arbitral en estadios de más de 60.000), además de incluir cámaras de respaldo automáticas.\n- Presentación televisiva y POV: Oculta la interfaz por defecto del partido con clic izquierdo + derecho simultáneo manteniendo compatibilidad con marcadores externos, añade marca de agua de competición abajo a la derecha, canal de TV configurable arriba a la esquina con indicador LIVE, y permite alternar a vista en primera persona de entrenador o grada con ALT (con tableta 3D asociada al entrenador).\n- Reproductor estilo YouTube y atajos: Sustituye la reproducción de partidos pasados por una interfaz con línea de tiempo interactiva, reproducción/pausa, avance, reloj, volumen, botón de salida y acceso a controles nativos desde el engranaje; permite alternar nombres de jugadores con el botón central del ratón, cortes automáticos del director con F8 y ajustar opciones desde el archivo de configuración de BepInEx.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27, BepInEx 6 (IL2CPP) instalado previamente y los plugins de Bassyboy (especialmente CameraInject).\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) y los plugins requeridos de Bassyboy (como CameraInject) en tu instalación de Football Manager 27.\n2. Descarga FM27BroadcastSuite.Unified.dll y colócalo dentro de la carpeta de plugins de BepInEx (por ejemplo, en una subcarpeta dentro de Football Manager 27\\BepInEx\\plugins\\).\n3. Inicia Football Manager 27 y utiliza los atajos en partida (ALT, botón central, clic izquierdo + derecho o F8) durante los partidos en 3D."
+  ]
 }
