@@ -1,25 +1,28 @@
 {
+  "title": "RSE Stadium Editor Lite Edition",
+  "card_text": "Edita y personaliza tu estadio en 3D en tiempo real: modifica tribunas, luces, vallas LED animadas y césped dentro de FM27.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [],
+  "featured": false,
+  "date": "2026-11-08",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "Çağatay Şahin",
       "url": "https://x.com/iamcagataysahin"
     }
   ],
-  "modified": "2026-12-11",
-  "updates": [],
-  "featured": false,
-  "date": "2026-11-08",
-  "badges": [],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/rse-fm27-stadium-editor-cover.webp",
   "download_url": "https://www.patreon.com/ronnieoa/posts/rse-stadium-lite-174750224",
-  "title": "RSE Stadium Editor Lite Edition",
-  "card_text": "Edita y personaliza tu estadio en 3D en tiempo real: modifica tribunas, luces, vallas LED animadas y césped dentro de FM27.",
-  "categories": [
-    "bases-de-datos"
+  "cover": "/img/covers/rse-fm27-stadium-editor-cover.webp",
+  "screenshots": [
+    "/img/uploads/image-myd7wkkl-1.png"
   ],
-  "description": "🏟️ FM27 Stadium Studio LITE (gratuito): diseña tu propio estadio en 3D\n\nLa edición «Lite» incluye la versión principal de Stadium Studio (1.0.0) junto con un archivo de configuración predefinido que desactiva los registros de depuración (*debug dumps*); la versión 1.0.0 los guardaba en el disco tras cada partido, lo que suponía cientos de MB a lo largo de una temporada.\n\n**¿QUÉ INCLUYE?**\n- Stadium Studio (F9): editor integrado en el juego con vista previa en 3D en tiempo real. Por defecto aparece tu club; puedes seleccionar cualquier otro estadio navegando por: País → Liga → Equipo. Interfaz disponible en turco e inglés.\n- Gradas: configuración (estándar, fondos vacíos, una/dos/tres tribunas), época (anterior a 1990, 1990-2010, moderna), capacidad (de 5000 a 140 000 espectadores), colores de asientos y barandillas, y aplicación de los colores del club con un solo clic.\n- Cubiertas: disponibles para todas las gradas; posibilidad de elegir el color del techo y añadir el nombre del estadio sobre él (estilo Old Trafford).\n- Terreno de juego: patrones de corte del césped, tipo de superficie (natural, híbrida o artificial), nivel de desgaste, tono del césped y color de las líneas.\n- Iluminación: temperatura de color de los focos (de 3000K a 8000K) y nivel de brillo.\n- Paneles LED: aspecto y transiciones realistas; permite incluir tus propios logotipos, textos y patrocinadores del club (preparado para la Süper Lig; para otras ligas, la configuración es automática).\n- Eventos del partido en los paneles: alineación inicial, goles, sustituciones, tiempo añadido y próximo encuentro.\n- Banquillos: personalización de los colores de la estructura y los asientos, con opción de añadir un logotipo en la pared trasera."
+  "description": "RSE Stadium Studio Lite es una edición gratuita y limitada para Football Manager 27 que permite diseñar y probar estadios 3D en partidas guardadas sin alterar archivos del juego ni los saves, con compatibilidad de diseño conservada al actualizar a la versión completa.\n\n**Características principales**\n- Contenido incluido en Lite: Ofrece 10 carcasas de estadio, 3 estilos de cubierta, 17 estadios predefinidos, gradas, asientos, aforo, césped, banquillos, redes de portería, vallas LED, ambientación, plano televisivo de salida desde el túnel con cámaras RSE Broadcast y optimizaciones de rendimiento de la versión 1.5.0.\n- Restricciones de la edición completa: Marca los elementos de pago con un icono de bloqueo sin aplicarlos al estadio; reserva el resto de carcasas, cubiertas y gradas, el modo realista, el panel de club, espectáculo láser, vídeo/momentos LED, editor 3D, motivos en asientos y Prova.\n- Diagnóstico y soporte: Incorpora generación de paquete de soporte (`RSE_Support_<fecha>.zip` en el escritorio mediante `Ctrl+F10` con registros, información básica del sistema, lista de plugins y ajustes del estadio, sin contraseñas, claves ni partidas).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (ediciones Steam o Xbox / Game Pass) en Windows.\n\n**Instalación:**\n1. Cierra Football Manager 27 por completo.\n2. Ejecuta `RSE_Stadium_Studio_Lite_1.5.0.exe` y pulsa **Install** (si Windows SmartScreen avisa por aplicación desconocida, selecciona *Más información* > *Ejecutar de todas formas*).\n3. Inicia Football Manager 27 y pulsa `F9` para abrir el estudio (para revertir, desinstala el mod y el juego volverá a su estado original).\n",
+  "updates": []
 }
