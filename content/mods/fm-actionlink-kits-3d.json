@@ -1,12 +1,29 @@
 {
+  "title": "FM ActionLink - Kits 3D",
+  "card_text": "Visualiza equipaciones 3D interactivas y modelos en maniquíes directamente en el perfil y vista general del club en FM27.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [],
+  "date": "2026-10-31",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "FM Season Hub",
       "url": "https://x.com/FMSeasonHub"
     }
   ],
+  "download_url": "https://fmseasonhub.com/es/plugins/fmactionlink-kits3d-fm27",
+  "cover": "/img/covers/actionlink-kits-3d-cover.webp",
+  "screenshots": [
+    "/img/covers/fm-actionlink-kits-3d-s1-7dbb0c2b.webp"
+  ],
+  "description": "FM ActionLink - Kits 3D es un plugin para Football Manager 27 que muestra las equipaciones del club en 3D en el perfil y la vista general del club, además de permitir visualizar el conjunto completo sobre un muñeco 3D.\n\n**Características principales**\n- Camisetas 3D en perfil y vista general: Muestra la primera, segunda y tercera camiseta en 3D en la tarjeta de equipaciones del perfil del club y convierte en 3D las camisetas pequeñas de la cabecera de la vista general (y la tarjeta de equipaciones de la vista general si se configura la skin mrtini), alternando entre modelos eKit, Maniquí y Original.\n- Visor 3D completo de equipación: Abre una vista con el muñeco completo y pestañas por equipación, zoom hasta 3x con la rueda del ratón hacia el cursor (doble clic para restablecer), 5 ajustes predefinidos de iluminación, alternancia entre eKit y Original e insignia Oficial en equipaciones oficiales.\n- Lectura de gráficos y recarga en caliente: Lee las equipaciones configuradas mediante config.xml en la carpeta de gráficos de FM27 (recurriendo a las equipaciones oficiales si no encuentra personalizadas) y permite ajustar opciones en BepInEx\\config\\FMActionLink.Kits3D.cfg (como skin, giro, brillo o modelos) con recarga automática en torno a un segundo sin reiniciar el juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 para Unity IL2CPP (win-x64, build 791 o posterior) instalado previamente en la carpeta que contiene fm.exe (iniciado una vez para generar LogOutput.log e interop).\n\n**Instalación:**\n1. Crea la carpeta BepInEx\\plugins\\FMActionLink.Kits3D dentro de la carpeta de Football Manager 27 y extrae allí el contenido del archivo .zip hasta obtener BepInEx\\plugins\\FMActionLink.Kits3D\\FMActionLink.Kits3D.dll.\n2. Coloca tus equipaciones personalizadas en la carpeta de gráficos de FM27 con sus archivos config.xml si deseas usarlas en lugar de las oficiales.\n3. Inicia Football Manager 27 y comprueba en BepInEx\\LogOutput.log que el plugin se ha cargado antes de visitar el perfil o la vista general de un club.",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-12-11",
   "updates": [
     {
       "date": "2026-11-02",
@@ -26,22 +43,5 @@
       "note": "Actualizado para la version de FM27.2.0",
       "date": "2026-12-09"
     }
-  ],
-  "screenshots": [
-    "/img/covers/fm-actionlink-kits-3d-s1-7dbb0c2b.webp"
-  ],
-  "date": "2026-10-31",
-  "badges": [],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/actionlink-kits-3d-cover.webp",
-  "download_url": "https://fmseasonhub.com/es/plugins/fmactionlink-kits3d-fm27",
-  "title": "FM ActionLink - Kits 3D",
-  "card_text": "Visualiza equipaciones 3D interactivas y modelos en maniquíes directamente en el perfil y vista general del club en FM27.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "FM ActionLink - Kits 3D es un plugin para Football Manager 27 que muestra las equipaciones del club en 3D en el perfil y la vista general del club, además de permitir visualizar el conjunto completo sobre un muñeco 3D.\n\n**Características principales**\n- Camisetas 3D en perfil y vista general: Muestra la primera, segunda y tercera camiseta en 3D en la tarjeta de equipaciones del perfil del club y convierte en 3D las camisetas pequeñas de la cabecera de la vista general (y la tarjeta de equipaciones de la vista general si se configura la skin mrtini), alternando entre modelos eKit, Maniquí y Original.\n- Visor 3D completo de equipación: Abre una vista con el muñeco completo y pestañas por equipación, zoom hasta 3x con la rueda del ratón hacia el cursor (doble clic para restablecer), 5 ajustes predefinidos de iluminación, alternancia entre eKit y Original e insignia Oficial en equipaciones oficiales.\n- Lectura de gráficos y recarga en caliente: Lee las equipaciones configuradas mediante config.xml en la carpeta de gráficos de FM27 (recurriendo a las equipaciones oficiales si no encuentra personalizadas) y permite ajustar opciones en BepInEx\\config\\FMActionLink.Kits3D.cfg (como skin, giro, brillo o modelos) con recarga automática en torno a un segundo sin reiniciar el juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 para Unity IL2CPP (win-x64, build 791 o posterior) instalado previamente en la carpeta que contiene fm.exe (iniciado una vez para generar LogOutput.log e interop).\n\n**Instalación:**\n1. Crea la carpeta BepInEx\\plugins\\FMActionLink.Kits3D dentro de la carpeta de Football Manager 27 y extrae allí el contenido del archivo .zip hasta obtener BepInEx\\plugins\\FMActionLink.Kits3D\\FMActionLink.Kits3D.dll.\n2. Coloca tus equipaciones personalizadas en la carpeta de gráficos de FM27 con sus archivos config.xml si deseas usarlas en lugar de las oficiales.\n3. Inicia Football Manager 27 y comprueba en BepInEx\\LogOutput.log que el plugin se ha cargado antes de visitar el perfil o la vista general de un club."
+  ]
 }
