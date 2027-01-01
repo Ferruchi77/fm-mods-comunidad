@@ -1,44 +1,42 @@
 {
+  "title": "Atmósfera 360 (gratuito)",
+  "card_text": "Recrea una retransmisión de TV real con marcadores, gráficos, vallas LED dinámicas y pancartas personalizadas en decenas de ligas.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [],
+  "featured": false,
+  "date": "2026-03-06",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "MiguelFM",
       "url": "https://x.com/MiguelFMAds"
     }
   ],
-  "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-12-30",
-  "updates": [
-    {
-      "date": "2026-11-21",
-      "version": "FM27",
-      "note": ""
-    }
+  "download_url": "https://www.patreon.com/MiguelFMAdboards/posts/atmosfera-360-152355234",
+  "download_urls": [],
+  "cover": "/img/covers/atmosfera-360-cover.webp",
+  "screenshots": [
+    "/img/covers/atmosfera-360-gratuito-s1-b9785317.webp"
   ],
+  "description": "Atmosfera 360 FREE es un mod de retransmisión televisiva y ambientación para Football Manager 27 que amplía la cobertura a ligas y torneos de Europa, Sudamérica, el resto del mundo y competiciones internacionales, incorporando la aplicación Atmosfera 360 Setup para configurar rutas gráficas, gráficos previos, cánticos y marcadores, sin requerir partida nueva.\n\n**Características principales**\n- Cobertura global de competiciones: Incluye ligas y copas de Europa (Inglaterra, España, Italia, Alemania, Francia, Turquía, Ucrania, Croacia, Países Bajos, Portugal, Bélgica, Escocia, Polonia, Austria, Suiza, República Checa, Grecia, Serbia, Rusia, Dinamarca, Suecia, Noruega y Malta), Sudamérica (Argentina, Brasil, Uruguay, Paraguay, Chile, Perú, Colombia y Ecuador), resto del mundo (México, EE. UU. y Canadá, Australia, Japón, China, Arabia Saudí, Israel y Nueva Zelanda) y torneos internacionales (UEFA Champions League, Europa League y Conference League; CONMEBOL Libertadores y Sudamericana; FIFA World Cup y AFC Champions League Elite).\n- Configuración mediante Atmosfera 360 Setup: Permite vincular escudos y caras en las imágenes de formaciones desde la pestaña \"Graphics paths\", activar o desactivar gráficos del mod o filtrarlos por liga en \"Pre-match graphics\", ajustar el volumen de los cánticos en \"Chants\" y cambiar el tamaño o posición de los marcadores en \"Scoreboard\".\n- Alcance y compatibilidad: Esta versión no incluye el mod de comentarios ni las vallas de clubes, funciona en partidas ya iniciadas sin necesidad de empezar una nueva y está probada principalmente con la skin por defecto del juego (las skins personalizadas pueden provocar fallos en los botones de táctica).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (carpeta que contiene FootballManager.exe) y espacio para extraer los paquetes (preferiblemente con la skin por defecto del juego para evitar conflictos en los botones de táctica).\n\n**Instalación:**\n1. Cierra Football Manager 27 por completo.\n2. Descomprime los tres archivos ZIP del paquete.\n3. Copia el contenido de cada uno dentro de la carpeta principal del juego (donde se encuentra FootballManager.exe).\n4. Inicia Football Manager 27 (no es necesario empezar una partida nueva) y ajusta rutas gráficas, cánticos o marcadores desde la aplicación Atmosfera 360 Setup si lo deseas.\n",
+  "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
   "install_paths": [
     {
       "version": "FM26",
       "path": "\\Steam\\steamapps\\common\\Football Manager 26\\BepInEx\\plugins"
     }
   ],
-  "screenshots": [
-    "/img/covers/atmosfera-360-gratuito-s1-b9785317.webp"
-  ],
-  "featured": false,
-  "date": "2026-03-06",
-  "badges": [
-    "Imprescindible"
-  ],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/atmosfera-360-cover.webp",
-  "download_url": "https://www.patreon.com/MiguelFMAdboards/posts/atmosfera-360-152355234",
-  "title": "Atmósfera 360 (gratuito)",
-  "download_urls": [],
-  "card_text": "Recrea una retransmisión de TV real con marcadores, gráficos, vallas LED dinámicas y pancartas personalizadas en decenas de ligas.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "Qué está incluido\nMarcador de la liga, en lugar del marcador genérico del juego.\n\nAlineaciones que muestran los once iniciales de ambos equipos antes del partido\n\nCinemáticas cuando aparece el estadio\n\nLogotipo de televisión en la esquina, como en una transmisión en vivo.\n\nAnuncios LED móviles en las vallas publicitarias junto al campo de juego.\n\nPancartas de los aficionados en las gradas del Camp Nou, el Bernabéu y el Metropolitano.\n\nHumo de colores del equipo local\n\nVisualización de goles, tarjetas, sustituciones y lesiones, con el diseño del mod."
+  "updates": [
+    {
+      "date": "2026-11-21",
+      "version": "FM27",
+      "note": ""
+    }
+  ]
 }
