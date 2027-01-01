@@ -1,11 +1,24 @@
 {
+  "title": "Second Opinion",
+  "card_text": "Asistente en partida para Football Manager 27 en 18 idiomas con veredictos de fichajes, plan de plantilla, cesiones y staff.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [],
+  "date": "2026-12-20",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "MarvBrylle",
       "url": "https://sortitoutsi.net/user/profile/3305121"
     }
   ],
-  "modified": "2026-12-30",
+  "download_url": "https://sortitoutsi.net/content/82194/second-opinion-10-buy-sell-renew-or-let-go-advice-inside-fm27-free-mac-and-windows",
+  "cover": "/img/covers/second-opinion-cover-6eb2a7df.webp",
   "screenshots": [
     "/img/covers/second-opinion-s1-42a52d1f.webp",
     "/img/covers/second-opinion-s2-b796d4a7.webp",
@@ -14,19 +27,6 @@
     "/img/covers/second-opinion-s5-4860dcf8.webp",
     "/img/covers/second-opinion-s6-c7371b89.webp",
     "/img/covers/second-opinion-s7-77af842d.webp"
-  ],
-  "date": "2026-12-20",
-  "badges": [],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/second-opinion-cover-6eb2a7df.webp",
-  "download_url": "https://sortitoutsi.net/content/82194/second-opinion-10-buy-sell-renew-or-let-go-advice-inside-fm27-free-mac-and-windows",
-  "title": "Second Opinion",
-  "card_text": "Asistente en partida para Football Manager 27 en 18 idiomas con veredictos de fichajes, plan de plantilla, cesiones y staff.",
-  "categories": [
-    "bases-de-datos"
   ],
   "description": "Second Opinion es un plugin gratuito para Football Manager 27 (disponible para Windows y macOS) mediante BepInEx 6 que abre una ventana de asesoramiento integrada dentro del juego para evaluar fichajes, ventas, renovaciones, contratos, cesiones, cuerpo técnico y reglas de inscripción en función de tu propia partida, plantilla, presupuesto y liga, sin enviar ni rellenar ofertas automáticamente.\n\n**Características principales**\n- Compras, contratos y ventas: Antes de fichar, ofrece un veredicto razonado, una primera oferta y un precio límite donde detenerse, junto con recomendaciones de salario, duración del contrato y exigencias del agente; en la nueva página de ventas analiza si vender ahora o más tarde, qué cantidad pedir, qué esperar, el mínimo aceptable y qué clubes interesados pueden asumir el traspaso y el salario.\n- Planificación de plantilla, cesiones y cuerpo técnico: Incorpora una página de plan de plantilla (quién renovar, vender o dejar marchar, contratos que terminan en los próximos 12 meses y jugadores descontentos), un centro de cesiones con todos los cedidos y la opción de recuperarlos, y un análisis de cuerpo técnico que identifica a tu mejor especialista en 11 áreas (desde ataque y defensa hasta fisioterapia y ojeo) indicando qué entrenadores, fisioterapeutas y ojeadores renovar, sustituir o dejar salir.\n- Inscripción, recordatorios, seguimiento e idiomas: Muestra las plazas libres, normas y cierre del periodo de inscripción, añade recordatorios de contratos por vencer y ofertas por jugadores, incluye registro de cambios desde la última visita (\"What changed\"), seguimiento histórico de predicciones (\"Were we right?\" tras 6 meses de juego), acceso desde el menú lateral si usas una skin compatible, configuración inicial guiada, modo de rendimiento Automático, valoración de pie izquierdo/derecho de 1 a 20 y soporte para 10 nuevos idiomas (danés, neerlandés, griego, indonesio, noruego, polaco, portugués de Portugal, ruso, sueco y turco).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS y BepInEx 6 instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Cierra Football Manager 27 por completo.\n2. En Windows 11, antes de descomprimir, haz clic derecho en el archivo .zip descargado > Propiedades, marca la casilla \"Desbloquear\" (Unblock) en la parte inferior de la pestaña General y pulsa Aceptar.\n3. Descomprime e instala el paquete descargado en tu directorio de BepInEx 6 de Football Manager 27.\n4. Inicia Football Manager 27, selecciona un jugador y pulsa F2 en Windows (o fn+F2 en Mac) — o haz clic en el pequeño icono en pantalla — para abrir la ventana de Second Opinion."
 }
