@@ -1,22 +1,22 @@
 {
+  "title": "Nivel 7 Inglaterra",
+  "card_text": "Base de datos para FM27 que desbloquea hasta el nivel 7 de la pirámide del fútbol inglés, incluyendo las ligas Northern, Southern e Isthmian",
+  "status": "publicado",
+  "categories": [
+    "editor-data"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-11",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "ilhan22gs"
     }
   ],
-  "modified": "2026-12-11",
-  "featured": false,
-  "date": "2026-11-11",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/nivel-7-inglaterra-cover-056c9557.webp",
   "download_url": "https://sortitoutsi.net/content/78437/england-level-7",
-  "title": "Nivel 7 Inglaterra",
-  "card_text": "Base de datos para FM27 que desbloquea hasta el nivel 7 de la pirámide del fútbol inglés, incluyendo las ligas Northern, Southern e Isthmian",
-  "categories": [
-    "editor-data"
-  ],
+  "cover": "/img/covers/nivel-7-inglaterra-cover-056c9557.webp",
   "description": "England Level 7 es un archivo de base de datos para Football Manager 27 que habilita la séptima división del sistema piramidal inglés junto con los niveles inferiores por defecto del juego.\n\n**Características principales**\n- Divisiones del Nivel 7: Añade las cuatro divisiones regionales de la séptima categoría inglesa: Northern Premier League Premier Division, Southern League Premier Central, Southern League Premier South e Isthmian League Premier Division.\n- Continuidad con los niveles base: Mantiene sin alterar las ligas incluidas por defecto de Premier League (Nivel 1) a National League North/South (Nivel 6) e integra a los clubes en las rondas coperas correspondientes.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27; no requiere BepInEx ni plugins adicionales al tratarse de un archivo .fmf de base de datos.\n**Instalación:**\n1. Descarga el archivo England Level 7.fmf desde Sortitoutsi.Colócalo dentro de la carpeta editor data de tu directorio de usuario de Football Manager 27:\n2. Documents\\Sports Interactive\\Football Manager 27\\editor data.\n3. Inicia una nueva partida en Football Manager 27 y marca el archivo en la selección de Editor Data Files antes de configurar las ligas jugables."
 }
