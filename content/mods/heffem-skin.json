@@ -1,18 +1,24 @@
 {
+  "title": "Heffem Skin",
+  "card_text": "Skin gratuita para FM27 (Win/Mac) con gráficos TV en partido, sorteos 3D, temas claro/oscuro, Data Hub y autoupdater.",
+  "status": "publicado",
+  "categories": [
+    "skins"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-09",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "",
       "ref": "krysler"
     }
   ],
-  "modified": "2026-12-12",
-  "updates": [
-    {
-      "note": "Se trata simplemente de una corrección para la versión 27.2 del juego y para solucionar algunos problemas extraños con los elementos fantasma o la barra lateral. La versión 2.0 del skin «Heffem» está en camino, así que, por ahora, no habrá más actualizaciones aparte de esta.",
-      "version": "V.1.3.5",
-      "date": "2026-12-09"
-    }
-  ],
+  "download_url": "https://www.fmscout.com/a-heffem-skin-fm27.html",
+  "cover": "https://fmshots.com/images/2026/12/15/fmscout-imagef944aac26c68ddc3.png",
   "screenshots": [
     "/img/covers/heffem-skin-s1-7fb980d3.webp",
     "/img/covers/heffem-skin-s2-8e1cc3d6.webp",
@@ -20,20 +26,42 @@
     "/img/covers/heffem-skin-s4-e65381c8.webp",
     "/img/covers/heffem-skin-s5-d5594ce8.webp",
     "/img/covers/heffem-skin-s6-848af9c3.webp",
-    "/img/covers/heffem-skin-s7-c5d2cb30.webp"
+    "/img/covers/heffem-skin-s7-c5d2cb30.webp",
+    "https://fmshots.com/images/2026/12/29/match-big-crests-fmscout5b0bd2051e79b695.gif",
+    "https://fmshots.com/images/2026/12/29/match-big-crests-fmscout5b0bd2051e79b695.gif",
+    "https://fmshots.com/images/2026/12/29/match-line-fmscout1ef287286c2306fd.gif"
   ],
-  "featured": false,
-  "date": "2026-11-09",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/heffem-skin-cover-3a510d92.webp",
-  "download_url": "https://www.fmscout.com/a-heffem-skin-fm27.html",
-  "title": "Heffem Skin",
-  "card_text": "\"Skin gratuito de Krysler para FM27 (27.2) con resumen tras resultado rápido, trofeos, pestaña gráficos, instalador y versión Mac.",
-  "categories": [
-    "skins"
-  ],
-  "description": "Heffem Skin para Football Manager 27 es una skin oscura y modificador de interfaz para Windows y macOS (Apple Silicon) que rediseña las pantallas de jugador, club, comparación y partido, incorpora barra lateral opcional y colores del club, e incluye un instalador con opciones configurables y detección de packs de estadios.\n\n**Características principales**\n- Pantallas rediseñadas, navegación y partido: Reorganiza el perfil de jugador (atributos densos, radar por 90 minutos con 16 estadísticas, cifras de temporada, informe y entrenamiento en una vista), añade comparación con radar de dos jugadores, muestra en el club últimos once, partidos, personas clave, finanzas y foto de estadio, incluye en partido mapas de pases y tiros en vivo, informes de descanso y final con caras e instrucciones tácticas sobre el campo, añade tarjeta de próximo partido en Continuar con foto de estadio y colores de ambos clubes, y permite elegir entre barra lateral de Heffem o cabecera de FM.\n- Opciones del instalador y fotos de estadios: Permite configurar desde el instalador (con vista previa e interfaz en inglés o francés) navegación, fondo (de la skin o color liso), franja superior (degradado o color principal), tipo de caras (recortadas o DF11 completas en el banner), colores amarillo/naranja y escalas de color (estándar o para daltonismo con verdes en azul), además de integrar automáticamente fotos de estadios en el config.xml de packs gráficos en Windows (Documents\\Sports Interactive\\Football Manager 27\\graphics) o macOS (~/Library/Application Support/Sports Interactive/Football Manager 27/graphics).\n- Mantenimiento, desinstalación y limitaciones conocidas: Reinstala tras actualizaciones del juego (incluyendo el parche 27.2), conserva opciones al reinstalar, restaura los archivos originales y limpia las líneas del pack de estadios al desinstalar sin afectar partidas guardadas, pero las fotos de estadios siguen la lista de la base de datos por defecto (no reflejan cambios de estadio hechos con mods o editor) y algunos clubes con ID coincidente con una competición (como Machida) muestran el logo de dicha competición.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS con Apple Silicon (M1 o superior) con el juego cerrado durante la instalación.\n\n**Instalación:**\n1. En Windows, cierra Football Manager 27, extrae el archivo .zip, ejecuta el instalador aceptando el aviso de administrador (o \"Más información\" > \"Ejecutar de todas formas\" si SmartScreen bloquea el ejecutable no firmado), revisa la carpeta del juego, selecciona tus opciones e instala.\n2. En macOS (Apple Silicon, M1 o posterior), cierra Football Manager 27, extrae el .zip de Mac y abre \"Installer Heffem FM27.command\" (desde Privacidad y seguridad si el sistema lo bloquea, permitiendo acceso a Terminal en Gestión de aplicaciones si es necesario y ejecutando codesign/xattr en fm.app si aparece como dañado).\n3. Inicia Football Manager 27 (tras colocar tu pack de estadios en graphics si deseas integrarlo, y volviendo a instalar tras futuros parches del juego o usando el desinstalador para revertir los cambios)."
+  "description": "Heffem Skin para Football Manager 27 es una skin y complemento de interfaz reconstruido desde cero para Windows (Steam y Game Pass / Xbox app) y en fase beta para macOS (Apple Silicon), que rediseña pantallas clave (jugador, club, Portal, tácticas, finanzas y partidos), ofrece temas claro, oscuro y del club, incorpora gráficos de partido estilo retransmisión TV y permite ajustar todas sus opciones en tiempo real desde el juego.\n\n**Características principales**\n- Gráficos de partido, sorteos y pantallas rediseñadas: Añade estilos de retransmisión televisiva en partido (Poster, Big Crests y Line, o la propia del juego, además de respetar mods de marcador previos), ventana de resumen tras resultado instantáneo, sorteos coperos en 3D con cuatro puestas en escena, cuadros de copa interactivos, Data Hub de seis pestañas, palmarés con trofeos, ruedas de prensa integradas en la bandeja de entrada, finanzas con puntuación sobre 100, agenda y comparador al arrastrar jugadores en tácticas.\n- Opciones en partida, personalización y rendimiento: Permite configurar temas (Navy, Charcoal, Light y Club), escalas de atributos, calificaciones (estrellas, puntos o letras F-S), porcentajes de condición/forma/fatiga, barra lateral colapsable, búsqueda avanzada de jugadores y cuerpo técnico, elogio/crítica grupal en entrenamiento, detección de packs gráficos (caras, escudos, estadios y trofeos), textos en español, alemán, italiano, portugués y árabe corregido, actualizaciones automáticas y mejoras de fluidez en Windows (con opción experimental de precarga de páginas que puede desactivarse en F1 > Ayuda).\n- Compatibilidad y limitaciones: Funciona junto a otros mods de Heffem (Front Office, Friendlies, Academy Manager y Nations Draw) con accesos en la barra lateral, no es compatible con instalar varias skins a la vez ni con YoshiAlfie's UI Tweaks, y cada versión corresponde a una compilación concreta del juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam o Game Pass / Xbox app) o macOS con Apple Silicon (beta; BepInEx incluido en el paquete), con el juego cerrado durante la instalación.\n\n**Instalación:**\n1. Cierra Football Manager 27 por completo.\n2. En Windows, ejecuta Heffem-Skin-Setup.exe aceptando el aviso de administrador si el juego está en Program Files (o, si usas Steam y prefieres instalación manual en FM 27.2.1, extrae el ZIP y copia el contenido de su carpeta Football Manager 27 en la carpeta local del juego); en macOS Apple Silicon, utiliza el paquete beta correspondiente.\n3. Inicia Football Manager 27, selecciona la skin HEFFEM en Preferencias si no está activa y ajusta sus opciones en vivo con F1 (fn + F1 en Mac) o desde el final de la barra lateral.",
+  "updates": [
+    {
+      "note": "Se trata simplemente de una corrección para la versión 27.2 del juego y para solucionar algunos problemas extraños con los elementos fantasma o la barra lateral. La versión 2.0 del skin «Heffem» está en camino, así que, por ahora, no habrá más actualizaciones aparte de esta.",
+      "version": "V.1.3.5",
+      "date": "2026-12-09"
+    },
+    {
+      "note": "- Novedad: sorteo de copa en directo en 3D, con cuatro escenarios a elegir en las opciones (F1)\n- Novedad: Centro de datos rediseñado (gráfico de rendimiento, puntos fuertes y débiles, diagramas de dispersión, goles, formaciones, jugadas a balón parado, fichas de jugador)\n- Novedad: página de ganadores de premios (temporada del ganador, 2.º y 3.er puesto, ganadores anteriores, jugadores, clubes y naciones más laureados, equipo del año)\n- Novedad: perfil del mánager (clasificaciones temporada a temporada, clubes, trofeos, atributos, hitos de su carrera)\n- Novedad: vista general de la copa con un cuadro de competición detallado, resumen del partido al pasar el cursor y pantalla de ganadores\n- Novedad: las ruedas de prensa se abren directamente dentro de la bandeja de entrada\n- Novedad: rediseño de los mensajes sobre sorteos de copa y artículos de predicciones\n- Novedad: inclusión del tamaño de la plantilla, la edad media y el valor estimado de la plantilla en el encabezado de la página del club\n- El «mejor once», el equipo de la semana y las leyendas ahora muestran las caras que aparecen en FM\n- Los cambios en los colores de los atributos realizados en las preferencias de FM se aplican al instante\n- Correcciones (rivalidades, bloqueos tácticos, clasificación en la pantalla de «Continuar», reglas de inscripción en el tema oscuro, agenda en chino, diseño en árabe)",
+      "version": "V.2.1.0",
+      "date": "2026-12-27"
+    },
+    {
+      "note": "- Novedad: sorteo de competiciones europeas. Cuando se anuncien los enfrentamientos de la fase de liga, podrás ver cómo salen los rivales, bola a bola, o ir directamente a la lista completa.\n- Novedad: historial de traspasos con las llegadas y salidas presentadas una al lado de la otra.\n- Novedad: la interfaz está disponible en turco. ¡Muchísimas gracias a hdcode por la traducción completa!\n- Tácticas: se ha corregido un error que provocaba que los jugadores se quedaran bloqueados tras realizar un cambio (un problema que ocurría principalmente en partidas online).\n- «Páginas preparadas con antelación»: ahora se almacenan menos páginas «pesadas», lo que debería reducir la ralentización del juego a medida que avanza la partida.\n- Elogiar/criticar según la calificación: la lista de jugadores se abre casi al instante.\n- «Mi perfil», finanzas del club y Centro de datos: se ha corregido un problema por el cual algunos elementos aparecían comprimidos debido a un diseño heredado de otra interfaz.\n- Correcciones: se ha solucionado la desaparición del botón «Continuar» tras asistir a una rueda de prensa, la visualización de un equipo incorrecto en algunos informes, el filtro de «Estado de cesión» en la búsqueda de jugadores, la visualización de la licencia de entrenador en «Mi perfil» y el corte de texto del equipo local en los informes de partido (al usar el tamaño «Grande»).\n- Mac: se ha reescrito el sistema de sorteo de copas para evitar cierres inesperados. ¡Dime si el problema persiste!",
+      "date": "2026-12-28",
+      "version": "V.2.1.3"
+    },
+    {
+      "note": "- Novedad: carga de páginas más rápida (experimental, solo para Windows). La interfaz mantiene en memoria las páginas que abandonas y prepara con antelación aquellas que más utilizas. Esto conlleva un mayor consumo de memoria RAM.\n- Interfaz más ligera en general: menor consumo de RAM durante el juego; las listas extensas ya no provocan bloqueos; los escudos y las fotografías de los paquetes de contenido se cargan con mayor rapidez (algunas de estas mejoras son exclusivas para Windows).\n- Las páginas aparecen al instante, sin la animación de apertura.\n- Sorteos de copa en tiempo real: menos bloqueos.\n- Partidas multijugador: el botón «Continuar» solo parpadea para el último jugador que aún no ha hecho clic.\n- Correcciones: ruedas de prensa con las tarjetas «Glass», fallos al pulsar rápidamente en la barra lateral, el color secundario de algunos clubes, los goles de ciertos ganadores de premios, el gráfico de radar en la comparación de jugadores y la visualización de nombres en color oscuro tras cambiar desde el tema claro.\n- Mac: posibles soluciones para el cierre inesperado durante los sorteos de copa y la ausencia de escudos en los partidos de rivalidad. ¡Coméntame si el problema persiste!",
+      "version": "V.2.1.1",
+      "date": "2026-12-28"
+    },
+    {
+      "version": "V.2.2",
+      "note": "- Novedad: gráficos de partido en 3 estilos: «Póster», «Escudos grandes» o «Líneas» (F1 > Partido). Los gráficos originales de FM siguen estando disponibles si prefieres usarlos.\n- Novedad: rediseño de la presentación de los equipos, las noticias sobre los equipos y la charla técnica previa al inicio del partido.\n- Novedad: durante el partido aparecen notificaciones sobre goles en otros encuentros, la clasificación en tiempo real, los máximos goleadores y los mejores asistentes.\n- Novedad: las decisiones del VAR se muestran en verde, rojo o amarillo; además, en el marcador de goles aparece el número de tantos que lleva el goleador en la temporada actual.\n- Novedad: el tamaño de la visualización del partido puede configurarse de forma independiente al resto del juego.\n- Corregido: un error que provocaba el cierre inesperado de FM al ordenar elementos en una lista (avísame si te sigue ocurriendo).\n- Corregido: solapamiento de bloques en el resumen del partido y parpadeo de la pantalla al pulsar la barra espaciadora.\n- Corregido: la calificación de recomendación en formato compacto (A+, A, A-) ahora aparece correctamente en todos los tamaños de pantalla.",
+      "date": "2026-12-29"
+    },
+    {
+      "version": "V.2.2.3",
+      "date": "2026-12-30",
+      "note": "Novedades\n- Estadios: los clubes que no cuentan con una imagen de su estadio ahora muestran una representación en 3D adaptada a la capacidad de su recinto, con asientos en los colores del club. Tus propios paquetes de imágenes seguirán teniendo prioridad. Se muestra con el fondo de estadio del club (F1).\n- Competiciones con licencia: puedes elegir entre el diseño oficial o el de la interfaz (F1), incluso durante el transcurso de un partido.\n- Paquetes gráficos: ahora se admiten fondos para las competiciones.\n\nVisualización de partidos\n- Los suplentes aparecen organizados por posición.\n- Los roles vuelven a mostrarse debajo de las camisetas en los tamaños mediano y grande.\n- La barra de plantilla ya no se contrae automáticamente. Si aparece contraída, basta con abrirla una vez.\n- Las pantallas de descanso y de final del partido se cargan con mayor rapidez.\n\nCorrecciones\n- Ventana de continuación: vuelve a estar disponible el botón (cruz) para cancelar; la tabla ya no mantiene filas resaltadas en verde o rojo, y los nombres de los rivales ya no desaparecen.\n- Guardado e importación de vistas de la base de datos de jugadores.\n- El enlace a «Tácticas» en la barra lateral durante los días de partido.\n- Los iconos de bloqueo en la selección previa al partido.\n- Un posible bloqueo prolongado al añadir un entrenador."
+    }
+  ]
 }
