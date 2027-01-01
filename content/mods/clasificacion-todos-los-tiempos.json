@@ -1,11 +1,30 @@
 {
+  "title": "Clasificación Todos los Tiempos",
+  "card_text": "Mod para FM27 que añade tablas históricas y de clasificación acumulada en tiempo real para más de 1.800 ligas de todo el mundo.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-12",
+  "modified": "2027-01-01",
   "authors": [
     {
       "url": "https://x.com/OBMgamer",
       "name": "ObstBauerMichael"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://sortitoutsi.net/content/78485/fm27-all-time-table-mod",
+  "cover": "/img/covers/clasificacion-todos-los-tiempos-cover-68064441.webp",
+  "screenshots": [
+    "/img/covers/clasificacion-todos-los-tiempos-s1-651b6c72.webp",
+    "/img/covers/clasificacion-todos-los-tiempos-s2-188afa19.webp",
+    "/img/covers/clasificacion-todos-los-tiempos-s3-95ff5efd.webp"
+  ],
+  "description": "All-Time Table Mod es un plugin para Football Manager 27 que añade clasificaciones históricas de ligas con datos reales hasta la temporada 2025/26, continuadas automáticamente en tu partida guardada.\n\n**Características principales**\n- Clasificaciones históricas y en vivo: Añade la opción All-Time Table en el desplegable de cada liga, combina datos reales hasta 2025/26 (en más de 1.800 ligas) con las temporadas jugadas y actualiza en directo la campaña en curso (clubes actuales en dorado y tu equipo en rojo).\n- Vistas, estadísticas y modos extra: Permite alternar entre vista completa, solo partida o solo real, ordenar por columnas, ver variación de puestos (+/-), títulos, escudos, nombres en el idioma del juego, selector de liga, evolución animada (Time-lapse), duelos eternos, quiz, escenarios What if, galería de campeones y crónica de récords.\n- Compatibilidad sin alterar archivos del juego: Lee los datos desde el juego en ejecución sin modificar partidas ni archivos base, soporta partidas continuadas desde FM26 y funciona con cualquier skin e idioma.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en la carpeta de Football Manager 27.\n2. Descarga y extrae el archivo del mod (AllTimeTable_v4.1.1.zip o AllTimeTable_v4.1.1_linux.zip) y copia los archivos del plugin dentro de la carpeta de plugins de BepInEx: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27 y abre All-Time Table desde el desplegable de tabla de cualquier liga.",
   "updates": [
     {
       "note": "- Mejor correspondencia entre clubes: manejo de caracteres especiales (ł, ø, đ, æ…) y nombres de lugares en alemán (p. ej., «Wisla Krakau» = «Wisła Kraków»).\n- Se han corregido los ID de FM para unos 115 clubes adicionales (Grecia, Turquía, Portugal, Polonia, Bélgica, Chequia, Dinamarca, Francia, Noruega…).\n- En el caso de ligas con el mismo nombre en varios países (Superliga, Super League, Premier League), ahora se selecciona la que aparece en FM.\n- Skin Barlow: los menús desplegables de FM ya no permanecen por encima de la ventana; el fondo de la ventana ahora es opaco.\n- En algunos skins, el uso de fuentes de mayor tamaño en las tablas ya no provoca que los nombres de los clubes queden recortados.",
@@ -32,24 +51,5 @@
       "date": "2026-12-05",
       "version": "V.4.1.2"
     }
-  ],
-  "screenshots": [
-    "/img/covers/clasificacion-todos-los-tiempos-s1-651b6c72.webp",
-    "/img/covers/clasificacion-todos-los-tiempos-s2-188afa19.webp",
-    "/img/covers/clasificacion-todos-los-tiempos-s3-95ff5efd.webp"
-  ],
-  "featured": false,
-  "date": "2026-11-12",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/clasificacion-todos-los-tiempos-cover-68064441.webp",
-  "download_url": "https://sortitoutsi.net/content/78485/fm27-all-time-table-mod",
-  "title": "Clasificación Todos los Tiempos",
-  "card_text": "Mod para FM27 que añade tablas históricas y de clasificación acumulada en tiempo real para más de 1.800 ligas de todo el mundo.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "All-Time Table Mod es un plugin para Football Manager 27 que añade clasificaciones históricas de ligas con datos reales hasta la temporada 2025/26, continuadas automáticamente en tu partida guardada.\n\n**Características principales**\n- Clasificaciones históricas y en vivo: Añade la opción All-Time Table en el desplegable de cada liga, combina datos reales hasta 2025/26 (en más de 1.800 ligas) con las temporadas jugadas y actualiza en directo la campaña en curso (clubes actuales en dorado y tu equipo en rojo).\n- Vistas, estadísticas y modos extra: Permite alternar entre vista completa, solo partida o solo real, ordenar por columnas, ver variación de puestos (+/-), títulos, escudos, nombres en el idioma del juego, selector de liga, evolución animada (Time-lapse), duelos eternos, quiz, escenarios What if, galería de campeones y crónica de récords.\n- Compatibilidad sin alterar archivos del juego: Lee los datos desde el juego en ejecución sin modificar partidas ni archivos base, soporta partidas continuadas desde FM26 y funciona con cualquier skin e idioma.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en la carpeta de Football Manager 27.\n2. Descarga y extrae el archivo del mod (AllTimeTable_v4.1.1.zip o AllTimeTable_v4.1.1_linux.zip) y copia los archivos del plugin dentro de la carpeta de plugins de BepInEx: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27 y abre All-Time Table desde el desplegable de tabla de cualquier liga."
+  ]
 }
