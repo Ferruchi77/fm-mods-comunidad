@@ -1,38 +1,38 @@
 {
+  "title": " FM27 Goal Music Mod",
+  "card_text": "Añade música de gol oficial y efectos de sonido de estadio auténticos para cada equipo tras cada tanto anotado en los partidos.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27",
+    "FM26"
+  ],
+  "badges": [],
+  "date": "2026-07-09",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "joni9",
       "url": "https://x.com/joni9j"
     }
   ],
+  "download_url": "https://sortitoutsi.net/content/77200/fm26-goal-music-mod",
+  "cover": "/img/covers/fm27-goal-music-mod-cover.webp",
+  "description": "Goal Music Mod es un plugin para Football Manager 27 y FM26 que reproduce automáticamente los cánticos o himnos de gol reales de cada club al anotarse un tanto, con efecto de reverberación ajustable y opciones de configuración.\n\n**Características principales**\n- Música de gol en partido: Reproduce automáticamente el tema o himno de gol de cada club al marcar (configurable en el archivo de configuración para sonar solo con el equipo local, solo con el visitante o con ambos, además de ajustar el retardo).\n- Efecto de estadio y ajustes: Permite personalizar la duración de reproducción en segundos, el volumen general, la duración del fundido de salida (fade-out) y el efecto de reverberación de estadio tras el primer arranque del juego.\n- Packs modulares y archivos .wav personalizados: Ofrece paquetes completos o por países/competiciones (Alemania, Inglaterra, Francia, Italia, España, Turquía, Bélgica, Grecia, Países Bajos, Portugal, Escocia y Serbia) y permite añadir pistas propias en formato .wav nombradas con la ID del club (por ejemplo, 1234.wav) dentro de la carpeta del plugin o sus subcarpetas.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (o FM26) y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en tu instalación de Football Manager 27.\n2. Extrae el archivo del plugin (y los packs de audio deseados) y asegúrate de colocar la carpeta GoalMusic con su archivo .dll y archivos .wav en: Football Manager 27\\BepInEx\\plugins\\GoalMusic\\\n3. Inicia Football Manager 27 una vez para que se genere el archivo de configuración y ajusta allí duración, volumen, reverberación, retardo o equipos activos según prefieras.",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-12-12",
-  "updates": [
-    {
-      "date": "2026-11-01",
-      "note": "- Se ajusta la duración de la música y del archivo de configuración.\n- Se ha ampliado considerablemente la selección de música para los goles en el fútbol alemán: ¡ahora se incluyen la 3. Liga y todas las divisiones de la Regionalliga!",
-      "version": "GoalMusic FM27 (NEW UPDATE).zip"
-    }
-  ],
   "install_paths": [
     {
       "version": "FM26",
       "path": "\\Steam\\steamapps\\common\\Football Manager 26\\BepInEx\\plugins"
     }
   ],
-  "date": "2026-07-09",
-  "badges": [],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27",
-    "FM26"
-  ],
-  "cover": "/img/covers/fm27-goal-music-mod-cover.webp",
-  "download_url": "https://sortitoutsi.net/content/77200/fm26-goal-music-mod",
-  "title": " FM27 Goal Music Mod",
-  "card_text": "Añade música de gol oficial y efectos de sonido de estadio auténticos para cada equipo tras cada tanto anotado en los partidos.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "Goal Music Mod es un plugin para Football Manager 27 y FM26 que reproduce automáticamente los cánticos o himnos de gol reales de cada club al anotarse un tanto, con efecto de reverberación ajustable y opciones de configuración.\n\n**Características principales**\n- Música de gol en partido: Reproduce automáticamente el tema o himno de gol de cada club al marcar (configurable en el archivo de configuración para sonar solo con el equipo local, solo con el visitante o con ambos, además de ajustar el retardo).\n- Efecto de estadio y ajustes: Permite personalizar la duración de reproducción en segundos, el volumen general, la duración del fundido de salida (fade-out) y el efecto de reverberación de estadio tras el primer arranque del juego.\n- Packs modulares y archivos .wav personalizados: Ofrece paquetes completos o por países/competiciones (Alemania, Inglaterra, Francia, Italia, España, Turquía, Bélgica, Grecia, Países Bajos, Portugal, Escocia y Serbia) y permite añadir pistas propias en formato .wav nombradas con la ID del club (por ejemplo, 1234.wav) dentro de la carpeta del plugin o sus subcarpetas.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (o FM26) y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en tu instalación de Football Manager 27.\n2. Extrae el archivo del plugin (y los packs de audio deseados) y asegúrate de colocar la carpeta GoalMusic con su archivo .dll y archivos .wav en: Football Manager 27\\BepInEx\\plugins\\GoalMusic\\\n3. Inicia Football Manager 27 una vez para que se genere el archivo de configuración y ajusta allí duración, volumen, reverberación, retardo o equipos activos según prefieras."
+  "updates": [
+    {
+      "date": "2026-11-01",
+      "note": "- Se ajusta la duración de la música y del archivo de configuración.\n- Se ha ampliado considerablemente la selección de música para los goles en el fútbol alemán: ¡ahora se incluyen la 3. Liga y todas las divisiones de la Regionalliga!",
+      "version": "GoalMusic FM27 (NEW UPDATE).zip"
+    }
+  ]
 }
