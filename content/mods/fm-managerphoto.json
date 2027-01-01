@@ -1,12 +1,30 @@
 {
+  "title": "FM ManagerPhoto",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [],
+  "date": "2026-10-29",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "FM Tigrotto",
       "url": "https://x.com/fmtigrotto"
     }
   ],
+  "download_url": "https://fmtigrotto.com/es/tools/manager-photo",
+  "cover": "/img/covers/fm-managerphoto-cover.webp",
+  "screenshots": [
+    "/img/covers/fm-managerphoto-s1-90b8d0fd.webp",
+    "/img/covers/fm-managerphoto-s2-cdb1b211.webp",
+    "/img/covers/fm-managerphoto-s3-e6847641.webp"
+  ],
+  "description": "FM Manager Photo es un plugin para Football Manager 27 que permite asignar o cambiar una fotografía real (PNG o JPG) en el retrato del entrenador y verla al instante en el perfil, las noticias y demás pantallas del juego.\n\n**Características principales**\n- Retrato fotográfico en partida: Añade un botón Edit Photo junto a Acciones en el perfil del entrenador para seleccionar una imagen PNG o JPG (conservando su centro en formato cuadrado y hasta 1024 px), reemplazando el rostro 3D al momento sin reiniciar ni modificar la partida guardada.\n- Gestión rápida y archivos por ID: Permite cambiar o eliminar la foto desde el menú del propio botón para volver al rostro 3D y guarda las imágenes por ID de entrenador en BepInEx\\plugins\\FMManagerPhoto\\managers (admitiendo también colocar archivos .png manualmente).\n- Actualización automática y desinstalación limpia: Descarga actualizaciones firmadas en segundo plano para aplicarlas al siguiente arranque y se desinstala eliminando la carpeta del plugin.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam, Epic o Xbox PC), BepInEx 6 para Unity IL2CPP (x64) instalado previamente en la carpeta del juego (abierto una vez para completar la configuración inicial) y una imagen en formato PNG o JPG.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 para Unity IL2CPP (x64) en tu carpeta de Football Manager 27 y haber iniciado el juego al menos una vez.\n2. Extrae el archivo del plugin y copia la carpeta FMManagerPhoto dentro de: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27, ve al perfil de tu entrenador (Portal y luego Carrera), pulsa Edit Photo junto a Acciones y elige tu imagen PNG o JPG.",
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-12-12",
   "updates": [
     {
       "version": "V.1.0.1",
@@ -19,24 +37,15 @@
     {
       "version": "V.1.0.3",
       "date": "2026-12-04"
+    },
+    {
+      "note": "NUEVO Pasa el ratón por tu foto: una pequeña cámara en la esquina la cambia o la quita",
+      "date": "2026-12-15",
+      "version": "V.1.0.4"
+    },
+    {
+      "version": "V.1.0.5",
+      "date": "2026-12-23"
     }
-  ],
-  "screenshots": [
-    "/img/covers/fm-managerphoto-s1-90b8d0fd.webp",
-    "/img/covers/fm-managerphoto-s2-cdb1b211.webp",
-    "/img/covers/fm-managerphoto-s3-e6847641.webp"
-  ],
-  "date": "2026-10-29",
-  "badges": [],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/fm-managerphoto-cover.webp",
-  "download_url": "https://fmtigrotto.com/tools/manager-photo",
-  "title": "FM ManagerPhoto",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "FM Manager Photo es un plugin para Football Manager 27 que permite asignar o cambiar una fotografía real (PNG o JPG) en el retrato del entrenador y verla al instante en el perfil, las noticias y demás pantallas del juego.\n\n**Características principales**\n- Retrato fotográfico en partida: Añade un botón Edit Photo junto a Acciones en el perfil del entrenador para seleccionar una imagen PNG o JPG (conservando su centro en formato cuadrado y hasta 1024 px), reemplazando el rostro 3D al momento sin reiniciar ni modificar la partida guardada.\n- Gestión rápida y archivos por ID: Permite cambiar o eliminar la foto desde el menú del propio botón para volver al rostro 3D y guarda las imágenes por ID de entrenador en BepInEx\\plugins\\FMManagerPhoto\\managers (admitiendo también colocar archivos .png manualmente).\n- Actualización automática y desinstalación limpia: Descarga actualizaciones firmadas en segundo plano para aplicarlas al siguiente arranque y se desinstala eliminando la carpeta del plugin.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam, Epic o Xbox PC), BepInEx 6 para Unity IL2CPP (x64) instalado previamente en la carpeta del juego (abierto una vez para completar la configuración inicial) y una imagen en formato PNG o JPG.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 para Unity IL2CPP (x64) en tu carpeta de Football Manager 27 y haber iniciado el juego al menos una vez.\n2. Extrae el archivo del plugin y copia la carpeta FMManagerPhoto dentro de: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27, ve al perfil de tu entrenador (Portal y luego Carrera), pulsa Edit Photo junto a Acciones y elige tu imagen PNG o JPG."
+  ]
 }
