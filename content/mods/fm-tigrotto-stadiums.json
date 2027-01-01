@@ -19,12 +19,12 @@
   "download_url": "https://fmtigrotto.com/es/tools/stadiums",
   "cover": "/img/covers/fm-tigrotto-stadiums-cover-fffd775e.webp",
   "screenshots": [
-    "https://fmtigrotto.com/assets/img/stadiums/7d7365f806a29b89.webp",
-    "https://fmtigrotto.com/assets/img/stadiums/f190c7f4f1db614e.webp",
-    "https://fmtigrotto.com/assets/img/stadiums/4bc11f47498d1046.webp",
-    "https://fmtigrotto.com/assets/img/stadiums/e39eecd0e7500600.webp",
-    "https://fmtigrotto.com/assets/img/stadiums/1da39af51cc8ebf7.webp",
-    "https://fmtigrotto.com/assets/img/stadiums/888e51fab002e068.webp"
+    "/img/covers/fm-tigrotto-stadiums-s1-71b8cdc9.webp",
+    "/img/covers/fm-tigrotto-stadiums-s2-3355289b.webp",
+    "/img/covers/fm-tigrotto-stadiums-s3-f171b3a4.webp",
+    "/img/covers/fm-tigrotto-stadiums-s4-c43a7454.webp",
+    "/img/covers/fm-tigrotto-stadiums-s5-463dd3d1.webp",
+    "/img/covers/fm-tigrotto-stadiums-s6-224c96e2.webp"
   ],
   "description": "FM Tigrotto Stadiums es una aplicación para Windows y un sistema de estadios para Football Manager 27 que permite explorar un catálogo de recintos convertidos, instalarlos o actualizarlos en un clic y asignar qué clubes juegan en cada uno.\n\n**Características principales**\n- Catálogo e instalación en un clic: Muestra estadios convertidos con capturas del juego, filtro por país, búsqueda por estadio o club, pestañas de favoritos, instalados y actualizaciones, descargas verificadas con reanudación si se corta la conexión y desinstalación directa desde cada ficha.\n- Asignación de clubes (Mapping): Permite definir qué clubes usan cada estadio (por nombre o ID de FM), sustituir estadios originales del juego o configurar un estadio por defecto para el resto de encuentros.\n- Detección automática y actualizaciones: Localiza Football Manager 27 automáticamente en Steam (ajustable en Ajustes), instala o actualiza el plugin asociado del juego de forma automática si hace falta, se autoactualiza mediante versiones firmadas y opera en seis idiomas.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows 10 u 11 (64 bits), BepInEx 6 instalado previamente, .NET Desktop Runtime 10 (x64) de Microsoft y conexión a internet (unos 5 MB para la aplicación más entre 60 y 200 MB por estadio).\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 en Football Manager 27 y .NET Desktop Runtime 10 (x64) en Windows (cierra el juego antes de instalar, quitar o asignar estadios).\n2. Descarga y abre TigrottoStadiums.exe para que detecte automáticamente Football Manager 27 en Steam y configure el plugin correspondiente si falta o está desactualizado.\n3. Elige el estadio deseado en el catálogo y pulsa Install, configura las asignaciones de clubes en la pestaña Mapping si lo necesitas e inicia Football Manager 27 para jugar en el estadio desde el próximo partido.",
   "updates": [
