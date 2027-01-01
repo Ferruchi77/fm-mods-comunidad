@@ -1,11 +1,41 @@
 {
+  "title": "MVP Graphics JGT",
+  "card_text": "Añade ceremonias interactivas y pantallas de celebración en 3D para el MVP de cada encuentro.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [
+    "Imprescindible"
+  ],
+  "featured": true,
+  "date": "2026-11-08",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "Stallion Duck",
       "url": "https://x.com/MetalJimmy_A7X"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://www.fmsite.net/files/file/1949-mvp-graphics-jgt/",
+  "cover": "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-22100055.png.c02c7919d39d336739d17c451b14b796.png",
+  "screenshots": [
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_12/Screenshot2026-12-01195307.png.babe4281a65e4a9a1dbad1daddccb7b4.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_12/Screenshot2026-11-28132020.png.9aa1cd3a5e071550c1fc8a0de17b7e34.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_12/Screenshot2026-11-28132518.png.fa994493dc8cba3ae0ee39bee3f43ae1.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_12/Screenshot2026-12-01191900.png.e091582804dbc361f5f78c0e4954dde2.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-22100107.png.7b14be593f092fd4212f32e0bcbdb5de.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-12134809.png.4346b12f47a1ea23d39ca63efe45e5df.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-12134828.png.7e970c2faf17ee78f7743e6866a69794.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08171233.png.e40a1d9fe74d0a88fad379753173722b.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08172725.png.ef851a754daa23f27e39d368d1c806d8.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08162920.png.b9c1d0878dab48e10f65e160c27a4e79.png",
+    "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Screenshot2026-11-08170344.png.7c1a34db0cf160079d795baf0bc7892e.png"
+  ],
+  "description": "MVP Graphics JGT es un mod gratuito basado en BepInEx para Football Manager 27 que añade una ceremonia en 3D de entrega del premio al MVP del partido, con el ganador posando en el estadio, trofeo o balón adaptativo, rótulo televisivo y panel de patrocinadores, activable desde el botón MVP del resumen postpartido antes de pasar a la charla de equipo.\n\n**Características principales**\n- Ceremonias, trofeos y datos en vivo: Adapta trofeo, pose, rótulo y panel de patrocinadores a más de 20 competiciones incluidas (Premier League, LaLiga EA Sports, LALIGA HYPERMOTION, Copa del Rey, Bundesliga, Serie A, Serie B, Ligue 1, Liga Portugal Betclic, competiciones UEFA, CONMEBOL Libertadores, competiciones serbias con balón 3D, BRI Super League, Sky Bet Championship, Emirates FA Cup, Trendyol Süper Lig y VBET Malta Premier), ajusta nombres largos y muestra la nota final en Ligue 1; amistosos y ligas sin diseño propio usan un trofeo genérico personalizable por ID.\n- Compatibilidad y personalización: Integra compatibilidad con Tigrotto Faces, FMHeads (mediante `MVP-HH2.dll`) y mejoras de compatibilidad con FMPlayerSuite; permite ajustar la duración de la escena (`DurationSeconds` entre 1 y 60 s, por defecto 5,5 s), sustituir fondos/patrocinadores/relieves en `Backdrops` y crear paneles y rótulos propios bajo `Backdrops\\Custom\\<ID>`.\n- Dos variantes de descarga: Ofrece edición estándar y edición con soporte para FMHeads (con CFG descargable por separado o autogenerado en el primer arranque).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 para Unity IL2CPP de 64 bits instalado en la carpeta de `fm.exe` (probado con `6.0.0-be.793`); opcionalmente FMHeads si se emplea la variante con `MVP-HH2.dll`.\n\n**Instalación:**\n1. Si aún no lo tienes, instala BepInEx 6 (Unity IL2CPP x64) junto a `fm.exe`, abre Football Manager 27 una vez para generar sus archivos y ciérralo.\n2. Extrae la carpeta `MVPGraphicsJGT` del RAR en `Football Manager 27\\BepInEx\\plugins\\`, comprobando que existan `MVPGraphicsJGT.dll`, `runtime\\MVPScene.runtime` y `Backdrops` (más `MVP-HH2.dll` junto a la DLL principal si usas la versión con FMHeads).\n3. Inicia Football Manager 27, termina un partido y pulsa **MVP** en el resumen para reproducir la ceremonia; para configurar duración o paneles, edita `BepInEx\\config\\local.fm27.mvp.preview.cfg` o las carpetas en `Backdrops`.",
   "updates": [
     {
       "version": "V.1.0.1",
@@ -31,33 +61,16 @@
       "date": "2026-12-09",
       "version": "V.1.0.4.1",
       "note": "Actualizado para la version de FM27.2.0"
+    },
+    {
+      "date": "2026-12-17",
+      "note": "Incluye Trendyol Süper Lig, Serie B, restructuración de VBET Malta Premier, La Liga EA Sport e Hypermotion y soporte para las faces de fmtigrotto.",
+      "version": "V.1.0.5"
+    },
+    {
+      "note": "Compatibilidad mejorada con FMPlayerSuite",
+      "version": "V.1.0.6",
+      "date": "2026-12-24"
     }
-  ],
-  "screenshots": [
-    "/img/covers/mvp-graphics-jgt-s1-b999708b.webp",
-    "/img/covers/mvp-graphics-jgt-s2-f41536f6.webp",
-    "/img/covers/mvp-graphics-jgt-s3-1d2e23ae.webp",
-    "/img/covers/mvp-graphics-jgt-s4-d96b7792.webp",
-    "/img/covers/mvp-graphics-jgt-s5-b2bea5b3.webp",
-    "/img/covers/mvp-graphics-jgt-s6-495aeb94.webp",
-    "/img/covers/mvp-graphics-jgt-s7-4a73a6ab.webp",
-    "/img/covers/mvp-graphics-jgt-s8-e4287724.webp"
-  ],
-  "featured": true,
-  "date": "2026-11-08",
-  "badges": [
-    "Imprescindible"
-  ],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/mvp-graphics-jgt-cover-851019f7.webp",
-  "download_url": "https://www.fmsite.net/files/file/1949-mvp-graphics-jgt/",
-  "title": "MVP Graphics JGT",
-  "card_text": "Añade ceremonias interactivas y pantallas de celebración en 3D para el MVP de cada encuentro.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "MVP Graphics JGT es un plugin gratuito para Football Manager 27 que añade una entrega en 3D del premio al jugador del partido en el estadio, mostrando al ganador con su equipación y trofeo junto a un rótulo televisivo y un panel de patrocinadores adaptados a cada competición.\n\n**Características principales**\n- Ceremonia 3D y uso en partida: Al finalizar el encuentro se pulsa MVP en el resumen (donde habitualmente aparece el botón hacia el equipo) para reproducir la escena —de 5,5 segundos por defecto y configurable entre 1 y 60 segundos— antes de pasar a la charla de equipo.\n- Competiciones con diseño propio y genérico: Incluye trofeos, poses, rótulos y paneles de patrocinadores dedicados para Premier League, LaLiga EA Sports, Bundesliga, Serie A, Ligue 1, Liga Portugal Betclic, UEFA Champions League, UEFA Europa League, UEFA Conference League, Supercopa de Europa, SuperLiga serbia, Prva Liga serbia y Kup Srbije (estas tres últimas con un balón 3D compartido), mientras que amistosos y otras competiciones emplean un diseño predeterminado personalizable por ID de competición.\n- Datos dinámicos e integración opcional: Toma automáticamente nombre, dorsal/equipo y escudo del partido (ajustando nombres largos y mostrando la nota final en Ligue 1), y ofrece una variante con MVP-HH2.dll para mostrar las cabezas de FMHeads en la ceremonia.\n\n**Requisitos e instalación**\nRequisitos: Football Manager 27 en Windows y BepInEx 6 para Unity IL2CPP (x64).\n\n**Instalación:**\n\n1. Instala BepInEx 6 IL2CPP (x64) en la carpeta donde está fm.exe, abre Football Manager 27 una vez para generar sus archivos y ciérralo.\n2. Extrae la carpeta MVPGraphicsJGT del .rar en Football Manager 27\\BepInEx\\plugins\\, comprobando que contiene MVPGraphicsJGT.dll, runtime\\MVPScene.runtime y Backdrops (además de MVP-HH2.dll junto a la DLL principal si usas la versión compatible con FMHeads).\n3. Inicia Football Manager 27, completa un partido y pulsa MVP en el resumen (los ajustes de duración y los fondos/patrocinadores pueden editarse en BepInEx\\config\\local.fm27.mvp.preview.cfg y en las carpetas de Backdrops)."
+  ]
 }
