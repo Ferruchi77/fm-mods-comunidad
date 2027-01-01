@@ -1,24 +1,24 @@
 {
-  "instructions": "Descargar el archivo\nInstalar el ejecutable .exe",
+  "title": "Estadio Studio",
+  "card_text": "Editor 3D y mod para FM26: rompe la monotonía creando estadios únicos con control total de tribunas, techos, redes y entorno urbano.",
+  "status": "publicado",
+  "categories": [
+    "app-externa",
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM26"
+  ],
+  "featured": false,
+  "date": "2026-11-07",
+  "modified": "2027-01-01",
   "authors": [
     {
       "ref": "miguelfm"
     }
   ],
-  "modified": "2026-12-11",
-  "featured": false,
-  "date": "2026-11-07",
-  "status": "publicado",
-  "fm_versions": [
-    "FM26"
-  ],
-  "cover": "/img/covers/estadio-studio-cover.webp",
   "download_url": "https://www.patreon.com/MiguelFMAdboards/posts/estadio-studio-0-173398733",
-  "title": "Estadio Studio",
-  "card_text": "Editor 3D y mod para FM26: rompe la monotonía creando estadios únicos con control total de tribunas, techos, redes y entorno urbano.",
-  "categories": [
-    "app-externa",
-    "bases-de-datos"
-  ],
-  "description": "Estadio Studio es un conjunto compuesto por un plugin para Football Manager 26 (StadiumStyler) y una aplicación de escritorio con vista previa en 3D y editor de porterías y redes integrado (Arcos Studio) para personalizar los estadios generados por el juego sin sustituir los 66 modelos base.\n\n**Características principales**\n- Editor 3D y modo automático: Permite configurar capacidad total, antigüedad de las gradas, dos colores de asientos y cubierta, obras de remodelación, grada VAR, asistencia local/visitante, configuración individual de las ocho gradas (incluyendo estadios abiertos de uno a tres lados) y entorno urbano de 29 regiones, o activar el modo automático para asignar diseños coherentes según cada club sin sobrescribir estadios con personalidad propia.\n- Porterías y redes personalizadas (Arcos Studio): Diseña porterías en siete formas y seis tipos de soportes con redes cuadradas, de rombo o hexagonales, franjas continuas multicolor, escudo tejido en la red, ajuste automático de física de tela y aplicación masiva a varios clubes.\n- Detección de clubes y recarga en partida: Lee los clubes de los mods instalados sin buscar IDs manualmente, importa las medidas reales medidas por el mod en partido, valida errores al guardar y permite recargar cambios con el juego abierto pulsando F9.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 26 con BepInEx 6 instalado previamente; actúa sobre estadios generados por el juego (no sobre estadios importados completos de megapacks) y requiere AdboardInjector únicamente si se desea aplicar las porterías y redes personalizadas en partido.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 en tu instalación de Football Manager 26.\n2. Copia la carpeta del mod dentro del directorio de plugins de BepInEx: Football Manager 26\\BepInEx\\plugins\\\n3. Abre la aplicación de escritorio Estadio Studio, selecciona un club o activa el modo automático, guarda los cambios y entra a un partido (o pulsa F9 con el juego abierto para recargar el archivo antes del siguiente encuentro)."
+  "cover": "/img/covers/estadio-studio-cover.webp",
+  "description": "Estadio Studio es un conjunto compuesto por un plugin para Football Manager 26 (StadiumStyler) y una aplicación de escritorio con vista previa en 3D y editor de porterías y redes integrado (Arcos Studio) para personalizar los estadios generados por el juego sin sustituir los 66 modelos base.\n\n**Características principales**\n- Editor 3D y modo automático: Permite configurar capacidad total, antigüedad de las gradas, dos colores de asientos y cubierta, obras de remodelación, grada VAR, asistencia local/visitante, configuración individual de las ocho gradas (incluyendo estadios abiertos de uno a tres lados) y entorno urbano de 29 regiones, o activar el modo automático para asignar diseños coherentes según cada club sin sobrescribir estadios con personalidad propia.\n- Porterías y redes personalizadas (Arcos Studio): Diseña porterías en siete formas y seis tipos de soportes con redes cuadradas, de rombo o hexagonales, franjas continuas multicolor, escudo tejido en la red, ajuste automático de física de tela y aplicación masiva a varios clubes.\n- Detección de clubes y recarga en partida: Lee los clubes de los mods instalados sin buscar IDs manualmente, importa las medidas reales medidas por el mod en partido, valida errores al guardar y permite recargar cambios con el juego abierto pulsando F9.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 26 con BepInEx 6 instalado previamente; actúa sobre estadios generados por el juego (no sobre estadios importados completos de megapacks) y requiere AdboardInjector únicamente si se desea aplicar las porterías y redes personalizadas en partido.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 en tu instalación de Football Manager 26.\n2. Copia la carpeta del mod dentro del directorio de plugins de BepInEx: Football Manager 26\\BepInEx\\plugins\\\n3. Abre la aplicación de escritorio Estadio Studio, selecciona un club o activa el modo automático, guarda los cambios y entra a un partido (o pulsa F9 con el juego abierto para recargar el archivo antes del siguiente encuentro).",
+  "instructions": "Descargar el archivo\nInstalar el ejecutable .exe"
 }
