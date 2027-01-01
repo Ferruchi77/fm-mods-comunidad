@@ -1,11 +1,27 @@
 {
+  "title": "PitchHUD Legacy",
+  "card_text": "Plugin para el partido 3D de FM27 que muestra etiquetas flotantes con el rostro del facepack, dorsal, distancia y precisión de pases.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "date": "2026-10-30",
+  "modified": "2027-01-01",
   "authors": [
     {
       "ref": "fm-season-hub"
     }
   ],
+  "download_url": "https://fmseasonhub.com/es/plugins/pitchhud-fm27",
+  "cover": "/img/covers/pitchhud-legacy-cover.webp",
+  "screenshots": [
+    "/img/covers/pitchhud-legacy-s1-2fc9ecce.webp"
+  ],
+  "description": "PitchHUD Legacy es un plugin para Football Manager 27 que añade etiquetas estilo retransmisión en el partido 3D con el retrato del facepack, el dorsal, los kilómetros recorridos y el porcentaje de pases de cada jugador.\n\n**Características principales**\n- Etiquetas en el partido 3D: Muestra retrato (con soporte para facepacks de Sortitoutsi, patrones por defecto {id}.png, face_{id}.png, iconface_{id}.png, paquetes con config.xml y newgens probados con ngregens.org), dorsal, distancia recorrida y porcentaje de pases.\n- Panel interactivo en partida (F11): Permite activar o desactivar elementos (retrato, número, distancia, % de pases, recorte circular, color del equipo, fondo oscuro y barra del equipo) y ajustar tamaño, escala, desplazamiento y rotación al instante.\n- Lectura de estadísticas en memoria: Obtiene distancia y % de pases desde la memoria del juego (con posibilidad de desactivar la lectura en [MatchStats] con Enabled = false o conservar el resto si una actualización del juego afecta a esos datos).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 para Unity IL2CPP (win-x64, build 791 o posterior) instalado previamente en la carpeta del juego (con carpetas BepInEx y dotnet y el archivo winhttp.dll junto a fm.exe, iniciado una vez para generar LogOutput.log e interop).\n\n**Instalación:**\n1. Crea la carpeta BepInEx\\plugins\\PitchHUD dentro del directorio de Football Manager 27 y extrae allí el contenido del archivo .zip hasta tener Football Manager 27\\BepInEx\\plugins\\PitchHUD\\PitchHUD.dll.\n2. Ten preparado tu facepack de forma opcional y configura o recarga los patrones desde el panel en partida si lo necesitas.\n3. Inicia Football Manager 27, comprueba en BepInEx\\LogOutput.log que el plugin se ha cargado y pulsa F11 durante un partido 3D para abrir el panel (el primer partido puede tardar más mientras indexa las imágenes del facepack).",
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-12-12",
   "updates": [
     {
       "date": "2026-11-02",
@@ -30,21 +46,5 @@
       "note": "Actualizado para la version de FM27.2.0",
       "date": "2026-12-09"
     }
-  ],
-  "screenshots": [
-    "/img/covers/pitchhud-legacy-s1-2fc9ecce.webp"
-  ],
-  "date": "2026-10-30",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/pitchhud-legacy-cover.webp",
-  "download_url": "https://fmseasonhub.com/es/plugins/pitchhud-fm27",
-  "title": "PitchHUD Legacy",
-  "card_text": "Plugin para el partido 3D de FM27 que muestra etiquetas flotantes con el rostro del facepack, dorsal, distancia y precisión de pases.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "PitchHUD Legacy es un plugin para Football Manager 27 que añade etiquetas estilo retransmisión en el partido 3D con el retrato del facepack, el dorsal, los kilómetros recorridos y el porcentaje de pases de cada jugador.\n\n**Características principales**\n- Etiquetas en el partido 3D: Muestra retrato (con soporte para facepacks de Sortitoutsi, patrones por defecto {id}.png, face_{id}.png, iconface_{id}.png, paquetes con config.xml y newgens probados con ngregens.org), dorsal, distancia recorrida y porcentaje de pases.\n- Panel interactivo en partida (F11): Permite activar o desactivar elementos (retrato, número, distancia, % de pases, recorte circular, color del equipo, fondo oscuro y barra del equipo) y ajustar tamaño, escala, desplazamiento y rotación al instante.\n- Lectura de estadísticas en memoria: Obtiene distancia y % de pases desde la memoria del juego (con posibilidad de desactivar la lectura en [MatchStats] con Enabled = false o conservar el resto si una actualización del juego afecta a esos datos).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 para Unity IL2CPP (win-x64, build 791 o posterior) instalado previamente en la carpeta del juego (con carpetas BepInEx y dotnet y el archivo winhttp.dll junto a fm.exe, iniciado una vez para generar LogOutput.log e interop).\n\n**Instalación:**\n1. Crea la carpeta BepInEx\\plugins\\PitchHUD dentro del directorio de Football Manager 27 y extrae allí el contenido del archivo .zip hasta tener Football Manager 27\\BepInEx\\plugins\\PitchHUD\\PitchHUD.dll.\n2. Ten preparado tu facepack de forma opcional y configura o recarga los patrones desde el panel en partida si lo necesitas.\n3. Inicia Football Manager 27, comprueba en BepInEx\\LogOutput.log que el plugin se ha cargado y pulsa F11 durante un partido 3D para abrir el panel (el primer partido puede tardar más mientras indexa las imágenes del facepack)."
+  ]
 }
