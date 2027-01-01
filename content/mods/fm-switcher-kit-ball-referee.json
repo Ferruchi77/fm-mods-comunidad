@@ -1,12 +1,46 @@
 {
+  "title": "FM Kit Switcher: elige equipaciones, estadio, balón y árbitro",
+  "card_text": "Plugin BepInEx 6 para FM27 (Win/Mac) que cambia equipaciones, estadio, balón, árbitro y colores con vista 3D y clima.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27",
+    "FM26"
+  ],
+  "badges": [
+    "Imprescindible"
+  ],
+  "featured": true,
+  "date": "2026-06-30",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "FM Tigrotto",
       "url": "https://x.com/fmtigrotto"
     }
   ],
+  "download_url": "https://fmtigrotto.com/es/tools/kit-switcher",
+  "cover": "https://fmtigrotto.com/assets/img/ks8-main.webp",
+  "screenshots": [
+    "https://fmtigrotto.com/assets/img/ks8-stadium.webp",
+    "https://fmtigrotto.com/assets/img/ks8-weather.webp",
+    "https://fmtigrotto.com/assets/img/ks7-kits.webp",
+    "https://fmtigrotto.com/assets/img/ks7-balls.webp",
+    "https://fmtigrotto.com/assets/img/ks7-referees.webp",
+    "https://fmtigrotto.com/assets/img/ks7-gk.webp",
+    "https://fmtigrotto.com/assets/img/ks7-colours.webp",
+    "https://fmtigrotto.com/assets/img/ks7-alt.webp"
+  ],
+  "description": "FM Kit Switcher es un plugin para Football Manager 27 mediante BepInEx 6 (disponible en Windows y macOS) que añade un botón en la pantalla de noticias del equipo para seleccionar en una vista previa 3D las equipaciones de ambos equipos, porteros, balón, equipaciones de árbitro, colores de dorsales y marcador, además de permitir cambiar el estadio del partido si cuentas con un mod de estadios.\n\n**Características principales**\n- Equipaciones, porteros, alternativas y colores: Permite combinar camiseta, pantalón y medias para jugadores de campo y porteros (con pestaña propia), usar equipaciones alternativas colocadas en la carpeta Alt sin reiniciar, guardar preferencias por club, reflejar diseños y colores en tácticas, alineaciones, repeticiones y marcador, y ajustar colores de dorsal, contorno y marcador con vista previa en 3D (incluyendo accesorios de Player Suite y botas/guantes de BootInject).\n- Balones, árbitros, estadio y clima: Selecciona automáticamente el balón de más de 200 competiciones (con más de 250 balones en el pack y balón de invierno cuando corresponda), aplica equipaciones de árbitro de más de 50 competiciones o la del juego base, permite elegir el estadio del partido con búsqueda y filtros si hay un mod de estadios instalado (como FM Tigrotto Stadiums) y adapta la iluminación 3D al clima y hora del encuentro con la afición en los colores de ambos equipos.\n- Idiomas, actualizaciones y funcionamiento autónomo: Soporta seis idiomas (inglés, portugués, español, francés, alemán e italiano), se actualiza de forma automática y firmada en segundo plano al abrir el juego y no requiere otros plugins complementarios para equipaciones, balones ni árbitros.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS y BepInEx 6 (Unity IL2CPP x64) instalado previamente en el directorio del juego (más un mod de estadios opcional si deseas cambiar el estadio del partido).\n\n**Instalación:**\n1. Descarga e instala BepInEx 6 (Unity IL2CPP x64) en la carpeta de Football Manager 27 y abre el juego una vez para generar su estructura.\n2. Descomprime el archivo del plugin y copia la carpeta FMKitSwitcher (que ya incluye balones y equipaciones de árbitro) en: Football Manager 27\\BepInEx\\plugins\\FMKitSwitcher\\\n3. Inicia Football Manager 27, entra en las noticias del equipo de un partido, pulsa el botón de Kit Switcher, confirma tu selección y comienza el encuentro.",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-12-12",
+  "install_paths": [
+    {
+      "version": "FM26",
+      "path": "\\Steam\\steamapps\\common\\Football Manager 26\\BepInEx\\plugins"
+    }
+  ],
   "updates": [
     {
       "version": "V.0.2",
@@ -37,37 +71,51 @@
       "version": "V.0.6.0",
       "date": "2026-12-05",
       "note": "- NUEVO: Tu elección de equipación, balón y árbitro vuelve en las repeticiones del partido\n- NUEVO: Los puntos del campo 2D usan los colores de la equipación elegida\n- MEJORADO: Plugin más ligero durante los partidos\n- MEJORADO: Mejores colores para las equipaciones de rayas en la pantalla del partido\n- MEJORADO: Sin diagnósticos ejecutándose en segundo plano\n- CORRECCIÓN: Los iconos de camiseta de la barra de plantilla y la táctica siguen tu equipación"
-    }
-  ],
-  "install_paths": [
+    },
     {
-      "version": "FM26",
-      "path": "\\Steam\\steamapps\\common\\Football Manager 26\\BepInEx\\plugins"
+      "note": "- CORRECCIÓN El marcador y las estadísticas del partido vuelven a seguir los colores de la equipación que elijas, incluidas las equipaciones alternativas y los colores manuales\n- MEJORADO Ahora es el propio juego quien aplica los colores, lo que aligera los partidos",
+      "date": "2026-12-09",
+      "version": "V.0.6.1"
+    },
+    {
+      "note": "- CORRECCIÓN La escena 3D se ve en Mac\n- CORRECCIÓN Los nombres de equipo largos ya no tapan las pestañas",
+      "version": "V.0.7.1",
+      "date": "2026-12-15"
+    },
+    {
+      "note": "- NUEVO Ventana totalmente nueva con los jugadores en 3D, los dos equipos lado a lado\n- NUEVO Elige la equipación del árbitro y el balón en la misma ventana\n- MEJORADO Restaurar todo también devuelve el balón y el árbitro al predeterminado de la competición\n- MEJORADO La ventana se abre más rápido",
+      "date": "2026-12-15",
+      "version": "V.0.7.0"
+    },
+    {
+      "note": "- MEJORADO La vista previa muestra las botas y los guantes de BootInject; los elementos de Player Suite tienen prioridad cuando ambos están instalados\n- CORRECCIÓN Los brazos y las manos ya no desaparecen con las mangas cortas",
+      "date": "2026-12-17",
+      "version": "V.0.7.2"
+    },
+    {
+      "note": "- MEJORADO Los jugadores en la ventana llevan lo mismo que en el partido: accesorios de Player Suite, camisetas interiores, máscaras y vendajes\n- CORRECCIÓN Las espinillas ya no desaparecen con las medias bajas",
+      "version": "V.0.7.3",
+      "date": "2026-12-19"
+    },
+    {
+      "note": "- NUEVO Tu elección de equipación y los colores se guardan por club hasta que cambie el archivo de la equipación\n- MEJORADO Las camisetas en las pantallas de tácticas, alineación y banquillo siguen el diseño de la equipación que elegiste",
+      "version": "V.0.7.4",
+      "date": "2026-12-21"
+    },
+    {
+      "version": "V.0.7.5",
+      "note": "- MEJORADO Los jugadores de la ventana muestran su rostro de FM Player Suite",
+      "date": "2026-12-24"
+    },
+    {
+      "version": "V.0.7.6",
+      "note": "- MEJORADO Menos parones al abrir y cerrar la ventana de equipaciones",
+      "date": "2026-12-25"
+    },
+    {
+      "note": "- NUEVO Elige el estadio del partido, con fotos, búsqueda y filtros\n- NUEVO La vista previa 3D sigue el clima y la hora del partido\n- MEJORADO Fondo más nítido, con la afición en los colores de ambas equipaciones\n- CORRECCIÓN Las equipaciones de portero creadas por el juego se ven con el diseño y los colores correctos",
+      "date": "2026-12-29",
+      "version": "V.0.8.0"
     }
-  ],
-  "screenshots": [
-    "/img/covers/fm-switcher-kit-ball-referee-s1-8bd11a49.webp",
-    "/img/covers/fm-switcher-kit-ball-referee-s2-c438ac68.webp",
-    "/img/covers/fm-switcher-kit-ball-referee-s3-661765d7.webp",
-    "/img/covers/fm-switcher-kit-ball-referee-s4-89e375f0.webp",
-    "/img/covers/fm-switcher-kit-ball-referee-s5-06230d67.webp"
-  ],
-  "featured": true,
-  "date": "2026-06-30",
-  "badges": [
-    "Imprescindible"
-  ],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27",
-    "FM26"
-  ],
-  "cover": "/img/covers/fm-switcher-kit-ball-referee-cover.webp",
-  "download_url": "https://fmtigrotto.com/es/tools/kit-switcher",
-  "title": "FM Switcher (Kit / Ball / Referee)",
-  "card_text": "Plugin para elegir y previsualizar en 3D las equipaciones de ambos equipos, el balón oficial y los árbitros antes de cada partido en FM.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "FM Kit Switcher es un plugin para Football Manager 27 que añade un botón en la pantalla de noticias del equipo antes de cada partido para elegir las equipaciones de ambos equipos, el balón, las equipaciones arbitrales y los colores de dorsales y marcador con vista previa 3D en tiempo real.\n\n**Características principales**\n- Equipaciones, porteros y kits alternativos en 3D: Muestra una vista previa 3D interactiva de ambos equipos (jugadores masculinos y femeninos con nombre y dorsal reales, pestaña de porteros y mezcla libre de camiseta, pantalón y medias), detecta equipaciones de tu carpeta de gráficos y permite añadir kits extra (Alt 1, Alt 2...) en graphics\\Kits\\Alt\\3D o GK nombrados como clubid_1.png sin reiniciar.\n- Balones y equipaciones arbitrales por competición: Selecciona el balón adecuado según la competición (incluyendo balón de invierno) o de una galería con vista 3D giratoria, además de equipaciones arbitrales en 3D para más de 50 competiciones adaptadas para evitar choques de color.\n- Colores de dorsales y marcador sin tocar el guardado: Permite configurar color y borde de dorsales y dos colores de marcador por equipo (o elegirlos automáticamente), aplica la selección únicamente al partido en curso sin alterar la partida ni requerir otros plugins y se actualiza automáticamente al iniciar el juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 para Unity IL2CPP (x64) instalado previamente en la carpeta del juego (iniciado una vez para completar la configuración inicial).\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 para Unity IL2CPP (x64) en tu carpeta de Football Manager 27 y haber ejecutado el juego al menos una vez.\n2. Extrae el archivo descargado y copia la carpeta FMKitSwitcher dentro de: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27, entra en la pantalla de noticias del equipo (Team News) antes de un partido y pulsa el botón Kit Switcher para configurar equipaciones, balón, árbitros y colores."
+  ]
 }
