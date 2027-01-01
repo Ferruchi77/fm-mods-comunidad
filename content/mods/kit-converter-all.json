@@ -1,25 +1,25 @@
 {
-  "instructions": "Abre la página web\nConfigura lo que quieres transferir\nDescargar el archivo .zip\nPoner-lo en la carpeta de graphics",
+  "title": "Kit Converter All",
+  "card_text": "Herramienta online para adaptar y convertir texturas de equipaciones entre PES 2021, EA FC y las distintas versiones de Football Manager.",
+  "status": "publicado",
+  "categories": [
+    "dia-de-partido"
+  ],
+  "fm_versions": [
+    "FM27",
+    "FM26"
+  ],
+  "date": "2026-11-02",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "FM Tigrotto",
       "url": "https://x.com/fmtigrotto"
     }
   ],
-  "install_path": "\\Documents\\Sports Interactive\\Football Manager 27\\graphics",
-  "modified": "2026-12-11",
-  "date": "2026-11-02",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27",
-    "FM26"
-  ],
-  "cover": "/img/covers/kit-converter-all-cover.webp",
   "download_url": "https://fmtigrotto.com/es/tools/kit-converter-online",
-  "title": "Kit Converter All",
-  "card_text": "Herramienta online para adaptar y convertir texturas de equipaciones entre PES 2021, EA FC y las distintas versiones de Football Manager.",
-  "categories": [
-    "dia-de-partido"
-  ],
-  "description": "Kit Converter All Online es una herramienta web para convertir texturas de equipaciones 3D entre Football Manager 27, FM26, FM24, EA FC 26 y PES 2021 directamente en el navegador, con vista previa 3D y procesamiento por lotes en local.\n\n**Características principales**\n- Diez rutas de conversión entre juegos: Soporta conversiones hacia FM27 y FM26 (desde EA FC 26, PES 2021, FM24 o FM26) y conversiones inversas hacia PES 2021 o FM24, adaptando el patrón de FM27 (medias más cortas, pantalón más estrecho y cuello actualizado) y leyendo paquetes EA FC 26 con jersey, shorts_ y socks_ (más escudo, marca o settings.json si existen).\n- Vista previa 3D y ajustes de cuello: Permite inspeccionar el resultado en un visor 3D (frente, espalda, lateral y tres cuartos cuando el destino lo admite), elegir cuello o leerlo desde config.txt y activar o desactivar la reconstrucción automática del cuello.\n- Conversión por lotes y privacidad local: Admite arrastrar archivos, pegar con Ctrl+V o convertir múltiples archivos o carpetas completas descargando el resultado en .zip (requiere descomprimir paquetes .zip previamente), ejecutándose en el navegador sin subir los archivos al servidor.\n\n**Requisitos e instalación**\n**Requisitos:** Navegador web moderno compatible con WebGL y archivos de textura compatibles según el origen (.png, .dds o .ftex en PES 2021; .png cuadrados 3D en FM24/FM26/FM27; conjunto jersey_…_color.png, shorts_ y socks_ en EA FC 26).\n\n**Instalación:**\n1. Abre la herramienta web en tu navegador (no requiere instalación ni plugins en el juego).\n2. Selecciona el juego de origen y de destino, ajusta las opciones de cuello o firma si lo deseas y añade tus archivos o carpeta (en modo por lotes, descomprime primero cualquier paquete .zip).\n3. Revisa la conversión en la vista previa 3D, descarga el archivo .png o el .zip del lote, renómbralo según el estándar de Football Manager y colócalo en tu carpeta graphics para recargar la interfaz."
+  "cover": "/img/covers/kit-converter-all-cover.webp",
+  "description": "Kit Converter All Online es una herramienta web para convertir texturas de equipaciones 3D entre Football Manager 27, FM26, FM24, EA FC 26 y PES 2021 directamente en el navegador, con vista previa 3D y procesamiento por lotes en local.\n\n**Características principales**\n- Diez rutas de conversión entre juegos: Soporta conversiones hacia FM27 y FM26 (desde EA FC 26, PES 2021, FM24 o FM26) y conversiones inversas hacia PES 2021 o FM24, adaptando el patrón de FM27 (medias más cortas, pantalón más estrecho y cuello actualizado) y leyendo paquetes EA FC 26 con jersey, shorts_ y socks_ (más escudo, marca o settings.json si existen).\n- Vista previa 3D y ajustes de cuello: Permite inspeccionar el resultado en un visor 3D (frente, espalda, lateral y tres cuartos cuando el destino lo admite), elegir cuello o leerlo desde config.txt y activar o desactivar la reconstrucción automática del cuello.\n- Conversión por lotes y privacidad local: Admite arrastrar archivos, pegar con Ctrl+V o convertir múltiples archivos o carpetas completas descargando el resultado en .zip (requiere descomprimir paquetes .zip previamente), ejecutándose en el navegador sin subir los archivos al servidor.\n\n**Requisitos e instalación**\n**Requisitos:** Navegador web moderno compatible con WebGL y archivos de textura compatibles según el origen (.png, .dds o .ftex en PES 2021; .png cuadrados 3D en FM24/FM26/FM27; conjunto jersey_…_color.png, shorts_ y socks_ en EA FC 26).\n\n**Instalación:**\n1. Abre la herramienta web en tu navegador (no requiere instalación ni plugins en el juego).\n2. Selecciona el juego de origen y de destino, ajusta las opciones de cuello o firma si lo deseas y añade tus archivos o carpeta (en modo por lotes, descomprime primero cualquier paquete .zip).\n3. Revisa la conversión en la vista previa 3D, descarga el archivo .png o el .zip del lote, renómbralo según el estándar de Football Manager y colócalo en tu carpeta graphics para recargar la interfaz.",
+  "install_path": "\\Documents\\Sports Interactive\\Football Manager 27\\graphics",
+  "instructions": "Abre la página web\nConfigura lo que quieres transferir\nDescargar el archivo .zip\nPoner-lo en la carpeta de graphics"
 }
