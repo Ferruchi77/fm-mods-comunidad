@@ -1,11 +1,30 @@
 {
+  "title": "FM Season Hub ",
+  "card_text": "Aplicación de escritorio para Windows que registra el historial completo de tus temporadas en Football Manager para analizarlas al detalle.",
+  "status": "publicado",
+  "categories": [
+    "app-externa"
+  ],
+  "fm_versions": [
+    "FM27",
+    "FM26",
+    "FM24"
+  ],
+  "date": "2026-10-31",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "FM Season Hub",
       "url": "https://x.com/FMSeasonHub"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://fmseasonhub.com/es/download",
+  "cover": "/img/covers/fm-season-hub-cover.webp",
+  "screenshots": [
+    "/img/covers/fm-season-hub-s1.webp",
+    "/img/covers/fm-season-hub-s2.webp"
+  ],
+  "description": "FM Season Hub es una aplicación de escritorio para Windows (64 bits) que registra y analiza el historial de cada temporada de tus partidas de Football Manager 27, FM26 y FM24 sin exportar archivos manualmente ni modificar las partidas guardadas.\n\n**Características principales**\n- Historial y análisis de temporadas: Almacena estadísticas y datos temporada a temporada por partida (hasta 3 temporadas por partida en la versión gratuita, con la pestaña Favoritos desbloqueada), detectando el juego donde esté instalado sin tocar los archivos de guardado.\n- Instalador asistido y utilidades: Incluye herramienta de diagnóstico para generar informes si la aplicación no abre, permite seleccionar plugins opcionales (como TacticalCam y PitchHUD) y descarga e instala automáticamente BepInEx si no está presente.\n- Autoactualización y multiidioma: Se actualiza automáticamente al abrirse, crea accesos directos en escritorio y menú Inicio sin requerir permisos de administrador y está disponible en 6 idiomas (con posibilidad de crear o corregir traducciones).\n\n**Requisitos e instalación**\n**Requisitos:** Windows 10 u 11 de 64 bits, procesador de 1 GHz o superior (2 o más núcleos), 4 GB de RAM, entre 1 GB y 10 GB de espacio libre según bases de datos y temporadas guardadas, y Football Manager 27 (o FM26/FM24).\n\n**Instalación:**\n1. Descarga el instalador de FM Season Hub para Windows desde su web oficial y ejecútalo (no requiere permisos de administrador).\n2. Selecciona idioma, acepta los términos, marca los componentes y plugins opcionales deseados e indica la carpeta de instalación del juego para que el instalador configure BepInEx si hace falta.\n3. Completa el asistente y abre FM Season Hub desde el acceso directo del escritorio o el menú Inicio para comenzar a registrar tus partidas.",
   "updates": [
     {
       "version": "V.0.9.1",
@@ -35,24 +54,5 @@
       "date": "2026-12-09",
       "version": "V.0.9.4.7"
     }
-  ],
-  "screenshots": [
-    "/img/covers/fm-season-hub-s1.webp",
-    "/img/covers/fm-season-hub-s2.webp"
-  ],
-  "date": "2026-10-31",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27",
-    "FM26",
-    "FM24"
-  ],
-  "cover": "/img/covers/fm-season-hub-cover.webp",
-  "download_url": "https://fmseasonhub.com/es/download",
-  "title": "FM Season Hub ",
-  "card_text": "Aplicación de escritorio para Windows que registra el historial completo de tus temporadas en Football Manager para analizarlas al detalle.",
-  "categories": [
-    "app-externa"
-  ],
-  "description": "FM Season Hub es una aplicación de escritorio para Windows (64 bits) que registra y analiza el historial de cada temporada de tus partidas de Football Manager 27, FM26 y FM24 sin exportar archivos manualmente ni modificar las partidas guardadas.\n\n**Características principales**\n- Historial y análisis de temporadas: Almacena estadísticas y datos temporada a temporada por partida (hasta 3 temporadas por partida en la versión gratuita, con la pestaña Favoritos desbloqueada), detectando el juego donde esté instalado sin tocar los archivos de guardado.\n- Instalador asistido y utilidades: Incluye herramienta de diagnóstico para generar informes si la aplicación no abre, permite seleccionar plugins opcionales (como TacticalCam y PitchHUD) y descarga e instala automáticamente BepInEx si no está presente.\n- Autoactualización y multiidioma: Se actualiza automáticamente al abrirse, crea accesos directos en escritorio y menú Inicio sin requerir permisos de administrador y está disponible en 6 idiomas (con posibilidad de crear o corregir traducciones).\n\n**Requisitos e instalación**\n**Requisitos:** Windows 10 u 11 de 64 bits, procesador de 1 GHz o superior (2 o más núcleos), 4 GB de RAM, entre 1 GB y 10 GB de espacio libre según bases de datos y temporadas guardadas, y Football Manager 27 (o FM26/FM24).\n\n**Instalación:**\n1. Descarga el instalador de FM Season Hub para Windows desde su web oficial y ejecútalo (no requiere permisos de administrador).\n2. Selecciona idioma, acepta los términos, marca los componentes y plugins opcionales deseados e indica la carpeta de instalación del juego para que el instalador configure BepInEx si hace falta.\n3. Completa el asistente y abre FM Season Hub desde el acceso directo del escritorio o el menú Inicio para comenzar a registrar tus partidas."
+  ]
 }
