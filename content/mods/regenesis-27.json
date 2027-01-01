@@ -1,10 +1,38 @@
 {
+  "title": "Regenesis 27",
+  "card_text": "Editor en directo para FM27 que permite modificar atributos, economías, estadios y gestionar la cantera y las promesas del club.",
+  "status": "publicado",
+  "categories": [
+    "app-externa"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "date": "2026-10-30",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "dzinus"
     }
   ],
-  "modified": "2026-12-12",
+  "download_url": "https://sortitoutsi.net/content/78082/regenesis-27-live-youth-academy-editor-for-fm27-windows-mac",
+  "cover": "/img/covers/regenesis-27-cover.webp",
+  "screenshots": [
+    "/img/covers/regenesis-27-s1-069d6ab9.webp",
+    "/img/covers/regenesis-27-s2-cd1c1b15.webp",
+    "/img/covers/regenesis-27-s3-215a5b5c.webp",
+    "/img/covers/regenesis-27-s4-992a9b8d.webp",
+    "/img/covers/regenesis-27-s5-24d1ae41.webp",
+    "/img/covers/regenesis-27-s6-9285c1aa.webp",
+    "/img/covers/regenesis-27-s7-39949c3f.webp",
+    "/img/covers/regenesis-27-s8-94d0f020.webp",
+    "/img/covers/regenesis-27-s9-cf787569.webp",
+    "/img/covers/regenesis-27-s10-5b275d49.webp",
+    "/img/covers/regenesis-27-s11-b5eaaafb.webp",
+    "/img/covers/regenesis-27-s12-c3993262.webp",
+    "/img/covers/regenesis-27-s13-93274ab7.webp"
+  ],
+  "description": "Regenesis 27 es un editor en tiempo real y gestor de cantera gratuito para Football Manager 27 (Windows y macOS) que se ejecuta junto al juego para leer y modificar partidas cargadas, jugadores, empleados, clubes, ligas, estadios y camadas juveniles, con vista previa de cambios, historial para deshacer y soporte para editar la cantera del mod Heffem Academy.\n\n**Características principales**\n- Búsqueda, edición masiva y operaciones de partida: Permite filtrar y editar jugadores, empleados o clubes en lote con exportación CSV, vista previa por nombre y deshacer por grupo; ejecuta traspasos inmediatos o programados (con opción de añadir presupuesto faltante), cesiones (incluidas cesiones directas desde equipos B), rescisiones, inscripciones en competiciones, cancelación o forzado de retiradas, eliminación de sanciones/descontento, creación y ascenso de equipos B, activación de filiales juveniles desactivadas, adquisiciones de club con cálculo de deuda/préstamos y reprogramación de partidos.\n- Jugadores, empleados, clubes, estadios y ligas: Edita atributos visibles y ocultos, CA/PA, contratos, relaciones, jerarquía, nacionalidad principal, felicidad máxima en entrenamiento y familiaridad táctica; gestiona licencias, formaciones de IA, \"Sin despidos\" y \"Sin niebla de guerra\"; modifica balances, deudas/préstamos, estadio asignado, titularidad, alquiler, aforo disponible, coeficientes, normas de extranjeros/canteranos y cupos de extracomunitarios en Serie A.\n- Cantera, automatización y seguimiento: Personaliza cada juvenil antes de su llegada, ejecuta camadas repetidas o en clubes IA, añade familiares/gemelos/trillizos, aplica escenarios (Generación Dorada, ADN de cantera), integra cambios pendientes sobre la cantera de Heffem Academy mediante su plugin complementario, incluye Freezer y Development boost (desactivados al iniciar hasta activarlos), sincronización con el juego (Ctrl+G / Follow FM), creador de inicio de carrera y 18 idiomas de interfaz.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam, Epic o PC Game Pass) o macOS (Apple Silicon o Intel, según función/parche), además de copia de seguridad previa de la partida y el mod Heffem Academy si deseas editar su cantera desde Regenesis.\n\n**Instalación:**\n1. Guarda una copia de seguridad de tu partida y abre Regenesis 27 junto a Football Manager 27 con el guardado cargado.\n2. Revisa la vista previa de cada modificación (o planifica reglas en Freezer/Development boost y aplica) para que Regenesis escriba en el proceso activo; si utilizas la integración con Heffem Academy, permite que Regenesis coloque su plugin complementario junto al mod sin sobrescribir archivos existentes.\n3. Guarda la partida dentro de Football Manager 27 para consolidar los cambios en el archivo de guardado (y utiliza el historial de cambios para revertir acciones reversibles antes de guardar).",
   "updates": [
     {
       "version": "V.0.3.2",
@@ -45,34 +73,41 @@
       "note": "Compatibilidad total con FM 27.2.0 en Steam, Epic, Game Pass y Mac (Apple Silicon e Intel); 18 idiomas de interfaz, incluyendo la terminología del juego y las abreviaturas de posiciones tal como aparecen en tus archivos de FM; acción rápida para maximizar la satisfacción en el entrenamiento con un solo clic (para jugadores individuales o para todo el equipo, con opción de deshacer); plugin Heffem Academy 1.1.9 para FM 27.2.0; previsión de la llegada de nuevos jugadores (cantera) mediante IA en Mac; correcciones para el código compartido entre Mónaco y Mongolia en la versión 27.2.0, ofertas de clubes para equipos B/C, mejoras en la fiabilidad de la función de recuperación, reinicio tras la autoactualización en Rosetta y herramienta de creación de inicios de partida. Nuevo puente (bridge) para Mac compatible con FM 27.2.0. La función «Abrir en FM» permanece desactivada en las versiones 27.1.1 y 27.2.0 para Windows.",
       "version": "V.1.5.0",
       "date": "2026-12-10"
+    },
+    {
+      "version": "V.1.5.1",
+      "date": "2026-12-15",
+      "note": "Compatibilidad con FM 27.2.1 en Steam, Epic y Mac (Apple Silicon e Intel), incluyendo el conjunto completo de funciones de la versión 1.5.0. En PC Game Pass, la herramienta lee tu partida guardada y modifica valores en la memoria para FM 27.2.1 (aunque las funciones de «game operations» y «Heffem» aún no están implementadas), manteniendo el conjunto completo de funciones para FM 27.2.0. Se incluye el plugin Heffem Academy 1.1.10 para FM 27.2.1 en Windows y Mac (Apple Silicon). Se ha añadido una verificación local para versiones de juego desconocidas en las secciones «Start» y «Support» (la edición permanecerá bloqueada hasta que se realice la actualización), así como un botón de «Novedades» («What's new») en la barra de actualizaciones. Se ha incorporado un nuevo puente («bridge») para Mac compatible con FM 27.2.1. La opción «Open in FM» permanece desactivada en Windows."
+    },
+    {
+      "version": "V.1.6.1",
+      "date": "2026-12-17",
+      "note": "Corrección para PC Game Pass 27.2.1: desbloquea el «Development Boost» y el «Character Top-Up» (estas funciones solo modifican valores en la memoria y habían quedado bloqueadas por error junto con las acciones del código del juego). Se utiliza el mismo puente para Mac que en la versión 1.6.0."
+    },
+    {
+      "note": "Activa los equipos juveniles (sub-21, sub-19, sub-23, sub-20, sub-18) desde la pestaña «Plantilla» del club (disponible en Windows 27.2.0/27.2.1 para Steam/Epic/Game Pass, Mac 27.2.1 con el nuevo sistema de integración, y en las nuevas versiones para Windows con edición experimental; la pestaña aparece en FM tras un día de juego; no permite deshacer cambios). Se ha habilitado la opción de edición experimental para los nuevos parches de Windows y la versión de PC Game Pass 27.2.1 (incluye gestión de promesas, traspasos con fecha programada —con opción de deshacer—, cesiones —con opción de deshacer— y más; no incluye la compra de clubes). También se han aplicado correcciones de «Heffem Academy» para partidas con dos entrenadores (seguimiento de clubes y equipos filiales; las ediciones mediante el plugin quedan restringidas al club del propio entrenador) y se ha ajustado el diseño de los encabezados de los equipos filiales en francés y otros idiomas.",
+      "date": "2026-12-17",
+      "version": "V.1.6.0"
+    },
+    {
+      "note": "Corrección para PC Game Pass 27.2.1: se habilita la edición en la Academia Heffem (al igual que en la versión 27.2.1 de Steam). El plugin Regenesis Heffem 1.1.11 no requiere actualizaciones propias tras los parches de FM: una vez que Regenesis es compatible con un parche (incluyendo los de Game Pass), la edición en Heffem funciona de inmediato; solo es necesario reiniciar FM tras la actualización. Se utiliza el mismo puente para Mac que en la versión 1.6.0.",
+      "date": "2026-12-18",
+      "version": "V.1.6.2"
+    },
+    {
+      "note": "Modificación del estadio de un club y de sus próximos partidos como local (FM 27.2.1: Mac con Apple silicon, Windows a través de Steam y Epic); gestión de la propiedad y el alquiler del estadio (Mac con Apple silicon); reglas sobre jugadores formados localmente en una liga (requisito de un número mínimo «N» de jugadores en el terreno de juego, en la convocatoria o en la plantilla); ofertas de traspaso en PC Game Pass (versión 27.2.1); lista completa de los jóvenes talentos de la «Heffem Academy» (sin el límite anterior de 600); explicaciones claras sobre las operaciones bloqueadas en el juego (PC Game Pass). Nuevo componente de integración para Mac (necesario para las reglas sobre jugadores formados localmente).",
+      "date": "2026-12-23",
+      "version": "V.1.7.0"
+    },
+    {
+      "date": "2026-12-24",
+      "version": "V.1.7.1",
+      "note": "PC Game Pass 27.2.1 incluye las mismas herramientas que Steam, sin la solicitud de consentimiento en la página de inicio; gestión de la propiedad y el alquiler de estadios en Windows (FM 27.2.1); información sobre el estadio de un club, su propietario y el alquiler en equipos Mac con procesador Intel (FM 27.2.1); una nueva regla de liga: al menos N jugadores formados en el club deben estar sobre el terreno de juego; mejor contraste, tablas que no se cortan en ventanas estrechas y menor consumo de memoria. Se ha corregido: el cambio de estadio de un club en Mac con la versión FM 27.2.0."
+    },
+    {
+      "date": "2026-12-29",
+      "version": "V.1.7.2",
+      "note": "He añadido la «Capacidad utilizada» a la pestaña de Instalaciones y estadio, he hecho más segura la función de «Deshacer» en el estadio y he corregido un enlace en el anuario de nuevas incorporaciones que podía llevar al jugador equivocado. En Mac, con la versión FM 27.2.1, también es posible editar nueve tipos adicionales de bonificaciones y cláusulas ya presentes en un contrato. He probado cuatro de ellos en FM, mientras que los otros cinco los he verificado únicamente mediante datos simulados."
     }
-  ],
-  "screenshots": [
-    "/img/covers/regenesis-27-s1-069d6ab9.webp",
-    "/img/covers/regenesis-27-s2-cd1c1b15.webp",
-    "/img/covers/regenesis-27-s3-215a5b5c.webp",
-    "/img/covers/regenesis-27-s4-992a9b8d.webp",
-    "/img/covers/regenesis-27-s5-24d1ae41.webp",
-    "/img/covers/regenesis-27-s6-9285c1aa.webp",
-    "/img/covers/regenesis-27-s7-39949c3f.webp",
-    "/img/covers/regenesis-27-s8-94d0f020.webp",
-    "/img/covers/regenesis-27-s9-cf787569.webp",
-    "/img/covers/regenesis-27-s10-5b275d49.webp",
-    "/img/covers/regenesis-27-s11-b5eaaafb.webp",
-    "/img/covers/regenesis-27-s12-c3993262.webp",
-    "/img/covers/regenesis-27-s13-93274ab7.webp"
-  ],
-  "date": "2026-10-30",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/regenesis-27-cover.webp",
-  "download_url": "https://sortitoutsi.net/content/78082/regenesis-27-live-youth-academy-editor-for-fm27-windows-mac",
-  "title": "Regenesis 27",
-  "card_text": "Editor en directo para FM27 que permite modificar atributos, economías, estadios y gestionar la cantera y las promesas del club.",
-  "categories": [
-    "app-externa"
-  ],
-  "description": "Regenesis 27 es un editor en tiempo real gratuito para Football Manager 27 en Windows y macOS que se ejecuta junto al juego y permite modificar partidas cargadas en jugadores, empleados, clubes, ligas y canteras con vista previa y deshacer cambios.\n\n**Características principales**\n- Búsqueda y edición masiva: Filtra jugadores, empleados y clubes por múltiples criterios o condiciones añadidas, exporta a CSV y aplica cambios masivos o acciones desde el menú contextual con vista previa antes de escribir.\n- Operaciones del juego y cantera: Ejecuta fichajes inmediatos o programados, cesiones (incluso desde equipos B en FM 27.1.1), rescisiones, inscripciones, cambios de nacionalidad principal, adquisiciones de club, creación de equipos B, reprogramación de partidos y edición o ejecución anticipada de canteras (incluyendo soporte para Heffem Academy mod).\n- Control de cambios, Freezer y automatizaciones: Agrupa ediciones en cambios pendientes, registra historial para deshacer (salvo operaciones marcadas sin deshacer), mantiene valores fijos con Freezer, impulsa el desarrollo mensual y ofrece herramientas como seguimiento de pantalla o inicio de carrera.\n\n**Requisitos e instalación**\n**Requisitos:** Windows 10 u 11 (x64) o macOS (Apple silicon o Intel) con Football Manager 27 compatible (no compatible con FM27 Touch; haz siempre copia de seguridad de tu partida antes de editar y guarda dentro del juego para conservar los cambios).\n\n**Instalación:**\n1. Haz una copia de seguridad de tu partida guardada y abre Football Manager 27 cargando el archivo que quieras editar.\n2. Descarga y ejecuta Regenesis 27 junto al juego en Windows o macOS y conecta con la partida cargada (si FM se ejecuta como administrador en Windows y no conecta, reinicia Regenesis como administrador).\n3. Aplica los cambios deseados, revisa la vista previa en cambios pendientes, pulsa escribir en el juego y guarda la partida en Football Manager 27 para fijarlos."
+  ]
 }
