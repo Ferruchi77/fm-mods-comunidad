@@ -20,16 +20,16 @@
   "download_url": "https://sortitoutsi.net/content/78271/fm27-broadcast-and-immersion",
   "cover": "/img/covers/broadcast-and-immersion-cover.webp",
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/jYe8JeG5ktWOx8L9pdSriado2yJQxTNHROI73nOD.png?width=880",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/WPCfxIHRbv4ZS11Z2TDIQfaueNTkVhx7exDX1Ztz.png?width=880",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/nlv4aGIcvej6cgqWPGxChzVyBx2Tnnry0NnvrxpV.png?width=880",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/bFWBtXo3DP7lWsMdJFDg0RrW4ulND7tKcVbomM9p.png?width=880",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/qTH8UNCaTwk1w8iuPi4CBu4seuftCVISn6QePucO.png?width=880",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/yLsRyYdqqAOt6eMwkHCFdMt3KT9ab26Fkia87OUK.png?width=880",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/VjA1ix1ZtKEQCP8xZAv6PDEiw8TV0ynyHTT9nWWs.png?width=880",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/DUABlVZAGGemHAXFTAEBq9PxQnjaaK3Wu5WDqTnl.png?width=880",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/tVvoLpcXetbsFSu3AwsixF9OcmiqaknP3EZgcZDl.png?width=880",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/NO6tWjgdFnSuj9QRG1FfbeRzmA3e8Yu6RlPsxhDY.png?width=880"
+    "/img/covers/broadcast-and-immersion-s1-4772302a.webp",
+    "/img/covers/broadcast-and-immersion-s2-69d961da.webp",
+    "/img/covers/broadcast-and-immersion-s3-6df7ac37.webp",
+    "/img/covers/broadcast-and-immersion-s4-af10993b.webp",
+    "/img/covers/broadcast-and-immersion-s5-14437d05.webp",
+    "/img/covers/broadcast-and-immersion-s6-281b33e7.webp",
+    "/img/covers/broadcast-and-immersion-s7-210f9081.webp",
+    "/img/covers/broadcast-and-immersion-s8-d6f3e9c2.webp",
+    "/img/covers/broadcast-and-immersion-s9-1feeb998.webp",
+    "/img/covers/broadcast-and-immersion-s10-7fcd3559.webp"
   ],
   "description": "FM27 Broadcast and Immersion (FM27 Broadcast Suite) es un plugin unificado para Football Manager 27 mediante BepInEx que transforma la experiencia 3D de partido en una retransmisión televisiva con dirección de cámara dinámica, repeticiones inteligentes, interfaz limpia, transiciones por competición, vista en primera persona (POV) de mánager/grada y reproductor de partidos pasados estilo YouTube.\n\n**Características principales**\n- Dirección de cámara y repeticiones según estadio: Adapta planos y secuencias a la capacidad del estadio (de 0 cámaras en recintos menores de 250 localidades hasta 8 cámaras de seguimiento, grada, dron y POV arbitral en estadios de 60.000 o más), añade tratamientos dedicados para fuera de juego y tecnología de línea de gol, y conserva el comportamiento normal fuera de los cortes dirigidos.\n- Presentación televisiva, POV y reproductor: Oculta la interfaz por defecto (manteniendo compatibilidad con overlays separados como FMScoreboards), añade marcas de agua de competición, canal configurable en esquina superior derecha (con PNGs HIGH/MID/LOW o texto/colores editables e indicador LIVE), vista POV de mánager/grada con tableta 3D y reproductor tipo YouTube para partidos pasados con línea de tiempo, búsqueda, silencio y acceso a controles nativos.\n- Controles y configuración: Centraliza ajustes en un archivo de configuración de BepInEx (con atajos como ALT para POV, clic central para nombres, clic izquierdo+derecho para HUD/reproductor, F8 para cortes automáticos y compatibilidad con la skin WTS).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27, cargador BepInEx y los plugins de BassyBoy (especialmente CameraInject).\n\n**Instalación:**\n1. Instala BepInEx y los plugins requeridos de BassyBoy en el directorio de Football Manager 27.\n2. Descomprime el archivo del mod y copia su DLL en una subcarpeta dentro de `BepInEx\\plugins\\` (por ejemplo, `BepInEx\\plugins\\BroadcastAndImmersion\\`), colocando los PNG de canal (`HIGH`, `MID`, `LOW`) si utilizas gráficos personalizados.\n3. Ajusta el archivo de configuración de BepInEx (`fm27.broadcastsuite.unified.cfg`) si deseas modificar textos, colores o rutas de logos, e inicia Football Manager 27.\n",
   "updates": [
