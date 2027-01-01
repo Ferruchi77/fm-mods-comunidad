@@ -1,30 +1,30 @@
 {
+  "title": "Actualización Fichajes",
+  "card_text": "Bases de datos actualizadas para Football Manager que incluye fichajes, nuevos empleados y ligas ampliadas.",
+  "status": "publicado",
+  "categories": [
+    "editor-data"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-15",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "TheNotoriousPr0",
       "url": "https://x.com/NotoriousPr0"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://thenotoriouspro.com/",
+  "cover": "/img/uploads/sin-titulo.webp",
+  "description": "TheNotoriousPr0 Database es un paquete de actualización de base de datos para Football Manager que incorpora miles de cambios en fichajes, plantillas, empleados, ligas y ajustes diversos.\n\n**Características principales**\n- Fichajes y base de datos ampliada: Incluye transferencias (con base de datos de FMTU), cambios de nacionalidad, ajustes de CA/PA y más de 11.300 modificaciones registradas en su actualización.\n- Nuevas personas y clubes: Añade decenas de nuevas incorporaciones de jugadores y cuerpo técnico (como plantillas técnicas, jóvenes promesas y figuras destacadas).\n- Nuevas ligas y competiciones: Incorpora ligas y ampliaciones adicionales (como divisiones y copas de Grecia, Chipre o la Indian Super League).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager compatible con el paquete de base de datos; no requiere BepInEx ni plugins al tratarse de archivos de base de datos (.fmf).\n\n**Instalación:**\n1. Descarga el paquete de base de datos desde TheNotoriousPr0 y coloca los archivos .fmf dentro de la carpeta editor data de Football Manager: Documents\\Sports Interactive\\Football Manager 27\\editor data\n2. Inicia una nueva partida en Football Manager, selecciona los archivos de base de datos deseados en la configuración de partida y comienza la carrera.",
   "updates": [
     {
       "version": "V.1.1",
       "date": "2026-12-02",
       "note": "- Actualizaciones de FMTransferUpdate.com\n- Cambios menores en nacionalidades y en el cuerpo técnico de equipos de EE. UU.\n- Se ha corregido un error por el cual los equipos de la segunda temporada de la G Ethniki griega aparecían en grupos incorrectos.\n- Cambios en la CA/PA (habilidad actual/potencial) en el Aston Villa y el Arsenal."
     }
-  ],
-  "featured": false,
-  "date": "2026-11-15",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/uploads/sin-titulo.webp",
-  "download_url": "https://thenotoriouspro.com/",
-  "title": "Actualización Fichajes",
-  "card_text": "Bases de datos actualizadas para Football Manager que incluye fichajes, nuevos empleados y ligas ampliadas.",
-  "categories": [
-    "editor-data"
-  ],
-  "description": "TheNotoriousPr0 Database es un paquete de actualización de base de datos para Football Manager que incorpora miles de cambios en fichajes, plantillas, empleados, ligas y ajustes diversos.\n\n**Características principales**\n- Fichajes y base de datos ampliada: Incluye transferencias (con base de datos de FMTU), cambios de nacionalidad, ajustes de CA/PA y más de 11.300 modificaciones registradas en su actualización.\n- Nuevas personas y clubes: Añade decenas de nuevas incorporaciones de jugadores y cuerpo técnico (como plantillas técnicas, jóvenes promesas y figuras destacadas).\n- Nuevas ligas y competiciones: Incorpora ligas y ampliaciones adicionales (como divisiones y copas de Grecia, Chipre o la Indian Super League).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager compatible con el paquete de base de datos; no requiere BepInEx ni plugins al tratarse de archivos de base de datos (.fmf).\n\n**Instalación:**\n1. Descarga el paquete de base de datos desde TheNotoriousPr0 y coloca los archivos .fmf dentro de la carpeta editor data de Football Manager: Documents\\Sports Interactive\\Football Manager 27\\editor data\n2. Inicia una nueva partida en Football Manager, selecciona los archivos de base de datos deseados en la configuración de partida y comienza la carrera."
+  ]
 }
