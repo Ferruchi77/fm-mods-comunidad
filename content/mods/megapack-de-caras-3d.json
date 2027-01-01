@@ -37,13 +37,13 @@
       "url": "https://discord.com/invite/ReanGfxmwc"
     }
   ],
-  "cover": "https://fmheads.com/megapack-banner.png",
+  "cover": "/img/covers/megapack-de-caras-3d-cover-3c58ddf5.webp",
   "screenshots": [
     "/img/covers/megapack-de-caras-3d-s1.webp",
-    "https://fmheads.com/assets/img/fmheads-showcase.jpg",
-    "https://fmheads.com/assets/img/bellingham-showcase.jpg",
-    "https://fmheads.com/assets/img/mbappe-showcase.jpg",
-    "https://fmheads.com/assets/img/rice-showcase.jpg"
+    "/img/covers/megapack-de-caras-3d-s2-1be72675.webp",
+    "/img/covers/megapack-de-caras-3d-s3-047cf25e.webp",
+    "/img/covers/megapack-de-caras-3d-s4-40738091.webp",
+    "/img/covers/megapack-de-caras-3d-s5-14767708.webp"
   ],
   "description": "Megapaquete completo de rostros\nCerca de 10 000 rostros convertidos desde PES, que abarcan 21 ligas:\nInglaterra — Premier League\nEspaña — La Liga\nAlemania — Bundesliga\nFrancia — Ligue 1\nItalia — Serie A\nPortugal — Liga Portugal\nTurquía — Süper Lig\nBrasil — Brasileirão Série A\nPaíses Bajos — Eredivisie\nRusia — Russian Premier League\nArgentina — Liga Profesional Argentina\nMéxico — Liga MX\nGrecia — Super League Greece\nAlemania — 2. Bundesliga\nArabia Saudita — Saudi Pro League\nBélgica — Belgian Pro League\nInglaterra — EFL Championship\nFrancia — Ligue 2\nItalia — Serie B\nEspaña — LaLiga 2\nEscocia — Scottish Championship",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins\n\\Documents\\Sports Interactive\\Football Manager 27\\graphics\\heads",
