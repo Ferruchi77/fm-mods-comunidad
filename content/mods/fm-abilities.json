@@ -1,10 +1,29 @@
 {
+  "title": " FM Abilities",
+  "card_text": "Plugin para FM27 que sustituye las estrellas por valores o rangos numéricos de CA y PA según el ojeo, manteniendo la incertidumbre.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-20",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "GuruOfNauru"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://sortitoutsi.net/content/78715/fm-abilities-10",
+  "cover": "/img/covers/fm-abilities-cover-bbca166d.webp",
+  "screenshots": [
+    "/img/covers/fm-abilities-s1-0e24a0b4.webp",
+    "/img/covers/fm-abilities-s2-044e1b47.webp",
+    "/img/covers/fm-abilities-s3-4199ff11.webp"
+  ],
+  "description": "FM Abilities es un plugin para Football Manager 27 que sustituye las estrellas tradicionales por valores numéricos o rangos de Capacidad Actual (CA) y Capacidad Potencial (PA) conservando la incertidumbre del ojeo.\n\n**Características principales**\n- CA y PA numéricos con ojeo realista: Muestra la CA como valor numérico o rango y la PA como rango calculado según el atributo de Juzgar Potencial del jugador del informe de ojeo, actualizándose dinámicamente sin cambiar al alternar pantallas.\n- Plantillas, tácticas y partidos: Visible en listas de plantilla, pantallas tácticas y formaciones en partidos en directo, incluyendo el promedio de CA del once titular y de otras plantillas, con cajas codificadas por color (estilo FMInside).\n- Ojeo de ligas y compatibilidad: Incorpora opción para ojear una liga desde Competición > Equipos y funciona en Windows y macOS.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego (asegúrate de usar el paquete correspondiente a Windows o macOS).\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 en tu instalación de Football Manager 27.\n2. Extrae el archivo correspondiente a tu sistema operativo (FMAbility PC.zip o FMAbility-macOS.zip) y copia FMAbility.dll dentro de: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27 para ver los valores numéricos de CA y PA en partida.",
   "updates": [
     {
       "note": "- Se añadió la opción de ojear una liga\n- Se añadió la CA (capacidad actual) promedio de otros equipos\n- Se corrigió la CA «1-200» para jugadores sobre los que no se tiene información de ojeo, pero de los que se muestran atributos o rangos\n- Se corrigieron errores visuales",
@@ -20,25 +39,16 @@
       "version": "V.1.2.1",
       "note": "Actualizado para la version de FM27.2.0",
       "date": "2026-12-11"
+    },
+    {
+      "note": "Se solucionó el problema de bloqueo del juego.",
+      "version": "V.1.2.2",
+      "date": "2026-12-22"
+    },
+    {
+      "note": "Errores corregidos (cálc.)",
+      "date": "2026-12-31",
+      "version": "V.1.2.3"
     }
-  ],
-  "screenshots": [
-    "/img/covers/fm-abilities-s1-0e24a0b4.webp",
-    "/img/covers/fm-abilities-s2-044e1b47.webp",
-    "/img/covers/fm-abilities-s3-4199ff11.webp"
-  ],
-  "featured": false,
-  "date": "2026-11-20",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/fm-abilities-cover-bbca166d.webp",
-  "download_url": "https://sortitoutsi.net/content/78715/fm-abilities-10",
-  "title": " FM Abilities",
-  "card_text": "Plugin para FM27 que sustituye las estrellas por valores o rangos numéricos de CA y PA según el ojeo, manteniendo la incertidumbre.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "FM Abilities es un plugin para Football Manager 27 que sustituye las estrellas tradicionales por valores numéricos o rangos de Capacidad Actual (CA) y Capacidad Potencial (PA) conservando la incertidumbre del ojeo.\n\n**Características principales**\n- CA y PA numéricos con ojeo realista: Muestra la CA como valor numérico o rango y la PA como rango calculado según el atributo de Juzgar Potencial del jugador del informe de ojeo, actualizándose dinámicamente sin cambiar al alternar pantallas.\n- Plantillas, tácticas y partidos: Visible en listas de plantilla, pantallas tácticas y formaciones en partidos en directo, incluyendo el promedio de CA del once titular y de otras plantillas, con cajas codificadas por color (estilo FMInside).\n- Ojeo de ligas y compatibilidad: Incorpora opción para ojear una liga desde Competición > Equipos y funciona en Windows y macOS.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego (asegúrate de usar el paquete correspondiente a Windows o macOS).\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 en tu instalación de Football Manager 27.\n2. Extrae el archivo correspondiente a tu sistema operativo (FMAbility PC.zip o FMAbility-macOS.zip) y copia FMAbility.dll dentro de: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27 para ver los valores numéricos de CA y PA en partida."
+  ]
 }
