@@ -18,13 +18,13 @@
     }
   ],
   "download_url": "https://taomods.com.br/es/downloads/",
-  "cover": "/img/uploads/portada.jpg",
+  "cover": "/img/uploads/portada.webp",
   "screenshots": [
-    "https://taomods.com.br/img/setores/arruda-g.webp?v=202612201749",
-    "https://taomods.com.br/img/setores/camp-nou-g.webp?v=202612201749",
-    "https://taomods.com.br/img/setores/stamford-bridge-g.webp?v=202612201749",
-    "https://taomods.com.br/img/setores/tottenham-hotspur-stadium-g.webp?v=202612201749",
-    "https://taomods.com.br/img/setores/orlando-scarpelli-g.webp?v=202612201749"
+    "/img/covers/estadios-taomods-s1-8a8bd334.webp",
+    "/img/covers/estadios-taomods-s2-f487aa18.webp",
+    "/img/covers/estadios-taomods-s3-d2d69b6b.webp",
+    "/img/covers/estadios-taomods-s4-2613f7c5.webp",
+    "/img/covers/estadios-taomods-s5-9d707f24.webp"
   ],
   "description": "Descargas gratis de TaoMods para FM27 reúne paquetes gratuitos con descarga directa para Football Manager 27, incluyendo Tao Estadios (100 estadios 3D de Brasil, Premier League y LaLiga, más 22 estadios neutrales para finales) y el cargador BepInEx.\n\n**Características principales**\n- Tao Estadios: Añade estadios en 3D para competiciones de Brasil (Série A, Série B y Série C), además de Premier League y LaLiga (100 estadios en total) y 22 estadios neutrales para finales, con paquetes ampliados disponibles en su tienda o Patreon.\n- Cargador BepInEx: Proporciona el cargador de mods necesario para ejecutar complementos en FM27, pensado para instalarse una sola vez antes del primer mod si aún no utilizas mods.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx instalado previamente en el directorio del juego si nunca has usado mods.\n\n**Instalación:**\n1. Si aún no usas mods en Football Manager 27, descarga el paquete de BepInEx, extráelo y haz doble clic en INSTALAR-ESPANOL.bat para configurar el cargador (si ya usas mods, puedes omitir este paso).\n2. Descarga el paquete Tao Estadios y sigue las instrucciones de instalación del mod.\n3. Inicia Football Manager 27 para comprobar los estadios 3D y los estadios neutrales en finales.",
   "updates": [
