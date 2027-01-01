@@ -1,17 +1,26 @@
 {
+  "title": " Ballon d'Or 3D Gala Ceremony Mod",
+  "card_text": "Plugin BepInEx 6 para FM27 que recrea la gala del Balón de Oro en 3D con alfombra roja, teatro, entrega del trofeo y 13 cámaras",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [
+    "Imprescindible"
+  ],
+  "featured": true,
+  "date": "2026-11-25",
+  "modified": "2027-01-01",
   "authors": [
     {
       "ref": "joni9"
     }
   ],
-  "modified": "2026-12-11",
-  "updates": [
-    {
-      "version": "V.1.01",
-      "date": "2026-12-02",
-      "note": "Se corrigió el error de la «cabeza negra» (Black Head Bug) mediante el uso del mod Real Faces 2.0."
-    }
-  ],
+  "download_url": "https://sortitoutsi.net/content/78827/ballon-dor-3d-gala-ceremony-mod-v10",
+  "cover": "/img/covers/ballon-dor-3d-gala-ceremony-mod-cover-a11dfe0e.webp",
   "screenshots": [
     "/img/covers/ballon-dor-3d-gala-ceremony-mod-s1-02c26874.webp",
     "/img/covers/ballon-dor-3d-gala-ceremony-mod-s2-2daeb098.webp",
@@ -20,21 +29,12 @@
     "/img/covers/ballon-dor-3d-gala-ceremony-mod-s5-3349c0c3.webp",
     "/img/covers/ballon-dor-3d-gala-ceremony-mod-s6-8a45eea1.webp"
   ],
-  "featured": true,
-  "date": "2026-11-25",
-  "badges": [
-    "Imprescindible"
-  ],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/ballon-dor-3d-gala-ceremony-mod-cover-a11dfe0e.webp",
-  "download_url": "https://sortitoutsi.net/content/78827/ballon-dor-3d-gala-ceremony-mod-v10",
-  "title": " Ballon d'Or 3D Gala Ceremony Mod",
-  "card_text": "Plugin BepInEx 6 para FM27 que recrea la gala del Balón de Oro en 3D con alfombra roja, teatro, entrega del trofeo y 13 cámaras",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "Ballon d'Or 3D Gala Ceremony Mod es un plugin para Football Manager 27 que recrea la ceremonia del Balón de Oro como una gala televisiva 3D en París, abarcando alfombra roja, patio de butacas del Théâtre du Châtelet, revelación dramática, entrega del trofeo por una leyenda y foto grupal final.\n\n**Características principales**\n- Gala 3D completa y retransmisión televisiva: Incluye posado en alfombra roja ante el photocall, sala de gala en 3D con público y finalistas VIP, apagón e iluminación de revelación, entrega del trofeo 3D con confeti dorado a cargo de una leyenda elegida desde legends.txt, foto grupal final, gráficos televisivos, 13 modos de cámara (director automático y 12 ángulos manuales) y 4 estilos de traje (ajustables en directo con S y atajos como F11 para abrir/cerrar, C para cámara, R para reiniciar, H para ocultar HUD, ESC para cerrar y Alt + flechas o Re Pág/Av Pág para ajustar cabezas 3D).\n- Activación automática o bajo demanda: Se dispara o muestra un aviso al abrir el correo o pantalla del premio en la partida y permite lanzarse en cualquier momento con F11 tomando los datos de la partida activa.\n- Compatibilidad con packs de cabezas 3D y personalización: Funciona con packs de cabezas 3D (incluyendo un paquete extra de 5 leyendas para copiar en la carpeta de cabezas correspondiente) y cabezas nativas del juego para newgens, admite mostrar la tarjeta con F si está instalado FM2FC y permite editar legends.txt o sustituir imágenes (.png) dentro de la carpeta del plugin.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (Unity IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (Unity IL2CPP) en tu carpeta de Football Manager 27 y extrae la carpeta BallonDorGala dentro de: Football Manager 27\\BepInEx\\plugins\\BallonDorGala\\\n2. Copia los archivos de cabezas de leyendas incluidos en la carpeta heads hacia tu carpeta de cabezas 3D compatible para que los presentadores muestren su rostro 3D.\n3. Inicia Football Manager 27 y espera al aviso o correo del premio en tu partida, o pulsa F11 en cualquier momento para iniciar la gala."
+  "description": "Ballon d'Or 3D Gala Ceremony Mod es un plugin para Football Manager 27 que recrea la ceremonia del Balón de Oro como una gala televisiva 3D en París, abarcando alfombra roja, patio de butacas del Théâtre du Châtelet, revelación dramática, entrega del trofeo por una leyenda y foto grupal final.\n\n**Características principales**\n- Gala 3D completa y retransmisión televisiva: Incluye posado en alfombra roja ante el photocall, sala de gala en 3D con público y finalistas VIP, apagón e iluminación de revelación, entrega del trofeo 3D con confeti dorado a cargo de una leyenda elegida desde legends.txt, foto grupal final, gráficos televisivos, 13 modos de cámara (director automático y 12 ángulos manuales) y 4 estilos de traje (ajustables en directo con S y atajos como F11 para abrir/cerrar, C para cámara, R para reiniciar, H para ocultar HUD, ESC para cerrar y Alt + flechas o Re Pág/Av Pág para ajustar cabezas 3D).\n- Activación automática o bajo demanda: Se dispara o muestra un aviso al abrir el correo o pantalla del premio en la partida y permite lanzarse en cualquier momento con F11 tomando los datos de la partida activa.\n- Compatibilidad con packs de cabezas 3D y personalización: Funciona con packs de cabezas 3D (incluyendo un paquete extra de 5 leyendas para copiar en la carpeta de cabezas correspondiente) y cabezas nativas del juego para newgens, admite mostrar la tarjeta con F si está instalado FM2FC y permite editar legends.txt o sustituir imágenes (.png) dentro de la carpeta del plugin.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (Unity IL2CPP) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (Unity IL2CPP) en tu carpeta de Football Manager 27 y extrae la carpeta BallonDorGala dentro de: Football Manager 27\\BepInEx\\plugins\\BallonDorGala\\\n2. Copia los archivos de cabezas de leyendas incluidos en la carpeta heads hacia tu carpeta de cabezas 3D compatible para que los presentadores muestren su rostro 3D.\n3. Inicia Football Manager 27 y espera al aviso o correo del premio en tu partida, o pulsa F11 en cualquier momento para iniciar la gala.",
+  "updates": [
+    {
+      "version": "V.1.01",
+      "date": "2026-12-02",
+      "note": "Se corrigió el error de la «cabeza negra» (Black Head Bug) mediante el uso del mod Real Faces 2.0."
+    }
+  ]
 }
