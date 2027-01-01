@@ -1,10 +1,31 @@
 {
+  "title": "CTRL 27",
+  "card_text": "Skin de Matt para FM27 compatible con Windows y macOS que renueva tipografías, perfiles, competición, marcador y vistas de partido.",
+  "status": "publicado",
+  "categories": [
+    "skins"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-24",
+  "modified": "2026-12-11",
   "authors": [
     {
       "name": "Matt"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://sortitoutsi.net/content/78795/ctrl-27-100",
+  "cover": "/img/covers/ctrl-27-cover-1f2694ec.webp",
+  "screenshots": [
+    "/img/covers/ctrl-27-s1-86eae140.webp",
+    "/img/covers/ctrl-27-s2-cae30c4f.webp",
+    "/img/covers/ctrl-27-s3-0f09a544.webp",
+    "/img/covers/ctrl-27-s4-aafe642b.webp",
+    "/img/covers/ctrl-27-s5-89c8240c.webp"
+  ],
+  "description": "CTRL 27 es una skin para Football Manager 27 en Windows y macOS que actualiza la tipografía, los colores, los controles y el diseño de múltiples pantallas de la interfaz, manteniendo la base de FM27 e incorporando mejoras en clubes, jugadores, competiciones, partido y trofeos.\n\n**Características principales**\n- Clubes, jugadores y competiciones: Rediseña el sitio del club y los perfiles de jugador (mejorando dorsales, escalas de valoraciones y pros/contras), incorpora retratos de jugadores en formaciones, convocatorias y partido, añade botones para elogiar o criticar en entrenamiento individual y reestructura la vista general de competiciones con vigentes campeones, resultados, partidos, equipo de la semana, tarjetas estadísticas y clasificación prevista en pretemporada.\n- Partido, marcador y trofeos: Incluye un marcador personalizado, ajustes de colores y fondos, y admite mostrar trofeos de competición mediante un pack gráfico colocado en la carpeta graphics\\trophy con su archivo config.xml correspondiente (o un trofeo integrado por defecto si no se instala).\n- Instalación con bundles y reversión limpia: Sustituye archivos .bundle en la carpeta del juego previa copia de seguridad (recomendando partir de archivos limpios) y permite volver a la interfaz original restaurando los bundles y eliminando la carpeta ctrl-27 de skins.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS (carpeta de bundles limpia recomendada antes de instalar) y, opcionalmente para trofeos reales, el pack gráfico correspondiente extraído en una carpeta llamada trophy dentro de graphics con el archivo config.xml incluido en extras\\trophies.\n\n**Instalación:**\n1. Cierra Football Manager 27, haz copia de seguridad de los archivos .bundle originales y copia los nuevos .bundle de la carpeta correspondiente a tu sistema:\n   - Windows: \\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64\n   - macOS: \\Contents\\Resources\\Data\\StreamingAssets\\aa\\StandaloneOSX\n2. Copia la carpeta completa ctrl-27 dentro de la carpeta skins de tu directorio de usuario de Football Manager 27 (creándola si no existe):\n   - Windows: \\Documents\\Sports Interactive\\Football Manager 27\\skins\\ctrl-27\\skin.json\n   - macOS: ~\\Library\\Application Support\\Sports Interactive\\Football Manager 27\\skins\\ctrl-27\\skin.json\n3. Inicia Football Manager 27, abre Preferencias, selecciona CTRL 27 como skin, confirma el cambio y recarga la interfaz si aplicaste archivos gráficos adicionales.",
   "updates": [
     {
       "date": "2026-11-28",
@@ -16,26 +37,5 @@
       "note": "**Añadido**\n- Gráficos de competiciones: Se han añadido elementos visuales para 25 competiciones que carecían de ellos, incluidas LaLiga, la Serie A, la Ligue 1, la MLS y la FA Cup.\n- Mi perfil: Se ha rediseñado el perfil de mánager para que coincida con el nuevo formato de los perfiles del personal; incluye historial laboral, conocimientos de ojeo, tendencias y una cronología de la trayectoria profesional.\n- Perfil de jugador: Los jugadores que no tienen número de dorsal muestran ahora la equipación de su club de fondo; al hacer clic en el número, este cambia para mostrar la equipación.\n- Información emergente del jugador: Se ha rediseñado la ventana emergente que aparece al pasar el cursor sobre un jugador, incluyendo una cabecera con los colores del club, atributos, estado de forma reciente y estadísticas.\n- Portal: Se ha reorganizado la vista general mediante un sistema de paneles (mosaico). Incluye un bloque para el próximo partido con gráficos de la competición e información sobre el rival, además de vistas específicas para la pretemporada y el final de la temporada.\n- Procesamiento: Se ha rediseñado la pantalla de procesamiento, que ahora ocupa toda la superficie y muestra el próximo partido, un calendario de siete días y noticias.\n- Informes de ojeadores: Se ha rediseñado la vista de tarjetas de jugadores recomendados.\n- Perfil del personal: Se ha rediseñado la vista general del personal siguiendo el estilo de los perfiles de jugador, con una cabecera en los colores del club, historial laboral, atributos, tendencias y una cronología de la trayectoria profesional.\n- Entrenamiento: Se han añadido indicadores de «Eficacia táctica» a las sesiones de «Comprensión táctica».\n**Modificado**\n- Vista general del club: Se ha optimizado la disposición de los elementos. La sección de «Palmarés» muestra ahora tarjetas de trofeos con el número de títulos ganados y los años en que se consiguieron.\n- Opciones de vacaciones: Se ha eliminado el relleno de fondo de las filas de opciones.\n- Fichajes: Se ha renovado el diseño de las representaciones gráficas de las posiciones en el campo; las posiciones seleccionadas aparecen resaltadas en amarillo.\n**Corregido**\n- Calendario: Los goles y eventos en el panel de detalles del partido aparecen ahora distribuidos de forma equilibrada a ambos lados del separador central.\n- ID de base de datos: Se han restaurado los ID de base de datos en los perfiles de jugador y en las vistas generales de las competiciones; también se han añadido a la vista general del club. Haz doble clic en un ID y pulsa Ctrl+C (Cmd+C en Mac) para copiarlo.",
       "version": "V.1.2.0"
     }
-  ],
-  "screenshots": [
-    "/img/covers/ctrl-27-s1-86eae140.webp",
-    "/img/covers/ctrl-27-s2-cae30c4f.webp",
-    "/img/covers/ctrl-27-s3-0f09a544.webp",
-    "/img/covers/ctrl-27-s4-aafe642b.webp",
-    "/img/covers/ctrl-27-s5-89c8240c.webp"
-  ],
-  "featured": false,
-  "date": "2026-11-24",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/ctrl-27-cover-1f2694ec.webp",
-  "download_url": "https://sortitoutsi.net/content/78795/ctrl-27-100",
-  "title": " CTRL 27",
-  "card_text": "Skin de Matt para FM27 compatible con Windows y macOS que renueva tipografías, perfiles, competición, marcador y vistas de partido.",
-  "categories": [
-    "skins"
-  ],
-  "description": "CTRL 27 es una skin para Football Manager 27 en Windows y macOS que actualiza la tipografía, los colores, los controles y el diseño de múltiples pantallas de la interfaz, manteniendo la base de FM27 e incorporando mejoras en clubes, jugadores, competiciones, partido y trofeos.\n\n**Características principales**\n- Clubes, jugadores y competiciones: Rediseña el sitio del club y los perfiles de jugador (mejorando dorsales, escalas de valoraciones y pros/contras), incorpora retratos de jugadores en formaciones, convocatorias y partido, añade botones para elogiar o criticar en entrenamiento individual y reestructura la vista general de competiciones con vigentes campeones, resultados, partidos, equipo de la semana, tarjetas estadísticas y clasificación prevista en pretemporada.\n- Partido, marcador y trofeos: Incluye un marcador personalizado, ajustes de colores y fondos, y admite mostrar trofeos de competición mediante un pack gráfico colocado en la carpeta graphics\\trophy con su archivo config.xml correspondiente (o un trofeo integrado por defecto si no se instala).\n- Instalación con bundles y reversión limpia: Sustituye archivos .bundle en la carpeta del juego previa copia de seguridad (recomendando partir de archivos limpios) y permite volver a la interfaz original restaurando los bundles y eliminando la carpeta ctrl-27 de skins.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS (carpeta de bundles limpia recomendada antes de instalar) y, opcionalmente para trofeos reales, el pack gráfico correspondiente extraído en una carpeta llamada trophy dentro de graphics con el archivo config.xml incluido en extras\\trophies.\n\n**Instalación:**\n1. Cierra Football Manager 27, haz copia de seguridad de los archivos .bundle originales y copia los nuevos .bundle de la carpeta correspondiente a tu sistema:\n   - Windows: \\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64\n   - macOS: \\Contents\\Resources\\Data\\StreamingAssets\\aa\\StandaloneOSX\n2. Copia la carpeta completa ctrl-27 dentro de la carpeta skins de tu directorio de usuario de Football Manager 27 (creándola si no existe):\n   - Windows: \\Documents\\Sports Interactive\\Football Manager 27\\skins\\ctrl-27\\skin.json\n   - macOS: ~\\Library\\Application Support\\Sports Interactive\\Football Manager 27\\skins\\ctrl-27\\skin.json\n3. Inicia Football Manager 27, abre Preferencias, selecciona CTRL 27 como skin, confirma el cambio y recarga la interfaz si aplicaste archivos gráficos adicionales."
+  ]
 }
