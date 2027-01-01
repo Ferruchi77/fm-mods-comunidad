@@ -1,7 +1,8 @@
 // Inicio del login con GitHub para el panel (Decap CMS, backend «github»). Alternativa a Netlify Identity / Git Gateway (obsoletos).
 // Variables de entorno en Netlify: GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET y GITHUB_ALLOWED_IDS (ids numéricos de GitHub separados por comas; si falta, GITHUB_ALLOWED_USERS con logins).
-// Permiso pedido a GitHub: public_repo (repo público). Si el repo es privado define GITHUB_OAUTH_SCOPE=repo (y mejor desde una cuenta/bot dedicada).
-// En GitHub → Settings → Developer settings → OAuth Apps: «Authorization callback URL» = https://TU-SITIO/api/callback
+// RECOMENDADO (A-1): GITHUB_CLIENT_ID/SECRET de un GitHub App (ver README, paso 3): ignora «scope» y su token solo llega a este repo y caduca a las 8 h.
+// Con una OAuth App (alternativa), permiso pedido a GitHub: public_repo (repo público). Si el repo es privado define GITHUB_OAUTH_SCOPE=repo (y mejor desde una cuenta/bot dedicada).
+// En GitHub → Settings → Developer settings (GitHub Apps u OAuth Apps): «Callback URL» = https://TU-SITIO/api/callback
 import {randomBytes} from 'node:crypto';
 export default async req=>{
   const id=process.env.GITHUB_CLIENT_ID;
