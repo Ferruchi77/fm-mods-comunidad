@@ -1,42 +1,47 @@
 {
-  "fm_version": "FM27",
+  "title": "3D Matchballs Megapack",
+  "card_text": "Pack gráfico gratuito para FM con +100 balones 3D, versiones de invierno, fases finales y carpetas por región",
+  "status": "publicado",
+  "categories": [
+    "dia-de-partido"
+  ],
+  "fm_versions": [
+    "FM24",
+    "FM26",
+    "FM27"
+  ],
+  "badges": [],
+  "featured": false,
+  "date": "2026-04-28",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "BabaYaga89",
       "url": "https://sortitoutsi.net/user/profile/1360216"
     }
   ],
+  "download_url": "https://sortitoutsi.net/content/66947/3d-matchballs-megapack-season-20242025",
+  "cover": "/img/covers/skin-darkflow-fm26-cover.webp",
+  "description": "Ultimate Matchball Megapack (3D Matchballs Megapack) es un paquete gráfico gratuito para Football Manager 27 (con compatibilidad declarada para FM24–FM26 en su hilo) que incorpora más de 100 balones 3D personalizados por competición, con ediciones invernales y variantes para fases eliminatorias, reorganizados en una estructura de carpetas por continentes y naciones.\n\n**Características principales**\n- Catálogo y variantes: Incluye más de 100 balones 3D en alta definición cuando es posible, diseños específicos por competición, versiones de invierno y plantillas para eliminatorias de grandes torneos, además de carpetas alternativas (`alt` / `brands`) y genéricas (`0-Generic Balls`).\n- Nueva estructura y compatibilidad: Organiza los archivos en subcarpetas por continente y país para facilitar futuras actualizaciones; en FM26–FM27 puede complementarse con los balones incluidos en el megapack de estadios de BassyBoy (con precaución ante posibles conflictos de escala reportados por usuarios con plugins de inyección de balones).\n- Mantenimiento y distribución: Proyecto gratuito de base comunitaria (con colaboraciones citadas como wfm18 y Tabellone) que exige instalación limpia para evitar conflictos con versiones anteriores.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (o FM24–FM26 según versión) y espacio suficiente para descomprimir `balls.rar` (~195 MiB en su última actualización registrada).\n\n**Instalación:**\n1. Elimina por completo la carpeta `balls` anterior antes de actualizar (instalación limpia obligatoria para evitar conflictos con la nueva jerarquía de carpetas).\n2. Extrae `balls.rar` y mueve la carpeta `balls` a: `Documents\\Sports Interactive\\Football Manager 20XX\\graphics\\` (si deseas activar variantes de `alt`/`brands`, renombra el original con `-OLD` y ajusta el nombre; en `0-Generic Balls`, renombra `config_alt.xml` a `config.xml` si aplica).\n3. Reinicia Football Manager 27 (o recarga la skin si juegas en FM24) para verificar que los balones cargan en partido.",
   "install_path": "Documents\\Sports Interactive\\Football Manager 27\\graphics",
-  "modified": "2026-11-29",
-  "updates": [
-    {
-      "version": "Actualización verano",
-      "date": "2026-07-25",
-      "note": "Actualización de verano – Balones de la temporada 2026/2027\n\n-Balones genéricos\nSe han añadido 5 variantes nuevas del modelo Adidas Tiro.\n\n- Sudáfrica: Premiership.\n\n-Europa\nUEFA: Champions League, fase de eliminación directa de la Champions League, balón alternativo de la Champions League, Europa League, Conference League, Nations League.\nBélgica: Pro League.\nInglaterra: Premier League, Premier League (versión de invierno), EFL, Carabao Cup, Enterprise Premier.\nFrancia: Ligue 1, Ligue 1 (versión de invierno), Ligue 2.\nAlemania: Bundesliga, Bundesliga (versión de invierno), 3. Liga.\nGrecia: Stoiximan Super League, Kypello Ellados (Copa de Grecia).\nItalia: Serie A, Serie B, Serie C.\nPaíses Bajos: Eredivisie, Keuken Kampioen Divisie.\nPolonia: Ekstraklasa.\nPortugal: Liga Portugal.\nEscocia: Scottish Premiership.\nEspaña: La Liga, Copa del Rey, Copa de la Reina, Supercopa de España, competiciones de la RFEF.\nTurquía: Süper Lig.\n\n-Sudamérica\nArgentina: Primera División.\n\n-Competiciones internacionales\nSe ha añadido el balón utilizado en la final de la Copa Mundial de la FIFA (también empleado en el juego durante la fase de eliminación directa).\n\nSe ha corregido la configuración del balón para la fase de eliminación directa de la Copa Mundial.\n\nSe han añadido todos los balones oficiales de la Copa Mundial de la FIFA, desde 1930 hasta 2022."
-    }
-  ],
   "install_paths": [
     {
       "version": "FM24",
       "path": "Documents\\Sports Interactive\\Football Manager 24\\graphics"
     }
   ],
-  "featured": false,
-  "date": "2026-04-28",
-  "badges": [],
-  "status": "publicado",
-  "fm_versions": [
-    "FM24",
-    "FM26",
-    "FM27"
+  "updates": [
+    {
+      "version": "Actualización verano",
+      "date": "2026-07-25",
+      "note": "Actualización de verano – Balones de la temporada 2026/2027\n\n-Balones genéricos\nSe han añadido 5 variantes nuevas del modelo Adidas Tiro.\n\n- Sudáfrica: Premiership.\n\n-Europa\nUEFA: Champions League, fase de eliminación directa de la Champions League, balón alternativo de la Champions League, Europa League, Conference League, Nations League.\nBélgica: Pro League.\nInglaterra: Premier League, Premier League (versión de invierno), EFL, Carabao Cup, Enterprise Premier.\nFrancia: Ligue 1, Ligue 1 (versión de invierno), Ligue 2.\nAlemania: Bundesliga, Bundesliga (versión de invierno), 3. Liga.\nGrecia: Stoiximan Super League, Kypello Ellados (Copa de Grecia).\nItalia: Serie A, Serie B, Serie C.\nPaíses Bajos: Eredivisie, Keuken Kampioen Divisie.\nPolonia: Ekstraklasa.\nPortugal: Liga Portugal.\nEscocia: Scottish Premiership.\nEspaña: La Liga, Copa del Rey, Copa de la Reina, Supercopa de España, competiciones de la RFEF.\nTurquía: Süper Lig.\n\n-Sudamérica\nArgentina: Primera División.\n\n-Competiciones internacionales\nSe ha añadido el balón utilizado en la final de la Copa Mundial de la FIFA (también empleado en el juego durante la fase de eliminación directa).\n\nSe ha corregido la configuración del balón para la fase de eliminación directa de la Copa Mundial.\n\nSe han añadido todos los balones oficiales de la Copa Mundial de la FIFA, desde 1930 hasta 2022."
+    },
+    {
+      "note": "¡Por fin ha llegado la primera «beta» pública!\n\nLos balones de los partidos ya no están divididos en dos hemisferios separados; ahora están modelados como un único balón completo y continuo.\n\nAlgunos balones solicitados aún no están incluidos, ya que requieren seis imágenes de referencia ortogonales del balón: frontal, trasera, izquierda, derecha, superior e inferior.\n\n¡Se recomienda encarecidamente realizar una instalación limpia!\nPor favor, elimina la carpeta de balones anterior antes de instalar esta versión; de lo contrario, podrían surgir conflictos.\n\nEsta es una versión beta pública inicial.",
+      "date": "2026-12-18",
+      "version": "Actualización 2027"
+    }
   ],
-  "cover": "/img/covers/skin-darkflow-fm26-cover.webp",
-  "download_url": "https://sortitoutsi.net/content/66947/3d-matchballs-megapack-season-20242025",
-  "title": "3D Matchballs Megapack",
-  "tags": [],
-  "card_text": "Añade más de 130 balones oficiales en 3D para cada competición, torneo internacional y partidos con condiciones de invierno.",
-  "categories": [
-    "dia-de-partido"
-  ],
-  "description": "3D Matchballs Megapack es un paquete gráfico de balones en 3D que añade más de 130 balones personalizados por competición, con versiones de invierno y diseños especiales para fases eliminatorias.\n\n**Características principales**\n- Amplia variedad de balones: Reúne más de 130 balones en 3D con diseños específicos por competición, ediciones invernales cuando corresponde y plantillas especiales para rondas eliminatorias en grandes torneos.\n- Estructura organizada: Organiza los archivos en carpetas por continentes y naciones con subcarpetas para facilitar el mantenimiento y las actualizaciones.\n- Variantes alternativas: Permite sustituir balones por opciones de carpetas alternativas o marcas renombrando archivos con -OLD o renombrando config_alt.xml a config.xml en balones genéricos.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager compatible (como FM26 o FM24); no requiere BepInEx ni plugins al tratarse de un paquete gráfico en 3D, y se recomienda borrar cualquier carpeta balls anterior antes de instalar para hacer una instalación limpia.\n\n**Instalación:**\n1. Elimina la carpeta balls antigua si tenías una versión previa instalada y extrae el archivo comprimido descargado (así como actualizaciones posteriores si aplican).\n2. Mueve la carpeta balls dentro de la ruta graphics de tu directorio de usuario de Football Manager (creando la carpeta si no existe y sobrescribiendo archivos si corresponde): Documents\\Sports Interactive\\Football Manager 20XX\\graphics\\\n3. Reinicia el juego (o recarga la apariencia en FM24) para aplicar los balones en partida."
+  "fm_version": "FM27",
+  "tags": []
 }
