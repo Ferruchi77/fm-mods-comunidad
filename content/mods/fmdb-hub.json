@@ -1,12 +1,34 @@
 {
+  "title": "FMDB Hub",
+  "card_text": "Gestiona, actualiza y aplica bases de datos personalizadas y correcciones de licencias directamente desde el interior de FM.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27",
+    "FM26"
+  ],
+  "badges": [],
+  "featured": false,
+  "date": "2026-10-29",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "FM Season Hub",
       "url": "https://x.com/FMSeasonHub"
     }
   ],
+  "download_url": "https://fmdbhub.com/plugin",
+  "cover": "/img/covers/fmdb-hub-cover.webp",
+  "description": "FMDB Hub es un plugin para Football Manager 27 en PC (Windows) que añade una tarjeta en la pantalla de inicio y un panel integrado para explorar, instalar, actualizar y eliminar bases de datos y archivos de licencia directamente dentro del juego.\n\n**Características principales**\n- Catálogo y gestión de bases de datos en partida: Muestra en la pantalla de inicio cuántas actualizaciones hay disponibles, permite buscar y filtrar paquetes por categoría o autor, indica cuáles están instalados o desactualizados y los elimina limpiamente de editor data.\n- Gestor de Licence Fix con respaldo y reversión: Aplica un Licence Fix cada vez creando copia de seguridad automática de los archivos del juego antes de modificarlos, permite revertir el cambio desde la misma pantalla y dirige archivos específicos a la carpeta de base de datos correspondiente cuando así lo requiere el paquete.\n- Selección de archivos opcionales e idioma: Presenta los archivos opcionales desmarcados por defecto en una ventana dedicada para añadirlos o quitarlos cuando quieras sin instalar extras por accidente, adaptándose al idioma del juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 para PC (Windows) y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego (ejecutado una vez para generar sus carpetas).\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en tu carpeta de Football Manager 27 y haber abierto el juego al menos una vez.\n2. Descarga y extrae el archivo .zip del plugin y copia la carpeta FMDBHub dentro de: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27 para ver la tarjeta de FMDB Hub en la pantalla de inicio y administrar bases de datos, opcionales o Licence Fix desde su panel.",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
-  "modified": "2026-12-12",
+  "install_paths": [
+    {
+      "version": "FM26",
+      "path": "\\Steam\\steamapps\\common\\Football Manager 26\\BepInEx\\plugins"
+    }
+  ],
   "updates": [
     {
       "date": "2026-11-02",
@@ -23,27 +45,5 @@
       "note": "Actualizado para la version de FM27.2.0",
       "date": "2026-12-09"
     }
-  ],
-  "install_paths": [
-    {
-      "version": "FM26",
-      "path": "\\Steam\\steamapps\\common\\Football Manager 26\\BepInEx\\plugins"
-    }
-  ],
-  "featured": false,
-  "date": "2026-10-29",
-  "badges": [],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27",
-    "FM26"
-  ],
-  "cover": "/img/covers/fmdb-hub-cover.webp",
-  "download_url": "https://fmdbhub.com/plugin",
-  "title": "FMDB Hub",
-  "card_text": "Gestiona, actualiza y aplica bases de datos personalizadas y correcciones de licencias directamente desde el interior de FM.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "FMDB Hub es un plugin para Football Manager 27 en PC (Windows) que añade una tarjeta en la pantalla de inicio y un panel integrado para explorar, instalar, actualizar y eliminar bases de datos y archivos de licencia directamente dentro del juego.\n\n**Características principales**\n- Catálogo y gestión de bases de datos en partida: Muestra en la pantalla de inicio cuántas actualizaciones hay disponibles, permite buscar y filtrar paquetes por categoría o autor, indica cuáles están instalados o desactualizados y los elimina limpiamente de editor data.\n- Gestor de Licence Fix con respaldo y reversión: Aplica un Licence Fix cada vez creando copia de seguridad automática de los archivos del juego antes de modificarlos, permite revertir el cambio desde la misma pantalla y dirige archivos específicos a la carpeta de base de datos correspondiente cuando así lo requiere el paquete.\n- Selección de archivos opcionales e idioma: Presenta los archivos opcionales desmarcados por defecto en una ventana dedicada para añadirlos o quitarlos cuando quieras sin instalar extras por accidente, adaptándose al idioma del juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 para PC (Windows) y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego (ejecutado una vez para generar sus carpetas).\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) en tu carpeta de Football Manager 27 y haber abierto el juego al menos una vez.\n2. Descarga y extrae el archivo .zip del plugin y copia la carpeta FMDBHub dentro de: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia Football Manager 27 para ver la tarjeta de FMDB Hub en la pantalla de inicio y administrar bases de datos, opcionales o Licence Fix desde su panel."
+  ]
 }
