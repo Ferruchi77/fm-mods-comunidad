@@ -1,30 +1,30 @@
 {
+  "title": "Socks Mod",
+  "card_text": "Plugin para FM27 que permite personalizar la altura de las medias y el uso de mallas de compresión de forma individual para cada jugador.",
+  "status": "publicado",
+  "categories": [
+    "bases-de-datos"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-13",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "komet",
       "url": "https://x.com/kometTM"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://www.patreon.com/KometTM/posts/football-manager-175217219",
+  "cover": "/img/covers/socks-mod-cover-fc820bbb.webp",
+  "description": "KometTM Socks Mod es un plugin para Football Manager 27 que permite ajustar individualmente la altura de las medias y el uso de mallas térmicas en las piernas durante los partidos.\n\n**Características principales**\n- Altura de medias por jugador: Permite bajar, subir o dejar en punto intermedio la altura de las medias de cada futbolista de los equipos local o visitante mediante un deslizador visible en tiempo real, partiendo de la altura normal de Football Manager 27.\n- Compatibilidad visual y tonos de piel: Funciona con cualquier equipación y diseño de medias adaptando el patrón a la altura elegida, con piernas modeladas y ajustadas al tono de piel de cada jugador.\n- Mallas y guardado automático: Permite activar o desactivar las mallas de pierna por jugador o dejarlo en automático, guardando los cambios automáticamente entre partidos (el menú se abre pulsando U únicamente durante los partidos).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (IL2CPP) instalado previamente.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) para Football Manager 27.\n2. Arrastra la carpeta KometSocks dentro de tu carpeta de plugins: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia un partido, pulsa U para abrir el menú de ambos equipos y ajusta la altura de medias o las mallas de cada jugador.",
   "updates": [
     {
       "date": "2026-11-17",
       "version": "V.1.6.1",
       "note": "Actualizado a la versión FM27.1.0"
     }
-  ],
-  "featured": false,
-  "date": "2026-11-13",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/socks-mod-cover-fc820bbb.webp",
-  "download_url": "https://www.patreon.com/KometTM/posts/football-manager-175217219",
-  "title": "Socks Mod",
-  "card_text": "Plugin para FM27 que permite personalizar la altura de las medias y el uso de mallas de compresión de forma individual para cada jugador.",
-  "categories": [
-    "bases-de-datos"
-  ],
-  "description": "KometTM Socks Mod es un plugin para Football Manager 27 que permite ajustar individualmente la altura de las medias y el uso de mallas térmicas en las piernas durante los partidos.\n\n**Características principales**\n- Altura de medias por jugador: Permite bajar, subir o dejar en punto intermedio la altura de las medias de cada futbolista de los equipos local o visitante mediante un deslizador visible en tiempo real, partiendo de la altura normal de Football Manager 27.\n- Compatibilidad visual y tonos de piel: Funciona con cualquier equipación y diseño de medias adaptando el patrón a la altura elegida, con piernas modeladas y ajustadas al tono de piel de cada jugador.\n- Mallas y guardado automático: Permite activar o desactivar las mallas de pierna por jugador o dejarlo en automático, guardando los cambios automáticamente entre partidos (el menú se abre pulsando U únicamente durante los partidos).\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y BepInEx 6 (IL2CPP) instalado previamente.\n\n**Instalación:**\n1. Asegúrate de tener instalado BepInEx 6 (IL2CPP) para Football Manager 27.\n2. Arrastra la carpeta KometSocks dentro de tu carpeta de plugins: Football Manager 27\\BepInEx\\plugins\\\n3. Inicia un partido, pulsa U para abrir el menú de ambos equipos y ajusta la altura de medias o las mallas de cada jugador."
+  ]
 }
