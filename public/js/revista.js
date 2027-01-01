@@ -33,8 +33,10 @@ function tilt(c){
 /* Tarjetas: fechas, corazón e inclinación */
 $$('.card[data-slug]').forEach(c=>{const cb=$('.cb',c),cf=$('.cf',c);if(!cb||!cf||$('.rv-dates',c))return;
  const t=$('time[data-pre]',cf),d=el('div','rv-dates');
- d.append(el('span','',`<small>${T.made}</small> ${fecha(c.dataset.nw)}`),el('span','',`<small>${T.upd}</small> ${t?fecha(t.getAttribute('datetime')):'—'}`));
- cb.insertBefore(d,cf);
+ const parts=[];
+  if(c.dataset.nw)parts.push(el('span','',`<small>${T.made}</small> ${fecha(c.dataset.nw)}`));
+  if(t)parts.push(el('span','',`<small>${T.upd}</small> ${fecha(t.getAttribute('datetime'))}`));
+  if(parts.length){d.append(...parts);cb.insertBefore(d,cf)}
  const h=el('button','rv-heart',HEART);h.type='button';h.setAttribute('aria-label',T.fav);h.setAttribute('aria-pressed',read().includes(c.dataset.slug));
  h.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=c.dataset.slug,f=read(),on=!f.includes(id);write(on?[...f,id]:f.filter(x=>x!==id));h.classList.toggle('pop',on);
   $$(`.card[data-slug="${id}"]`).forEach(x=>{x.classList.toggle('is-fav',on);$('.rv-heart',x)?.setAttribute('aria-pressed',on)});
