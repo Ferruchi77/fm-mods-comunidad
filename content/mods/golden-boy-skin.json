@@ -1,12 +1,36 @@
 {
-  "instructions": "Cierra FM27.\nEn Steam, haz clic con el botón derecho en Football Manager 27 y selecciona Gestionar > Explorar archivos locales.\nAbre la ruta: fm_Data\\StreamingAssets\\aa\\StandaloneWindows64\nHaz una copia de seguridad de los 9 archivos indicados en el archivo README y guárdala en una carpeta fuera del directorio del juego.\nCopia los 9 archivos que se encuentran en la carpeta «1 Game Files» dentro de la carpeta del juego y confirma la sustitución de los archivos existentes.\nInicia FM27.",
+  "title": "Golden Boy Skin",
+  "card_text": "Diseño elegante en negro, gris oscuro y dorado con perfiles rediseñados y soporte integrado para fotos de estadios y ciudades.",
+  "status": "publicado",
+  "categories": [
+    "skins"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-01",
+  "modified": "2027-01-01",
   "authors": [
     {
       "ref": "steven"
     }
   ],
+  "download_url": "https://sortitoutsi.net/content/78125/golden-boy-skin-for-fm27-by-bifi93",
+  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/EuofzIapbxvFrWp4jbhzwAvoY6DDSNLVG1J2p5Q7.png",
+  "screenshots": [
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/nEb4bdAShe8kT2wLZjRgwLiWanUBIk3MWKuBdnVk.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/QNMSz5P0giYTItiQ9c4mZN9nnoDye1Sc9XopKe0a.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/nUaCJGuM9e2yFeXopsAVwmllOgEO5Jth2w2eQDtA.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/xhSOKuUss2QekvC5bBzwmxUiTXY4SiLncMKKGJNC.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/hM4Tcbh4wTzeyvLwa8HxgU9gCscCMGME6AAeeVEP.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/XGdARNJUeIfOaLPd7XC8vM2msnueKgGY1ePNfkqw.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/zxPK7WrjQFhf6hFLKgUDIUQt5BcKn9t8NULNKSnb.jpg",
+    "https://sortitoutsi.b-cdn.net/uploads/media_2026/MjMcINa9d5aqswr0bza91cRtz029waDWyHVP3UIM.jpg"
+  ],
+  "description": "Golden Boy Skin es un rediseño visual gratuito para Football Manager 27 en Windows (con variantes Gold y Club Colours) que sustituye archivos del juego base para aplicar paneles oscuros translúcidos, acentos dorados o colores del club gestionado, y nuevas vistas de jugador, club, cuerpo técnico, ojeo, ruedas de prensa y procesamiento.\n\n**Características principales**\n- Dos variantes con cambio en partida: Incluye la edición Gold (estética gris oscuro, negro y dorado sin instalador) y Club Colours (adapta acentos, cabeceras, barra superior y marcos a los colores del club con legibilidad preservada, alternables en cualquier momento con `F8` para colores del club y `F7` para dorado, o teclas configurables en el instalador).\n- Pantallas y tarjetas rediseñadas: Incorpora retratos de jugadores en pizarra táctica y vista de partido, perfil de jugador ajustado a escalas Grande y Mediana con dorsal en cabecera, ficha de empleados con estilo táctico y licencia, resumen de club con foto de ciudad y estadio, panel de ojeo con tarjetas amplias, vitrina de trofeos, sala de prensa y pantalla de procesamiento con clasificación y próximos rivales.\n- Integración gráfica y mantenimiento: Soporta imágenes opcionales de estadios, ciudades y trofeos (con corrección de `config.xml` para estadios en las últimas compilaciones) y adapta las nuevas tablas de historial y atributos de empleados introducidas por el juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Steam para Windows 10 u 11 (otras tiendas y resoluciones inferiores a 2560 × 1440 no están validadas; no se selecciona en Preferencias al reemplazar archivos del juego), además de BepInEx y el plugin correspondiente en la variante Club Colours.\n\n**Instalación:**\n1. En la variante **Gold**, cierra Football Manager 27, haz copia de seguridad de los 10 archivos originales indicados en el README, sustitúyelos por los contenidos en `1 Game Files` y abre el juego (si actualizas tras un parche del juego, verifica primero la integridad en Steam para renovar la copia de seguridad y copia el nuevo `config.xml` en la carpeta de estadios).\n2. En la variante **Club Colours**, cierra Football Manager 27, ejecuta `Golden-Boy-Club-Colours-Setup.exe` (permitiendo la ejecución si Windows muestra aviso por falta de firma), elige la pantalla de inicio e instala para que el asistente respalde los archivos originales y configure BepInEx junto al plugin.\n3. Inicia Football Manager 27 (el primer arranque con BepInEx puede tardar unos minutos) y, si es necesario, copia el nuevo `config.xml` en la carpeta de estadios para mostrar las fotografías; para revertir, utiliza la opción de desinstalación del asistente o restaura tu copia de seguridad.\n",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 26\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64",
-  "modified": "2026-12-11",
+  "instructions": "Cierra FM27.\nEn Steam, haz clic con el botón derecho en Football Manager 27 y selecciona Gestionar > Explorar archivos locales.\nAbre la ruta: fm_Data\\StreamingAssets\\aa\\StandaloneWindows64\nHaz una copia de seguridad de los 9 archivos indicados en el archivo README y guárdala en una carpeta fuera del directorio del juego.\nCopia los 9 archivos que se encuentran en la carpeta «1 Game Files» dentro de la carpeta del juego y confirma la sustitución de los archivos existentes.\nInicia FM27.",
   "updates": [
     {
       "version": "V.1.0.1",
@@ -57,26 +81,11 @@
       "note": "• Creado para FM 27.2.0 (los 10 archivos del juego han sido reconstruidos)\n• Corregido: la pantalla anterior se veía a través del fondo\n• Tarjetas con efecto de cristal para los jugadores en la pizarra táctica\n• Nueva tabla de estadísticas de carrera y cuadros de atributos del personal técnico, adaptados a los colores de la interfaz (skin)",
       "date": "2026-12-11",
       "version": "V.1.0.10"
+    },
+    {
+      "note": "- Creado para Football Manager 27, versión 27.2.1. La actualización de FM reemplazó uno de los 10 archivos del juego, lo que provocó que gran parte de la interfaz (skin) desapareciera.\n- Corregido: las fotos de los estadios no se mostraban en las versiones 1.0.9 y 1.0.10 debido a un archivo «config.xml» dañado en la carpeta «2 Stadium Photos». Por favor, copia el nuevo archivo «config.xml» en tu carpeta «Stadiums».",
+      "version": "V.1.0.11",
+      "date": "2026-12-17"
     }
-  ],
-  "screenshots": [
-    "/img/covers/golden-boy-skin-s1.webp",
-    "/img/covers/golden-boy-skin-s2.webp",
-    "/img/covers/golden-boy-skin-s3.webp",
-    "/img/covers/golden-boy-skin-s4.webp"
-  ],
-  "featured": false,
-  "date": "2026-11-01",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/golden-boy-skin-cover.webp",
-  "download_url": "https://sortitoutsi.net/content/78125/golden-boy-skin-for-fm27-by-bifi93",
-  "title": "Golden Boy Skin",
-  "card_text": "Diseño elegante en negro, gris oscuro y dorado con perfiles rediseñados y soporte integrado para fotos de estadios y ciudades.",
-  "categories": [
-    "skins"
-  ],
-  "description": "Golden Boy Skin for FM27 es una skin gratuita para Football Manager 27 en Windows que reemplaza archivos del juego para aplicar una estética en gris oscuro, negro y dorado, y rediseña las pantallas principales de gestión, partidos y perfiles.\n\n**Características principales**\n- Estética y pantallas de gestión: Elimina los tonos azules por defecto a favor de un diseño en gris oscuro, negro y dorado, con barras superiores degradadas, cabeceras en tarjetas oscuras translúcidas, nueva vista general de club (con directiva, rivales, economía, estadio y ciudad), vitrina de trofeos, sala de prensa y pantalla de procesado personalizada.\n- Perfiles de jugador y cuerpo técnico: Reorganiza el perfil de jugador (adaptado a escalas Large y Medium con dorsal, contrato, estadísticas de las últimas tres temporadas y perfil), añade vistas emergentes con posiciones y muestra los atributos de empleados como números junto a su perfil táctico y de formación.\n- Táctica, partido y pantalla de inicio: Amplía el tablero táctico con césped rayado y retratos en táctica y partido, permite elegir entre tres pantallas de inicio (Harry Kane / Golden Boy, solo trofeo dorado o el menú original) y admite packs gráficos opcionales de estadios, ciudades y trofeos.\n\n**Compatibilidad e instalación**\nCompatibilidad: Diseñado y probado para Football Manager 27 (versión 27.1.1) en Windows (Steam, a 2560 x 1440 con escalas Large y Medium); no se selecciona desde Preferencias, sino que sobrescribe archivos del juego.\n**Instalación:**\n1. Cierra el juego, extrae el .zip y haz una copia de seguridad externa de los 10 archivos indicados en el README dentro de Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64.\n2. Copia los 10 archivos de 1 Game Files en esa misma carpeta confirmando el reemplazo (y, si deseas cambiar la pantalla de inicio, copia el archivo correspondiente de 5 Start Screen o restaura ui-mainmenu-assets_assets_all.bundle).\n3. Inicia Football Manager 27; para packs gráficos opcionales, crea exactamente las carpetas Stadiums, Trophies y Cities dentro de Documents\\Sports Interactive\\Football Manager 27\\graphics (o en la ruta de OneDrive\\Documents si aplica) y ejecuta los scripts .bat incluidos tras colocar las imágenes correspondientes."
+  ]
 }
