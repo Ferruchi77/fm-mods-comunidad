@@ -18,7 +18,7 @@
     }
   ],
   "download_url": "https://www.fmscout.com/a-heffem-skin-fm27.html",
-  "cover": "https://fmshots.com/images/2026/12/15/fmscout-imagef944aac26c68ddc3.png",
+  "cover": "/img/covers/heffem-skin-cover-d39d8d56.webp",
   "screenshots": [
     "/img/covers/heffem-skin-s1-7fb980d3.webp",
     "/img/covers/heffem-skin-s2-8e1cc3d6.webp",
@@ -27,9 +27,9 @@
     "/img/covers/heffem-skin-s5-d5594ce8.webp",
     "/img/covers/heffem-skin-s6-848af9c3.webp",
     "/img/covers/heffem-skin-s7-c5d2cb30.webp",
-    "https://fmshots.com/images/2026/12/29/match-big-crests-fmscout5b0bd2051e79b695.gif",
-    "https://fmshots.com/images/2026/12/29/match-big-crests-fmscout5b0bd2051e79b695.gif",
-    "https://fmshots.com/images/2026/12/29/match-line-fmscout1ef287286c2306fd.gif"
+    "/img/covers/heffem-skin-s8-03900774.webp",
+    "/img/covers/heffem-skin-s9-03900774.webp",
+    "/img/covers/heffem-skin-s10-b22d0c30.webp"
   ],
   "description": "Heffem Skin para Football Manager 27 es una skin y complemento de interfaz reconstruido desde cero para Windows (Steam y Game Pass / Xbox app) y en fase beta para macOS (Apple Silicon), que rediseña pantallas clave (jugador, club, Portal, tácticas, finanzas y partidos), ofrece temas claro, oscuro y del club, incorpora gráficos de partido estilo retransmisión TV y permite ajustar todas sus opciones en tiempo real desde el juego.\n\n**Características principales**\n- Gráficos de partido, sorteos y pantallas rediseñadas: Añade estilos de retransmisión televisiva en partido (Poster, Big Crests y Line, o la propia del juego, además de respetar mods de marcador previos), ventana de resumen tras resultado instantáneo, sorteos coperos en 3D con cuatro puestas en escena, cuadros de copa interactivos, Data Hub de seis pestañas, palmarés con trofeos, ruedas de prensa integradas en la bandeja de entrada, finanzas con puntuación sobre 100, agenda y comparador al arrastrar jugadores en tácticas.\n- Opciones en partida, personalización y rendimiento: Permite configurar temas (Navy, Charcoal, Light y Club), escalas de atributos, calificaciones (estrellas, puntos o letras F-S), porcentajes de condición/forma/fatiga, barra lateral colapsable, búsqueda avanzada de jugadores y cuerpo técnico, elogio/crítica grupal en entrenamiento, detección de packs gráficos (caras, escudos, estadios y trofeos), textos en español, alemán, italiano, portugués y árabe corregido, actualizaciones automáticas y mejoras de fluidez en Windows (con opción experimental de precarga de páginas que puede desactivarse en F1 > Ayuda).\n- Compatibilidad y limitaciones: Funciona junto a otros mods de Heffem (Front Office, Friendlies, Academy Manager y Nations Draw) con accesos en la barra lateral, no es compatible con instalar varias skins a la vez ni con YoshiAlfie's UI Tweaks, y cada versión corresponde a una compilación concreta del juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam o Game Pass / Xbox app) o macOS con Apple Silicon (beta; BepInEx incluido en el paquete), con el juego cerrado durante la instalación.\n\n**Instalación:**\n1. Cierra Football Manager 27 por completo.\n2. En Windows, ejecuta Heffem-Skin-Setup.exe aceptando el aviso de administrador si el juego está en Program Files (o, si usas Steam y prefieres instalación manual en FM 27.2.1, extrae el ZIP y copia el contenido de su carpeta Football Manager 27 en la carpeta local del juego); en macOS Apple Silicon, utiliza el paquete beta correspondiente.\n3. Inicia Football Manager 27, selecciona la skin HEFFEM en Preferencias si no está activa y ajusta sus opciones en vivo con F1 (fn + F1 en Mac) o desde el final de la barra lateral.",
   "updates": [
