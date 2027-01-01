@@ -21,16 +21,16 @@
     }
   ],
   "download_url": "https://www.fmscout.com/a-academy-manager-fm27-mod.html",
-  "cover": "https://www.fmscout.com/assets/downloads/fm27/academy-manager-fm27-mod.png",
+  "cover": "/img/covers/heffem-academy-manager-cover-60de8fe2.webp",
   "screenshots": [
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142836eab78867c661e06c.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1436125a35f3d851a2090f.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-14285893dedba36aea4bae.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142906078804da67f82996.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142918f78129eaaae7e02f.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1428519ecf01d70691f1a3.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142925ec82c951b8ee0e96.png",
-    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1429339e8011f6027e70a6.png"
+    "/img/covers/heffem-academy-manager-s1-d123df54.webp",
+    "/img/covers/heffem-academy-manager-s2-c39e56ac.webp",
+    "/img/covers/heffem-academy-manager-s3-650f243e.webp",
+    "/img/covers/heffem-academy-manager-s4-71bcf867.webp",
+    "/img/covers/heffem-academy-manager-s5-c1143d71.webp",
+    "/img/covers/heffem-academy-manager-s6-1fb91315.webp",
+    "/img/covers/heffem-academy-manager-s7-1d5b7c31.webp",
+    "/img/covers/heffem-academy-manager-s8-629939bb.webp"
   ],
   "description": "Heffem Academy Manager es un mod gratuito para Football Manager 27 en Windows (Steam y Game Pass) y macOS (Apple Silicon) que permite captar futbolistas desde los 9 años y desarrollarlos durante siete temporadas (de sub-10 a sub-16) hasta integrarse en la camada juvenil real del club, con soporte para partidas en solitario y multijugador.\n\n**Características principales**\n- Captación, redes y desarrollo: Incorpora ojeo mensual, jornadas de pruebas, academias asociadas de hasta cuatro niveles (con mapa y panel de salidas), ligas juveniles y torneos con clasificación y goleadores, evaluaciones de F a S frente al primer equipo, programas individuales, pruebas de posición, capitanes por generación y decisiones delegables al responsable juvenil.\n- Vida extradeportiva, vínculos y prestigio: Añade moral, morriña, lesiones, escuela, agentes, negociaciones familiares, amistades y rivalidades, aprendizaje de idioma y nacionalidad, hijos del mánager (o de leyendas y jugadores del club), centro de formación con unidades y prestigio hasta nivel 4, impacto gradual en el rating juvenil del país, pestaña de sucesión, contabilidad del centro, cronología vital y museo/archivo de promociones.\n- Dificultad, multijugador, idiomas y mantenimiento: Permite ajustar talento juvenil, captación e impacto nacional en cualquier momento, funciona en multijugador en Windows sincronizado por el anfitrión (con la misma versión en todos los clientes; sin soporte online en Mac por ahora), se abre desde el Portal, la barra lateral con Heffem Skin o `F7` (`fn + F7` en Mac), soporta 14 idiomas y conserva los datos de la academia en el equipo con actualización automática.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam o Game Pass / Xbox app) o macOS con Apple Silicon (M1 o superior; no compatible con Macs Intel ni con multijugador en línea en Mac), con cargador de mods BepInEx gestionado por el instalador o el paquete correspondiente.\n\n**Instalación:**\n1. En Windows (con Football Manager 27 cerrado), extrae el ZIP, ejecuta el instalador (o usa la instalación manual si lo prefieres), marca el mod, elige su tecla de acceso y haz clic en Aplicar aceptando el aviso de administrador si el juego está en `Program Files`; en el primer arranque con mods espera de 1 a 3 minutos.\n2. En macOS Apple Silicon (con el juego cerrado), descomprime el paquete de Mac, haz clic derecho en `Install Academy.command` > Abrir para instalar el cargador y el mod y copiar la opción de lanzamiento al portapapeles, pégala en Steam (Propiedades > General > Opciones de lanzamiento) y lanza el juego desde Steam.\n3. Carga una partida (nueva o existente) y abre la academia desde el Portal, la barra lateral (con Heffem Skin) o pulsando `F7` (`fn + F7` en Mac).\n",
   "updates": [
