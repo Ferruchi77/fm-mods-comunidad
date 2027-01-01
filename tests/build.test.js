@@ -33,7 +33,10 @@ test('sitemap con hreflang, calidad.json y service worker versionado',()=>{
 test('las portadas locales de las fichas existen en disco',()=>{
   for(const s of slugs){const c=JSON.parse(fs.readFileSync(`content/mods/${s}.json`,'utf8')).cover;if(c&&c.startsWith('/img/'))assert.ok(fs.existsSync(p.join('public',c)),`${s}: falta ${c}`)}});
 test('las tarjetas con portada local usan srcset 320/640',()=>{
-  const h=rd('index.html');assert.match(h,/srcset="\/img\/uploads\/df11-faces-320\.webp 320w, \/img\/uploads\/df11-faces-640\.webp 640w, \/img\/uploads\/df11-faces\.webp 740w"/)});
+  // La ruta se lee de la ficha (no se fija a mano): si la portada se mueve o se sustituye, el test sigue valiendo.
+  const h=rd('index.html');const cover=JSON.parse(fs.readFileSync('content/mods/megapack-de-caras-df11.json','utf8')).cover;
+  const base=cover.replace(/\.webp$/,'');
+  assert.ok(h.includes(`srcset="${base}-320.webp 320w, ${base}-640.webp 640w, ${cover} ${wW(cover.slice(1))}w"`),`srcset de ${cover}`)});
 test('netlify.toml: salta builds sin cambios publicables y no despliega previews',()=>{
   const t=fs.readFileSync('netlify.toml','utf8');
   assert.match(t,/ignore = "git diff --quiet \$CACHED_COMMIT_REF \$COMMIT_REF -- content/);
