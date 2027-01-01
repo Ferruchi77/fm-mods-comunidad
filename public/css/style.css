@@ -648,9 +648,6 @@ body.rv-mod .det aside>*{margin:0;order:6}body.rv-mod .det aside>.dlbox{order:1}
 .fm-preview{padding-bottom:20px}
 /* inclinación y raya de luz en diagonal */
 .card{position:relative;overflow:hidden;transition:box-shadow .25s,border-color .2s}.card:hover{transform:none;will-change:transform;box-shadow:0 18px 36px #0006}
-.rv-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#ffffff3d 50%,transparent 60%);transform:translateX(-110%)}
-.card:hover .rv-shine{transform:translateX(110%);transition:transform .7s ease}
-
 /* ---------- V3.19 · mejoras de interfaz (auditoría) ---------- */
 /* Movimiento reducido: ninguna animación decorativa infinita */
 @media(prefers-reduced-motion:reduce){.donate,.rv-num{animation:none!important}.rv-cover>img.on{animation:none!important}}
@@ -749,3 +746,24 @@ main button,main select,main a.btn,a.pill{min-height:40px}
 .nv-jump a,.catlinks a{padding-block:9px}
 @media(max-width:700px){.selects .vsel:has(#price){grid-column:1/-1}}
 @media(pointer:coarse){.card .rv-heart,.rv-bar button,body.rv-mod #pt-pause{width:44px;height:44px}.rv-bar button{width:auto}.resline .rv-favtab,.rv-cover button,main a.pill{min-height:44px}.nv-jump a{padding-block:11px}}
+
+/* ---------- 20. Movimiento con sentido y cabeceras compactas ---------- */
+.home-find{position:relative;z-index:5;margin-top:0;margin-bottom:18px}
+.rv-dates{grid-template-columns:1fr}
+.rv-dates small{display:inline}
+.rv-num{animation:rv-ring 2s 3!important}
+#nv-load{display:flex;margin:20px auto 0;min-width:220px}
+@media(max-width:600px){
+  .rv-in{padding-block:24px}
+  .rv-in .byline{gap:2px 8px;font-size:.88rem}.rv-in .byline strong{font-size:1rem}
+  .rv-in .byline time{margin-left:0}
+  .rv-in .byline .upd{margin-left:0;padding:0;border:0;background:none}
+  .rv-in .rv-ver.en-upd{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .det .shot,.rv-cover{view-transition-name:portada}
+  .rv-heart.pop svg{animation:latido .45s ease-out}
+  @keyframes latido{35%{scale:1.4}65%{scale:.9}}
+}
+.nv-later{display:none!important}

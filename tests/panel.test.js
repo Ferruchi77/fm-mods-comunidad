@@ -11,3 +11,6 @@ test('panel: cuenta usos de cada categoría y detecta referencias rotas',()=>{
   assert.deepEqual(u.filas.map(x=>x.n),[1,0]);assert.deepEqual(u.rotas,['borrada'])});
 test('panel: la etiqueta de estado sale del final del resumen, no del título',()=>{
   assert.match(fs.readFileSync('public/admin/ui.js','utf8'),/split\(' · '\)\.pop\(\)/)});
+test('panel: las tres pantallas cargan el tema y estadísticas tiene buscador y pestañas por teclado',()=>{
+  for(const f of ['index','panel','estadisticas'])assert.match(fs.readFileSync(`public/admin/${f}.html`,'utf8'),/src="\/admin\/tema\.js"/,f);
+  const h=fs.readFileSync('public/admin/estadisticas.html','utf8');for(const re of [/type="search"/,/ArrowRight/,/role="tabpanel"/])assert.match(h,re)});

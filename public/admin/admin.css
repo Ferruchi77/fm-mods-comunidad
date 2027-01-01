@@ -61,3 +61,7 @@ html body *:not(#fm-x):not(code):not(pre):not(.fmr-ta):not(.fmr-em){font-family:
 .fms-grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .fms-grid figcaption{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px}
 .fms-help{margin:10px 0 0;color:#6b7280;font-size:13px}
+/* Modo oscuro del editor (ver tema.js) */
+.fm-tema{position:fixed;right:14px;bottom:62px;z-index:30;min-height:36px;padding:0 14px;border:1px solid #6b7280;border-radius:999px;background:#fff;color:#1f2937;font:600 13px system-ui,sans-serif;cursor:pointer}
+html[data-theme=dark]{filter:invert(.9) hue-rotate(180deg);background:#fff;min-height:100%}
+html[data-theme=dark] :is(img,video,iframe,.fmr-sw,.fmr-col){filter:invert(1) hue-rotate(180deg)}

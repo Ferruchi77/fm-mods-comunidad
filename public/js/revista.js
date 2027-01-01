@@ -17,29 +17,33 @@ const HEART='<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColo
 
 /* Inclinación fluida: se interpola en cada fotograma, sin transiciones CSS que vayan por detrás del ratón */
 function tilt(c){
- const s=el('span','rv-shine');s.setAttribute('aria-hidden','true');c.append(s);
  let r,tx=0,ty=0,tl=0,x=0,y=0,l=0,raf=0;
  const step=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;l+=(tl-l)*.18;
   const rest=!tl&&Math.abs(x)+Math.abs(y)+Math.abs(l)<.05;
   c.style.transform=rest?'':`perspective(900px) translateY(${l.toFixed(2)}px) rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`;
   raf=rest||Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tl-l)<.02?0:requestAnimationFrame(step)};
  const go=()=>{if(!raf)raf=requestAnimationFrame(step)};
- c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;r=c.getBoundingClientRect();tl=-6;go()});
+ c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;r=c.getBoundingClientRect();tl=-3;go()});
  c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!r)return;r=r||c.getBoundingClientRect();
-  ty=((e.clientX-r.left)/r.width-.5)*9;tx=(.5-(e.clientY-r.top)/r.height)*9;go()});
+  ty=((e.clientX-r.left)/r.width-.5)*4;tx=(.5-(e.clientY-r.top)/r.height)*4;go()});
  c.addEventListener('pointerleave',()=>{tx=ty=tl=0;r=null;go()})}
 
 /* Tarjetas: fechas, corazón e inclinación */
 $$('.card[data-slug]').forEach(c=>{const cb=$('.cb',c),cf=$('.cf',c);if(!cb||!cf||$('.rv-dates',c))return;
  const t=$('time[data-pre]',cf),d=el('div','rv-dates');
- d.append(el('span','',`<small>${T.pub}</small>${fecha(c.dataset.nw)}`),el('span','',`<small>${T.upd}</small>${t?fecha(t.getAttribute('datetime')):'—'}`));
+ d.append(el('span','',`<small>${t?T.upd:T.pub}</small> ${fecha(t?t.getAttribute('datetime'):c.dataset.nw)}`));
  cb.insertBefore(d,cf);
  const h=el('button','rv-heart',HEART);h.type='button';h.setAttribute('aria-label',T.fav);h.setAttribute('aria-pressed',read().includes(c.dataset.slug));
- h.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=c.dataset.slug,f=read(),on=!f.includes(id);write(on?[...f,id]:f.filter(x=>x!==id));
+ h.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=c.dataset.slug,f=read(),on=!f.includes(id);write(on?[...f,id]:f.filter(x=>x!==id));h.classList.toggle('pop',on);
   $$(`.card[data-slug="${id}"]`).forEach(x=>{x.classList.toggle('is-fav',on);$('.rv-heart',x)?.setAttribute('aria-pressed',on)});
   const s=$('#show');if(s&&s.value==='favs')s.dispatchEvent(new Event('change'))});
  c.append(h);tilt(c);
 });
+
+/* La portada de la tarjeta pulsada se convierte en la cabecera de la ficha (View Transitions) */
+const morph=(ph,cover)=>{$$('.card .ph').forEach(x=>x.style.viewTransitionName='');if(ph)ph.style.viewTransitionName='portada';const h=$('.rv-cover');if(h)h.style.viewTransitionName=cover};
+document.addEventListener('click',e=>{const a=e.target.closest('.card-link');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)morph($('.ph',a.closest('.card')),'none')});
+addEventListener('pageshow',e=>{if(e.persisted)morph(null,'')});
 
 /* Catálogo: botón directo de favoritos */
 const show=$('#show');
@@ -62,7 +66,7 @@ if(det){
  const slides=srcs.map((s,i)=>{const im=new Image();im.alt='';im.className=i?'':'on';if(i)im.dataset.src=s;else im.src=s;hero.append(im);return im});
  [$('.crumb',wrap),$('.bd',wrap),$('h1',wrap),$('.byline',wrap)].forEach(n=>n&&inner.append(n));
  const ver=($('.upd',inner)?.textContent.match(/\(([^()]+)\)\s*$/)||[])[1];
- if(ver)inner.append(el('p','rv-ver',`${T.ver} <b></b>`)),$('.rv-ver b',inner).textContent=ver;
+ if(ver)inner.append(el('p','rv-ver',`${T.ver} <b></b>`)),$('.rv-ver b',inner).textContent=ver,$('.rv-ver',inner).classList.toggle('en-upd',!!$('.upd',inner)?.textContent.includes(ver));
  const dl=$('.dlbox [data-dlc]'),host=$('.dlbox .dlhost')?.textContent.trim()||'';
  const bigBtn=()=>{const b=el('button','btn primary big');b.type='button';b.textContent=dl.textContent;b.addEventListener('click',()=>dl.click());return b};
  if(dl){inner.append(bigBtn(),el('small','rv-host'));$('.rv-host',inner).textContent=host}
@@ -118,7 +122,7 @@ if(det){
    out.textContent='';
    (paths.length?[...new Set(paths)]:['']).forEach(p=>{const pr=el('div','pr'),code=el('code','path'),btn=el('button','btn');btn.type='button';code.textContent=p||T.na;btn.disabled=!p;
     btn.textContent=p?(es?'Copiar ruta':'Copy path')+(ver?' · '+ver:''):T.na;
-    btn.addEventListener('click',()=>navigator.clipboard?.writeText(p).then(()=>{btn.textContent='✓ '+(es?'Copiada':'Copied')},()=>{}));
+    btn.addEventListener('click',()=>navigator.clipboard?.writeText(p).then(()=>{code.classList.remove('flash');void code.offsetWidth;code.classList.add('flash');btn.textContent='✓ '+(es?'Copiada':'Copied')},()=>{}));
     pr.append(code,btn);out.append(pr)})};
   const group=(items,on,pick)=>{const g=el('div','rv-stores');items.forEach(([label,val])=>{const b=el('button','');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',val===on);
    b.addEventListener('click',()=>{$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));pick(val);paint()});g.append(b)});return g};
