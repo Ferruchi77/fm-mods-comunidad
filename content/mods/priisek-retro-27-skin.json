@@ -1,12 +1,33 @@
 {
+  "title": "Priisek Retro 27 Skin",
+  "card_text": "Skin retro para Football Manager 27 centrada en la claridad visual, con fondos oscurecidos y optimización de menús y perfiles.",
+  "status": "publicado",
+  "categories": [
+    "skins"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "date": "2026-10-30",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "James Prisk",
       "url": "https://x.com/priisek"
     }
   ],
+  "download_url": "https://www.fmscout.com/c-fm27-skins.html?id=14057",
+  "cover": "/img/covers/priisek-retro-27-skin-cover-f3b7f97b.webp",
+  "screenshots": [
+    "/img/covers/priisek-retro-27-skin-s1-5e366931.webp",
+    "/img/covers/priisek-retro-27-skin-s2-d64d0e77.webp",
+    "/img/covers/priisek-retro-27-skin-s3-0a783a2b.webp",
+    "/img/covers/priisek-retro-27-skin-s4-92c6bb49.webp",
+    "/img/covers/priisek-retro-27-skin-s5-be936a10.webp",
+    "/img/covers/priisek-retro-27-skin-s6-9d87a44a.webp"
+  ],
+  "description": "Priisek Retro 27 Skin es una skin alternativa para Football Manager 27 disponible en Windows y macOS que elimina el color morado base, añade un perfil de jugador estilo clásico (FM24) y uno estándar renovado, integra packs de fondos y trofeos, e incluye un instalador con opciones configurables como CA/PA, caras en partido y banners de gol.\n\n**Características principales**\n- Perfil de jugador (estándar y estilo FM24) y modo Hardcore: Ofrece una vista clásica estilo FM24 (estadísticas de temporada junto al cuadro de estado físico, forma, entrenamiento y eficacia táctica, además de filas adicionales en pantallas grandes) y un diseño estándar (atributos a la izquierda, polígono y eficacia táctica a la derecha, equipación grande con dorsal y nombres completos); recuerda las pestañas elegidas en cada cuadro y añade un modo Hardcore sin números visibles en el perfil.\n- Pantallas de club, cuerpo técnico, mensajes y partido: Muestra conocimientos de empleados con lista de naciones y mapa mundial, perfil de mánager con gráfico de atributos y balance de resultados, pestaña de perfil en la barra superior, contador real de mensajes sin leer, equipaciones más grandes en clubes y selecciones, marcador en el color de la equipación, mapa de tiros con xG, opción para fijar partidos clave y compatibilidad con packs de estadios, ciudades y gráficos para clubes creados.\n- Instalador y personalización: Permite elegir entre navegación superior o barra lateral, activar opciones como fondos de jugadores, CA/PA, caras en partido y Priisek Match (banners de gol) mediante casillas, además de limpiar automáticamente la caché de Football Manager antes de instalar.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS y packs gráficos actualizados (fondos, ciudades, estadios, caras y trofeos si se desea utilizar toda la integración visual).\n\n**Instalación:**\n1. Cierra Football Manager 27 por completo.\n2. En Windows, ejecuta el instalador de Priisek Retro 27 sobre tu instalación (limpia la caché automáticamente) y selecciona las opciones deseadas (navegación, CA/PA, caras en partido, Priisek Match, etc.); en macOS, utiliza la carpeta actualizada de la versión para Mac.\n3. Si actualizas desde una versión anterior o tienes problemas con el pack de trofeos, elimina primero la carpeta antigua de la skin y limpia la caché en `%LOCALAPPDATA%\\Sports Interactive\\Football Manager 27`.\n4. Inicia Football Manager 27 para aplicar los cambios.\n",
   "install_path": "Steam\\steamapps\\common\\Football Manager 27\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64",
-  "modified": "2026-12-12",
   "updates": [
     {
       "date": "2026-11-02",
@@ -112,27 +133,31 @@
       "note": "Corrección del encabezado",
       "version": "V.3.0",
       "date": "2026-12-10"
+    },
+    {
+      "note": "Pequeñas correcciones y ajustes generales, además de nuevas funcionalidades: gráficos para el «Creator Club» (si gestionas un «Creator Club» y deseas añadir el logotipo del estadio o de la ciudad, ya tienes esa opción disponible). También se ha incluido la opción «Partido destacado» (puedes fijar un encuentro en la parte superior del calendario para no perder de vista los partidos más importantes).",
+      "version": "V.3.2",
+      "date": "2026-12-14"
+    },
+    {
+      "note": "Corregir el perfil del jugador en diferentes resoluciones",
+      "version": "V.3.3",
+      "date": "2026-12-18"
+    },
+    {
+      "note": "Perfil de jugador optimizado para distintas resoluciones; se ha añadido el marcador en directo de los partidos clave de los sábados de fútbol.",
+      "version": "V.3.4",
+      "date": "2026-12-20"
+    },
+    {
+      "version": "V.3.5",
+      "note": "Actualización tras la actualización de SI",
+      "date": "2026-12-21"
+    },
+    {
+      "version": "V.3.6",
+      "note": "Priisek Retro 27 y Sky Sports: ya disponible",
+      "date": "2026-12-24"
     }
-  ],
-  "screenshots": [
-    "/img/covers/priisek-retro-27-skin-s1-5e366931.webp",
-    "/img/covers/priisek-retro-27-skin-s2-d64d0e77.webp",
-    "/img/covers/priisek-retro-27-skin-s3-0a783a2b.webp",
-    "/img/covers/priisek-retro-27-skin-s4-92c6bb49.webp",
-    "/img/covers/priisek-retro-27-skin-s5-be936a10.webp",
-    "/img/covers/priisek-retro-27-skin-s6-9d87a44a.webp"
-  ],
-  "date": "2026-10-30",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/priisek-retro-27-skin-cover-f3b7f97b.webp",
-  "download_url": "https://www.fmscout.com/c-fm27-skins.html?id=14057",
-  "title": "Priisek Retro 27 Skin",
-  "card_text": "Skin retro para Football Manager 27 centrada en la claridad visual, con fondos oscurecidos y optimización de menús y perfiles.",
-  "categories": [
-    "skins"
-  ],
-  "description": "Priisek Retro 27 Skin es una alternativa de skin base para Football Manager 27 que elimina los tonos morados por defecto, incorpora un instalador con opciones de diseño y añade mejoras visuales en perfiles, estadios, trofeos y partidos.\n\n**Características principales**\n- Estética y navegación: Elimina el morado del skin base, permite elegir entre diseño superior (Top) o barra lateral (Sidebar) desde el instalador y ofrece un terreno de juego oscurecido para resaltar los elementos blancos.\n- Perfiles, plantillas y trofeos: Incorpora vitrina de trofeos, porcentajes recuperados para FM27, retratos de jugadores en posesión/sin posesión/ambos y ajustes de color en el perfil de jugador.\n- Estadios, ciudades y fondos: Aprovecha packs de fondos de estadios y ciudades (como los de Sortitoutsi) y muestra el terreno de juego cuando no existe imagen de estadio para el club.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (actualizado a 27.1.1; incluye versión para Mac); para fondos de estadios y ciudades se recomienda tener instalados los packs de fondos y ciudades correspondientes y borrar la caché en %LOCALAPPDATA%\\Sports Interactive\\Football Manager 27 si hay problemas con trofeos o tras actualizar.\n\n**Instalación:**\n1. Si ya tenías instalada una versión anterior del skin, elimina primero la información antigua del skin y las imágenes de estadio de Priisek dentro de tu pack de fondos de estadios antes de reinstalar.\n2. Descarga y ejecuta el instalador del skin (eligiendo entre Top o Sidebar y siguiendo las instrucciones del paquete).\n3. Inicia Football Manager 27 y comprueba que el skin y los gráficos se cargan correctamente (si moviste el pack de trofeos para actualizar, vuelve a colocarlo y ejecuta el instalador de nuevo tras limpiar la caché)."
+  ]
 }
