@@ -751,6 +751,9 @@ main button,main select,main a.btn,a.pill{min-height:40px}
 .home-find{position:relative;z-index:5;margin-top:0;margin-bottom:18px}
 .rv-dates{grid-template-columns:1fr}
 .rv-dates small{display:inline}
+/* Tarjetas de mod: creación a la izquierda y última actualización a la derecha, con la etiqueta encima de cada fecha */
+.card .rv-dates{grid-template-columns:1fr 1fr;white-space:normal}
+.card .rv-dates small{display:block}
 .rv-num{animation:rv-ring 2s 3!important}
 #nv-load{display:flex;margin:20px auto 0;min-width:220px}
 @media(max-width:600px){
