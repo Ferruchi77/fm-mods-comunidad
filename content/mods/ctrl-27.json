@@ -10,7 +10,7 @@
   ],
   "featured": false,
   "date": "2026-11-24",
-  "modified": "2026-12-11",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "Matt"
@@ -36,6 +36,11 @@
       "date": "2026-12-10",
       "note": "**Añadido**\n- Gráficos de competiciones: Se han añadido elementos visuales para 25 competiciones que carecían de ellos, incluidas LaLiga, la Serie A, la Ligue 1, la MLS y la FA Cup.\n- Mi perfil: Se ha rediseñado el perfil de mánager para que coincida con el nuevo formato de los perfiles del personal; incluye historial laboral, conocimientos de ojeo, tendencias y una cronología de la trayectoria profesional.\n- Perfil de jugador: Los jugadores que no tienen número de dorsal muestran ahora la equipación de su club de fondo; al hacer clic en el número, este cambia para mostrar la equipación.\n- Información emergente del jugador: Se ha rediseñado la ventana emergente que aparece al pasar el cursor sobre un jugador, incluyendo una cabecera con los colores del club, atributos, estado de forma reciente y estadísticas.\n- Portal: Se ha reorganizado la vista general mediante un sistema de paneles (mosaico). Incluye un bloque para el próximo partido con gráficos de la competición e información sobre el rival, además de vistas específicas para la pretemporada y el final de la temporada.\n- Procesamiento: Se ha rediseñado la pantalla de procesamiento, que ahora ocupa toda la superficie y muestra el próximo partido, un calendario de siete días y noticias.\n- Informes de ojeadores: Se ha rediseñado la vista de tarjetas de jugadores recomendados.\n- Perfil del personal: Se ha rediseñado la vista general del personal siguiendo el estilo de los perfiles de jugador, con una cabecera en los colores del club, historial laboral, atributos, tendencias y una cronología de la trayectoria profesional.\n- Entrenamiento: Se han añadido indicadores de «Eficacia táctica» a las sesiones de «Comprensión táctica».\n**Modificado**\n- Vista general del club: Se ha optimizado la disposición de los elementos. La sección de «Palmarés» muestra ahora tarjetas de trofeos con el número de títulos ganados y los años en que se consiguieron.\n- Opciones de vacaciones: Se ha eliminado el relleno de fondo de las filas de opciones.\n- Fichajes: Se ha renovado el diseño de las representaciones gráficas de las posiciones en el campo; las posiciones seleccionadas aparecen resaltadas en amarillo.\n**Corregido**\n- Calendario: Los goles y eventos en el panel de detalles del partido aparecen ahora distribuidos de forma equilibrada a ambos lados del separador central.\n- ID de base de datos: Se han restaurado los ID de base de datos en los perfiles de jugador y en las vistas generales de las competiciones; también se han añadido a la vista general del club. Haz doble clic en un ID y pulsa Ctrl+C (Cmd+C en Mac) para copiarlo.",
       "version": "V.1.2.0"
+    },
+    {
+      "note": "Añadido\n- Gráficos de partidos: Se han añadido elementos visuales para 12 competiciones más.\nModificado\n- Casillas de verificación: Se ha mejorado la visibilidad de las casillas de verificación vacías.\nCorregido\n- Portal: Se han corregido huecos vacíos en la sección «Resumen» que aparecían cuando la liga había terminado, pero aún quedaba algún partido por disputar (por ejemplo, la Supercopa de la UEFA).\n- Portal: Se ha corregido el corte de los nombres de las competiciones sobre la clasificación, tanto en la configuración de escala «Grande» como en la vista de final de temporada (que ahora utiliza un menú desplegable).\n- Portal: Se ha corregido la superposición del nombre del club y de la liga con otros elementos en los encabezados de pretemporada y final de temporada, un problema que ocurría en idiomas con etiquetas más largas.\n- Portal: La sección «Próximos partidos» ahora se oculta cuando no hay encuentros que mostrar.",
+      "date": "2026-12-15",
+      "version": "V.1.2.1"
     }
   ]
 }
