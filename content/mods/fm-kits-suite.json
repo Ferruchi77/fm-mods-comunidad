@@ -22,13 +22,13 @@
   "download_url": "https://fmtigrotto.com/es/tools/kits-suite",
   "cover": "/img/covers/fm-kits-suite-cover.webp",
   "screenshots": [
-    "https://fmtigrotto.com/assets/img/suite40-editor.webp",
-    "https://fmtigrotto.com/assets/img/suite40-templates.webp",
-    "https://fmtigrotto.com/assets/img/suite40-league.webp",
-    "https://fmtigrotto.com/assets/img/suite40-fonts.webp",
-    "https://fmtigrotto.com/assets/img/suite40-bench.webp",
-    "https://fmtigrotto.com/assets/img/suite40-launch-photo.webp",
-    "https://fmtigrotto.com/assets/img/suite40-ingame.webp"
+    "/img/covers/fm-kits-suite-s1-312fc0b5.webp",
+    "/img/covers/fm-kits-suite-s2-d1832ad7.webp",
+    "/img/covers/fm-kits-suite-s3-a5966582.webp",
+    "/img/covers/fm-kits-suite-s4-4d93d730.webp",
+    "/img/covers/fm-kits-suite-s5-1648d32f.webp",
+    "/img/covers/fm-kits-suite-s6-401e14e5.webp",
+    "/img/covers/fm-kits-suite-s7-8f01c5aa.webp"
   ],
   "description": "FM Kits Suite es un plugin para Football Manager 27 mediante BepInEx 6 que integra un creador y editor de equipaciones en 3D, generador de ligas completas, chándales de banquillo y exportación de equipaciones 2D directamente dentro del juego.\n\n**Características principales**\n- Editor 3D, catálogo y generación por liga: Permite diseñar hasta seis equipaciones por club (tres de campo y tres de portero, con creación de tercera equipación si falta) sobre un catálogo de 4.836 plantillas de 330 marcas (1.115 fuentes de nombre/número y más de 2.000 logos de patrocinadores), revisar o modificar colores antes de generar, cargar plantillas propias, deshacer/rehacer y generar equipaciones para toda una competición en un clic.\n- Logotipos, fuentes, banquillo y presentación: Edita posición, tamaño, color, contorno y acabados (holográfico, 3D, bordado, metálico o PNG propios) en camiseta, pantalón y medias; configura fuentes con curva, tamaño y colores independientes; diseña chándales de banquillo con 50 plantillas para clubes masculinos y femeninos y genera fotos/pósters de lanzamiento en varios formatos.\n- Equipaciones 2D, colecciones y compatibilidad: Exporta kits 2D en estilos FM27, SS y FC'12, organiza colecciones vinculadas a cada partida sin alterar archivos previos, se actualiza de forma firmada en segundo plano (las descargas completas son necesarias para nuevas plantillas) y funciona junto a FM Kit Switcher e In-Game Kits Plugin en inglés, portugués y español.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (sin probar oficialmente en macOS), membresía activa para la descarga del paquete y BepInEx 6 (Unity IL2CPP x64) instalado previamente en el directorio del juego.\n\n**Instalación:**\n1. Instala BepInEx 6 (Unity IL2CPP x64) en la carpeta de Football Manager 27 y abre el juego una vez para generar su estructura.\n2. Cierra Football Manager 27 y copia la carpeta `FMKitSuite` del archivo descargado (que ya incluye plantillas y fuentes) en: Football Manager 27\\BepInEx\\plugins\\FMKitSuite\\ (si actualizas sobre una versión previa, copia encima de la carpeta antigua para que se limpien las plantillas obsoletas al iniciar).\n3. Carga tu partida y abre el editor o el generador de ligas desde el botón flotante de FM Kits Suite en la pantalla de club, selección o competición.",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
