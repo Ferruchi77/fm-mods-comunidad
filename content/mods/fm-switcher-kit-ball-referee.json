@@ -22,16 +22,16 @@
     }
   ],
   "download_url": "https://fmtigrotto.com/es/tools/kit-switcher",
-  "cover": "https://fmtigrotto.com/assets/img/ks8-main.webp",
+  "cover": "/img/covers/fm-switcher-kit-ball-referee-cover-d71e5879.webp",
   "screenshots": [
-    "https://fmtigrotto.com/assets/img/ks8-stadium.webp",
-    "https://fmtigrotto.com/assets/img/ks8-weather.webp",
-    "https://fmtigrotto.com/assets/img/ks7-kits.webp",
-    "https://fmtigrotto.com/assets/img/ks7-balls.webp",
-    "https://fmtigrotto.com/assets/img/ks7-referees.webp",
-    "https://fmtigrotto.com/assets/img/ks7-gk.webp",
-    "https://fmtigrotto.com/assets/img/ks7-colours.webp",
-    "https://fmtigrotto.com/assets/img/ks7-alt.webp"
+    "/img/covers/fm-switcher-kit-ball-referee-s1-5629058d.webp",
+    "/img/covers/fm-switcher-kit-ball-referee-s2-c82750bf.webp",
+    "/img/covers/fm-switcher-kit-ball-referee-s3-13054234.webp",
+    "/img/covers/fm-switcher-kit-ball-referee-s4-f9a8b9c1.webp",
+    "/img/covers/fm-switcher-kit-ball-referee-s5-60ce0ed8.webp",
+    "/img/covers/fm-switcher-kit-ball-referee-s6-c85b8203.webp",
+    "/img/covers/fm-switcher-kit-ball-referee-s7-aed7d643.webp",
+    "/img/covers/fm-switcher-kit-ball-referee-s8-4854ac65.webp"
   ],
   "description": "FM Kit Switcher es un plugin para Football Manager 27 mediante BepInEx 6 (disponible en Windows y macOS) que añade un botón en la pantalla de noticias del equipo para seleccionar en una vista previa 3D las equipaciones de ambos equipos, porteros, balón, equipaciones de árbitro, colores de dorsales y marcador, además de permitir cambiar el estadio del partido si cuentas con un mod de estadios.\n\n**Características principales**\n- Equipaciones, porteros, alternativas y colores: Permite combinar camiseta, pantalón y medias para jugadores de campo y porteros (con pestaña propia), usar equipaciones alternativas colocadas en la carpeta Alt sin reiniciar, guardar preferencias por club, reflejar diseños y colores en tácticas, alineaciones, repeticiones y marcador, y ajustar colores de dorsal, contorno y marcador con vista previa en 3D (incluyendo accesorios de Player Suite y botas/guantes de BootInject).\n- Balones, árbitros, estadio y clima: Selecciona automáticamente el balón de más de 200 competiciones (con más de 250 balones en el pack y balón de invierno cuando corresponda), aplica equipaciones de árbitro de más de 50 competiciones o la del juego base, permite elegir el estadio del partido con búsqueda y filtros si hay un mod de estadios instalado (como FM Tigrotto Stadiums) y adapta la iluminación 3D al clima y hora del encuentro con la afición en los colores de ambos equipos.\n- Idiomas, actualizaciones y funcionamiento autónomo: Soporta seis idiomas (inglés, portugués, español, francés, alemán e italiano), se actualiza de forma automática y firmada en segundo plano al abrir el juego y no requiere otros plugins complementarios para equipaciones, balones ni árbitros.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS y BepInEx 6 (Unity IL2CPP x64) instalado previamente en el directorio del juego (más un mod de estadios opcional si deseas cambiar el estadio del partido).\n\n**Instalación:**\n1. Descarga e instala BepInEx 6 (Unity IL2CPP x64) en la carpeta de Football Manager 27 y abre el juego una vez para generar su estructura.\n2. Descomprime el archivo del plugin y copia la carpeta FMKitSwitcher (que ya incluye balones y equipaciones de árbitro) en: Football Manager 27\\BepInEx\\plugins\\FMKitSwitcher\\\n3. Inicia Football Manager 27, entra en las noticias del equipo de un partido, pulsa el botón de Kit Switcher, confirma tu selección y comienza el encuentro.",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
