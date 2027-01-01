@@ -19,11 +19,11 @@
   "download_url": "https://fmtigrotto.com/es/tools/kit-converter",
   "cover": "/img/covers/kit-converter-cover.webp",
   "screenshots": [
-    "https://fmtigrotto.com/assets/img/conv16-any-kit-any-game.webp",
-    "https://fmtigrotto.com/assets/img/conv16-one-shirt-13-games.webp",
-    "https://fmtigrotto.com/assets/img/conv16-main.webp",
-    "https://fmtigrotto.com/assets/img/conv16-classic.webp",
-    "https://fmtigrotto.com/assets/img/conv16-batch.webp"
+    "/img/covers/kit-converter-s1-0e2a52a0.webp",
+    "/img/covers/kit-converter-s2-8ac5961d.webp",
+    "/img/covers/kit-converter-s3-ee4e0daa.webp",
+    "/img/covers/kit-converter-s4-cddcef26.webp",
+    "/img/covers/kit-converter-s5-6a11f984.webp"
   ],
   "description": "Kit Converter All es una herramienta gratuita de escritorio para Windows (sin instalador ni conexión obligatoria, con alternativa en navegador) que convierte equipaciones bidireccionalmente entre 13 juegos, PES 4 a PES 2021, FIFA 07 a EA FC y FM24/FM26/FM27, con vista previa 3D, conversión por lotes y reconocimiento sin conexión de clubes para Football Manager.\n\n**Características principales**\n- Conversión multidireccional y por lotes: Realiza 156 combinaciones de origen/destino entre los 13 juegos soportados (incluyendo adaptaciones de FM24 y FM26 a la malla 3D de FM27, EA FC 26 a FM27 en 2048 y PES 2021 a FM27), procesa archivos sueltos o carpetas completas de clubes, ligas o países sin modificar los originales y admite firmas de autor conservando créditos.\n- Vista previa 3D, cuellos y formatos: Permite inspeccionar y girar la textura convertida en el modelo 3D del juego de destino antes de guardar, ajustar cuellos (lectura desde `config.txt` o selector de 133 en PES 2021; reconstrucción en PES) y exportar en los formatos nativos de cada entrega (`.png`, `.bmp`, `.dds`, `.tga`, `.ftex` o conjuntos `jersey_`/`shorts_`/`socks_`).\n- Reconocimiento de clubes y mantenimiento: Asocia equipaciones a su ID de club en Football Manager mediante una base sin conexión de más de 90.000 clubes (`id_type_3d.png`), soporta seis idiomas (inglés, portugués, español, francés, italiano y turco) y aplica actualizaciones firmadas.\n\n**Requisitos e instalación**\n**Requisitos:** Windows 10 u 11 de 64 bits, unos 120 MB de espacio libre y archivos de equipación en los formatos compatibles de origen (no requiere BepInEx ni cuenta; existe versión online para otros sistemas).\n\n**Instalación:**\n1. Descarga `KitConverterAll.exe` (sin instalador; si SmartScreen avisa por falta de firma, revisa el SHA-256 y ejecuta igualmente).\n2. Abre el programa, selecciona el juego de origen y el de destino (por ejemplo, FM26 o EA FC hacia FM27) y arrastra una equipación en Conversor o una carpeta en Por lotes.\n3. Revisa el resultado en la vista 3D (ajustando cuello, tamaño o formato si procede), guarda en tu carpeta de destino y, en Football Manager, copia las texturas en `graphics` generando su `config.xml` (por ejemplo, con XML Configurator).",
   "updates": [
