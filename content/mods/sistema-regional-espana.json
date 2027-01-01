@@ -1,10 +1,24 @@
 {
+  "title": "Sistema Regional España",
+  "card_text": "Base de datos para FM27 hasta 4.ª Regional con arrastre en 3.ª RFEF, copas autonómicas, juveniles y archivo extra de plantillas.",
+  "status": "publicado",
+  "categories": [
+    "editor-data"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "featured": false,
+  "date": "2026-11-15",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "pabgg10"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://www.fmsite.net/files/file/1977-sistema-regional-espa%C3%B1a-fm27/",
+  "cover": "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Portada..png.c5b0242192c2579792d7ef2af5364bd1.png",
+  "description": "Sistema Regional España es un parche de base de datos para Football Manager 27 que habilita las divisiones regionales españolas masculinas hasta Cuarta Regional (nivel 10), incorporando el sistema de arrastre en Tercera RFEF, ligas juveniles, copas provinciales y autonómicas, ajustes de Copa del Rey y Copa Federación, y un archivo opcional con plantillas reales.\n\n**Características principales**\n- Pirámide regional jugable (niveles 5 a 10): Activa Tercera Federación (nivel 5, con playoffs reales y sistema de arrastre para mantener equipos en su grupo), Regional Preferente (nivel 6, 18 grupos autonómicos), Primera Regional (nivel 7, todos sus grupos) y una selección amplia de grupos en Segunda, Tercera y Cuarta Regional (niveles 8 a 10, con algunos grupos inactivos/solo ver para gestionar ascensos y descensos).\n- Reglas, economía, juveniles y fecha de inicio: Ajusta sustituciones a 5 de 9 en Segunda RFEF y juveniles, añade periodo de fichajes y premios en Tercera RFEF, asigna ayudas económicas por categoría (desde 150.000 € en Tercera RFEF hasta 35.000 € en Cuarta Regional), limita a 6 los jugadores mayores de 23 años en filiales, añade Liga Juvenil Nacional (con Primera Juvenil inactiva para ascensos/descensos) e incluye opción de inicio de partida el 31/05/26.\n- Copas y base de datos real opcional: Crea 18 copas autonómicas (con acceso a la ronda preliminar de la Copa del Rey para los campeones) y copas provinciales andaluzas, ajusta la Copa Federación y la Copa del Rey, e incluye de forma independiente un archivo opcional con 106.000 jugadores y cuerpos técnicos reales (senior y juveniles de División de Honor y Juvenil Nacional) y 4.582 traspasos de jugadores ya presentes en el juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows o macOS e inicio de una partida nueva; para que funcionen correctamente el sistema de arrastre y las copas provinciales/autonómicas, se recomienda cargar como mínimo hasta Regional Preferente (nivel 6).\n\n**Instalación:**\n1. Descarga y descomprime el archivo del parche (y, si lo deseas, el archivo independiente de base de datos real).\n2. Copia los archivos `.fmf` en la carpeta `editor data` según tu sistema operativo:\n   - **Windows:** `\\Documentos\\Sports Interactive\\Football Manager 27\\editor data`\n   - **macOS:** `/Users/TU_USUARIO/Documents/Sports Interactive/Football Manager 27/editor data`\n   - **macOS Catalina o posterior:** `/Users/TU_USUARIO/Library/Application Support/Sports Interactive/Football Manager 27/editor data`\n3. Inicia una carrera nueva en Football Manager 27 y marca los archivos en *Editor Data Files* seleccionando como mínimo hasta Regional Preferente (nivel 6).\n",
   "updates": [
     {
       "date": "2026-11-18",
@@ -40,20 +54,11 @@
       "note": "- Añadida la tercera y cuarta catalana, grupos de Lleida. Gracias a @Amporoamo por la ayuda. Ya se puede empezar partida con el historico Lleida 😉\n- Corrección de varios kits.\n- Añadido de manera independiente a este mod, para el que la quiera usar, un archivo con la base de datos real (jugadores y cuerpo tecnico), de todos los equipos incluidos en este mod. Archivo creado por @Migue_poli .Concretamente incluye lo siguiente:\n1. 106.000 jugadores y Cuerpo técnico creado de todos los equipos senior añadidos en este parche, desde tercera rfef hasta la ultima división incluida. También se incluyen todos los jugadores juveniles de división de honor y juvenil nacional.\n2. 4582 jugadores que ya estaban en el juego movidos a sus clubes reales.",
       "date": "2026-12-10",
       "version": "V.4.2"
+    },
+    {
+      "note": "Subida nueva versión de la base de datos, borrando nuevos duplicados detectados.\n\nSe le dara una nueva vuelta por si se detecta alguno más. Cualquiera que veáis decídnoslo. Gracias",
+      "date": "2026-12-27",
+      "version": "V.4.3"
     }
-  ],
-  "featured": false,
-  "date": "2026-11-15",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "https://www.fmsite.net/applications/downloads/interface/legacy/screenshot.php?path=/monthly_2026_11/Portada..png.c5b0242192c2579792d7ef2af5364bd1.png",
-  "download_url": "https://www.fmsite.net/files/file/1977-sistema-regional-espa%C3%B1a-fm27/",
-  "title": "Sistema Regional España",
-  "card_text": "Base de datos para FM27 que habilita divisiones regionales españolas hasta nivel 10, copas autonómicas, Copa del Rey y ligas juveniles.",
-  "categories": [
-    "editor-data"
-  ],
-  "description": "Sistema Regional España FM27 es una base de datos para Football Manager 27 que habilita las divisiones regionales masculinas de España (desde Tercera Federación hasta categorías regionales y juveniles), junto con ajustes económicos, normativos y copas autonómicas, provinciales, Copa del Rey y Copa Federación.\n\n**Características principales**\n- Estructura de categorías regionales y juveniles: Habilita Tercera Federación (nivel 5, con playoffs reales y sistema de arrastre para equilibrar ascensos y descensos según Segunda RFEF), Regional Preferente (nivel 6 con 18 grupos autonómicos), Primera Regional (nivel 7), Segunda Regional (nivel 8), Tercera Regional (nivel 9) y Cuarta Regional (nivel 10), incluyendo grupos inactivos de soporte donde aplica, además de Liga Juvenil Nacional y Primera Juvenil inactiva para ascensos y descensos.\n- Mejoras normativas, económicas y de inicio: Ajusta las reglas de sustituciones a 5 de 9 en categorías indicadas, añade periodo de fichajes y premios en Tercera Federación, asigna ayudas económicas por categoría, limita a un máximo de 6 los jugadores mayores de 23 años inscritos en filiales y habilita el inicio de partida en fecha 31/05/26.\n- Copas y clasificación a Copa del Rey: Crea Copas Provinciales Andaluzas (clasificatorias para la Copa Autonómica de Andalucía Oriental/Occidental) y 18 Copas Autonómicas cuyos campeones acceden a la ronda preliminar de la Copa del Rey (junto con los 18 campeones de grupo de Tercera Federación y otros clasificados), además de modificar la Copa Federación.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (fútbol masculino) e iniciar una partida nueva seleccionando el archivo de base de datos.\n\n**Instalación:**\n1. Descarga el archivo de la base de datos y colócalo en la carpeta editor data correspondiente a tu sistema:\n   - Windows: \\Documentos\\Sports Interactive\\Football Manager 27\\editor data\n   - macOS X: /Users/TU_USUARIO/Documents/Sports Interactive/Football Manager 27/editor data\n   - macOS X Catalina: /Users/TU_USUARIO/Library\\Application Support/Sports Interactive/Football Manager 27/editor data\n2. Abre Football Manager 27, inicia una partida nueva y asegúrate de activar el archivo del Sistema Regional España en la selección de base de datos antes de avanzar.\n3. Si lo deseas, selecciona la fecha de inicio disponible (incluida la opción 31/05/26) y configura tus ligas para comenzar la partida."
+  ]
 }
