@@ -24,13 +24,13 @@
   "cover": "/img/covers/atmosfera-360-cover-3916ef25.webp",
   "screenshots": [
     "/img/covers/atmosfera-360-s1-47c7e76d.webp",
-    "/img/uploads/atmosfera-360-3-mycx4hhu-4.jpg",
-    "/img/uploads/atmosfera-360-6-mycx4hhu-1.jpg",
-    "/img/uploads/atmosfera-360-5-mycx4hhu-2.jpg",
-    "/img/uploads/atmosfera-360-4-mycx4hhu-3.jpg",
-    "/img/uploads/atmosfera-360-2-mycx4hhu-5.jpg",
-    "/img/uploads/atmosfera-360-1-mycx4hhu-6.jpg",
-    "/img/uploads/atmosfera-360-mycx4hhu-7.png"
+    "/img/uploads/atmosfera-360-3-mycx4hhu-4.webp",
+    "/img/uploads/atmosfera-360-6-mycx4hhu-1.webp",
+    "/img/uploads/atmosfera-360-5-mycx4hhu-2.webp",
+    "/img/uploads/atmosfera-360-4-mycx4hhu-3.webp",
+    "/img/uploads/atmosfera-360-2-mycx4hhu-5.webp",
+    "/img/uploads/atmosfera-360-1-mycx4hhu-6.webp",
+    "/img/uploads/atmosfera-360-mycx4hhu-7.webp"
   ],
   "description": "Atmósfera  es un mod de retransmisión televisiva y ambientación para Football Manager 27 que replica la presentación de TV de 14 ligas —incluyendo marcadores, animaciones de gol, alineaciones, paneles de estadísticas, repeticiones y vallas publicitarias—, además de ofrecer módulos separados de comentarios y cánticos.\n\n**Características principales**\n- Retransmisión televisiva de 14 ligas: Incluye paquetes gráficos y paneles adaptados al estilo e idioma de cada competición para Premier League (marcador 26/27, animación de gol, alineaciones y datos), Ligue 1, Serie A (en italiano), Bundesliga, LaLiga, Liga Portugal, Süper Lig, Ekstraklasa (paquete 2026), Jupiler Pro League, Eredivisie (en neerlandés), HNL de Croacia, Superliga de Serbia (en serbio), Superliga de Grecia (en griego) y Scottish Premiership, con cortinilla de repetición personalizada y la tecla ESC para omitir paneles de formaciones y estadísticas.\n- Plugins incluidos y módulos independientes: Reúne las últimas actualizaciones de los plugins Atmosfera360.MatchData, AtmosferaGoals, BallTextureInject, CinematicInjector, Matchday y PopupMod dentro del paquete TV BROADCASTING MOD (recomendado instalar desde cero si se tienen versiones anteriores), añade nuevas vallas en AdboardInjector para Serbia, Grecia, Escocia y Países Bajos (renovadas para la temporada 26/27), y mantiene sin cambios los paquetes separados de CommentaryAudio y FM26Ultra-Sonic Pack Ultimate (cánticos).\n- Ajustes de presentación y rendimiento: Ajusta las alineaciones en pantalla incluso cuando el equipo tiene muchas líneas, acorta automáticamente los nombres largos en el banquillo y mantiene un rendimiento de alrededor de 60 fps durante todo el partido.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 y espacio para los paquetes elegidos (TV BROADCASTING MOD como base; AdboardInjector, CommentaryAudio y FM26Ultra-Sonic Pack Ultimate como descargas opcionales o independientes si no se tenían ya instalados).\n\n**Instalación:**\n1. Cierra Football Manager 27 por completo (si ya cuentas con versiones anteriores del mod, se recomienda instalar TV BROADCASTING MOD desde cero).\n2. Copia el contenido de la carpeta descargada directamente dentro del directorio principal de instalación de Football Manager 27.\n3. Inicia Football Manager 27; el primer arranque tardará un poco más de lo habitual de forma normal (pulsa ESC en partido si deseas saltar los paneles de formaciones y estadísticas).",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 27\\BepInEx\\plugins",
