@@ -20,16 +20,16 @@
     }
   ],
   "download_url": "https://fmtigrotto.com/es/tools/trophies",
-  "cover": "https://pbs.twimg.com/media/HaOlod1XEAAW4FE?format=jpg&name=large",
+  "cover": "/img/covers/fm-tigrotto-trophies-cover-cf9212db.webp",
   "screenshots": [
-    "https://fmtigrotto.com/assets/img/cv-trophiesapp-home.webp",
-    "https://fmtigrotto.com/assets/img/cv-trophiesapp-stage.webp",
-    "https://fmtigrotto.com/assets/img/trophies-game-bundesliga.webp",
-    "https://fmtigrotto.com/assets/img/trophies-game-ligue1.webp",
-    "https://fmtigrotto.com/assets/img/trophiesapp-trophy.webp",
-    "https://fmtigrotto.com/assets/img/trophiesapp-england.webp",
-    "https://fmtigrotto.com/assets/img/trophies-game-eredivisie.webp",
-    "https://fmtigrotto.com/assets/img/trophies-game-brasileirao.webp"
+    "/img/covers/fm-tigrotto-trophies-s1-60d38640.webp",
+    "/img/covers/fm-tigrotto-trophies-s2-26cf9ce7.webp",
+    "/img/covers/fm-tigrotto-trophies-s3-0441a04b.webp",
+    "/img/covers/fm-tigrotto-trophies-s4-c298a896.webp",
+    "/img/covers/fm-tigrotto-trophies-s5-ccd1aa45.webp",
+    "/img/covers/fm-tigrotto-trophies-s6-6ccaaae3.webp",
+    "/img/covers/fm-tigrotto-trophies-s7-3a809a77.webp",
+    "/img/covers/fm-tigrotto-trophies-s8-5eda1c8e.webp"
   ],
   "description": "FM Tigrotto Trophies es una aplicación gratuita para Windows (con alternativa en fase beta para macOS a través de FM Tigrotto Central) que integra trofeos 3D, escenarios de ceremonia, rotulación y celebraciones en los títulos de Football Manager 27 mediante BepInEx 6, con vista previa previa e instalación selectiva o completa.\n\n**Características principales**\n- Catálogo de trofeos y escenarios: Reúne 150 competiciones en 48 países, copas continentales y torneos mundiales (desde categorías inferiores hasta Mundial y competiciones UEFA, CONMEBOL, FIFA, AFC, CAF y OFC), sustituyendo copa, pedestal, carteles y escudo del campeón en las competiciones instaladas mientras el resto conserva el contenido base.\n- Vista previa, celebración y gestión: Permite inspeccionar trofeo, escenario o escena completa en 3D, buscar por competición o ID, guardar favoritos, instalar por competición, país o continente, recibir avisos de actualización y desinstalar trofeos desde la app; añade confeti y fuegos artificiales con los colores del club ganador y funciona automáticamente sin atajos ni plugins adicionales.\n- Mantenimiento y disponibilidad: Instala y configura BepInEx 6 y el plugin de forma automática si faltan, aplica actualizaciones firmadas en seis idiomas (inglés, portugués, español, francés, italiano y turco) y amplía el acceso gratuito del catálogo completo tras el periodo inicial de miembros.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows de 64 bits (o macOS mediante FM Tigrotto Central en beta) y BepInEx 6 (instalado por la propia aplicación con el primer trofeo si no está presente).\n\n**Instalación:**\n1. Descarga `FMTigrottoTrophies.exe` y cierra Football Manager 27 por completo antes de instalar.\n2. Abre la aplicación (detecta automáticamente la carpeta del juego o permite elegirla en ajustes), selecciona los trofeos por competición, país o continente —o instala el catálogo completo— y confirma para configurar BepInEx 6 y el plugin.\n3. Inicia Football Manager 27 y juega con normalidad; para eliminar trofeos, cierra el juego y retíralos desde la pestaña de instalados de la aplicación.\n",
   "updates": [
