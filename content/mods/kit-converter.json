@@ -1,11 +1,31 @@
 {
+  "title": "Conversor de equipaciones para PES, FIFA, EA FC y FM.",
+  "card_text": "Conversor gratuito de FM Tigrotto para FM27 (156 rutas entre 13 juegos) con vista 3D, lotes, cuellos y +90.000 clubes sin conexión.",
+  "status": "publicado",
+  "categories": [
+    "app-externa"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "date": "2026-11-01",
+  "modified": "2026-12-11",
   "authors": [
     {
       "name": "FM Tigrotto",
       "url": "https://x.com/fmtigrotto"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://fmtigrotto.com/es/tools/kit-converter",
+  "cover": "/img/covers/kit-converter-cover.webp",
+  "screenshots": [
+    "https://fmtigrotto.com/assets/img/conv16-any-kit-any-game.webp",
+    "https://fmtigrotto.com/assets/img/conv16-one-shirt-13-games.webp",
+    "https://fmtigrotto.com/assets/img/conv16-main.webp",
+    "https://fmtigrotto.com/assets/img/conv16-classic.webp",
+    "https://fmtigrotto.com/assets/img/conv16-batch.webp"
+  ],
+  "description": "Kit Converter All es una herramienta gratuita de escritorio para Windows (sin instalador ni conexión obligatoria, con alternativa en navegador) que convierte equipaciones bidireccionalmente entre 13 juegos, PES 4 a PES 2021, FIFA 07 a EA FC y FM24/FM26/FM27, con vista previa 3D, conversión por lotes y reconocimiento sin conexión de clubes para Football Manager.\n\n**Características principales**\n- Conversión multidireccional y por lotes: Realiza 156 combinaciones de origen/destino entre los 13 juegos soportados (incluyendo adaptaciones de FM24 y FM26 a la malla 3D de FM27, EA FC 26 a FM27 en 2048 y PES 2021 a FM27), procesa archivos sueltos o carpetas completas de clubes, ligas o países sin modificar los originales y admite firmas de autor conservando créditos.\n- Vista previa 3D, cuellos y formatos: Permite inspeccionar y girar la textura convertida en el modelo 3D del juego de destino antes de guardar, ajustar cuellos (lectura desde `config.txt` o selector de 133 en PES 2021; reconstrucción en PES) y exportar en los formatos nativos de cada entrega (`.png`, `.bmp`, `.dds`, `.tga`, `.ftex` o conjuntos `jersey_`/`shorts_`/`socks_`).\n- Reconocimiento de clubes y mantenimiento: Asocia equipaciones a su ID de club en Football Manager mediante una base sin conexión de más de 90.000 clubes (`id_type_3d.png`), soporta seis idiomas (inglés, portugués, español, francés, italiano y turco) y aplica actualizaciones firmadas.\n\n**Requisitos e instalación**\n**Requisitos:** Windows 10 u 11 de 64 bits, unos 120 MB de espacio libre y archivos de equipación en los formatos compatibles de origen (no requiere BepInEx ni cuenta; existe versión online para otros sistemas).\n\n**Instalación:**\n1. Descarga `KitConverterAll.exe` (sin instalador; si SmartScreen avisa por falta de firma, revisa el SHA-256 y ejecuta igualmente).\n2. Abre el programa, selecciona el juego de origen y el de destino (por ejemplo, FM26 o EA FC hacia FM27) y arrastra una equipación en Conversor o una carpeta en Por lotes.\n3. Revisa el resultado en la vista 3D (ajustando cuello, tamaño o formato si procede), guarda en tu carpeta de destino y, en Football Manager, copia las texturas en `graphics` generando su `config.xml` (por ejemplo, con XML Configurator).",
   "updates": [
     {
       "version": "V.1.4.0",
@@ -46,25 +66,41 @@
       "date": "2026-12-10",
       "version": "V.1.5.8",
       "note": "Se corrigió la textura en la costura de la axila al convertir equipaciones de manga larga de PES 2021 a FM27."
+    },
+    {
+      "note": "- Las franjas de las mangas cortas de PES 2021 ahora mantienen un ancho uniforme en el modelo 3D de FM27.",
+      "date": "2026-12-14",
+      "version": "V.1.5.9"
+    },
+    {
+      "version": "V.1.5.10",
+      "note": "- CORRECCIÓN PES 2021 → FM27: borde limpio en las mangas cortas",
+      "date": "2026-12-15"
+    },
+    {
+      "note": "- MEJORADO FM24 → FM27: camiseta, pantalón y medias en su sitio",
+      "date": "2026-12-17",
+      "version": "V.1.5.12"
+    },
+    {
+      "version": "V.1.5.11",
+      "note": "- MEJORADO PES 2021 → FM27 a 2048: mangas, alineación del cuerpo, ribete del pantalón y medias",
+      "date": "2026-12-17"
+    },
+    {
+      "note": "- MEJORADO Las equipaciones quedan alineadas en todos los tamaños de entrada\n- MEJORADO Los estampados de las mangas cortas y los laterales del cuerpo están alineados",
+      "date": "2026-12-18",
+      "version": "V.1.5.13"
+    },
+    {
+      "version": "V.1.5.15",
+      "note": "- MEJORADO FM24 → FM27: los logos, las rayas y las costuras mantienen la forma de la camiseta original\n- CORRECCIÓN FM24 → FM27: bloque blanco en algunas mangas a rayas\n- CORRECCIÓN FM24 → FM27: ribete del pantalón oculto por delante",
+      "date": "2026-12-23"
+    },
+    {
+      "version": "V.1.6.0",
+      "note": "- NUEVO 13 juegos y 156 conversiones: PES 4, 5, 6, 2013 y 2017, FIFA 07 a 23 y FIFA Manager se suman a PES 2021, EA FC y Football Manager\n- NUEVO Vista 3D en el modelo de la equipación de cada juego\n- MEJORADO PES 2021 → FM27: más fiel a la equipación original",
+      "date": "2026-12-25"
     }
-  ],
-  "screenshots": [
-    "/img/covers/kit-converter-s1-41ed1fde.webp",
-    "/img/covers/kit-converter-s2-8266e0cb.webp",
-    "/img/covers/kit-converter-s3-ed6359f1.webp",
-    "/img/covers/kit-converter-s4-a5dd2a58.webp"
-  ],
-  "date": "2026-11-01",
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/kit-converter-cover.webp",
-  "download_url": "https://fmtigrotto.com/tools/kit-converter",
-  "title": "Kit Converter",
-  "card_text": "Programa para Windows que convierte de forma masiva equipaciones de PES 2021 y FM26 para adaptarlas a la nueva plantilla 3D de FM27",
-  "categories": [
-    "app-externa"
-  ],
-  "description": "Kit Converter All es una aplicación gratuita de escritorio para Windows (10/11 de 64 bits) que convierte equipaciones en 3D entre EA SPORTS FC 26, PES 2021, FM24, FM26 y FM27 (incluyendo conversiones inversas), generando kits listos para FM27 a 2048 px de ancho sin modificar ni borrar los archivos originales.\n\n**Características principales**\n- Conversiones multi-juego y por lotes: Permite convertir packs de EA FC 26 (combinando texturas de camiseta, pantalón y medias), texturas .ftex o .png de PES 2021 y kits de FM24 o FM26 hacia FM27 (y viceversa), procesando una equipación o carpetas enteras de clubes, ligas o países manteniendo la estructura de subcarpetas y nombres cuando aplica.\n- Reconocimiento de clubes, cuellos y vista previa 3D: Vincula automáticamente cada kit con su ID de FM mediante una base sin conexión de más de 70.000 clubes (marcando en naranja las coincidencias menos seguras para revisión manual), lee el cuello desde config.txt o permite elegirlo entre 133 opciones, ofrece vista previa 3D interactiva del modelo del juego de destino y admite añadir franja de firma personalizada.\n- Guardado seguro y flujos complementarios: Exporta archivos como id_type_3d.png (respetando tipos como local, visitante, tercera o portero), avisa antes de sobrescribir o duplicar nombres y se integra con herramientas como XML Configurator para generar el config.xml de la carpeta de gráficos.\n\n**Requisitos e instalación**\nRequisitos: Windows 10 u 11 (64 bits), unos 100 MB de espacio libre, sin instalador, sin cuenta ni necesidad de conexión a internet para convertir.\n\n**Cómo usar:**\n1. Descarga y ejecuta KitConverterAll.exe (no requiere instalación ni copiar archivos dentro del directorio del juego).\n2. Selecciona el juego de origen y el de destino en los selectores superiores y arrastra una equipación o carpeta.\n3. Revisa si es necesario el club o el cuello y guarda los archivos resultantes en la carpeta elegida para integrarlos en tu pack de gráficos de Football Manager 27."
+  ]
 }
