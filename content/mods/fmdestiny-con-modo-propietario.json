@@ -1,12 +1,36 @@
 {
-  "instructions": "Descarga y extrae la carpeta completa del ZIP.\n\nAbre FM27 y carga tu partida.\n\nAbre FMDestiny y pulsa «Conectar con FM».\n\nCrea una historia nueva o abre la que ya tenías.",
+  "title": "FMDestiny con Modo Propietario",
+  "card_text": "Gestiona tu club como un auténtico propietario: finanzas, directiva, instalaciones y decisiones globales con la app externa de Panda.",
+  "status": "publicado",
+  "categories": [
+    "app-externa"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [],
+  "featured": false,
+  "date": "2026-11-01",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "PandaFM",
       "url": "https://x.com/f_mpanda"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://www.fmsite.net/files/file/1941-panda-individual-la-vida-de-tu-entrenador-fuera-del-campo/",
+  "cover": "/img/covers/fmdestiny-con-modo-propietario-cover-a7b50b4c.webp",
+  "screenshots": [
+    "/img/covers/panda-individual-s1.webp",
+    "/img/covers/panda-individual-s2.webp",
+    "/img/covers/panda-individual-s3.webp",
+    "/img/covers/fmdestiny-con-modo-propietario-s4-8c3f9baa.webp",
+    "/img/covers/fmdestiny-con-modo-propietario-s5-152075dd.webp",
+    "/img/covers/fmdestiny-con-modo-propietario-s6-f4fe0b88.webp",
+    "/img/covers/fmdestiny-con-modo-propietario-s7-c378b1d6.webp"
+  ],
+  "description": "FMDestiny by Panda 2.0 es una aplicación externa para Windows que funciona junto a Football Manager 27 siguiendo la fecha de tu partida para añadir una vida personal al mánager y un modo de gestión como propietario de clubes.\n\n**Características principales**\n- Vida personal del entrenador: Permite administrar dinero, vivienda, vehículos, objetos, relaciones, familia y salud, además de mejorar habilidades, sacarse licencias o idiomas y afrontar eventos diarios con opción de Descontrol total (que genera sucesos según avanza la partida e incluye situaciones como enfermedades o condenas que pueden hacerte perder partidos).\n- Modo Propietario: Posibilita comprar y desarrollar clubes propios (empezando por un equipo activo en la partida y pudiendo sumar más propiedades o afiliaciones después), mejorando instalaciones y estadio, creando academias internacionales que generan jugadores en la partida, gestionando el merchandising de 40 productos y separando tesorería y financiación.\n- Conexión con FM y utilidades: Traslada efectos compatibles a Football Manager (obras, mejoras, patrocinios o cambio a un club comprado), incluye guardados vinculados entre la app y FM, copias de seguridad automáticas, comprobación de actualizaciones y un sistema para adaptarse a nuevas compilaciones del juego.\n\n**Requisitos e instalación**\n**Requisitos: **Football Manager 27 en Windows; no requiere instalar Python ni copiar archivos dentro del directorio del juego.\n\n**Cómo empezar:**\n1. Descarga y extrae la carpeta completa del .zip conservando la carpeta _internal junto al ejecutable.\n2. Abre Football Manager 27, carga tu partida y abre FMDestiny pulsando Conectar con FM.\n3. Crea una historia nueva o abre una existente, y guarda tanto en FMDestiny como en Football Manager al terminar tus cambios.",
+  "instructions": "Descarga y extrae la carpeta completa del ZIP.\n\nAbre FM27 y carga tu partida.\n\nAbre FMDestiny y pulsa «Conectar con FM».\n\nCrea una historia nueva o abre la que ya tenías.",
   "updates": [
     {
       "version": "V.1.5",
@@ -47,29 +71,5 @@
       "version": "V.4.7",
       "note": "Actualizado para la version de FM27.2.0"
     }
-  ],
-  "screenshots": [
-    "/img/covers/panda-individual-s1.webp",
-    "/img/covers/panda-individual-s2.webp",
-    "/img/covers/panda-individual-s3.webp",
-    "/img/covers/fmdestiny-con-modo-propietario-s4-8c3f9baa.webp",
-    "/img/covers/fmdestiny-con-modo-propietario-s5-152075dd.webp",
-    "/img/covers/fmdestiny-con-modo-propietario-s6-f4fe0b88.webp",
-    "/img/covers/fmdestiny-con-modo-propietario-s7-c378b1d6.webp"
-  ],
-  "featured": false,
-  "date": "2026-11-01",
-  "badges": [],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/fmdestiny-con-modo-propietario-cover-a7b50b4c.webp",
-  "download_url": "https://www.fmsite.net/files/file/1941-panda-individual-la-vida-de-tu-entrenador-fuera-del-campo/",
-  "title": "FMDestiny con Modo Propietario",
-  "card_text": "Gestiona tu club como un auténtico propietario: finanzas, directiva, instalaciones y decisiones globales con la app externa de Panda.",
-  "categories": [
-    "app-externa"
-  ],
-  "description": "FMDestiny by Panda 2.0 es una aplicación externa para Windows que funciona junto a Football Manager 27 siguiendo la fecha de tu partida para añadir una vida personal al mánager y un modo de gestión como propietario de clubes.\n\n**Características principales**\n- Vida personal del entrenador: Permite administrar dinero, vivienda, vehículos, objetos, relaciones, familia y salud, además de mejorar habilidades, sacarse licencias o idiomas y afrontar eventos diarios con opción de Descontrol total (que genera sucesos según avanza la partida e incluye situaciones como enfermedades o condenas que pueden hacerte perder partidos).\n- Modo Propietario: Posibilita comprar y desarrollar clubes propios (empezando por un equipo activo en la partida y pudiendo sumar más propiedades o afiliaciones después), mejorando instalaciones y estadio, creando academias internacionales que generan jugadores en la partida, gestionando el merchandising de 40 productos y separando tesorería y financiación.\n- Conexión con FM y utilidades: Traslada efectos compatibles a Football Manager (obras, mejoras, patrocinios o cambio a un club comprado), incluye guardados vinculados entre la app y FM, copias de seguridad automáticas, comprobación de actualizaciones y un sistema para adaptarse a nuevas compilaciones del juego.\n\n**Requisitos e instalación**\n**Requisitos: **Football Manager 27 en Windows; no requiere instalar Python ni copiar archivos dentro del directorio del juego.\n\n**Cómo empezar:**\n1. Descarga y extrae la carpeta completa del .zip conservando la carpeta _internal junto al ejecutable.\n2. Abre Football Manager 27, carga tu partida y abre FMDestiny pulsando Conectar con FM.\n3. Crea una historia nueva o abre una existente, y guarda tanto en FMDestiny como en Football Manager al terminar tus cambios."
+  ]
 }
