@@ -46,7 +46,7 @@ const show=$('#show');
 if(show){const b=el('button','rv-favtab',HEART+' '+T.favs);b.type='button';
  const paint=()=>b.setAttribute('aria-pressed',show.value==='favs');
  b.addEventListener('click',()=>{show.value=show.value==='favs'?'':'favs';show.dispatchEvent(new Event('change'));paint()});
- show.addEventListener('change',paint);paint();const box=show.closest('label')||show;box.classList.add('rv-hide');box.after(b)}
+ show.addEventListener('change',paint);paint();const box=show.closest('label')||show;box.classList.add('rv-hide');const view=$('#view');view?view.before(b):box.after(b)}
 
 /* Portada: total real de descargas */
 const facts=$('.pt-copy .facts');
@@ -136,7 +136,7 @@ if(det){
  if(!preview){
  const p=el('button','btn small','❚❚');p.type='button';p.id='pt-pause';p.setAttribute('aria-label',T.pause);p.setAttribute('aria-pressed','false');
  p.addEventListener('click',()=>{off=!off;document.body.classList.toggle('pt-off',off);p.textContent=off?'▶':'❚❚';p.setAttribute('aria-pressed',off);p.setAttribute('aria-label',off?T.play:T.pause)});
- document.body.append(p)}
+ hero.append(p)}
 }
 };
 if(/^\/admin/.test(location.pathname))window.FMRevista=run;else run(document);

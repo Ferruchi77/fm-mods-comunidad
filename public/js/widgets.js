@@ -30,6 +30,7 @@
     componentDidMount(){this._k=this.versions().join('|');this._t=setInterval(()=>{const k=this.versions().join('|');if(k!==this._k){this._k=k;this.forceUpdate()}},500)},
     componentWillUnmount(){clearInterval(this._t)},
     current(){const v=plain(this.props.value);return Array.isArray(v)?v:[]},
+    isValid(){return o.field!=='url'||this.current().every(x=>!x||!x.url||/^https?:\/\/\S+$/i.test(x.url))||{error:{message:'Cada enlace por versión debe empezar por http:// o https://'}}},
     set(ver,val,all,key=o.field){
       const cur=this.current(),row=Object.assign({version:ver},cur.find(x=>x&&x.version===ver));
       if(val.trim())row[key]=o.trim?val.trim():val;else delete row[key];
@@ -110,7 +111,7 @@
     },
     library(){this.props.onOpenMediaLibrary({controlID:this.props.forID,forImage:true,allowMultiple:false,field:this.props.field})},
     move(i,d){const l=this.current(),j=i+d;if(j<0||j>=l.length)return;const x=l[i];l[i]=l[j];l[j]=x;this.props.onChange(l)},
-    remove(i){const l=this.current();l.splice(i,1);this.props.onChange(l)},
+    remove(i){if(!window.confirm('¿Quitar la captura '+(i+1)+'? Se aplica al guardar la ficha.'))return;const l=this.current();l.splice(i,1);this.props.onChange(l)},
     src(v){   // imagen recién subida (aún sin publicar): se usa la copia en memoria (blob:)
       try{const a=this.props.getAsset(v,this.props.field),s=a?String(a):'';return /^blob:/.test(s)?s:v}catch(e){return v}
     },

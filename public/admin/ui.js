@@ -51,7 +51,7 @@
   function list(){
     document.querySelectorAll('a[href*="#/collections/mods/entries/"],a[href*="/collections/mods/entries/"]').forEach(a=>{
       if(a.dataset.fmDone===a.textContent)return;a.dataset.fmDone=a.textContent;
-      const s=ST[window.FMEstado?FMEstado.estado(a.textContent):''];
+      const s=ST[window.FMEstado?FMEstado.estado(a.textContent.split(' · ').pop()):''];
       if(s){a.dataset.fmSt=s[0];a.dataset.fmLbl=s[1]}else{delete a.dataset.fmSt;delete a.dataset.fmLbl}
     });
   }
@@ -81,7 +81,11 @@
   // Insignia de versión del proyecto (sale de /admin/meta.json)
   fetch('/admin/meta.json').then(r=>r.json()).then(m=>{if(!m.version)return;const v=document.createElement('div');v.className='fm-ver';v.textContent='Panel '+m.version;document.body.appendChild(v)}).catch(()=>{});
   // Acceso a la página de estadísticas y calidad
-  {const l=document.createElement('a');l.className='fm-stats-link';l.href='/admin/estadisticas.html';l.target='_blank';l.textContent='📊 Estadísticas y calidad';document.body.appendChild(l)}
+  {const l=document.createElement('a');l.className='fm-stats-link';l.href='/admin/panel.html';l.textContent='Resumen y filtros';document.body.appendChild(l)}
+  // Textos que faltan en la traducción de Decap
+  {const es=window.CMS&&CMS.getLocale&&CMS.getLocale('es');if(es){const c=es.collection||{};CMS.registerLocale('es',{...es,collection:{...c,collectionTop:{...c.collectionTop,filterBy:'Filtrar',groupBy:'Agrupar'}}})}}
+  // Antes de borrar algo que usan los mods, el aviso de Decap explica la consecuencia
+  {const ask=window.confirm.bind(window);window.confirm=msg=>ask(/#\/collections\/(categorias|versiones|distintivos|autores)\/entries\//.test(location.hash)&&/entrada|entry/i.test(msg)?msg+'\n\nLos mods que la usen se quedarán con una referencia rota. Revisa cuántos son en «Resumen y filtros».':msg)}
   const run=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{try{tabs();list();toasts()}catch(e){console.warn('ui.js',e)}})};
   new MutationObserver(run).observe(document.body,{childList:true,subtree:true,characterData:true});
   run();

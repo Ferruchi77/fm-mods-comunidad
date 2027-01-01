@@ -700,3 +700,52 @@ body.rv-mod .det aside>*{margin:0;order:6}body.rv-mod .det aside>.dlbox{order:1}
 /* V3.20 · entrada de las tarjetas al cambiar de categoría (de izquierda a derecha) */
 @media(prefers-reduced-motion:no-preference){.grid.slide .card:not([hidden]){animation:cat-in .4s ease-out backwards;animation-delay:calc(var(--i,0)*45ms)}@keyframes cat-in{from{opacity:0;transform:translateX(-32px)}}}
 .app-note{white-space:pre-line}
+
+/* ---------- 18. Acabado visual: controles, tarjetas, filtros y móvil ---------- */
+h1,h2,h3{text-wrap:balance}
+::selection{background:var(--ac);color:var(--on-ac)}
+a,button,select,summary{touch-action:manipulation}
+/* un solo radio para los controles; las píldoras quedan para los filtros */
+.btn,.x,.search input,.tools select,.vsel select,.rv-favtab{border-radius:var(--r)}
+.x{width:42px;height:42px}
+.x.lbtn,.x.kofi{width:auto}
+.btn:active,.x:active,.pill:active,.vp:active,.chips button:active{transform:translateY(1px)}
+.b{gap:.35em}                                   /* «Actualizado V.4» no se pega */
+.card .ex,.tl .rt p{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.card .by strong,.nv .by strong{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.rv-dates{font-weight:600;font-size:.8rem;font-variant-numeric:tabular-nums}
+.nv-note,.nv-note code{overflow-wrap:anywhere}
+.compat,.nv-new{border-left-width:1px;border-color:var(--ac)}
+.compat{border-radius:var(--r)}
+.compat.warn{border-color:var(--warn)}
+.pt-stage .pt-pause{border-width:1px;border-color:#fff9;font-size:.85rem;font-weight:700;padding:6px 16px}
+@media(max-width:900px){.x.kofi{width:42px}}
+@media(max-width:700px){
+  .tools .chips{flex-wrap:nowrap}
+  .selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;align-items:end}
+  .selects .vpills{grid-column:1/-1;width:auto}
+  .selects .vsel{flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+  .selects .rv-hide{display:none}
+  .rv-favtab{justify-content:center;min-height:44px}
+  .nv-tools .vsel{flex:1;flex-direction:column;align-items:stretch;gap:4px}
+  .nv-seg{display:flex;width:100%}
+  .nv-seg button{flex:1 0 auto;padding-inline:8px;font-size:.82rem}
+  .nv-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  .nv-jump>*{flex:none}
+}
+@media(max-width:600px){.x,.x.lbtn,.x.kofi{width:44px;height:44px}}
+@media(max-width:420px){.nv-seg button i{display:none}}
+@media(pointer:coarse){
+  .tools .chips button,.vp,.vsel select,.btn.small,.nv-seg button,.rv-stores button{min-height:44px}
+  .nv-jump a{padding-block:10px}
+}
+
+/* ---------- 19. Pausa de la ficha, favoritos y tamaño mínimo de controles ---------- */
+body.rv-mod #pt-pause{position:absolute;top:14px;right:14px;bottom:auto;z-index:2}
+.resline{flex-wrap:wrap}
+.resline .rv-favtab{padding:6px 14px;font-size:.85rem}
+main button,main select,main a.btn,a.pill{min-height:40px}
+.card .rv-heart{width:40px;height:40px}
+.nv-jump a,.catlinks a{padding-block:9px}
+@media(max-width:700px){.selects .vsel:has(#price){grid-column:1/-1}}
+@media(pointer:coarse){.card .rv-heart,.rv-bar button,body.rv-mod #pt-pause{width:44px;height:44px}.rv-bar button{width:auto}.resline .rv-favtab,.rv-cover button,main a.pill{min-height:44px}.nv-jump a{padding-block:11px}}

@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><title>Resumen · Panel FM Mods</title><link rel="stylesheet" href="/admin/panel.css"></head>
+<body><a class="skip" href="#main">Saltar al contenido</a>
+<header><strong>FM Mods · Panel</strong><nav aria-label="Panel"><a href="/admin/panel.html" aria-current="page">Resumen</a><a href="/admin/#/collections/mods">Editor</a><a href="/admin/estadisticas.html">Estadísticas</a></nav><a class="btn" href="/admin/#/collections/mods/new">Nuevo mod</a></header>
+<main id="main"><h1>Resumen del contenido</h1><p id="msg" role="status">Cargando…</p>
+<div id="app" hidden><div id="estados" class="chips" role="group" aria-label="Filtrar por estado"></div>
+<nav id="tipos" class="chips" aria-label="Tipo de contenido"></nav>
+<div class="filtros"><label>Buscar<input id="q" type="search" autocomplete="off" placeholder="Nombre o título…"></label><label class="m">Categoría<select id="cat"></select></label><label class="m">Versión<select id="version"></select></label><button id="limpiar" type="button">Quitar filtros</button></div>
+<p id="total" aria-live="polite"></p><div class="tabla"><table><thead></thead><tbody></tbody></table></div>
+<p class="nota">El acceso al panel se gestiona con la lista blanca de GitHub del alojamiento (GITHUB_ALLOWED_IDS), no desde aquí.</p></div></main>
+<script src="/admin/estado.js"></script><script src="/admin/panel.js"></script></body></html>
