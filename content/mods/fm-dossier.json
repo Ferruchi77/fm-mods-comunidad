@@ -1,0 +1,20 @@
+{
+  "title": "FM Dossier",
+  "status": "borrador",
+  "date": "2027-01-01",
+  "download_url": "https://fmdossier.dev/download",
+  "description": "FM Dossier is a free, unofficial Windows companion for Football Manager 26 and 27, available in 20 languages.\n\nConnect directly to your loaded career without manually exporting data.\n\nMAIN FEATURES\n\n• Advanced player and staff scouting\n• Wonderkid and bargain hunting\n• Player comparisons and role suitability\n• Squad depth analysis and best XI\n• Transfer planning and shortlists\n• Historical player statistics\n• Moneyball recruitment\n• Tactic creation, import and analysis\n• AI Assistant Manager\n\nTHREE WAYS TO PLAY\n\nFull – Detailed information, including hidden attributes.\nScout – Preserves scouting uncertainty through attribute ranges.\nMoneyball – Recruitment based on statistics and value.\n\nMATCHLAB – TACTICAL TESTING\n\nTest tactics locally using Football Manager's own match engine.\n\n• Compare tactical variations\n• Test against different opponents\n• Analyse results, goals and xG\n• Evaluate statistical uncertainty\n• Test with your own career (FM27)\n• Automatically optimise tactics (FM27)\n\nMatchLab is experimental and requires a supported Steam version, Steam signed in and FM closed during testing.\n\nINSTALLATION\n\n1. Download and run the Windows installer.\n2. Request a free licence key from our website.\n3. Launch FM and load your career.\n4. Open FM Dossier and read your career.\n\nStandard career analysis is read-only. No manual installation in FM folders is required.\n\nAn optional, separately installed Realism Mod for supported FM27 builds temporarily modifies in-game values during matches.\n\nREQUIREMENTS\n\nWindows 10/11 (64-bit), FM26 or FM27.\n\nWebsite: https://fmdossier.dev\nCompatibility: https://fmdossier.dev/compatibility\n\nIndependent project, unaffiliated with Sports Interactive or SEGA.",
+  "categories": [],
+  "fm_versions": [
+    "FM27",
+    "FM26"
+  ],
+  "badges": [],
+  "authors": [
+    {
+      "name": "FM Dossier",
+      "url": "https://fmdossier.dev/"
+    }
+  ],
+  "screenshots": []
+}
