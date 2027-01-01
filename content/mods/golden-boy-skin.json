@@ -17,16 +17,16 @@
     }
   ],
   "download_url": "https://sortitoutsi.net/content/78125/golden-boy-skin-for-fm27-by-bifi93",
-  "cover": "https://sortitoutsi.b-cdn.net/uploads/media_2026/EuofzIapbxvFrWp4jbhzwAvoY6DDSNLVG1J2p5Q7.png",
+  "cover": "/img/covers/golden-boy-skin-cover-023f4ff4.webp",
   "screenshots": [
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/nEb4bdAShe8kT2wLZjRgwLiWanUBIk3MWKuBdnVk.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/QNMSz5P0giYTItiQ9c4mZN9nnoDye1Sc9XopKe0a.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/nUaCJGuM9e2yFeXopsAVwmllOgEO5Jth2w2eQDtA.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/xhSOKuUss2QekvC5bBzwmxUiTXY4SiLncMKKGJNC.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/hM4Tcbh4wTzeyvLwa8HxgU9gCscCMGME6AAeeVEP.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/XGdARNJUeIfOaLPd7XC8vM2msnueKgGY1ePNfkqw.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/zxPK7WrjQFhf6hFLKgUDIUQt5BcKn9t8NULNKSnb.jpg",
-    "https://sortitoutsi.b-cdn.net/uploads/media_2026/MjMcINa9d5aqswr0bza91cRtz029waDWyHVP3UIM.jpg"
+    "/img/covers/golden-boy-skin-s1-d77c0a5b.webp",
+    "/img/covers/golden-boy-skin-s2-65676191.webp",
+    "/img/covers/golden-boy-skin-s3-1534f32f.webp",
+    "/img/covers/golden-boy-skin-s4-d78840be.webp",
+    "/img/covers/golden-boy-skin-s5-dd70471e.webp",
+    "/img/covers/golden-boy-skin-s6-63b7bec1.webp",
+    "/img/covers/golden-boy-skin-s7-90d6fcac.webp",
+    "/img/covers/golden-boy-skin-s8-e43a4a94.webp"
   ],
   "description": "Golden Boy Skin es un rediseño visual gratuito para Football Manager 27 en Windows (con variantes Gold y Club Colours) que sustituye archivos del juego base para aplicar paneles oscuros translúcidos, acentos dorados o colores del club gestionado, y nuevas vistas de jugador, club, cuerpo técnico, ojeo, ruedas de prensa y procesamiento.\n\n**Características principales**\n- Dos variantes con cambio en partida: Incluye la edición Gold (estética gris oscuro, negro y dorado sin instalador) y Club Colours (adapta acentos, cabeceras, barra superior y marcos a los colores del club con legibilidad preservada, alternables en cualquier momento con `F8` para colores del club y `F7` para dorado, o teclas configurables en el instalador).\n- Pantallas y tarjetas rediseñadas: Incorpora retratos de jugadores en pizarra táctica y vista de partido, perfil de jugador ajustado a escalas Grande y Mediana con dorsal en cabecera, ficha de empleados con estilo táctico y licencia, resumen de club con foto de ciudad y estadio, panel de ojeo con tarjetas amplias, vitrina de trofeos, sala de prensa y pantalla de procesamiento con clasificación y próximos rivales.\n- Integración gráfica y mantenimiento: Soporta imágenes opcionales de estadios, ciudades y trofeos (con corrección de `config.xml` para estadios en las últimas compilaciones) y adapta las nuevas tablas de historial y atributos de empleados introducidas por el juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Steam para Windows 10 u 11 (otras tiendas y resoluciones inferiores a 2560 × 1440 no están validadas; no se selecciona en Preferencias al reemplazar archivos del juego), además de BepInEx y el plugin correspondiente en la variante Club Colours.\n\n**Instalación:**\n1. En la variante **Gold**, cierra Football Manager 27, haz copia de seguridad de los 10 archivos originales indicados en el README, sustitúyelos por los contenidos en `1 Game Files` y abre el juego (si actualizas tras un parche del juego, verifica primero la integridad en Steam para renovar la copia de seguridad y copia el nuevo `config.xml` en la carpeta de estadios).\n2. En la variante **Club Colours**, cierra Football Manager 27, ejecuta `Golden-Boy-Club-Colours-Setup.exe` (permitiendo la ejecución si Windows muestra aviso por falta de firma), elige la pantalla de inicio e instala para que el asistente respalde los archivos originales y configure BepInEx junto al plugin.\n3. Inicia Football Manager 27 (el primer arranque con BepInEx puede tardar unos minutos) y, si es necesario, copia el nuevo `config.xml` en la carpeta de estadios para mostrar las fotografías; para revertir, utiliza la opción de desinstalación del asistente o restaura tu copia de seguridad.\n",
   "install_path": "\\Steam\\steamapps\\common\\Football Manager 26\\fm_Data\\StreamingAssets\\aa\\StandaloneWindows64",
