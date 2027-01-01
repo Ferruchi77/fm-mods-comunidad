@@ -1,11 +1,38 @@
 {
+  "title": "Heffem Academy Manager",
+  "card_text": "Mod para FM27 que permite ojear niños desde los 9 años y formarlos hasta los 16 para integrarlos en tu hornada juvenil real.",
+  "status": "publicado",
+  "categories": [
+    "app-externa"
+  ],
+  "fm_versions": [
+    "FM27"
+  ],
+  "badges": [
+    "Imprescindible"
+  ],
+  "featured": true,
+  "date": "2026-11-13",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "Krysler",
       "url": "https://x.com/Krysler____"
     }
   ],
-  "modified": "2026-12-11",
+  "download_url": "https://www.fmscout.com/a-academy-manager-fm27-mod.html",
+  "cover": "https://www.fmscout.com/assets/downloads/fm27/academy-manager-fm27-mod.png",
+  "screenshots": [
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142836eab78867c661e06c.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1436125a35f3d851a2090f.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-14285893dedba36aea4bae.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142906078804da67f82996.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142918f78129eaaae7e02f.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1428519ecf01d70691f1a3.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-142925ec82c951b8ee0e96.png",
+    "https://fmshots.com/images/2026/11/13/Capture-decran-2026-11-13-1429339e8011f6027e70a6.png"
+  ],
+  "description": "Heffem Academy Manager es un mod gratuito para Football Manager 27 en Windows (Steam y Game Pass) y macOS (Apple Silicon) que permite captar futbolistas desde los 9 años y desarrollarlos durante siete temporadas (de sub-10 a sub-16) hasta integrarse en la camada juvenil real del club, con soporte para partidas en solitario y multijugador.\n\n**Características principales**\n- Captación, redes y desarrollo: Incorpora ojeo mensual, jornadas de pruebas, academias asociadas de hasta cuatro niveles (con mapa y panel de salidas), ligas juveniles y torneos con clasificación y goleadores, evaluaciones de F a S frente al primer equipo, programas individuales, pruebas de posición, capitanes por generación y decisiones delegables al responsable juvenil.\n- Vida extradeportiva, vínculos y prestigio: Añade moral, morriña, lesiones, escuela, agentes, negociaciones familiares, amistades y rivalidades, aprendizaje de idioma y nacionalidad, hijos del mánager (o de leyendas y jugadores del club), centro de formación con unidades y prestigio hasta nivel 4, impacto gradual en el rating juvenil del país, pestaña de sucesión, contabilidad del centro, cronología vital y museo/archivo de promociones.\n- Dificultad, multijugador, idiomas y mantenimiento: Permite ajustar talento juvenil, captación e impacto nacional en cualquier momento, funciona en multijugador en Windows sincronizado por el anfitrión (con la misma versión en todos los clientes; sin soporte online en Mac por ahora), se abre desde el Portal, la barra lateral con Heffem Skin o `F7` (`fn + F7` en Mac), soporta 14 idiomas y conserva los datos de la academia en el equipo con actualización automática.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam o Game Pass / Xbox app) o macOS con Apple Silicon (M1 o superior; no compatible con Macs Intel ni con multijugador en línea en Mac), con cargador de mods BepInEx gestionado por el instalador o el paquete correspondiente.\n\n**Instalación:**\n1. En Windows (con Football Manager 27 cerrado), extrae el ZIP, ejecuta el instalador (o usa la instalación manual si lo prefieres), marca el mod, elige su tecla de acceso y haz clic en Aplicar aceptando el aviso de administrador si el juego está en `Program Files`; en el primer arranque con mods espera de 1 a 3 minutos.\n2. En macOS Apple Silicon (con el juego cerrado), descomprime el paquete de Mac, haz clic derecho en `Install Academy.command` > Abrir para instalar el cargador y el mod y copiar la opción de lanzamiento al portapapeles, pégala en Steam (Propiedades > General > Opciones de lanzamiento) y lanza el juego desde Steam.\n3. Carga una partida (nueva o existente) y abre la academia desde el Portal, la barra lateral (con Heffem Skin) o pulsando `F7` (`fn + F7` en Mac).\n",
   "updates": [
     {
       "date": "2026-11-22",
@@ -16,34 +43,16 @@
       "date": "2026-12-11",
       "note": "- Mi centro, rediseñado: tu academia se muestra ahora en vista isométrica, y cada edificio crece a medida que mejoras tus unidades. Haz clic en uno para ver su función.\n- Filtro de plazas disponibles: encuentra a los jóvenes ojeados que puedes fichar ahora mismo.\n- Más acorde a lo anunciado por tu personal: los jóvenes que se incorporan tienen un potencial cercano al que se te había indicado.\n- Reequilibrio del ojeo de jóvenes, con una mayor presencia de jugadores sub-15 durante las primeras temporadas.\n- Correcciones en las páginas de antiguos alumnos y en las dobles nacionalidades.\n- Mac: solución a un problema de inicio; además, el muro de antiguos alumnos ahora se completa correctamente.\n- Varias correcciones y una mayor fluidez en las páginas.",
       "version": "V.1.2"
+    },
+    {
+      "version": "V.1.3",
+      "date": "2026-12-15",
+      "note": "- Novedad: una bandeja de entrada con noticias de tu personal\n- Novedad: una cuarta ronda de ojeo para academias prestigiosas (+15 % de jóvenes observados al año)\n- Novedad: los títulos y premios de tus exjugadores contribuyen al prestigio\n- Más plazas por generación al contar con instalaciones juveniles de primer nivel\n- Insignias de valoración que coinciden con el estilo visual (skin) «Heffem»\n- Jóvenes descubiertos en torneos organizados por tu club (con la función «Front Office»)\n- Corregido: problema al cargar otra partida guardada\n- Ajustes de equilibrio y otras correcciones menores"
+    },
+    {
+      "note": "Nuevo: academias asociadas con cuatro niveles y una página de \"Mis academias\".\nNuevo: ligas juveniles con clubes reales, clasificaciones y máximos goleadores.\nNuevo: torneos que se juegan partido a partido.\nNuevo: página de sucesión.\nNuevo: cuentas de tu centro.\nNuevo: cronología de la vida de cada niño en su perfil.\nNuevo: amistades y rivalidades entre los niños.\nNuevo: los niños aprenden el idioma de tu país.\nNuevo: nacionalidad y elección de selección nacional.\nNuevo: tu director de cantera puede decidir por ti.\nNuevo (opciones): conversaciones más profundas con la familia sobre el fichaje, donde tú eliges tus argumentos.\nNuevo (opciones): protege a tus jóvenes promesas de los grandes clubes.\nNuevo (opciones): tabla de resultados de fin de temporada.\nCorrecciones.",
+      "date": "2026-12-28",
+      "version": "V.1.4"
     }
-  ],
-  "screenshots": [
-    "/img/covers/heffem-academy-manager-s1-d123df54.webp",
-    "/img/covers/heffem-academy-manager-s2-c39e56ac.webp",
-    "/img/covers/heffem-academy-manager-s3-650f243e.webp",
-    "/img/covers/heffem-academy-manager-s4-71bcf867.webp",
-    "/img/covers/heffem-academy-manager-s5-c1143d71.webp",
-    "/img/covers/heffem-academy-manager-s6-1fb91315.webp",
-    "/img/covers/heffem-academy-manager-s7-1d5b7c31.webp",
-    "/img/covers/heffem-academy-manager-s8-629939bb.webp"
-  ],
-  "featured": true,
-  "date": "2026-11-13",
-  "badges": [
-    "Imprescindible"
-  ],
-  "status": "publicado",
-  "fm_versions": [
-    "FM27"
-  ],
-  "cover": "/img/covers/heffem-academy-manager-cover-60de8fe2.webp",
-  "download_url": "https://www.fmscout.com/a-academy-manager-fm27-mod.html",
-  "title": "Heffem Academy Manager",
-  "card_text": "Mod para FM27 que permite ojear niños desde los 9 años y formarlos hasta los 16 para integrarlos en tu hornada juvenil real.",
-  "categories": [
-    "bases-de-datos",
-    "app-externa"
-  ],
-  "description": "Heffem Academy Manager es un mod para Football Manager 27 (Windows, Mac, Game Pass y multijugador) que permite ojear futbolistas desde los 9 años y formarlos durante siete temporadas hasta su incorporación a la hornada juvenil real del club a los 16.\n\n**Características principales**\n- Captación, red internacional y desarrollo hasta los 16 años: Gestiona viajes mensuales de ojeo, avisos del cuerpo técnico, clubes afiliados, jornadas de pruebas abiertas, academias asociadas en el extranjero, valoraciones del personal (de F a S respecto al primer equipo), programas individuales, pruebas de posición y capitanes generacionales, integrando a los jóvenes en la hornada real a los 16 años.\n- Eventos extradeportivos, lazos familiares y prestigio: Incorpora moral, morriña, lesiones, padres, agentes, estudios, intentos de robo de talentos por rivales, historias familiares (hijos propios o de jugadores, o parientes de leyendas del club) y evolución del centro (con unidades hasta nivel 4, prestigio de la academia y posibilidad de elevar la valoración juvenil del país a largo plazo).\n- Interfaz en partida, archivos y persistencia externa: Se abre desde el Portal o con F7 (fn + F7 en Mac), incluye museo y archivo histórico de generaciones, guarda los datos de la academia en su propia carpeta en disco sin depender del archivo de guardado y se pausa automáticamente si detecta incompatibilidades tras una actualización del juego.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 en Windows (Steam o Game Pass) o macOS (Apple Silicon) y BepInEx 6 (IL2CPP) instalado previamente en el directorio del juego (con excepciones configuradas en antivirus o Smart App Control si bloquean el cargador y la línea de lanzamiento correspondiente si aplica).\n\n**Instalación:**\n1. Instala y ejecuta el mod/cargador compatible con tu plataforma (Windows o macOS) y comprueba que el juego arranca correctamente tras generar los archivos iniciales de BepInEx.\n2. Coloca los archivos del mod en el directorio de plugins de BepInEx correspondiente a tu instalación de Football Manager 27 y configura los parámetros de lanzamiento requeridos si los indica el instalador.\n3. Carga tu partida en Football Manager 27 y abre la academia desde su pestaña en el Portal o pulsando F7 (fn + F7 en macOS)."
+  ]
 }
