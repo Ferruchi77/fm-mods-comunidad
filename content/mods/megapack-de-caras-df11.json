@@ -1,13 +1,50 @@
 {
-  "fm_version": "FM27",
+  "title": "Megapack de Caras DF11",
+  "card_text": "Pack definitivo de caras realistas para Football Manager 27 con actualizaciones mensuales gratuitas para todas las ligas del mundo.",
+  "status": "publicado",
+  "categories": [
+    "dia-de-partido"
+  ],
+  "fm_versions": [
+    "FM24",
+    "FM26",
+    "FM27"
+  ],
+  "badges": [
+    "Imprescindible"
+  ],
+  "featured": true,
+  "date": "2026-10-29",
+  "modified": "2027-01-01",
   "authors": [
     {
       "name": "DF11Faces",
       "url": "https://x.com/DF11Faces"
     }
   ],
+  "download_url": "https://www.df11faces.com/fm27-facepack-download",
+  "cover": "https://static.wixstatic.com/media/fd10e8_d76e4990efa24750b9a15e86ac237b14~mv2.webp/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/fd10e8_d76e4990efa24750b9a15e86ac237b14~mv2.webp",
+  "screenshots": [
+    "/img/covers/megapack-de-caras-df11-s1-87108119.webp",
+    "/img/covers/megapack-de-caras-df11-s2-1be663ff.webp",
+    "/img/covers/megapack-de-caras-df11-s3-c9774590.webp"
+  ],
+  "description": "DF11 Faces FM27 Facepack es un paquete de retratos de jugadores para Football Manager 27 que añade más de 264.000 rostros reales en formato 260 x 310 px en más de 220 ligas, junto con paquetes femeninos, wonderkids y archivos de actualización periódicos.\n\n**Características principales**\n- Megapacks masculinos y femeninos: Incluye el DF11 Classic Men's Megapack (más de 264.000 retratos en más de 220 ligas, disponible en versión completa o comprimida Lite para ahorrar espacio y acelerar el inicio), DF11 Pure Men's/Women's Megapacks (con retratos de fondo transparente) y DF11 Classic Women's Megapack (más de 9.144 retratos en 28 ligas).\n- Actualizaciones y packs de promesas: Ofrece archivos de actualización periódicos para mantener el megapack al día (como Update File 2 de Classic con 5.028 rostros o Update File 1 de Pure con 14.372 rostros) y packs específicos de wonderkids.\n- Compatibilidad multiplataforma y skins: Funciona en Windows, Mac y Game Pass, y cuenta con skins de la comunidad optimizadas para resaltar los retratos DF11 en pantalla.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (Windows, Mac o Game Pass) y espacio suficiente en disco para descomprimir los archivos gráficos del megapack y sus actualizaciones.\n\n**Instalación:**\n1. Descarga el megapack deseado (y los archivos de actualización correspondientes) y extráelo en la carpeta graphics de tu directorio de usuario de Football Manager 27: \\Documents\\Sports Interactive\\Football Manager 27\\graphics\\\n2. Verifica que las carpetas de retratos y sus archivos config.xml queden accesibles dentro de la estructura de gráficos de usuario.\n3. Abre Football Manager 27, accede a Preferencias > Interfaz, desmarca la caché de la piel si procede, activa recargar la piel al confirmar cambios y recarga la interfaz para aplicar los rostros.",
   "install_path": "Documents\\Sports Interactive\\Football Manager 27\\graphics",
-  "modified": "2026-12-12",
+  "install_paths": [
+    {
+      "version": "FM24",
+      "path": "Documents\\Sports Interactive\\Football Manager 24\\graphics"
+    },
+    {
+      "version": "FM26",
+      "path": "Documents\\Sports Interactive\\Football Manager 26\\graphics"
+    },
+    {
+      "version": "FM27",
+      "path": "Documents\\Sports Interactive\\Football Manager 27\\graphics"
+    }
+  ],
   "updates": [
     {
       "date": "2026-11-01",
@@ -30,46 +67,9 @@
       "note": "7448 caras actualizadas"
     }
   ],
-  "install_paths": [
-    {
-      "version": "FM24",
-      "path": "Documents\\Sports Interactive\\Football Manager 24\\graphics"
-    },
-    {
-      "version": "FM26",
-      "path": "Documents\\Sports Interactive\\Football Manager 26\\graphics"
-    },
-    {
-      "version": "FM27",
-      "path": "Documents\\Sports Interactive\\Football Manager 27\\graphics"
-    }
-  ],
-  "screenshots": [
-    "/img/covers/megapack-de-caras-df11-s1-87108119.webp",
-    "/img/covers/megapack-de-caras-df11-s2-1be663ff.webp",
-    "/img/covers/megapack-de-caras-df11-s3-c9774590.webp"
-  ],
-  "featured": true,
-  "date": "2026-10-29",
-  "badges": [
-    "Imprescindible"
-  ],
-  "status": "publicado",
-  "fm_versions": [
-    "FM24",
-    "FM26",
-    "FM27"
-  ],
-  "cover": "/img/uploads/df11-faces.webp",
-  "download_url": "https://www.df11faces.com/fm27-facepack-download",
-  "title": "Megapack de Caras DF11",
+  "fm_version": "FM27",
   "tags": [
     "facepack",
     "jugadores"
-  ],
-  "card_text": "Pack definitivo de caras realistas para Football Manager 27 con actualizaciones mensuales gratuitas para todas las ligas del mundo.",
-  "categories": [
-    "dia-de-partido"
-  ],
-  "description": "DF11 Faces FM27 Facepack es un paquete de retratos de jugadores para Football Manager 27 que añade más de 264.000 rostros reales en formato 260 x 310 px en más de 220 ligas, junto con paquetes femeninos, wonderkids y archivos de actualización periódicos.\n\n**Características principales**\n- Megapacks masculinos y femeninos: Incluye el DF11 Classic Men's Megapack (más de 264.000 retratos en más de 220 ligas, disponible en versión completa o comprimida Lite para ahorrar espacio y acelerar el inicio), DF11 Pure Men's/Women's Megapacks (con retratos de fondo transparente) y DF11 Classic Women's Megapack (más de 9.144 retratos en 28 ligas).\n- Actualizaciones y packs de promesas: Ofrece archivos de actualización periódicos para mantener el megapack al día (como Update File 2 de Classic con 5.028 rostros o Update File 1 de Pure con 14.372 rostros) y packs específicos de wonderkids.\n- Compatibilidad multiplataforma y skins: Funciona en Windows, Mac y Game Pass, y cuenta con skins de la comunidad optimizadas para resaltar los retratos DF11 en pantalla.\n\n**Requisitos e instalación**\n**Requisitos:** Football Manager 27 (Windows, Mac o Game Pass) y espacio suficiente en disco para descomprimir los archivos gráficos del megapack y sus actualizaciones.\n\n**Instalación:**\n1. Descarga el megapack deseado (y los archivos de actualización correspondientes) y extráelo en la carpeta graphics de tu directorio de usuario de Football Manager 27: \\Documents\\Sports Interactive\\Football Manager 27\\graphics\\\n2. Verifica que las carpetas de retratos y sus archivos config.xml queden accesibles dentro de la estructura de gráficos de usuario.\n3. Abre Football Manager 27, accede a Preferencias > Interfaz, desmarca la caché de la piel si procede, activa recargar la piel al confirmar cambios y recarga la interfaz para aplicar los rostros."
+  ]
 }
